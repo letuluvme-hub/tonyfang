@@ -14,6 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"论文写作指导","provider":{"@type":"Person","name":"方拓"},"description":"选题、开题、结构、修改润色的一对一指导，全程保密","areaServed":"CN"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth;}
 body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;}
 a{color:#26251F;text-decoration:none;}
 a:hover{color:#B5442E;}
@@ -27,7 +28,7 @@ a:hover{color:#B5442E;}
       <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">加微信</a>
+    <a href="#wechat" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">加微信</a>
   </div>
 
   <!-- Hero：稿纸批注 -->
@@ -44,7 +45,7 @@ a:hover{color:#B5442E;}
       </div>
       <div style="font-family:monospace;font-size:10.5px;color:#A9A296;margin-top:10px;">批注式指导 · 像导师一样逐段过稿</div>
     </div>
-    <a href="#" style="display:block;text-align:center;padding:15px 0;background:#B5442E;color:#FAF9F6;font-size:16.5px;font-weight:700;letter-spacing:2px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.3);">加微信咨询 · 免费</a>
+    <a href="#wechat" style="display:block;text-align:center;padding:15px 0;background:#B5442E;color:#FAF9F6;font-size:16.5px;font-weight:700;letter-spacing:2px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.3);">加微信咨询 · 免费</a>
   </div>
 
   <div style="padding:32px 22px 8px;">
@@ -153,17 +154,18 @@ a:hover{color:#B5442E;}
       <div style="font-family:monospace;font-size:11px;color:#3D5A80;letter-spacing:2px;margin-bottom:8px;">定价</div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:24px;font-weight:900;margin-bottom:6px;">按需报价 · 咨询免费</div>
       <div style="font-size:13px;color:#5A6B7E;margin-bottom:18px;">按阶段计费（选题 / 开题 / 全程陪跑），<br>先免费聊 30 分钟，看你的稿子说话。</div>
-      <a href="#" style="display:block;padding:14px 0;background:#B5442E;color:#FAF9F6;font-size:16px;font-weight:700;letter-spacing:2px;border-radius:10px;">带着题目来聊聊</a>
+      <a href="#wechat" style="display:block;padding:14px 0;background:#B5442E;color:#FAF9F6;font-size:16px;font-weight:700;letter-spacing:2px;border-radius:10px;">带着题目来聊聊</a>
     </div>
     <div style="text-align:center;font-size:11.5px;color:#B0A99B;padding:14px 10px 8px;">所有稿件与沟通内容严格保密：不留存、不外传，可签保密协议。</div>
   </div>
 
-  <div style="background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
+  <div id="wechat" style="background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
     <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:170px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">题</div>
     <div style="position:relative;">
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">卡住的那一段，发给我看看。</div>
       <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注「论文」</div>
-      <div style="width:126px;height:126px;margin:0 auto 12px;background:repeating-linear-gradient(45deg,#FAF9F6,#FAF9F6 6px,#E0DCD1 6px,#E0DCD1 12px);border-radius:8px;display:flex;align-items:center;justify-content:center;"><span style="font-family:monospace;font-size:11px;color:#8B8578;">微信二维码</span></div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="assets/wechat-qr.png" alt="微信二维码" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;width:126px;height:126px;background:repeating-linear-gradient(45deg,#FAF9F6,#FAF9F6 6px,#E0DCD1 6px,#E0DCD1 12px);border-radius:8px;align-items:center;justify-content:center;"><span style="font-family:monospace;font-size:11px;color:#8B8578;">微信二维码</span></div></div>
+      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
       <div style="font-size:12.5px;color:#CFCABD;">fangtuo@example.com</div>
     </div>
   </div>
@@ -192,6 +194,25 @@ a:hover{color:#B5442E;}
       var wasOpen = item.getAttribute('data-open') === '1';
       items.forEach(function (o) { set(o, false); });
       if (!wasOpen) set(item, true);
+    });
+  });
+})();
+</script>
+<script>
+(function () {
+  document.querySelectorAll('.copy-wx').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = '15900858511';
+      function done() { b.textContent = '已复制'; setTimeout(function () { b.textContent = '复制'; }, 1500); }
+      function fallback() {
+        var i = document.createElement('input');
+        i.value = t; document.body.appendChild(i); i.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(i);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, fallback);
+      } else { fallback(); }
     });
   });
 })();
