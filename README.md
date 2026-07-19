@@ -13,6 +13,7 @@
 | `thesis.html` | 拓题 · 论文写作指导 |
 | `website.html` | 拓站 · 网站全栈开发 |
 | `research.html` | 拓市 · 数据调研 |
+| `blog/index.html` | 边做边写 · 博客列表（4 篇文章，覆盖四项服务的实操方法） |
 | `404.html` | 品牌化 404 页（GitHub Pages 自动启用） |
 
 ## SEO / AI 搜索
@@ -34,4 +35,4 @@ python3 -m http.server 8000
 
 - 联系方式：微信 15900858511（`assets/wechat-qr.png` 为真实二维码）；邮箱 115900858511@163.com
 - 标题字体 Noto Serif SC（Google Fonts）配 `Songti SC`/`SimSun` 系统兜底
-- 首页「边做边写」文章链接暂为 `#` 占位（博客页尚未制作）
+- 博客文章位于 `blog/`，新增文章后记得同步 `sitemap.xml` 与 `llms.txt`

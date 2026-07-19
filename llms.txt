@@ -20,3 +20,11 @@
 - 所有服务均可先免费咨询 30 分钟，按需报价。
 - 论文指导为「指导/批注/讲解」模式，不代写；稿件严格保密，可签保密协议。
 - 数据调研仅采集平台公开内容，不涉及个人隐私与平台非公开信息。
+
+## 博客（边做边写）
+
+- [博客列表](https://letuluvme-hub.github.io/tonyfang/blog/index.html)
+- [毕业论文选题的三个常见误区](https://letuluvme-hub.github.io/tonyfang/blog/thesis-topic-mistakes.html)：每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。
+- [初中生暑假怎么安排最有效](https://letuluvme-hub.github.io/tonyfang/blog/junior-high-summer.html)：暑假的正确用法是「还债」和「攒本钱」，不是把下学期先学一遍。
+- [小红书选题怎么用数据验证](https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-topic-data.html)：选题靠灵感，流量就只能靠运气。三个公开数据指标，让数据先替你投一票。
+- [小生意到底要不要做个网站](https://letuluvme-hub.github.io/tonyfang/blog/why-small-business-website.html)：我是做网站的，但我常劝人别做。什么生意需要、什么不需要，一次说清。
