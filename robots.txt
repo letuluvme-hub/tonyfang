@@ -1,0 +1,5 @@
+# 允许所有搜索引擎与 AI 爬虫抓取
+User-agent: *
+Allow: /
+
+Sitemap: https://letuluvme-hub.github.io/tonyfang/sitemap.xml

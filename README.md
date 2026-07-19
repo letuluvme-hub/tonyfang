@@ -2,15 +2,24 @@
 
 移动端优先的静态网站，设计稿来自 Claude Design 项目「方同学个人品牌网站」，已转换为无框架依赖的纯 HTML + 原生 JS。
 
+**线上地址**：https://letuluvme-hub.github.io/tonyfang/ （GitHub Actions 自动部署，push 到本分支即上线）
+
 ## 页面
 
 | 文件 | 页面 |
 |---|---|
-| `index.html` | 首页（导航菜单、四站服务、数据、评价轮播、文章列表） |
+| `index.html` | 首页（导航菜单、四站服务、关于我、评价轮播、文章列表） |
 | `tutoring.html` | 拓基 · 初中全科辅导 |
 | `thesis.html` | 拓题 · 论文写作指导 |
 | `website.html` | 拓站 · 网站全栈开发 |
 | `research.html` | 拓市 · 数据调研 |
+| `404.html` | 品牌化 404 页（GitHub Pages 自动启用） |
+
+## SEO / AI 搜索
+
+- `robots.txt`、`sitemap.xml`、`llms.txt`（AI 爬虫友好的站点摘要）
+- 每页：canonical、Open Graph（含 `assets/og-cover.png` 分享图）、语义化 h1/h2
+- 结构化数据：首页 Person + WebSite；服务页 Service + FAQPage（JSON-LD）
 
 ## 本地预览
 
@@ -19,11 +28,10 @@ python3 -m http.server 8000
 # 浏览器打开 http://localhost:8000
 ```
 
-也可以直接双击 HTML 文件在浏览器打开（无构建步骤、无外部 JS 依赖）。
+无构建步骤、无外部 JS 依赖，页面自包含（内联样式 + 页尾少量原生 JS）。
 
 ## 说明
 
-- 每页自包含：内联样式 + 页尾少量原生 JS（首页的菜单/轮播、服务页的 FAQ 折叠）。
-- 标题字体使用 Google Fonts 的 Noto Serif SC，并配有 `Songti SC` / `SimSun` 系统字体兜底，字体加载失败时仍显示衬线中文。
-- 首页「边做边写」文章链接暂为 `#` 占位（博客页尚未制作）。
-- 「加微信」按钮及二维码为占位内容，上线前需替换为真实二维码图片与联系方式。
+- 联系方式：微信 15900858511（`assets/wechat-qr.png` 为真实二维码）；邮箱 115900858511@163.com
+- 标题字体 Noto Serif SC（Google Fonts）配 `Songti SC`/`SimSun` 系统兜底
+- 首页「边做边写」文章链接暂为 `#` 占位（博客页尚未制作）
