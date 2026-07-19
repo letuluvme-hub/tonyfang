@@ -208,7 +208,7 @@ a:hover{color:#B5442E;}
     <div style="text-align:center;font-size:11.5px;color:#B0A99B;padding:14px 10px 8px;">报价含首年基础维护；域名、服务器等第三方费用实报实销。</div>
   </div>
 
-  <div id="wechat" style="background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
     <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:170px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">站</div>
     <div style="position:relative;">
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">两周后，你的网站在线上。</div>
@@ -256,7 +256,7 @@ a:hover{color:#B5442E;}
       function done() { b.textContent = '已复制'; setTimeout(function () { b.textContent = '复制'; }, 1500); }
       function fallback() {
         var i = document.createElement('input');
-        i.value = t; document.body.appendChild(i); i.select();
+        i.value = t; i.setAttribute('readonly', ''); document.body.appendChild(i); i.select(); i.setSelectionRange(0, t.length);
         try { document.execCommand('copy'); done(); } catch (e) {}
         document.body.removeChild(i);
       }
