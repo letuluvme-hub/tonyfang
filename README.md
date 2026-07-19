@@ -31,6 +31,12 @@ python3 -m http.server 8000
 
 无构建步骤、无外部 JS 依赖，页面自包含（内联样式 + 页尾少量原生 JS）。
 
+## 访问统计与转化漏斗
+
+全站已埋点（`assets/analytics.js`），漏斗：访问 → 点击加微信按钮（cta_click）→ 触达二维码区（wechat_view）→ 复制微信号（wechat_copy）；另有博客读完率（article_read）与导航点击。
+
+**启用方法**：到 [百度统计](https://tongji.baidu.com) 注册并新增站点，把代码中 `hm.js?` 后的 32 位 ID 填入 `assets/analytics.js` 顶部的 `BAIDU_ID`；可选热力图/会话回放填 `CLARITY_ID`（[Microsoft Clarity](https://clarity.microsoft.com)）。未填 ID 时埋点自动休眠，不发任何请求。
+
 ## 说明
 
 - 联系方式：微信 15900858511（`assets/wechat-qr.png` 为真实二维码）；邮箱 115900858511@163.com
