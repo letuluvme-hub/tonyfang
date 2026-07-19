@@ -31,11 +31,17 @@ python3 -m http.server 8000
 
 无构建步骤、无外部 JS 依赖，页面自包含（内联样式 + 页尾少量原生 JS）。
 
-## 访问统计与转化漏斗
+## 访问统计与转化漏斗（免注册，已启用）
 
-全站已埋点（`assets/analytics.js`），漏斗：访问 → 点击加微信按钮（cta_click）→ 触达二维码区（wechat_view）→ 复制微信号（wechat_copy）；另有博客读完率（article_read）与导航点击。
+**看数据**：打开 [`stats.html`](https://letuluvme-hub.github.io/tonyfang/stats.html)（未收录进搜索引擎，建议收藏）。
 
-**启用方法**：到 [百度统计](https://tongji.baidu.com) 注册并新增站点，把代码中 `hm.js?` 后的 32 位 ID 填入 `assets/analytics.js` 顶部的 `BAIDU_ID`；可选热力图/会话回放填 `CLARITY_ID`（[Microsoft Clarity](https://clarity.microsoft.com)）。未填 ID 时埋点自动休眠，不发任何请求。
+数据链路（不依赖任何需注册的服务）：
+
+1. **不蒜子**：全站累计 UV/PV，stats.html 顶部两个数字
+2. **自建漏斗**：`assets/analytics.js` 把匿名事件（访问 pv → 点加微信 cta_click → 见二维码 wechat_view → 复制微信号 wechat_copy，另有博客读完率 article_read）发到 ntfy.sh 公共通道；GitHub Actions（`.github/workflows/collect-stats.yml`）每 6 小时拉取聚合到 `data/stats.json` 并自动重新部署；stats.html 读取渲染漏斗、近 14 天明细、页面排行与来源域名
+3. **可选叠加**：注册百度统计 / Clarity 后把 ID 填入 `assets/analytics.js` 顶部即可同时启用
+
+手动立即更新数据：仓库 → Actions → 「Collect stats」→ Run workflow。
 
 ## 说明
 

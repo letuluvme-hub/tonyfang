@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<title>访问数据 — 方拓个人工作室</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FAF9F6">
+<style>
+body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+a{color:#26251F;text-decoration:none;}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid #ECE8DF;}
+th:first-child,td:first-child{text-align:left;}
+th{color:#8B8578;font-weight:600;font-size:11.5px;}
+</style>
+</head>
+<body>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;min-height:100vh;box-sizing:border-box;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="index.html" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">访问数据</span>
+    </a>
+    <span id="updated" style="font-family:monospace;font-size:10.5px;color:#A9A296;"></span>
+  </div>
+
+  <div style="padding:22px;">
+    <!-- 全站累计（不蒜子） -->
+    <div style="display:flex;gap:10px;margin-bottom:14px;">
+      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:24px;font-weight:900;"><span id="busuanzi_value_site_uv">·</span></div>
+        <div style="font-size:11px;color:#A9A296;">累计访客（不蒜子）</div>
+      </div>
+      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px;text-align:center;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:24px;font-weight:900;"><span id="busuanzi_value_site_pv">·</span></div>
+        <div style="font-size:11px;color:#A9A296;">累计浏览（不蒜子）</div>
+      </div>
+    </div>
+
+    <!-- 转化漏斗 -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:22px 0 10px;">转化漏斗（累计）</h2>
+    <div id="funnel" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+    <!-- 近 14 天 -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">近 14 天</h2>
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;overflow-x:auto;">
+      <table id="days"><thead><tr><th>日期</th><th>访问</th><th>点CTA</th><th>见码</th><th>复制</th><th>读完</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <!-- 页面排行 -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">页面访问排行</h2>
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
+      <table id="pages"><thead><tr><th>页面</th><th>PV</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <!-- 来源 -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">来源域名</h2>
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
+      <table id="refs"><thead><tr><th>来源</th><th>次数</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <p style="font-size:11.5px;color:#B0A99B;margin-top:22px;">数据由 GitHub Actions 每 6 小时自动聚合（仓库 Actions 页可手动 Run「Collect stats」立即更新）。漏斗事件为匿名统计，不含任何个人信息。本页未收录进搜索引擎。</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  // 不蒜子（填充上方两个计数）
+  var bz = document.createElement('script');
+  bz.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+  bz.async = true;
+  document.head.appendChild(bz);
+
+  var FUNNEL = [
+    ['pv', '页面访问', '#26251F'],
+    ['cta_click', '点击「加微信」按钮', '#A8763E'],
+    ['wechat_view', '看到二维码区', '#3D5A80'],
+    ['wechat_copy', '复制微信号', '#B5442E']
+  ];
+
+  fetch('data/stats.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (st) {
+    document.getElementById('updated').textContent = '更新于 ' + (st.updatedAt || '—');
+
+    // 漏斗
+    var t = st.totals || {};
+    var base = t.pv || 0;
+    var wrap = document.getElementById('funnel');
+    FUNNEL.forEach(function (f) {
+      var n = t[f[0]] || 0;
+      var pct = base ? Math.round(n / base * 1000) / 10 : 0;
+      var width = base ? Math.max(4, n / base * 100) : 4;
+      var row = document.createElement('div');
+      row.innerHTML =
+        '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px;">' +
+        '<span>' + f[1] + '</span><span style="color:#8B8578;">' + n + (f[0] === 'pv' ? '' : ' · ' + pct + '%') + '</span></div>' +
+        '<div style="background:#F3F1EA;border-radius:5px;height:10px;"><div style="width:' + width + '%;height:10px;border-radius:5px;background:' + f[2] + ';"></div></div>';
+      wrap.appendChild(row);
+    });
+
+    // 近 14 天
+    var days = Object.keys(st.days || {}).sort().slice(-14).reverse();
+    var tb = document.querySelector('#days tbody');
+    if (!days.length) { tb.innerHTML = '<tr><td colspan="6" style="color:#A9A296;">暂无数据（等待第一次聚合）</td></tr>'; }
+    days.forEach(function (d) {
+      var v = st.days[d];
+      tb.insertAdjacentHTML('beforeend', '<tr><td>' + d.slice(5) + '</td><td>' + (v.pv || 0) + '</td><td>' + (v.cta_click || 0) +
+        '</td><td>' + (v.wechat_view || 0) + '</td><td>' + (v.wechat_copy || 0) + '</td><td>' + (v.article_read || 0) + '</td></tr>');
+    });
+
+    // 页面排行 / 来源
+    function fill(id, obj, limit) {
+      var tbody = document.querySelector(id + ' tbody');
+      var keys = Object.keys(obj || {}).sort(function (a, b) { return obj[b] - obj[a]; }).slice(0, limit);
+      if (!keys.length) { tbody.innerHTML = '<tr><td colspan="2" style="color:#A9A296;">暂无数据</td></tr>'; return; }
+      keys.forEach(function (k) {
+        var label = k.replace('/tonyfang/', '/').replace(/^\/$/, '/（首页）');
+        tbody.insertAdjacentHTML('beforeend', '<tr><td style="word-break:break-all;">' + label + '</td><td>' + obj[k] + '</td></tr>');
+      });
+    }
+    fill('#pages', st.pages, 15);
+    fill('#refs', st.referrers, 10);
+  }).catch(function () {
+    document.getElementById('updated').textContent = 'stats.json 加载失败';
+  });
+})();
+</script>
+</body>
+</html>

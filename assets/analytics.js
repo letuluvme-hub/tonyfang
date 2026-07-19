@@ -1,23 +1,31 @@
-/* 方拓工作室 · 访问统计与转化漏斗埋点
+/* 方拓工作室 · 访问统计与转化漏斗埋点（免注册方案）
  *
- * 使用方法：注册后把统计 ID 填到下面两个常量里即可全站生效。
- * 1) 百度统计（推荐，国内主力）：tongji.baidu.com 注册 → 新增站点
- *    → 获取代码里 hm.js? 后面的 32 位 ID，填入 BAIDU_ID。
- * 2) Microsoft Clarity（可选，热力图+会话回放）：clarity.microsoft.com
- *    注册 → 项目 ID 填入 CLARITY_ID。
+ * 数据链路（无需注册任何账号）：
+ * A) 不蒜子（busuanzi）：全站 UV/PV 计数，stats.html 页展示。
+ * B) 漏斗事件 → ntfy.sh 公共通道 → GitHub Actions 每 6 小时聚合到
+ *    data/stats.json → stats.html 仪表盘展示。
+ * C) 预留：注册百度统计/Clarity 后填入 ID 即可叠加启用。
  *
- * 漏斗事件（类别/动作）：
- *   funnel/cta_click     —— 点击任意「加微信」按钮
- *   funnel/wechat_view   —— 滚动到底部二维码区（真实触达）
- *   funnel/wechat_copy   —— 点击「复制」微信号（最强转化信号）
- *   funnel/article_read  —— 博客文章读完 75%
- *   nav/service_click    —— 点击服务页链接
- *   nav/blog_click       —— 点击博客链接
+ * 漏斗事件：
+ *   pv            —— 页面访问
+ *   cta_click     —— 点击任意「加微信」按钮
+ *   wechat_view   —— 滚动到底部二维码区（真实触达）
+ *   wechat_copy   —— 点击「复制」微信号（最强转化信号）
+ *   article_read  —— 博客文章读完 75%
+ *   service_click / blog_click —— 站内导流
  */
 (function () {
-  var BAIDU_ID = '';   // ← 百度统计 32 位 ID
-  var CLARITY_ID = ''; // ← Clarity 项目 ID（可选）
+  var BAIDU_ID = '';   // ← 可选：百度统计 32 位 ID
+  var CLARITY_ID = ''; // ← 可选：Clarity 项目 ID
+  var NTFY_TOPIC = 'ftuo-fbfbf64b0a186b1b'; // 事件通道（与 .github/workflows/collect-stats.yml 对应）
 
+  // —— 不蒜子全站计数（免注册）——
+  var bz = document.createElement('script');
+  bz.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+  bz.async = true;
+  document.head.appendChild(bz);
+
+  // —— 可选的第三方统计 ——
   if (BAIDU_ID) {
     window._hmt = window._hmt || [];
     var hm = document.createElement('script');
@@ -33,11 +41,29 @@
     })(window, document, 'clarity', 'script', CLARITY_ID);
   }
 
+  // —— 事件上报 ——
+  function beacon(ev, label) {
+    if (!NTFY_TOPIC) return;
+    try {
+      var url = 'https://ntfy.sh/' + NTFY_TOPIC;
+      var body = JSON.stringify({
+        e: ev,
+        p: location.pathname,
+        l: label || '',
+        r: document.referrer ? (document.referrer.split('/')[2] || '') : ''
+      });
+      if (navigator.sendBeacon) { navigator.sendBeacon(url, body); }
+      else if (window.fetch) { fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); }
+    } catch (err) {}
+  }
   function track(cat, act, label) {
-    label = label || location.pathname;
-    if (window._hmt) { window._hmt.push(['_trackEvent', cat, act, label]); }
+    beacon(act, label);
+    if (window._hmt) { window._hmt.push(['_trackEvent', cat, act, label || location.pathname]); }
     if (window.clarity) { window.clarity('event', cat + '_' + act); }
   }
+
+  // 页面访问
+  beacon('pv');
 
   // 点击类事件
   document.addEventListener('click', function (e) {
