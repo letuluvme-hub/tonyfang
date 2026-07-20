@@ -26,6 +26,7 @@
 ## 博客（边做边写）
 
 - [博客列表](https://letuluvme-hub.github.io/tonyfang/blog/index.html)
+- [上海中考想进复旦附中怎么规划：松江考生的三条路径](https://letuluvme-hub.github.io/tonyfang/blog/shanghai-zhongkao-fudan-fuzhong.html)：一个真实咨询案例：用 2025 年分数线拆解自招、名额分配、裸考三条路，附目标分拆解和分年级规划。
 - [毕业论文选题的三个常见误区](https://letuluvme-hub.github.io/tonyfang/blog/thesis-topic-mistakes.html)：每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。
 - [初中生暑假怎么安排最有效](https://letuluvme-hub.github.io/tonyfang/blog/junior-high-summer.html)：暑假的正确用法是「还债」和「攒本钱」，不是把下学期先学一遍。
 - [小红书选题怎么用数据验证](https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-topic-data.html)：选题靠灵感，流量就只能靠运气。三个公开数据指标，让数据先替你投一票。
