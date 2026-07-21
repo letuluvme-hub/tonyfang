@@ -20,7 +20,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: claude/design-project-import-yqglix
+          ref: claude/tonyfang-top-deployment-j1ogbk
 
       - name: Aggregate events
         run: python3 scripts/collect_stats.py
@@ -43,4 +43,4 @@ jobs:
             -H "Authorization: Bearer $GH_TOKEN" \
             -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/deploy-pages.yml/dispatches" \
-            -d '{"ref":"claude/design-project-import-yqglix"}'
+            -d '{"ref":"claude/tonyfang-top-deployment-j1ogbk"}'

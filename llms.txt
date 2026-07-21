@@ -7,15 +7,15 @@
 个人成绩：2000 年南通中考数理化满分、四科全市第一；全国英语竞赛三等奖；江苏省物理竞赛二等奖。
 联系方式：微信 15900858511（同手机号，申请好友请备注来意）；邮箱 115900858511@163.com。
 
-完整内容（含服务详情与博客全文）见：https://letuluvme-hub.github.io/tonyfang/llms-full.txt
+完整内容（含服务详情与博客全文）见：https://tonyfang.top/llms-full.txt
 
 ## 页面
 
-- [首页](https://letuluvme-hub.github.io/tonyfang/)：工作室介绍、四项服务导航、客户评价
-- [初中全科辅导（拓基）](https://letuluvme-hub.github.io/tonyfang/tutoring.html)：一对一为主，学情诊断、查漏补缺、作文提分、学习方法、学业规划、阶段性家长书面反馈；第一次学情诊断免费
-- [论文写作指导（拓题）](https://letuluvme-hub.github.io/tonyfang/thesis.html)：面向本科/硕士毕业生，选题诊断、开题打磨、结构梳理、逐段批注、答辩准备；全程一对一、严格保密、不代写
-- [网站开发（拓站）](https://letuluvme-hub.github.io/tonyfang/website.html)：店铺官网、广告落地页、专属域名简历网站、小工具；一般 14 天上线，报价含首年基础维护
-- [数据调研（拓市）](https://letuluvme-hub.github.io/tonyfang/research.html)：小红书等社媒公开数据的合规采集与分析；赛道扫描、竞品监测、选题清单、可视化报告、数据看板；仅采集公开数据
+- [首页](https://tonyfang.top/)：工作室介绍、四项服务导航、客户评价
+- [初中全科辅导（拓基）](https://tonyfang.top/tutoring.html)：一对一为主，学情诊断、查漏补缺、作文提分、学习方法、学业规划、阶段性家长书面反馈；第一次学情诊断免费
+- [论文写作指导（拓题）](https://tonyfang.top/thesis.html)：面向本科/硕士毕业生，选题诊断、开题打磨、结构梳理、逐段批注、答辩准备；全程一对一、严格保密、不代写
+- [网站开发（拓站）](https://tonyfang.top/website.html)：店铺官网、广告落地页、专属域名简历网站、小工具；一般 14 天上线，报价含首年基础维护
+- [数据调研（拓市）](https://tonyfang.top/research.html)：小红书等社媒公开数据的合规采集与分析；赛道扫描、竞品监测、选题清单、可视化报告、数据看板；仅采集公开数据
 
 ## 常见问题要点
 
@@ -25,9 +25,9 @@
 
 ## 博客（边做边写）
 
-- [博客列表](https://letuluvme-hub.github.io/tonyfang/blog/index.html)
-- [上海中考想进复旦附中怎么规划：松江考生的三条路径](https://letuluvme-hub.github.io/tonyfang/blog/shanghai-zhongkao-fudan-fuzhong.html)：一个真实咨询案例：用 2025 年分数线拆解自招、名额分配、裸考三条路，附目标分拆解和分年级规划。
-- [毕业论文选题的三个常见误区](https://letuluvme-hub.github.io/tonyfang/blog/thesis-topic-mistakes.html)：每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。
-- [初中生暑假怎么安排最有效](https://letuluvme-hub.github.io/tonyfang/blog/junior-high-summer.html)：暑假的正确用法是「还债」和「攒本钱」，不是把下学期先学一遍。
-- [小红书选题怎么用数据验证](https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-topic-data.html)：选题靠灵感，流量就只能靠运气。三个公开数据指标，让数据先替你投一票。
-- [小生意到底要不要做个网站](https://letuluvme-hub.github.io/tonyfang/blog/why-small-business-website.html)：我是做网站的，但我常劝人别做。什么生意需要、什么不需要，一次说清。
+- [博客列表](https://tonyfang.top/blog/index.html)
+- [上海中考想进复旦附中怎么规划：松江考生的三条路径](https://tonyfang.top/blog/shanghai-zhongkao-fudan-fuzhong.html)：一个真实咨询案例：用 2025 年分数线拆解自招、名额分配、裸考三条路，附目标分拆解和分年级规划。
+- [毕业论文选题的三个常见误区](https://tonyfang.top/blog/thesis-topic-mistakes.html)：每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。
+- [初中生暑假怎么安排最有效](https://tonyfang.top/blog/junior-high-summer.html)：暑假的正确用法是「还债」和「攒本钱」，不是把下学期先学一遍。
+- [小红书选题怎么用数据验证](https://tonyfang.top/blog/xiaohongshu-topic-data.html)：选题靠灵感，流量就只能靠运气。三个公开数据指标，让数据先替你投一票。
+- [小生意到底要不要做个网站](https://tonyfang.top/blog/why-small-business-website.html)：我是做网站的，但我常劝人别做。什么生意需要、什么不需要，一次说清。

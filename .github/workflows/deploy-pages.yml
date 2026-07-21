@@ -3,7 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - claude/design-project-import-yqglix
+      - claude/tonyfang-top-deployment-j1ogbk
   workflow_dispatch:
 
 permissions:
