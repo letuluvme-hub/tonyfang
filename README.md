@@ -2,7 +2,7 @@
 
 移动端优先的静态网站，设计稿来自 Claude Design 项目「方同学个人品牌网站」，已转换为无框架依赖的纯 HTML + 原生 JS。
 
-**线上地址**：https://tonyfang.top/ （自定义域名，Cloudflare Pages 托管，push 到 `claude/tonyfang-top-deployment-j1ogbk` 分支即自动构建上线）
+**线上地址**：https://fangtuo.top/ （自定义域名，Cloudflare Pages 托管，push 到 `claude/tonyfang-top-deployment-j1ogbk` 分支即自动构建上线）
 
 ## 页面
 
@@ -33,7 +33,7 @@ python3 -m http.server 8000
 
 ## 访问统计与转化漏斗（免注册，已启用）
 
-**看数据**：打开 [`stats.html`](https://tonyfang.top/stats.html)（未收录进搜索引擎，建议收藏）。
+**看数据**：打开 [`stats.html`](https://fangtuo.top/stats.html)（未收录进搜索引擎，建议收藏）。
 
 数据链路（不依赖任何需注册的服务）：
 

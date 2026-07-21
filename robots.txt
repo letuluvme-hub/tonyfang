@@ -54,4 +54,4 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
-Sitemap: https://tonyfang.top/sitemap.xml
+Sitemap: https://fangtuo.top/sitemap.xml
