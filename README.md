@@ -9,10 +9,10 @@
 | 文件 | 页面 |
 |---|---|
 | `index.html` | 首页（导航菜单、四站服务、关于我、评价轮播、文章列表） |
-| `tutoring.html` | 拓基 · 初中全科辅导 |
-| `thesis.html` | 拓题 · 论文写作指导 |
-| `website.html` | 拓站 · 网站全栈开发 |
-| `research.html` | 拓市 · 数据调研 |
+| `tutoring.html` | 初中全科辅导 |
+| `thesis.html` | 论文写作指导 |
+| `website.html` | 网站全栈开发 |
+| `research.html` | 数据调研 |
 | `blog/index.html` | 边做边写 · 博客列表（4 篇文章，覆盖四项服务的实操方法） |
 | `404.html` | 品牌化 404 页（GitHub Pages 自动启用） |
 
