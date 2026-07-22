@@ -9,13 +9,16 @@
    "wechat_view": 3
   },
   "2026-07-22": {
-   "pv": 38,
+   "pv": 39,
    "wechat_view": 13
+  },
+  "2026-07-23": {
+   "pv": 1
   }
  },
- "lastPoll": 1784727263,
+ "lastPoll": 1784740683,
  "pages": {
-  "/": 56,
+  "/": 58,
   "/research": 1,
   "/thesis": 1,
   "/tutoring": 1,
@@ -27,11 +30,11 @@
   "weixin110.qq.com": 2
  },
  "seenIds": [
-  "8v8MJaNflYVq"
+  "iweHVwVxGYgg"
  ],
  "totals": {
-  "pv": 62,
+  "pv": 64,
   "wechat_view": 17
  },
- "updatedAt": "2026-07-22 22:27"
+ "updatedAt": "2026-07-23 03:47"
 }
