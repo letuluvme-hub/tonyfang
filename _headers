@@ -1,0 +1,7 @@
+# Cloudflare Pages 响应头规则
+# 让 HTML 与站内静态资源每次都向服务器校验（ETag/If-None-Match，未变则 304，很轻），
+# 避免部署后浏览器仍长时间使用旧缓存导致"看不到更新"。
+# 与 assets/analytics.js 里的"有更新→提示刷新"配合：前者保证新访问即为最新，
+# 后者兜住"页面已打开、期间又发布了新版本"的情况。
+/*
+  Cache-Control: public, max-age=0, must-revalidate
