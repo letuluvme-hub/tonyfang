@@ -100,3 +100,72 @@
     }, { passive: true });
   }
 })();
+
+/* —— 内容更新提醒 ——
+ * GitHub Pages 对 HTML/资源统一下发 Cache-Control: max-age=600（10 分钟，且改不了），
+ * 回访用户可能在缓存窗口内看到旧内容。这里检测「当前页」在服务器上是否出现新版本，
+ * 有更新就弹一个小提示条让用户刷新；用内容型 ETag 比对，避免内容未变的重新部署误报。
+ */
+(function () {
+  if (!window.fetch) return;
+  var baseETag = null, baseLM = null, shown = false, checking = false, last = 0;
+  var url = location.pathname.split('#')[0].split('?')[0];
+
+  function readVer(cb) {
+    var u = url + (url.indexOf('?') > -1 ? '&' : '?') + '_cb=' + Date.now();
+    fetch(u, { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) { cb(r.headers.get('ETag'), r.headers.get('Last-Modified')); })
+      .catch(function () { cb(null, null); });
+  }
+  function changed(et, lm) {
+    if (baseETag && et) return et !== baseETag;   // 优先内容型 ETag
+    if (baseLM && lm) return lm !== baseLM;        // 回退 Last-Modified
+    return false;
+  }
+  function check() {
+    if (shown || checking) return;
+    var n = Date.now();
+    if (n - last < 60000) return;
+    last = n;
+    checking = true;
+    readVer(function (et, lm) {
+      checking = false;
+      if (baseETag == null && baseLM == null) { baseETag = et; baseLM = lm; return; } // 建立基线
+      if (changed(et, lm)) showToast();
+    });
+  }
+  function showToast() {
+    if (shown || !document.body) return;
+    shown = true;
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'status');
+    bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;' +
+      'width:calc(100% - 32px);max-width:340px;box-sizing:border-box;display:flex;align-items:center;gap:10px;' +
+      'background:#26251F;color:#FAF9F6;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.28);' +
+      'padding:12px 14px;font-family:-apple-system,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;' +
+      'font-size:14px;line-height:1.5;opacity:0;transition:opacity .3s,transform .3s;';
+    var msg = document.createElement('span');
+    msg.style.cssText = 'flex:1;';
+    msg.textContent = '网站有更新，刷新看看新版本';
+    var btn = document.createElement('button');
+    btn.textContent = '刷新';
+    btn.style.cssText = 'flex-shrink:0;background:#B5442E;color:#FAF9F6;border:0;border-radius:999px;' +
+      'padding:7px 16px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;';
+    btn.addEventListener('click', function () { location.reload(); });
+    var x = document.createElement('button');
+    x.textContent = '×';
+    x.setAttribute('aria-label', '关闭');
+    x.style.cssText = 'flex-shrink:0;background:transparent;color:#A9A296;border:0;font-size:18px;' +
+      'line-height:1;cursor:pointer;padding:0 2px;font-family:inherit;';
+    x.addEventListener('click', function () { bar.parentNode && bar.parentNode.removeChild(bar); });
+    bar.appendChild(msg); bar.appendChild(btn); bar.appendChild(x);
+    document.body.appendChild(bar);
+    requestAnimationFrame(function () { bar.style.opacity = '1'; bar.style.transform = 'translateX(-50%) translateY(0)'; });
+  }
+
+  setTimeout(check, 2000);
+  setInterval(check, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') check();
+  });
+})();

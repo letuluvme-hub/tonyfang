@@ -29,6 +29,7 @@ html{scroll-behavior:smooth;}
 body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 a{color:#26251F;text-decoration:none;}
 a:hover{color:#B5442E;}
+@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
 </style>
 </head>
 <body>
@@ -47,7 +48,7 @@ a:hover{color:#B5442E;}
     <p style="margin:0 0 20px;font-size:14px;color:#8B8578;">边做事，边把有用的方法写下来。</p>
     <a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">拓基 · 初中辅导</span>
+        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">初中辅导</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">07-20</span>
       </div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">上海中考想进复旦附中怎么规划：松江考生的三条路径</div>
@@ -55,7 +56,7 @@ a:hover{color:#B5442E;}
     </a>
     <a href="/blog/thesis-topic-mistakes" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-        <span style="font-family:monospace;font-size:10.5px;color:#3D5A80;letter-spacing:1px;">拓题 · 论文</span>
+        <span style="font-family:monospace;font-size:10.5px;color:#3D5A80;letter-spacing:1px;">论文指导</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">07-02</span>
       </div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">毕业论文选题的三个常见误区</div>
@@ -63,7 +64,7 @@ a:hover{color:#B5442E;}
     </a>
     <a href="/blog/junior-high-summer" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">拓基 · 初中辅导</span>
+        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">初中辅导</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">06-20</span>
       </div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">初中生暑假怎么安排最有效</div>
@@ -71,7 +72,7 @@ a:hover{color:#B5442E;}
     </a>
     <a href="/blog/xiaohongshu-topic-data" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-        <span style="font-family:monospace;font-size:10.5px;color:#7A5C8A;letter-spacing:1px;">拓市 · 数据</span>
+        <span style="font-family:monospace;font-size:10.5px;color:#7A5C8A;letter-spacing:1px;">数据调研</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">06-05</span>
       </div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">小红书选题怎么用数据验证</div>
@@ -79,7 +80,7 @@ a:hover{color:#B5442E;}
     </a>
     <a href="/blog/why-small-business-website" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-        <span style="font-family:monospace;font-size:10.5px;color:#4A7A6B;letter-spacing:1px;">拓站 · 建站</span>
+        <span style="font-family:monospace;font-size:10.5px;color:#4A7A6B;letter-spacing:1px;">建站</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">05-18</span>
       </div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">小生意到底要不要做个网站</div>
@@ -101,12 +102,12 @@ a:hover{color:#B5442E;}
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
       <a href="/" style="color:#6E6A62;">首页</a>
       <a href="/blog/" style="color:#6E6A62;">边做边写</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
       <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
+      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
       <a href="/website" style="color:#6E6A62;">网站开发</a>
       <a href="/research" style="color:#6E6A62;">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室 · 本网站由我本人全栈开发</div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
   </div>
 </div>
 
