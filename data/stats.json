@@ -19,13 +19,13 @@
    "pv": 9
   },
   "2026-07-25": {
-   "pv": 9,
+   "pv": 11,
    "wechat_view": 2
   }
  },
- "lastPoll": 1784987297,
+ "lastPoll": 1784993622,
  "pages": {
-  "/": 95,
+  "/": 97,
   "/research": 1,
   "/thesis": 4,
   "/tutoring": 3,
@@ -38,12 +38,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "PLBLlpTzWh8Z",
-  "hW1AEpw5DByE"
+  "NPbBIL02O9Qh"
  ],
  "totals": {
-  "pv": 108,
+  "pv": 110,
   "wechat_view": 19
  },
- "updatedAt": "2026-07-25 22:04"
+ "updatedAt": "2026-07-26 03:37"
 }
