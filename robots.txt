@@ -1,31 +1,17 @@
-# 所有爬虫默认放行；只挡掉访问数据看板和它的原始数据
-User-agent: *
-Allow: /
-Disallow: /stats
-Disallow: /data/
+# ⚠️ 线上实际生效的 robots.txt = Cloudflare 托管规则 + 本文件（托管部分被插在最前面）。
+# Cloudflare 面板（AI Crawl Control）当前的策略是「可搜索、不可训练」：
+#   Content-Signal: search=yes, ai-train=no, use=reference
+#   Disallow: /  →  GPTBot、ClaudeBot、Google-Extended、Bytespider、CCBot、
+#                   Amazonbot、Applebot-Extended、meta-externalagent（均为训练类爬虫）
+# 未被限制、仍可正常抓取的是检索类爬虫：OAI-SearchBot、ChatGPT-User、PerplexityBot、
+# Claude-SearchBot、Claude-User、DuckAssistBot、Googlebot、Bingbot、Baiduspider 等
+# —— 也就是说「被 AI 搜索引用」这条路是通的，被切断的只是「进训练集」。
+#
+# 本文件因此不再显式列出各家 AI 爬虫：那样会和托管规则里的 Disallow 直接矛盾，
+# 而 robots.txt 在同名 User-agent 出现多组规则时的合并行为各家实现并不一致。
+# 要调整放行范围，请改 Cloudflare 面板，不要在这里加显式分组。
 
-# 显式放行主流 AI 爬虫（训练与实时检索）。
-# robots.txt 的分组规则是「匹配到具体 UA 就不再看 * 组」，所以 Disallow 必须在这里
-# 重复一遍，否则这些爬虫仍会去抓 /stats 和 /data/。多个 User-agent 行共用一组规则。
-User-agent: GPTBot
-User-agent: OAI-SearchBot
-User-agent: ChatGPT-User
-User-agent: ClaudeBot
-User-agent: Claude-User
-User-agent: Claude-SearchBot
-User-agent: anthropic-ai
-User-agent: PerplexityBot
-User-agent: Perplexity-User
-User-agent: Google-Extended
-User-agent: Applebot-Extended
-User-agent: Bytespider
-User-agent: Amazonbot
-User-agent: CCBot
-User-agent: DuckAssistBot
-User-agent: meta-externalagent
-User-agent: MistralAI-User
-User-agent: cohere-ai
-User-agent: YouBot
+User-agent: *
 Allow: /
 Disallow: /stats
 Disallow: /data/

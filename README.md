@@ -18,7 +18,7 @@
 
 ## SEO / AI 搜索
 
-- `robots.txt`：默认放行全部爬虫并显式列出 19 个 AI 爬虫；`/stats` 与 `/data/` 禁止抓取
+- `robots.txt`：**线上生效的是 Cloudflare 托管规则 + 本文件**，托管部分被插在最前面。Cloudflare 面板（AI Crawl Control）当前策略为「可搜索、不可训练」：`Content-Signal: search=yes,ai-train=no`，并对 GPTBot、ClaudeBot、Google-Extended、Bytespider、CCBot、Amazonbot、Applebot-Extended、meta-externalagent 这些**训练类**爬虫 `Disallow: /`。检索类爬虫（OAI-SearchBot、ChatGPT-User、PerplexityBot、Claude-SearchBot、Googlebot、Bingbot、Baiduspider）不受限制——「被 AI 搜索引用」这条路是通的，被切断的只是「进训练集」。**要调整放行范围请改 Cloudflare 面板，不要在仓库文件里加显式 UA 分组**（同名 User-agent 出现多组时各家爬虫的合并行为不一致，会产生歧义）。仓库这份只负责禁止抓取 `/stats` 与 `/data/`
 - `sitemap.xml`：由 `scripts/gen_sitemap.py` 按 git 提交时间生成，**改完内容跑一次**，避免 lastmod 长期不更新导致爬虫认为无需回访
 - `llms.txt` / `llms-full.txt`：AI 友好的站点摘要，含「服务事实速查」（周期、形式、交付物、保密条款）—— AI 回答里最常被引用的就是这类具体事实
 - 每页：canonical、Open Graph（含 `assets/og-cover.png` 分享图）、语义化 h1/h2
