@@ -1,25 +1,56 @@
 {
+ "ai": {},
  "days": {
   "2026-07-20": {
    "pv": 5,
    "wechat_view": 1
   },
   "2026-07-21": {
-   "pv": 7,
-   "wechat_view": 2
+   "pv": 19,
+   "wechat_view": 3
+  },
+  "2026-07-22": {
+   "pv": 39,
+   "wechat_view": 13
+  },
+  "2026-07-23": {
+   "pv": 27
+  },
+  "2026-07-24": {
+   "pv": 9
+  },
+  "2026-07-25": {
+   "pv": 3,
+   "wechat_view": 1
   }
  },
- "lastPoll": 1784598854,
+ "lastPoll": 1784941711,
  "pages": {
-  "/": 12
+  "/": 89,
+  "/research": 1,
+  "/thesis": 4,
+  "/tutoring": 3,
+  "/website": 5
  },
- "referrers": {},
+ "referrers": {
+  "bing.com": 1,
+  "fangtuo.top": 10,
+  "weixin110.qq.com": 2,
+  "www.google.com": 1
+ },
  "seenIds": [
-  "s7WW73FzDZH7"
+  "TGKBbfqVtjm3"
  ],
- "totals": {
-  "pv": 12,
-  "wechat_view": 3
+ "sources": {
+  "direct": 88,
+  "internal": 10,
+  "search:Bing": 1,
+  "search:Google": 1,
+  "social:微信": 2
  },
- "updatedAt": "2026-07-21 22:26"
+ "totals": {
+  "pv": 102,
+  "wechat_view": 18
+ },
+ "updatedAt": "2026-07-25 09:26"
 }

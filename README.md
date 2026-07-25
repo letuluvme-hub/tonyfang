@@ -14,13 +14,27 @@
 | `website.html` | 拓站 · 网站全栈开发 |
 | `research.html` | 拓市 · 数据调研 |
 | `blog/index.html` | 边做边写 · 博客列表（4 篇文章，覆盖四项服务的实操方法） |
-| `404.html` | 品牌化 404 页（GitHub Pages 自动启用） |
+| `404.html` | 品牌化 404 页（Cloudflare Pages 自动启用） |
 
 ## SEO / AI 搜索
 
-- `robots.txt`、`sitemap.xml`、`llms.txt`（AI 爬虫友好的站点摘要）
+- `robots.txt`：默认放行全部爬虫并显式列出 19 个 AI 爬虫；`/stats` 与 `/data/` 禁止抓取
+- `sitemap.xml`：由 `scripts/gen_sitemap.py` 按 git 提交时间生成，**改完内容跑一次**，避免 lastmod 长期不更新导致爬虫认为无需回访
+- `llms.txt` / `llms-full.txt`：AI 友好的站点摘要，含「服务事实速查」（周期、形式、交付物、保密条款）—— AI 回答里最常被引用的就是这类具体事实
 - 每页：canonical、Open Graph（含 `assets/og-cover.png` 分享图）、语义化 h1/h2
-- 结构化数据：首页 Person + WebSite；服务页 Service + FAQPage（JSON-LD）
+- 结构化数据：首页 Person + WebSite + ProfessionalService（含 areaServed 与四项服务的 OfferCatalog）；服务页 Service + FAQPage；博客 Blog + BlogPosting
+- **IndexNow**：`d3b0ba86f1400a1397cb2dbb0cbd9f22.txt` 是校验用的 key 文件（内容必须等于文件名里的 key，且能在 `https://fangtuo.top/<key>.txt` 访问到）。`.github/workflows/indexnow.yml` 在每次推送生产分支后把 sitemap 里的 URL 提交给 Bing / Yandex —— ChatGPT 等 AI 搜索的实时检索建立在 Bing 索引之上，新站靠这个比等自然爬取快得多
+
+```bash
+python3 scripts/gen_sitemap.py   # 改完页面后重新生成 sitemap.xml
+python3 scripts/indexnow.py      # 需要时手动推一次 IndexNow
+```
+
+### 还需要手工做的（代码里做不了）
+
+1. **www 跳转**：`www.fangtuo.top` 目前直接返回 200，和主域内容重复。Cloudflare Pages 的 `_redirects` 只能按路径匹配，不能按域名，需要在 Cloudflare 面板加一条 Redirect Rule：`www.fangtuo.top/*` → `https://fangtuo.top/$1`（301）。canonical 已指向主域，属于兜底，但最好还是跳一下。
+2. **提交站长平台**：Bing Webmaster Tools 和百度搜索资源平台各提交一次 sitemap。国内多数 AI 搜索产品的检索层就是百度/必应/搜狗的索引，进不了这些索引，AI 里就不可能被召回。
+3. **攒站外引用**：这是目前最大的短板——全站没有任何外部链接指向。AI 搜索的召回严重依赖第三方提及，光靠站内优化到不了。
 
 ## 本地预览
 
@@ -38,13 +52,33 @@ python3 -m http.server 8000
 数据链路（不依赖任何需注册的服务）：
 
 1. **不蒜子**：全站累计 UV/PV，stats.html 顶部两个数字
-2. **自建漏斗**：`assets/analytics.js` 把匿名事件（访问 pv → 点加微信 cta_click → 见二维码 wechat_view → 复制微信号 wechat_copy，另有博客读完率 article_read）发到 ntfy.sh 公共通道；GitHub Actions（`.github/workflows/collect-stats.yml`）每 6 小时拉取聚合到 `data/stats.json` 并自动重新部署；stats.html 读取渲染漏斗、近 14 天明细、页面排行与来源域名
-3. **可选叠加**：注册百度统计 / Clarity 后把 ID 填入 `assets/analytics.js` 顶部即可同时启用
+2. **自建漏斗**：`assets/analytics.js` 把匿名事件（访问 pv → 点加微信 cta_click → 见二维码 wechat_view → 复制微信号 wechat_copy，另有博客读完率 article_read）发到 ntfy.sh 公共通道；GitHub Actions（`.github/workflows/collect-stats.yml`）每 6 小时拉取聚合到 `data/stats.json` 并自动重新部署；stats.html 读取渲染漏斗、近 14 天明细、页面排行与来源
+3. **实时兜底**：stats.html 底部的「近 12 小时」直接读 ntfy 事件通道，不受 6 小时聚合间隔影响（通道只保留 12 小时）
+4. **可选叠加**：注册百度统计 / Clarity 后把 ID 填入 `assets/analytics.js` 顶部即可同时启用
 
 手动立即更新数据：仓库 → Actions → 「Collect stats」→ Run workflow。
+
+### 来源识别（怎么看有没有 AI 搜索导流）
+
+每条 pv 事件带三个来源字段：`r` = referrer 域名，`q` = 落地页的 `utm_source`/`from`/`ref` 参数，`s` = 归一化后的来源分类。
+
+之所以要单独看 `q`：AI 回答里给出的外链通常带 `utm_source`（ChatGPT 是 `?utm_source=chatgpt.com`，Perplexity 是 `?utm_source=perplexity`），而豆包/Kimi/元宝这类 App 内置浏览器**不发 referrer**——只看 referrer 会把 AI 流量整批错记成「直接访问」。
+
+`s` 的取值：`ai:ChatGPT` / `search:百度` / `social:小红书` / `ref:域名` / `internal` / `direct`。识别名单在 `assets/analytics.js` 顶部，`scripts/collect_stats.py` 里有一份同规则的兜底（给没有 `s` 字段的老事件用）。stats.html 顶部的「AI 搜索导流」卡片就是按 `ai:` 前缀汇总的。
+
+### ⚠️ 分支拓扑（会导致线上看板显示旧数据）
+
+GitHub Actions 的 `schedule` **只在默认分支触发**。当前默认分支是 `claude/design-project-import-yqglix`，而线上部署的是 `claude/tonyfang-top-deployment-j1ogbk`——所以定时跑的是默认分支上那份 workflow，数据也被写回默认分支，线上永远读不到。
+
+修法二选一：
+
+- 把仓库默认分支改成 `claude/tonyfang-top-deployment-j1ogbk`（推荐，一次性解决），或
+- 把本分支的 `.github/workflows/collect-stats.yml` 也合进默认分支（它的 `ref:` 已指向生产分支）
+
+`push` 事件不受这个限制，所以 `indexnow.yml` 放在生产分支上能正常触发。
 
 ## 说明
 
 - 联系方式：微信 15900858511（`assets/wechat-qr.png` 为真实二维码）；邮箱 115900858511@163.com
 - 标题字体 Noto Serif SC（Google Fonts）配 `Songti SC`/`SimSun` 系统兜底
-- 博客文章位于 `blog/`，新增文章后记得同步 `sitemap.xml` 与 `llms.txt`
+- 博客文章位于 `blog/`，新增文章后：在 `scripts/gen_sitemap.py` 的 `PAGES` 里加一行并跑一次生成 `sitemap.xml`，同时同步 `llms.txt` / `llms-full.txt`

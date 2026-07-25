@@ -1,0 +1,33 @@
+name: IndexNow
+
+# 每次生产分支有内容变动就把 sitemap 里的 URL 推给 IndexNow（Bing/Yandex 等）。
+# push 事件在任意分支都会触发（不像 schedule 只认默认分支），所以这个 workflow
+# 放在生产分支上就能正常工作。
+on:
+  push:
+    branches:
+      - claude/tonyfang-top-deployment-j1ogbk
+    paths:
+      - '**.html'
+      - 'sitemap.xml'
+      - 'llms.txt'
+      - 'llms-full.txt'
+  workflow_dispatch:
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Cloudflare Pages 构建需要一点时间，等一会儿再推，避免推的是旧内容
+      - name: Wait for deploy
+        run: sleep 90
+
+      - name: Submit to IndexNow
+        run: python3 scripts/indexnow.py

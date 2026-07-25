@@ -1,57 +1,33 @@
-# 所有爬虫默认放行
+# 所有爬虫默认放行；只挡掉访问数据看板和它的原始数据
 User-agent: *
 Allow: /
+Disallow: /stats
+Disallow: /data/
 
-# 显式放行主流 AI 爬虫（训练与实时检索）
+# 显式放行主流 AI 爬虫（训练与实时检索）。
+# robots.txt 的分组规则是「匹配到具体 UA 就不再看 * 组」，所以 Disallow 必须在这里
+# 重复一遍，否则这些爬虫仍会去抓 /stats 和 /data/。多个 User-agent 行共用一组规则。
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: Claude-User
-Allow: /
-
 User-agent: Claude-SearchBot
-Allow: /
-
 User-agent: anthropic-ai
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Perplexity-User
-Allow: /
-
 User-agent: Google-Extended
-Allow: /
-
 User-agent: Applebot-Extended
-Allow: /
-
 User-agent: Bytespider
-Allow: /
-
 User-agent: Amazonbot
-Allow: /
-
 User-agent: CCBot
-Allow: /
-
 User-agent: DuckAssistBot
-Allow: /
-
 User-agent: meta-externalagent
-Allow: /
-
 User-agent: MistralAI-User
+User-agent: cohere-ai
+User-agent: YouBot
 Allow: /
+Disallow: /stats
+Disallow: /data/
 
 Sitemap: https://fangtuo.top/sitemap.xml
