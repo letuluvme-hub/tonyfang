@@ -1,6 +1,8 @@
 # 所有爬虫默认放行
 User-agent: *
 Allow: /
+# 运营工作文档，非站点页面，不收录
+Disallow: /docs/
 
 # 显式放行主流 AI 爬虫（训练与实时检索）
 User-agent: GPTBot
