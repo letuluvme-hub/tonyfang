@@ -7,7 +7,8 @@
  * - 页面必须有 #wechat 区块（联系区），否则不显示（stats/404 天然不受影响）
  * - 向下滚过一屏的 40% 后出现；滚到 #wechat 联系区附近自动隐藏，不挡二维码
  * - 文案按页面自动匹配（tutoring/thesis/website/research/博客/首页）
- * - 点击走 href="#wechat"，analytics.js 会自动记为 cta_click，漏斗统计不受影响
+ * - 点击走 href="#wechat"，analytics.js 会自动记为 cta_click（label=bar，用于区分
+ *   悬浮条 / 首屏 / 导航栏各自的贡献）
  *
  * 调价提醒：这里的价格文案要和对应服务页「明码标价」区保持一致。
  */
@@ -52,7 +53,10 @@
   txt.appendChild(t1); txt.appendChild(t2);
   var btn = document.createElement('a');
   btn.href = '#wechat';
-  btn.textContent = '加微信';
+  btn.setAttribute('data-cta', 'bar');   // analytics.js 用它区分 CTA 位置
+  // 「加微信」是个高承诺动作（要把陌生人放进通讯录），14 天 0 点击。
+  // 改成先强调「免费/不花钱」这个低门槛动作，加微信只是顺带的手段。
+  btn.textContent = '免费咨询';
   btn.style.cssText = 'flex-shrink:0;background:#B5442E;color:#FAF9F6;font-size:14.5px;font-weight:700;' +
     'letter-spacing:1px;padding:11px 22px;border-radius:999px;text-decoration:none;';
   inner.appendChild(txt); inner.appendChild(btn);

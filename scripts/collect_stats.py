@@ -23,8 +23,11 @@ TOPIC = "ftuo-fbfbf64b0a186b1b"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATS = os.path.join(ROOT, "data", "stats.json")
 CST = timezone(timedelta(hours=8))
+# 新增事件必须同步加进来，否则会被当成未知事件直接丢弃
 KNOWN = {"pv", "cta_click", "wechat_view", "wechat_copy", "article_read",
-         "service_click", "blog_click"}
+         "service_click", "blog_click",
+         "wechat_open", "tel_click", "qr_press", "share_click",
+         "scroll_50", "scroll_90"}
 
 def load():
     try:
