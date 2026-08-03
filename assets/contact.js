@@ -27,7 +27,9 @@
 
   // 按页面给备注词，用户加好友时直接照抄
   var path = location.pathname;
-  var key = (path.match(/(tutoring|thesis|website|research)\.html$/) || [])[1];
+  // 线上是无后缀 clean URL（/tutoring），本地预览才是 /tutoring.html —— 两种都要认，
+  // 否则线上永远匹配不到，备注词全部退回默认的「咨询」。
+  var key = (path.match(/(tutoring|thesis|website|research)(\.html)?$/) || [])[1];
   if (!key && path.indexOf('/blog/') !== -1) {
     if (/junior-high|zhongkao/.test(path)) { key = 'tutoring'; }
     else if (/thesis/.test(path)) { key = 'thesis'; }

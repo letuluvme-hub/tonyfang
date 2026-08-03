@@ -239,7 +239,9 @@
   }
 
   // 博客文章读完 75%
-  if (location.pathname.indexOf('/blog/') !== -1 && location.pathname.indexOf('index.html') === -1) {
+  // 只在文章页记「读完」。列表页线上是 /blog/（没有 index.html），
+  // 光排除 index.html 会让列表页也算一次 article_read，把读完率灌高。
+  if (/\/blog\/[^/]+$/.test(location.pathname) && location.pathname.indexOf('index.html') === -1) {
     var fired = false;
     window.addEventListener('scroll', function () {
       if (fired) return;
