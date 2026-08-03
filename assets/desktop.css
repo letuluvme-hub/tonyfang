@@ -1,0 +1,64 @@
+/* 方拓工作室 · 桌面端优化（全站共用）
+ *
+ * 为什么有这个文件：
+ * 全站 13 个页面的版式都写在行内 style 里，宽度是照 375px 手机稿定的。手机上没问题，
+ * 但 1440px 的电脑屏上就是正中一条细缝、两边一大片空米色，正文三四个字就折一行，
+ * 看着像页面没加载完。
+ *
+ * 这里只补「电脑上才需要」的那几条，手机端一个字都不改 ——
+ * 页面用 <link rel="stylesheet" href=".../desktop.css" media="(min-width:900px)"> 引它，
+ * 窄屏不匹配就不解析、也不阻塞首屏渲染，所以文件内部不必再套一层媒体查询。
+ * 900px 这个断点往下（平板、手机横屏）维持原样，不动已经调好的手机版式。
+ *
+ * 改桌面样式在这一个文件里改，不要逐页去动行内 style。
+ */
+
+/* 1) 阅读栏加宽：375px 是手机稿宽度，中文一行只放得下二十来个字。
+      放到 560px，一行 30 出头，才是正常的中文阅读行长。
+      栏内元素本来就是流式的（padding 固定、按钮 width:100%），加宽不影响排版。
+      行内 style 写死了 max-width:375px，只能用 !important 盖过去。 */
+body > div:first-of-type {
+  max-width: 560px !important;
+}
+
+/* 2) 两侧留白给一层中心聚光，空出来的地方看着是「特意留白」而不是「没做完」 */
+body {
+  background: #E5E2DA radial-gradient(115% 80% at 50% 0%, #F0EDE4 0%, #E5E2DA 58%, #DAD6CA 100%) no-repeat fixed;
+}
+
+/* 3) 正文栏和背景拉开层次：影子加重一点，两侧补一道极淡的边界 */
+body > div:first-of-type {
+  box-shadow: 0 20px 64px rgba(38, 37, 31, 0.16) !important;
+  border-left: 1px solid rgba(38, 37, 31, 0.05);
+  border-right: 1px solid rgba(38, 37, 31, 0.05);
+}
+
+/* 4) 首页首屏那句说明按 375px 稿写死了 max-width:270px，栏一加宽它还缩在左半边。
+      放宽，但不能放到满栏 —— 右上角那个 230px 的「拓」水印会压到字上。
+      栏宽 560 - 左右各 22 的内边距，水印左边缘落在正文区 344px 处，
+      取 340px 刚好停在它前面：三行变两行，又不压到水印。 */
+body > div:first-of-type [style*="max-width:270px"] {
+  max-width: 340px !important;
+}
+
+/* 5) 鼠标反馈：手机端只有点按，没有 hover 这一层，电脑上缺了它按钮像图片不像按钮。
+      只在真有指针设备时开，避免触屏上 hover 状态点完粘住不掉。 */
+@media (hover: hover) {
+  a[data-cta],
+  .copy-wx {
+    transition: transform .15s ease, filter .15s ease;
+  }
+  a[data-cta]:hover,
+  .copy-wx:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+
+  /* 服务页 FAQ 一行行的折叠项，鼠标扫过给个底色，让人知道整行可以点 */
+  .faq-item {
+    transition: background .15s ease;
+  }
+  .faq-item:hover {
+    background: rgba(181, 68, 46, 0.035);
+  }
+}

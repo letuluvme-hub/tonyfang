@@ -88,7 +88,9 @@
     return a;
   }
   if (!isWeChat && isMobile) { alt.appendChild(altBtn('打开微信', 'weixin://', 'wechat_open')); }
-  alt.appendChild(altBtn('直接打电话', 'tel:' + WX, 'tel_click'));
+  // 电脑上点 tel: 多半唤不起拨号（能唤起也是 Skype 之类），号码得直接写在按钮上，
+  // 用户才能照着手动拨；手机上按钮一点就拨，号码反而是多余的。
+  alt.appendChild(altBtn(isMobile ? '直接打电话' : '直接打电话 ' + WX, 'tel:' + WX, 'tel_click'));
 
   var mail = document.createElement('div');
   mail.style.cssText = 'font-size:12px;color:#A9A296;margin-top:10px;';
