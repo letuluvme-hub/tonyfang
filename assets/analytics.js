@@ -8,7 +8,7 @@
  *
  * 漏斗事件：
  *   pv            —— 页面访问
- *   cta_click     —— 点击任意「加微信」按钮（label 区分位置：hero/bar/nav/inline）
+ *   cta_click     —— 点击任意咨询按钮（label 区分位置：hero/nav/price）
  *   wechat_view   —— 滚动到底部二维码区（真实触达）
  *   wechat_copy   —— 点击「复制微信号」（最强转化信号）
  *   wechat_open   —— 微信外点「打开微信」唤起 App
@@ -19,8 +19,13 @@
  *   article_read  —— 博客文章读完 75%
  *   service_click / blog_click —— 站内导流
  *
- * 2026-08 增补 scroll_50/scroll_90 的原因：首页吃掉 89% 的流量却没产生一次
- * 站内点击，光看 pv 无法区分「没看到 CTA」还是「看到了不想点」，加滚动深度才能定位。
+ * 2026-08 增补 scroll_50/scroll_90 的原因：首页吃掉 89% 的流量却几乎没产生站内点击，
+ * 光看 pv 无法区分「没看到 CTA」还是「看到了不想点」，加滚动深度才能定位。
+ *
+ * 每条事件带的来源字段：
+ *   r —— referrer 域名
+ *   q —— 落地页 utm_source / from / ref 参数原值
+ *   s —— 归一化来源：ai:ChatGPT / search:百度 / social:小红书 / ref:域名 / internal / direct
  */
 (function () {
   var BAIDU_ID = '';   // ← 可选：百度统计 32 位 ID
@@ -49,6 +54,80 @@
     })(window, document, 'clarity', 'script', CLARITY_ID);
   }
 
+  // —— 来源识别（重点：认出 AI 搜索导流）——
+  // AI 回答里给出的外链通常带 utm_source（ChatGPT 是 ?utm_source=chatgpt.com，
+  // Perplexity 是 ?utm_source=perplexity），而不少 AI 客户端（豆包/Kimi/元宝的内置
+  // 浏览器）不发 referrer。所以两条线索都要看：referrer 域名 + utm 参数。
+  var AI = [
+    [/(^|\.)(chatgpt|openai)\.com$/, 'ChatGPT'],
+    [/(^|\.)perplexity\.ai$/, 'Perplexity'],
+    [/(^|\.)claude\.ai$/, 'Claude'],
+    [/(^|\.)gemini\.google\.com$|(^|\.)bard\.google\.com$/, 'Gemini'],
+    [/(^|\.)copilot\.microsoft\.com$/, 'Copilot'],
+    [/(^|\.)doubao\.com$/, '豆包'],
+    [/(^|\.)(kimi\.com|kimi\.moonshot\.cn|moonshot\.cn)$/, 'Kimi'],
+    [/(^|\.)yuanbao\.tencent\.com$/, '腾讯元宝'],
+    [/(^|\.)metaso\.cn$/, '秘塔搜索'],
+    [/(^|\.)(chatglm\.cn|bigmodel\.cn)$/, '智谱清言'],
+    [/(^|\.)tongyi\.(aliyun\.)?com$/, '通义'],
+    [/(^|\.)(yiyan|chat)\.baidu\.com$/, '文心一言'],
+    [/(^|\.)deepseek\.com$/, 'DeepSeek'],
+    [/(^|\.)tiangong\.cn$/, '天工'],
+    [/(^|\.)n\.cn$/, '纳米搜索'],
+    [/(^|\.)(felo\.ai|devv\.ai|you\.com|poe\.com|phind\.com|monica\.im|grok\.com|meta\.ai)$/, '其他AI']
+  ];
+  var SEARCH = [
+    [/(^|\.)google\./, 'Google'], [/(^|\.)bing\.com$/, 'Bing'], [/(^|\.)baidu\.com$/, '百度'],
+    [/(^|\.)sogou\.com$/, '搜狗'], [/(^|\.)so\.com$|(^|\.)360\.cn$/, '360'], [/(^|\.)sm\.cn$/, '神马'],
+    [/(^|\.)duckduckgo\.com$/, 'DuckDuckGo'], [/(^|\.)yandex\./, 'Yandex']
+  ];
+  var SOCIAL = [
+    [/(^|\.)(qq\.com|weixin\.qq\.com|weixin110\.qq\.com)$/, '微信'],
+    [/(^|\.)(xiaohongshu\.com|xhslink\.com)$/, '小红书'],
+    [/(^|\.)(douyin\.com|iesdouyin\.com)$/, '抖音'],
+    [/(^|\.)(goofish\.com|idlefish\.com)$/, '闲鱼'],
+    [/(^|\.)zhihu\.com$/, '知乎'], [/(^|\.)(weibo\.com|t\.cn)$/, '微博'],
+    [/(^|\.)bilibili\.com$/, 'B站']
+  ];
+  // utm_source 的取值不一定是域名（如 perplexity、openai），单独归一化一次
+  var UTM_AI = {
+    'chatgpt.com': 'ChatGPT', 'chatgpt': 'ChatGPT', 'openai': 'ChatGPT', 'chat.openai.com': 'ChatGPT',
+    'perplexity': 'Perplexity', 'perplexity.ai': 'Perplexity', 'claude': 'Claude', 'claude.ai': 'Claude',
+    'gemini': 'Gemini', 'copilot': 'Copilot', 'doubao': '豆包', 'kimi': 'Kimi', 'metaso': '秘塔搜索',
+    'deepseek': 'DeepSeek', 'yuanbao': '腾讯元宝'
+  };
+
+  function match(list, host) {
+    for (var i = 0; i < list.length; i++) { if (list[i][0].test(host)) return list[i][1]; }
+    return '';
+  }
+  function param(name) {
+    try {
+      var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
+      return m ? decodeURIComponent(m[1]).slice(0, 40).toLowerCase() : '';
+    } catch (e) { return ''; }
+  }
+
+  var REF_HOST = document.referrer ? (document.referrer.split('/')[2] || '') : '';
+  // 落地页带的来源参数：utm_source 最通用，from/ref 是国内平台常用写法
+  var UTM = param('utm_source') || param('from') || param('ref');
+
+  // 归一化来源：ai:xxx / search:xxx / social:xxx / ref:域名 / internal / direct
+  var SOURCE = (function () {
+    var host = REF_HOST.toLowerCase();
+    var hit = UTM_AI[UTM] || (UTM ? match(AI, UTM) : '');
+    if (hit) return 'ai:' + hit;
+    if (host) {
+      hit = match(AI, host); if (hit) return 'ai:' + hit;
+      hit = match(SEARCH, host); if (hit) return 'search:' + hit;
+      hit = match(SOCIAL, host); if (hit) return 'social:' + hit;
+      if (host === location.hostname) return 'internal';
+      return 'ref:' + host;
+    }
+    if (UTM) return 'ref:' + UTM;
+    return 'direct';
+  })();
+
   // —— 事件上报 ——
   function beacon(ev, label) {
     if (!NTFY_TOPIC) return;
@@ -58,7 +137,9 @@
         e: ev,
         p: location.pathname,
         l: label || '',
-        r: document.referrer ? (document.referrer.split('/')[2] || '') : ''
+        r: REF_HOST,
+        q: UTM,      // 落地页 utm_source/from/ref 原值
+        s: SOURCE    // 归一化来源，stats.html 直接按它分组
       });
       if (navigator.sendBeacon) { navigator.sendBeacon(url, body); }
       else if (window.fetch) { fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); }
@@ -83,8 +164,9 @@
     if (el.classList.contains('copy-wx')) { track('funnel', 'wechat_copy'); return; }
     var h = el.getAttribute('href') || '';
     if (h === '#wechat') { track('funnel', 'cta_click', el.getAttribute('data-cta') || 'inline'); }
-    else if (/(?:^|\/)(tutoring|thesis|website|research)\.html$/.test(h)) { track('nav', 'service_click', h); }
-    else if (h.indexOf('blog/') !== -1 || (location.pathname.indexOf('/blog/') !== -1 && /\.html$/.test(h))) { track('nav', 'blog_click', h); }
+    // 站点已改用无后缀 clean URL（/tutoring），旧的 .html 写法也一并兼容
+    else if (/(?:^|\/)(tutoring|thesis|website|research)(\.html)?$/.test(h)) { track('nav', 'service_click', h); }
+    else if (h.indexOf('blog/') !== -1) { track('nav', 'blog_click', h); }
   }, true);
 
   // 滚动深度：看到页面 50% / 90%（每页各记一次）

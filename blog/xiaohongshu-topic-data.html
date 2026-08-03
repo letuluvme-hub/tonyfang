@@ -11,17 +11,17 @@
 <meta property="og:description" content="不靠灵感靠数据：用公开可查的笔记量、互动中位数、头部集中度三个指标，在动手做内容之前验证小红书选题值不值得做。">
 <meta property="og:type" content="article">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<link rel="canonical" href="https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-topic-data.html">
-<meta property="og:url" content="https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-topic-data.html">
+<link rel="canonical" href="https://fangtuo.top/blog/xiaohongshu-topic-data">
+<meta property="og:url" content="https://fangtuo.top/blog/xiaohongshu-topic-data">
 <meta property="og:site_name" content="方拓个人工作室">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://letuluvme-hub.github.io/tonyfang/assets/og-cover.png">
+<meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
 <meta name="theme-color" content="#FAF9F6">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"小红书选题怎么用数据验证","description":"不靠灵感靠数据：用公开可查的笔记量、互动中位数、头部集中度三个指标，在动手做内容之前验证小红书选题值不值得做。","datePublished":"2026-06-05","dateModified":"2026-06-05","inLanguage":"zh-CN","mainEntityOfPage":"https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-topic-data.html","image":"https://letuluvme-hub.github.io/tonyfang/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://letuluvme-hub.github.io/tonyfang/"},"publisher":{"@type":"Person","name":"方拓","url":"https://letuluvme-hub.github.io/tonyfang/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"小红书选题怎么用数据验证","description":"不靠灵感靠数据：用公开可查的笔记量、互动中位数、头部集中度三个指标，在动手做内容之前验证小红书选题值不值得做。","datePublished":"2026-06-05","dateModified":"2026-06-05","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/xiaohongshu-topic-data","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
@@ -36,7 +36,7 @@ a:hover{color:#B5442E;}
 <div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
 
   <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
-    <a href="../index.html" style="display:flex;align-items:center;gap:8px;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
       <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
@@ -44,12 +44,12 @@ a:hover{color:#B5442E;}
   </div>
 
   <article style="padding:26px 22px 8px;">
-    <a href="index.html" style="font-size:12.5px;color:#8B8578;">← 边做边写</a>
+    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 边做边写</a>
     <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#7A5C8A;letter-spacing:2px;border:1px solid #D3C6DC;padding:3px 10px;border-radius:999px;background:#FAF9F6;">数据调研</span></div>
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">小红书选题怎么用数据验证</h1>
     <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 6 月 5 日</div>
 <p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">做小红书的人大多有过这种体验：一条随手发的爆了，认真做的反而没水花。选题靠灵感，流量就只能靠运气。想稳定，办法只有一个——在动手之前，让数据先投一票。好消息是，回答「这个选题值不值得做」，公开数据就够用了。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第一步：看供给量</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">搜你的选题关键词，看近 30 天新增了多少篇笔记。数量太少，要么是蓝海，更可能是需求根本不存在；短期暴涨，说明是风口，但你要跟一大批人抢。健康的信号是<b>稳定增长</b>——市场在变大，但还没挤爆。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第二步：看互动中位数，别看爆款</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">只盯最高赞的那几篇，会被幸存者偏差骗惨。正确做法：把该关键词下近期的前 50 篇按互动量排个序，看<b>中位数</b>。中位数高，说明普通水平的笔记也有肉吃；中位数趴在个位数、只有零星爆款，说明这个赛道赢家通吃，普通玩家喝不到汤。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第三步：看头部集中度</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">这些互动量是谁拿走的？如果前 10% 的账号吃掉了绝大部分互动，马太效应已经形成，新号很难挤进去；如果互动分散在大量中小账号上，说明平台还在给新玩家机会——这才是进场窗口。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第四步：小成本试错</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">数据只能回答「值不值得试」，回答不了「一定会火」。所以最后一步永远是：围绕验证过的选题发 3–5 篇不同角度的笔记，看真实的数据回声，再决定加码还是撤退。</p><div style="background:#EFEAF3;border:1px solid #D3C6DC;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#7A5C8A;letter-spacing:2px;margin-bottom:10px;">选题验证 · 四步流程</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">近 30 天笔记量：要稳定增长，不要死寂或暴涨</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">前 50 篇互动中位数：中位数高才有普通人的机会</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">头部集中度：互动越分散，进场窗口越大</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">3–5 篇小成本试错，用真实数据决定加码</span></div></div>
-<div style="background:#EFEAF3;border:1px solid #D3C6DC;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">没时间自己扒数据？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">告诉我你想做的赛道或选题方向，我用公开数据出一份验证报告：值不值得进、从哪个角度切，拿去就能用。</div><a href="../research.html" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看数据调研怎么做</a></div>
+<div style="background:#EFEAF3;border:1px solid #D3C6DC;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">没时间自己扒数据？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">告诉我你想做的赛道或选题方向，我用公开数据出一份验证报告：值不值得进、从哪个角度切，拿去就能用。</div><a href="/research" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看数据调研怎么做</a></div>
   </article>
 
   <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
@@ -64,12 +64,12 @@ a:hover{color:#B5442E;}
 
   <div style="padding:20px 22px 32px;background:#F3F1EA;">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="../index.html" style="color:#6E6A62;">首页</a>
-      <a href="index.html" style="color:#6E6A62;">边做边写</a>
-      <a href="../tutoring.html" style="color:#6E6A62;">初中辅导</a>
-      <a href="../thesis.html" style="color:#6E6A62;">论文指导</a>
-      <a href="../website.html" style="color:#6E6A62;">网站开发</a>
-      <a href="../research.html" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:#6E6A62;">首页</a>
+      <a href="/blog/" style="color:#6E6A62;">边做边写</a>
+      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
+      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
+      <a href="/website" style="color:#6E6A62;">网站开发</a>
+      <a href="/research" style="color:#6E6A62;">数据调研</a>
     </div>
     <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
   </div>
@@ -96,6 +96,5 @@ a:hover{color:#B5442E;}
 </script>
 <script src="../assets/analytics.js" defer></script>
 <script src="../assets/contact.js" defer></script>
-<script src="../assets/cta-bar.js" defer></script>
 </body>
 </html>
