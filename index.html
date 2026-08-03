@@ -42,7 +42,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</div>
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
-      <a href="#wechat" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">加微信</a>
+      <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
       <div id="menu-toggle" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;cursor:pointer;padding:8px 0 8px 4px;">
         <div style="width:20px;height:1.5px;background:#26251F;"></div>
         <div style="width:13px;height:1.5px;background:#26251F;"></div>
@@ -65,7 +65,7 @@ a:hover{color:#B5442E;}
       </div>
       <h1 style="margin:0 0 14px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:40px;line-height:1.3;font-weight:900;">孩子的成绩，<br>一步步提上来。</h1>
       <p style="margin:0 0 24px;font-size:15px;color:#6E6A62;max-width:270px;">初中全科一对一：先做免费学情诊断，<br>找准丢分点，再补最影响得分的。</p>
-      <a href="#wechat" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 0;background:#B5442E;color:#FAF9F6;font-size:16.5px;font-weight:700;letter-spacing:1px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.35);animation:pulse-cta 2.6s ease-in-out infinite;">
+      <a href="#wechat" data-cta="hero" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 0;background:#B5442E;color:#FAF9F6;font-size:16.5px;font-weight:700;letter-spacing:1px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.35);animation:pulse-cta 2.6s ease-in-out infinite;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="#FAF9F6"><path d="M8.5 3C4.9 3 2 5.6 2 8.8c0 1.8.9 3.4 2.4 4.5l-.6 2 2.2-1.1c.6.2 1.3.3 2 .3h.3A5.6 5.6 0 0 1 8 12.6C8 9.5 11 7 14.6 7h.3C14.2 4.7 11.6 3 8.5 3zm7 5.5c-3.2 0-5.9 2.3-5.9 5.1s2.6 5.1 5.9 5.1c.6 0 1.2-.1 1.8-.3l1.9 1-.5-1.8c1.3-1 2.2-2.4 2.2-4 0-2.8-2.6-5.1-5.4-5.1z"/></svg>
         免费给孩子做次学情诊断
       </a>
@@ -163,6 +163,18 @@ a:hover{color:#B5442E;}
     <a href="/blog/thesis-topic-mistakes" style="display:flex;justify-content:space-between;gap:12px;padding:13px 0;font-size:14.5px;"><span style="font-weight:600;">毕业论文选题的三个常见误区</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">07-02</span></a>
   </div>
 
+  <!-- 转发钩子：流量几乎全部来自微信里被转发，给转发这个动作一个明确入口 -->
+  <div style="padding:0 22px 30px;">
+    <div style="background:#F5EDE2;border:1px solid #E6DCC8;border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;">
+      <div style="flex:1;">
+        <div style="font-size:14.5px;font-weight:700;margin-bottom:3px;">身边有正为孩子成绩发愁的家长？</div>
+        <div style="font-size:12.5px;color:#87745C;line-height:1.6;">转给他，第一次学情诊断同样免费。</div>
+      </div>
+      <button id="share-btn" type="button" style="flex-shrink:0;background:#A8763E;color:#FAF9F6;border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;">转发</button>
+    </div>
+    <div id="share-tip" style="display:none;font-size:12px;color:#A8763E;text-align:center;margin-top:8px;"></div>
+  </div>
+
   <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:36px 22px;text-align:center;position:relative;overflow:hidden;">
     <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:180px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
     <div style="position:relative;">
@@ -247,6 +259,34 @@ a:hover{color:#B5442E;}
   });
 })();
 </script>
+<script>
+/* 转发按钮：微信里没法用 JS 直接调起转发面板，只能引导点右上角「···」；
+   微信外优先用系统分享面板，再退回复制链接。 */
+(function () {
+  var btn = document.getElementById('share-btn');
+  var tip = document.getElementById('share-tip');
+  if (!btn) return;
+  var url = 'https://fangtuo.top/';
+  var title = '方拓 · 初中全科一对一：先做免费学情诊断';
+  function say(msg) { tip.textContent = msg; tip.style.display = 'block'; }
+  btn.addEventListener('click', function () {
+    if (window.__ftTrack) { window.__ftTrack('share_click'); }
+    if (/MicroMessenger/i.test(navigator.userAgent)) {
+      say('点右上角「···」→ 发送给朋友 / 分享到朋友圈');
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({ title: title, url: url }).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () { say('网站链接已复制，粘贴发给朋友就行'); },
+        function () { say(url); });
+    } else { say(url); }
+  });
+})();
+</script>
 <script src="assets/analytics.js" defer></script>
+<script src="assets/contact.js" defer></script>
 </body>
 </html>

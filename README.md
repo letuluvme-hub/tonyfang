@@ -52,11 +52,40 @@ python3 -m http.server 8000
 数据链路（不依赖任何需注册的服务）：
 
 1. **不蒜子**：全站累计 UV/PV，stats.html 顶部两个数字
-2. **自建漏斗**：`assets/analytics.js` 把匿名事件（访问 pv → 点加微信 cta_click → 见二维码 wechat_view → 复制微信号 wechat_copy，另有博客读完率 article_read）发到 ntfy.sh 公共通道；GitHub Actions（`.github/workflows/collect-stats.yml`）每 6 小时拉取聚合到 `data/stats.json` 并自动重新部署；stats.html 读取渲染漏斗、近 14 天明细、页面排行与来源
+2. **自建漏斗**：`assets/analytics.js` 把匿名事件发到 ntfy.sh 公共通道；GitHub Actions（`.github/workflows/collect-stats.yml`）每 6 小时拉取聚合到 `data/stats.json` 并自动重新部署；stats.html 读取渲染漏斗、近 14 天明细、页面排行与来源
+
+   主漏斗：`pv` → `scroll_50`（看到页面一半）→ `cta_click`（label 区分 hero/nav/price）→ `wechat_view`（见二维码）→ `wechat_copy`（复制微信号，最强线索信号）
+   补充事件：`scroll_90`、`qr_press`（长按二维码）、`wechat_open`、`tel_click`、`share_click`、`service_click`、`blog_click`、`article_read`
+
+   **新增事件必须同步加进 `scripts/collect_stats.py` 的 `KNOWN` 集合**，否则聚合时会被当未知事件丢弃。
 3. **实时兜底**：stats.html 底部的「近 12 小时」直接读 ntfy 事件通道，不受 6 小时聚合间隔影响（通道只保留 12 小时）
 4. **可选叠加**：注册百度统计 / Clarity 后把 ID 填入 `assets/analytics.js` 顶部即可同时启用
 
 手动立即更新数据：仓库 → Actions → 「Collect stats」→ Run workflow。
+
+### 转化诊断与改版依据（2026-08-03）
+
+基于 07-20 ~ 08-03 的真实数据：131 次访问、27 次看到二维码（20.6%）、**0 次复制微信号**。头 14 天里 `cta_click` / `service_click` / `blog_click` / `article_read` 全为 0。已用 Playwright 逐个事件验证埋点本身正常（点击、滚动、复制都能正常上报），所以这些 0 是真实行为，不是埋点坏了。
+
+三个结论和对应改动：
+
+| 问题 | 数据 | 改动 |
+|---|---|---|
+| 到了联系区也加不上 | 27 次见码 → 0 次复制 | 手机看不了自己屏幕上的码，微信号又是小字。`assets/contact.js`：复制升级为主按钮 + 复制后给四步指引 + 打电话兜底 + 二维码提示按环境分流 |
+| 首页是死胡同 | 首页吃掉 110/131 PV，服务页合计 16，博客长期为 0 | CTA 文案从「加微信」改为「免费咨询」（降低承诺）；新增 `scroll_50/90`，先测出是「没看到 CTA」还是「看到了不点」再动版式 |
+| 获客只有一次性微信转发 | 绝大多数访问无 referrer（微信内打开会剥离），搜索引擎合计个位数 | 首页加转发钩子（微信内引导点「···」，微信外走系统分享 / 复制链接），记 `share_click` |
+
+`assets/contact.js`：全站联系区（`#wechat`）的转化增强，运行时统一改造 11 个页面 —— 「复制微信号」升级为整行主按钮、复制后就地展开「去微信怎么加」四步指引、非微信环境补「打开微信 / 直接打电话」、备注词按页面自动生成（辅导 / 论文 / 建站 / 调研）。**改联系区文案在这一个文件里改，不要逐页改 HTML。**
+
+二维码提示按环境给「真能走通」的那条路：
+
+| 环境 | 提示 |
+|---|---|
+| 微信内置浏览器 | 长按二维码 → 识别图中二维码 |
+| 手机浏览器（非微信） | 手机扫不了自己屏幕，走「复制微信号搜索」，或长按二维码存到相册 → 微信「扫一扫」→ 右上角相册 → 选图识别 |
+| 电脑 | 手机微信「扫一扫」扫屏幕上的码 |
+
+下一轮看数：重点看 `wechat_copy` 是否从 0 起来、`scroll_50` 和 `cta_click` 的比值（判断是曝光问题还是文案问题）、`cta_click` 的 label 分布（hero / nav / price 哪个位置有效）。
 
 ### 来源识别（怎么看有没有 AI 搜索导流）
 

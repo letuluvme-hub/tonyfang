@@ -8,11 +8,19 @@
  *
  * 漏斗事件：
  *   pv            —— 页面访问
- *   cta_click     —— 点击任意「加微信」按钮
+ *   cta_click     —— 点击任意咨询按钮（label 区分位置：hero/nav/price）
  *   wechat_view   —— 滚动到底部二维码区（真实触达）
- *   wechat_copy   —— 点击「复制」微信号（最强转化信号）
+ *   wechat_copy   —— 点击「复制微信号」（最强转化信号）
+ *   wechat_open   —— 微信外点「打开微信」唤起 App
+ *   tel_click     —— 点「直接打电话」
+ *   qr_press      —— 长按二维码（想加但可能没加成）
+ *   share_click   —— 点「转发给需要的人」
+ *   scroll_50 / scroll_90 —— 页面滚动深度
  *   article_read  —— 博客文章读完 75%
  *   service_click / blog_click —— 站内导流
+ *
+ * 2026-08 增补 scroll_50/scroll_90 的原因：首页吃掉 89% 的流量却几乎没产生站内点击，
+ * 光看 pv 无法区分「没看到 CTA」还是「看到了不想点」，加滚动深度才能定位。
  *
  * 每条事件带的来源字段：
  *   r —— referrer 域名
@@ -146,17 +154,35 @@
   // 页面访问
   beacon('pv');
 
+  // 供 contact.js / 页面内联脚本上报自定义事件
+  window.__ftTrack = function (ev, label) { track('funnel', ev, label); };
+
   // 点击类事件
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('a,button') : null;
     if (!el) return;
     if (el.classList.contains('copy-wx')) { track('funnel', 'wechat_copy'); return; }
     var h = el.getAttribute('href') || '';
-    if (h === '#wechat') { track('funnel', 'cta_click'); }
+    if (h === '#wechat') { track('funnel', 'cta_click', el.getAttribute('data-cta') || 'inline'); }
     // 站点已改用无后缀 clean URL（/tutoring），旧的 .html 写法也一并兼容
     else if (/(?:^|\/)(tutoring|thesis|website|research)(\.html)?$/.test(h)) { track('nav', 'service_click', h); }
     else if (h.indexOf('blog/') !== -1) { track('nav', 'blog_click', h); }
   }, true);
+
+  // 滚动深度：看到页面 50% / 90%（每页各记一次）
+  (function () {
+    var hit50 = false, hit90 = false;
+    function onScroll() {
+      var doc = document.documentElement;
+      var h = doc.scrollHeight - window.innerHeight;
+      if (h <= 0) return;
+      var d = (window.scrollY || doc.scrollTop) / h;
+      if (!hit50 && d >= 0.5) { hit50 = true; track('funnel', 'scroll_50'); }
+      if (!hit90 && d >= 0.9) { hit90 = true; track('funnel', 'scroll_90'); }
+      if (hit50 && hit90) { window.removeEventListener('scroll', onScroll); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
 
   // 触达底部微信区
   var w = document.getElementById('wechat');
