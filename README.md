@@ -95,16 +95,22 @@ python3 -m http.server 8000
 
 `s` 的取值：`ai:ChatGPT` / `search:百度` / `social:小红书` / `ref:域名` / `internal` / `direct`。识别名单在 `assets/analytics.js` 顶部，`scripts/collect_stats.py` 里有一份同规则的兜底（给没有 `s` 字段的老事件用）。stats.html 顶部的「AI 搜索导流」卡片就是按 `ai:` 前缀汇总的。
 
-### ⚠️ 分支拓扑（会导致线上看板显示旧数据）
+### ⚠️ 分支拓扑（改动 workflow 前必读）
 
-GitHub Actions 的 `schedule` **只在默认分支触发**。当前默认分支是 `claude/design-project-import-yqglix`，而线上部署的是 `claude/tonyfang-top-deployment-j1ogbk`——所以定时跑的是默认分支上那份 workflow，数据也被写回默认分支，线上永远读不到。
+| 分支 | 作用 |
+|---|---|
+| `claude/tonyfang-top-deployment-j1ogbk` | **线上部署源**，Cloudflare Pages 从这里构建 fangtuo.top。代码与数据的唯一真实来源 |
+| `claude/design-project-import-yqglix` | 仓库默认分支，**不部署**。只用来触发 `schedule` 类型的 workflow |
 
-修法二选一：
+GitHub Actions 的 `schedule` **只在默认分支触发**，所以定时采集必须由默认分支发起；但站点是从生产分支部署的，数据得写回生产分支才看得到。
 
-- 把仓库默认分支改成 `claude/tonyfang-top-deployment-j1ogbk`（推荐，一次性解决），或
-- 把本分支的 `.github/workflows/collect-stats.yml` 也合进默认分支（它的 `ref:` 已指向生产分支）
+**已修（2026-08-03）**：默认分支上的 `.github/workflows/collect-stats.yml` 里 `checkout` 的 `ref:` 改为指向生产分支——定时任务仍由默认分支触发，聚合结果直接提交回生产分支，Cloudflare 随即重建。所以**默认分支的 `data/stats.json` 已停止更新**，看数据只看生产分支这份。
+
+如果以后把仓库默认分支直接改成生产分支（Settings → Branches），记得把那个 `ref:` 改回来或删掉，否则等于绕了一圈。
 
 `push` 事件不受这个限制，所以 `indexnow.yml` 放在生产分支上能正常触发。
+
+⚠️ **不要把 `claude/design-project-import-yqglix` 或从它派生的分支合进生产分支**：默认分支上的 `assets/analytics.js` 是旧版（没有 utm/来源识别、`service_click` 正则还要求 `.html` 结尾），合过来会把生产分支的改动覆盖掉。要移植改动请逐项重新落，不要整分支合并。
 
 ## 说明
 
