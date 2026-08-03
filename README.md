@@ -2,7 +2,17 @@
 
 移动端优先的静态网站，设计稿来自 Claude Design 项目「方同学个人品牌网站」，已转换为无框架依赖的纯 HTML + 原生 JS。
 
-**线上地址**：https://letuluvme-hub.github.io/tonyfang/ （GitHub Actions 自动部署，push 到本分支即上线）
+> ## ⚠️ 这个分支不是线上代码
+>
+> **线上站点是 https://fangtuo.top/ ，由 Cloudflare Pages 从 `claude/tonyfang-top-deployment-j1ogbk` 分支构建。**
+>
+> 本分支（`claude/design-project-import-yqglix`）只是仓库的**默认分支**，**不参与部署** —— 往这里推代码，线上不会有任何变化。（README 里原先写的 `letuluvme-hub.github.io/tonyfang/` 现在返回 404，GitHub Pages 早已不再是部署方式。）
+>
+> 默认分支现在只剩一个用途：GitHub Actions 的 `schedule` 只在默认分支触发，所以 `.github/workflows/collect-stats.yml` 放在这里定时跑，但它 `checkout` 的是**生产分支**，聚合结果也提交回生产分支。因此**本分支的 `data/stats.json` 已停止更新**，看数据请看生产分支 / https://fangtuo.top/stats 。
+>
+> ⚠️ **不要把本分支合进生产分支。** 本分支上的 `assets/analytics.js`、各页面 HTML 都是旧版（没有 utm/来源识别、`service_click` 正则还要求 `.html` 结尾、链接还是 `.html` 而非 clean URL），整分支合并会把生产分支的改动覆盖回去。要移植改动请逐项重新落到生产分支。
+>
+> **改代码请切到 `claude/tonyfang-top-deployment-j1ogbk`，那边的 README 才是当前状态。**
 
 ## 页面
 
@@ -60,7 +70,7 @@ python3 -m http.server 8000
 
 ## 访问统计与转化漏斗（免注册，已启用）
 
-**看数据**：打开 [`stats.html`](https://letuluvme-hub.github.io/tonyfang/stats.html)（未收录进搜索引擎，建议收藏）。
+**看数据**：打开 [线上看板 fangtuo.top/stats](https://fangtuo.top/stats)（未收录进搜索引擎，建议收藏）。注意它读的是**生产分支**的 `data/stats.json`，本分支那份已停更。
 
 数据链路（不依赖任何需注册的服务）：
 
