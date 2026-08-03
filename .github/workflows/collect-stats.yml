@@ -19,7 +19,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: claude/design-project-import-yqglix
+          # 定时任务只在默认分支触发，但站点是从生产分支部署的。
+          # 所以这里显式检出生产分支：聚合结果直接提交回生产分支，
+          # Cloudflare Pages 才会重新构建，线上看板才看得到新数据。
+          ref: claude/tonyfang-top-deployment-j1ogbk
 
       - name: Aggregate events
         run: python3 scripts/collect_stats.py
