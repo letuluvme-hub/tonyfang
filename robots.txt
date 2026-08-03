@@ -54,4 +54,4 @@ Allow: /
 User-agent: MistralAI-User
 Allow: /
 
-Sitemap: https://letuluvme-hub.github.io/tonyfang/sitemap.xml
+Sitemap: https://fangtuo.top/sitemap.xml

@@ -57,13 +57,38 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
       <table id="pages"><thead><tr><th>页面</th><th>PV</th></tr></thead><tbody></tbody></table>
     </div>
 
-    <!-- 来源 -->
-    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">来源域名</h2>
+    <!-- 流量来源 -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 4px;">流量来源</h2>
+    <div style="font-size:11.5px;color:#A9A296;margin-bottom:10px;">按「会话」计：一个人连着翻几页只算一次</div>
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
+      <table id="sources"><thead><tr><th>来源</th><th>会话</th><th>占比</th></tr></thead><tbody></tbody></table>
+    </div>
+
+    <!-- 访客构成 -->
+    <div id="visitor-box" style="display:none;gap:10px;margin-top:14px;">
+      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;" id="v-total">·</div>
+        <div style="font-size:11px;color:#A9A296;">会话数</div>
+      </div>
+      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;" id="v-new">·</div>
+        <div style="font-size:11px;color:#A9A296;">新访客</div>
+      </div>
+      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:12px;text-align:center;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;" id="v-mobile">·</div>
+        <div style="font-size:11px;color:#A9A296;">手机端</div>
+      </div>
+    </div>
+    <p id="src-hint" style="font-size:11.5px;color:#B0A99B;margin-top:10px;display:none;">归因从 2026-08 起生效，之前的访问没有来源数据。想让来源更准，就给每个渠道用带标记的链接（见 README「渠道链接」）。</p>
+
+    <!-- 原始 referrer（历史字段） -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 4px;">来源域名（原始）</h2>
+    <div style="font-size:11.5px;color:#A9A296;margin-bottom:10px;">浏览器上报的 referrer，含站内跳转；App 内打开一般没有</div>
     <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
       <table id="refs"><thead><tr><th>来源</th><th>次数</th></tr></thead><tbody></tbody></table>
     </div>
 
-    <p style="font-size:11.5px;color:#B0A99B;margin-top:22px;">数据由 GitHub Actions 每 6 小时自动聚合（仓库 Actions 页可手动 Run「Collect stats」立即更新）。漏斗事件为匿名统计，不含任何个人信息。本页未收录进搜索引擎。</p>
+    <p style="font-size:11.5px;color:#B0A99B;margin-top:22px;">数据由 GitHub Actions 每 6 小时自动聚合（仓库 Actions 页可手动 Run「Collect stats」立即更新）。漏斗事件为匿名统计，不含任何个人信息。本页未收录进搜索引擎。自己的访问不计入：本地预览自动排除，自己的手机/电脑各打开一次 <code style="font-size:11px;">?notrack=1</code> 即可永久排除。</p>
   </div>
 </div>
 
@@ -123,6 +148,52 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
     }
     fill('#pages', st.pages, 15);
     fill('#refs', st.referrers, 10);
+
+    // 流量来源（按会话）
+    var SRC_LABEL = {
+      'direct': '直接访问 / 扫码 / 收藏夹',
+      'internal': '站内跳转',
+      'app-wechat': '微信内打开', 'app-weibo': '微博内打开',
+      'app-xiaohongshu': '小红书内打开', 'app-douyin': '抖音内打开',
+      'app-qq': 'QQ 内打开', 'app-dingtalk': '钉钉内打开',
+      'app-feishu': '飞书内打开', 'app-alipay': '支付宝内打开',
+      'app-zhihu': '知乎内打开',
+      'se-baidu': '百度搜索', 'se-google': '谷歌搜索', 'se-bing': '必应搜索',
+      'se-360': '360 搜索', 'se-sogou': '搜狗搜索', 'se-shenma': '神马搜索',
+      'se-duckduckgo': 'DuckDuckGo', 'se-yandex': 'Yandex',
+      'se-toutiao': '头条搜索', 'se-quark': '夸克搜索'
+    };
+    function srcLabel(k) {
+      if (SRC_LABEL[k]) { return SRC_LABEL[k]; }
+      if (k.indexOf('.') > -1) { return k; }        // 外部网站域名
+      return '渠道标记 · ' + k;                      // 自己发出去的 ?s=xxx 链接
+    }
+
+    var sources = st.sources || {};
+    var srcKeys = Object.keys(sources).sort(function (a, b) { return sources[b] - sources[a]; });
+    var srcTotal = srcKeys.reduce(function (n, k) { return n + sources[k]; }, 0);
+    var stb = document.querySelector('#sources tbody');
+    if (!srcKeys.length) {
+      stb.innerHTML = '<tr><td colspan="3" style="color:#A9A296;">暂无数据（新版归因上线后开始累积）</td></tr>';
+    } else {
+      srcKeys.slice(0, 12).forEach(function (k) {
+        var pct = srcTotal ? Math.round(sources[k] / srcTotal * 1000) / 10 : 0;
+        stb.insertAdjacentHTML('beforeend', '<tr><td style="word-break:break-all;">' + srcLabel(k) +
+          '</td><td>' + sources[k] + '</td><td style="color:#8B8578;">' + pct + '%</td></tr>');
+      });
+    }
+    document.getElementById('src-hint').style.display = 'block';
+
+    // 访客构成
+    var vs = st.visits || {}, dv = st.devices || {};
+    var vTotal = vs.total || 0;
+    if (vTotal) {
+      var mob = dv.m || 0, dsk = dv.d || 0;
+      document.getElementById('v-total').textContent = vTotal;
+      document.getElementById('v-new').textContent = Math.round((vs.new || 0) / vTotal * 100) + '%';
+      document.getElementById('v-mobile').textContent = (mob + dsk) ? Math.round(mob / (mob + dsk) * 100) + '%' : '—';
+      document.getElementById('visitor-box').style.display = 'flex';
+    }
   }).catch(function () {
     document.getElementById('updated').textContent = 'stats.json 加载失败';
   });

@@ -13,17 +13,48 @@
  *   wechat_copy   —— 点击「复制」微信号（最强转化信号）
  *   article_read  —— 博客文章读完 75%
  *   service_click / blog_click —— 站内导流
+ *
+ * 每条 pv 附带的归因字段：
+ *   s —— 来源（渠道标记 > App 内置浏览器 > 搜索引擎 > 外部域名 > direct），整个会话固定
+ *   n —— 1 表示这是本次会话的第一个页面（按会话统计来源时只数它，避免翻几页算几个来源）
+ *   v —— new / ret，首次访问还是回访
+ *   d —— m / d，手机还是桌面
+ *
+ * 不统计谁：本地预览（localhost）、Cloudflare 预览域名（*.pages.dev），
+ * 以及访问过 ?notrack=1 的设备（自己的手机/电脑各开一次即可永久排除，?notrack=0 恢复）。
  */
 (function () {
   var BAIDU_ID = '';   // ← 可选：百度统计 32 位 ID
   var CLARITY_ID = ''; // ← 可选：Clarity 项目 ID
   var NTFY_TOPIC = 'ftuo-fbfbf64b0a186b1b'; // 事件通道（与 .github/workflows/collect-stats.yml 对应）
 
+  function param(name) {
+    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
+    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
+  }
+  // localStorage/sessionStorage 在无痕模式和部分 App 内置浏览器里会直接抛异常，统一兜住
+  function box(kind) { try { return kind === 'session' ? sessionStorage : localStorage; } catch (e) { return null; } }
+  function sGet(kind, k) { try { var s = box(kind); return s ? s.getItem(k) : null; } catch (e) { return null; } }
+  function sSet(kind, k, v) { try { var s = box(kind); if (s) { s.setItem(k, v); } } catch (e) {} }
+  function sDel(kind, k) { try { var s = box(kind); if (s) { s.removeItem(k); } } catch (e) {} }
+
+  // —— 先判断这次访问算不算数 ——
+  var host = location.hostname;
+  var isLocal = !host || host === 'localhost' || host === '127.0.0.1' ||
+                /^(192\.168|10)\./.test(host) || /\.local$/.test(host);
+  var isPreview = /\.pages\.dev$/.test(host);
+  var nt = param('notrack');
+  if (nt === '1') { sSet('local', 'ft_notrack', '1'); }
+  if (nt === '0') { sDel('local', 'ft_notrack'); }
+  var TRACK = !(isLocal || isPreview || sGet('local', 'ft_notrack') === '1');
+
   // —— 不蒜子全站计数（免注册）——
-  var bz = document.createElement('script');
-  bz.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-  bz.async = true;
-  document.head.appendChild(bz);
+  if (TRACK) {
+    var bz = document.createElement('script');
+    bz.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+    bz.async = true;
+    document.head.appendChild(bz);
+  }
 
   // —— 可选的第三方统计 ——
   if (BAIDU_ID) {
@@ -41,17 +72,73 @@
     })(window, document, 'clarity', 'script', CLARITY_ID);
   }
 
+  // —— 来源归因 ——
+  // 微信/小红书等 App 内置浏览器打开外链时基本不带 referrer，只能靠 UA 认；
+  // 所以「没有 referrer」不等于「直接访问」，要先查 UA 再回落。
+  var APPS = [
+    [/MicroMessenger/i, 'app-wechat'],
+    [/WeiBo/i, 'app-weibo'],
+    [/xhsdiscover|XiaoHongShu/i, 'app-xiaohongshu'],
+    [/Aweme|BytedanceWebview/i, 'app-douyin'],
+    [/QQ\/|QQBrowser\/.*MQQBrowser/i, 'app-qq'],
+    [/DingTalk/i, 'app-dingtalk'],
+    [/Lark|Feishu/i, 'app-feishu'],
+    [/AlipayClient/i, 'app-alipay'],
+    [/Zhihu/i, 'app-zhihu']
+  ];
+  var SEARCH = [
+    [/(^|\.)baidu\.com$/, 'se-baidu'], [/(^|\.)google\./, 'se-google'],
+    [/(^|\.)bing\.com$/, 'se-bing'], [/(^|\.)so\.com$/, 'se-360'],
+    [/(^|\.)sogou\.com$/, 'se-sogou'], [/(^|\.)sm\.cn$/, 'se-shenma'],
+    [/(^|\.)duckduckgo\.com$/, 'se-duckduckgo'], [/(^|\.)yandex\./, 'se-yandex'],
+    [/(^|\.)toutiao\.com$/, 'se-toutiao'], [/(^|\.)quark\.cn$/, 'se-quark']
+  ];
+
+  function detectSource() {
+    // 1) 带渠道标记的链接最准：?s=xhs 或标准的 ?utm_source=xxx
+    var tag = (param('s') || param('utm_source') || '').toLowerCase().replace(/[^a-z0-9_\-]/g, '').slice(0, 24);
+    if (tag) { return tag; }
+    // 2) App 内置浏览器
+    var ua = navigator.userAgent || '';
+    for (var i = 0; i < APPS.length; i++) { if (APPS[i][0].test(ua)) { return APPS[i][1]; } }
+    // 3) referrer
+    var ref = document.referrer ? (document.referrer.split('/')[2] || '') : '';
+    if (ref) {
+      if (ref === host || ref === 'www.' + host) { return 'internal'; }
+      for (var j = 0; j < SEARCH.length; j++) { if (SEARCH[j][0].test(ref)) { return SEARCH[j][1]; } }
+      return ref.replace(/^www\./, '').slice(0, 40);
+    }
+    // 4) 什么都没有：直接输入网址 / 扫码 / 收藏夹 / 被剥掉 referrer 的客户端
+    return 'direct';
+  }
+
+  // 会话内固定来源：第一页认出来源后存住，站内翻页不会把来源冲成 internal
+  var prevSrc = sGet('session', 'ft_src');
+  var isNewSession = !prevSrc;
+  var source = isNewSession ? detectSource() : prevSrc;
+  if (isNewSession) { sSet('session', 'ft_src', source); }
+  var isNewVisitor = !sGet('local', 'ft_seen');
+  if (isNewVisitor) { sSet('local', 'ft_seen', '1'); }
+  var isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
   // —— 事件上报 ——
   function beacon(ev, label) {
-    if (!NTFY_TOPIC) return;
+    if (!TRACK || !NTFY_TOPIC) return;
     try {
       var url = 'https://ntfy.sh/' + NTFY_TOPIC;
-      var body = JSON.stringify({
+      var payload = {
         e: ev,
         p: location.pathname,
         l: label || '',
-        r: document.referrer ? (document.referrer.split('/')[2] || '') : ''
-      });
+        r: document.referrer ? (document.referrer.split('/')[2] || '') : '',
+        s: source
+      };
+      if (ev === 'pv') {
+        if (isNewSession) { payload.n = 1; }              // 本次会话的第一页
+        payload.v = isNewVisitor ? 'new' : 'ret';
+        payload.d = isMobile ? 'm' : 'd';
+      }
+      var body = JSON.stringify(payload);
       if (navigator.sendBeacon) { navigator.sendBeacon(url, body); }
       else if (window.fetch) { fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); }
     } catch (err) {}

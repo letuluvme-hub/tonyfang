@@ -2,7 +2,11 @@
 
 移动端优先的静态网站，设计稿来自 Claude Design 项目「方同学个人品牌网站」，已转换为无框架依赖的纯 HTML + 原生 JS。
 
-**线上地址**：https://letuluvme-hub.github.io/tonyfang/ （GitHub Actions 自动部署，push 到本分支即上线）
+**线上地址**：https://fangtuo.top/ （Cloudflare Pages 自动部署，push 到生产分支即上线）
+
+线上是无扩展名的干净 URL（`/tutoring`），`tutoring.html` 会 308 跳转过去。站内链接仍写 `xxx.html`，本地 `python3 -m http.server` 预览才能正常跳；只有 canonical / og:url / sitemap 这类对外声明用干净 URL。
+
+> 早期这些对外声明指向的是 `letuluvme-hub.github.io/tonyfang/`，而该地址现在已 404（站点搬到了 Cloudflare Pages）。搜索引擎按 canonical 找过去只会撞到 404，页面基本收不进去 —— 这是自然搜索流量一直起不来的直接原因，已全站改为 `fangtuo.top`。**以后换域名，记得全局搜一遍旧域名。**
 
 ## 页面
 
@@ -50,15 +54,52 @@ python3 -m http.server 8000
 
 ## 访问统计与转化漏斗（免注册，已启用）
 
-**看数据**：打开 [`stats.html`](https://letuluvme-hub.github.io/tonyfang/stats.html)（未收录进搜索引擎，建议收藏）。
+**看数据**：打开 [`stats.html`](https://fangtuo.top/stats.html)（未收录进搜索引擎，建议收藏）。
 
 数据链路（不依赖任何需注册的服务）：
 
 1. **不蒜子**：全站累计 UV/PV，stats.html 顶部两个数字
-2. **自建漏斗**：`assets/analytics.js` 把匿名事件（访问 pv → 点加微信 cta_click → 见二维码 wechat_view → 复制微信号 wechat_copy，另有博客读完率 article_read）发到 ntfy.sh 公共通道；GitHub Actions（`.github/workflows/collect-stats.yml`）每 6 小时拉取聚合到 `data/stats.json` 并自动重新部署；stats.html 读取渲染漏斗、近 14 天明细、页面排行与来源域名
+2. **自建漏斗**：`assets/analytics.js` 把匿名事件（访问 pv → 点加微信 cta_click → 见二维码 wechat_view → 复制微信号 wechat_copy，另有博客读完率 article_read）发到 ntfy.sh 公共通道；GitHub Actions（`.github/workflows/collect-stats.yml`）每 6 小时拉取聚合到 `data/stats.json` 并自动重新部署；stats.html 读取渲染漏斗、近 14 天明细、页面排行、流量来源与访客构成
 3. **可选叠加**：注册百度统计 / Clarity 后把 ID 填入 `assets/analytics.js` 顶部即可同时启用
 
 手动立即更新数据：仓库 → Actions → 「Collect stats」→ Run workflow。
+
+### 不统计自己（很重要）
+
+早期数据里最大的一块其实是自己反复预览，得先摘掉它，来源才有意义：
+
+- **本地预览**（`localhost` / `127.0.0.1` / 内网 IP）和 **Cloudflare 预览域名**（`*.pages.dev`）自动不上报
+- **自己的手机和电脑**：各用浏览器打开一次 `https://fangtuo.top/?notrack=1`，该设备之后永久不计入（存在 localStorage）；想恢复统计打开 `?notrack=0`
+- 换手机、清了浏览器数据之后要重新打一次
+
+### 来源怎么认（sources）
+
+每次会话的第一个页面会带上来源，按优先级判定：
+
+| 优先级 | 判定依据 | 记成 |
+|---|---|---|
+| 1 | 链接带 `?s=xxx` 或 `?utm_source=xxx` | `xxx`（渠道标记） |
+| 2 | App 内置浏览器（UA 识别） | `app-wechat` / `app-xiaohongshu` / `app-douyin` … |
+| 3 | referrer 是搜索引擎 | `se-baidu` / `se-google` / `se-bing` … |
+| 4 | referrer 是别的网站 | 该域名 |
+| 5 | 什么都没有 | `direct`（直接输网址 / 扫码 / 收藏夹 / 客户端剥掉了 referrer） |
+
+要点：**微信、小红书这类 App 打开外链基本不带 referrer**，所以「没有 referrer」不等于「直接访问」，得先用 UA 认出 App。来源在整个会话内固定，站内翻页不会把来源冲掉，统计也只按会话计一次。
+
+### 渠道链接（想知道哪个渠道有效，就用带标记的链接）
+
+自动识别只能认到「微信内打开」这一层，认不出是朋友圈、群、还是名片。**发出去的链接手动加个 `?s=`，来源就精确了**：
+
+| 发在哪 | 用这个链接 |
+|---|---|
+| 微信个人名片 / 签名 | `https://fangtuo.top/?s=wxcard` |
+| 朋友圈 | `https://fangtuo.top/?s=moments` |
+| 微信群 | `https://fangtuo.top/?s=wxgroup` |
+| 小红书主页 / 笔记 | `https://fangtuo.top/?s=xhs` |
+| 简历 / 邮件签名 | `https://fangtuo.top/?s=cv` |
+| 线下二维码（传单、名片） | `https://fangtuo.top/?s=qr` |
+
+标记可以自己起名（只保留字母数字和 `-_`，最长 24 字符），也可以直接指到某个服务页，如 `https://fangtuo.top/tutoring?s=moments`。stats.html 里会显示成「渠道标记 · moments」。
 
 ## 说明
 

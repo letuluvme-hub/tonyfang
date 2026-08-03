@@ -10,8 +10,14 @@
   "totals": {"pv": 10, "cta_click": 3, ...},
   "days":   {"2026-07-19": {"pv": 10, ...}},
   "pages":  {"/tonyfang/": 8, ...},           # 各页面 pv
-  "referrers": {"weixin.qq.com": 5, ...}      # 来源域名（pv 事件）
+  "referrers": {"weixin.qq.com": 5, ...},     # 来源域名原始值（pv 事件，历史字段）
+  "sources": {"app-wechat": 5, ...},          # 归因后的来源，按「会话」计（只数每次会话的第一页）
+  "visits":  {"total": 30, "new": 20, "ret": 10},   # 会话数与新老访客
+  "devices": {"m": 25, "d": 5}                # 会话的设备构成
 }
+
+来源（sources）取值：渠道标记（?s=xxx / ?utm_source=xxx）> app-*（App 内置浏览器）
+> se-*（搜索引擎）> 外部域名 > direct（直接访问/扫码/无 referrer）。
 """
 import json
 import os
@@ -41,6 +47,9 @@ def main():
     st.setdefault("days", {})
     st.setdefault("pages", {})
     st.setdefault("referrers", {})
+    st.setdefault("sources", {})
+    st.setdefault("visits", {"total": 0, "new": 0, "ret": 0})
+    st.setdefault("devices", {})
 
     prev_last = st["lastPoll"]
     seen = set(st["seenIds"])
@@ -80,6 +89,16 @@ def main():
                 ref = str(ev.get("r", ""))[:80]
                 if ref:
                     st["referrers"][ref] = st["referrers"].get(ref, 0) + 1
+                # 来源/新老/设备只在会话的第一页（n=1）计一次，
+                # 否则同一个人翻三页就会被算成三个来源。
+                if ev.get("n"):
+                    src = str(ev.get("s", "") or "direct")[:40]
+                    st["sources"][src] = st["sources"].get(src, 0) + 1
+                    st["visits"]["total"] = st["visits"].get("total", 0) + 1
+                    vt = "new" if ev.get("v") == "new" else "ret"
+                    st["visits"][vt] = st["visits"].get(vt, 0) + 1
+                    dev = "m" if ev.get("d") == "m" else "d"
+                    st["devices"][dev] = st["devices"].get(dev, 0) + 1
             new += 1
         except Exception:
             continue
