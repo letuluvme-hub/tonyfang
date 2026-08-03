@@ -34,28 +34,46 @@
   },
   "2026-07-31": {
    "pv": 6
+  },
+  "2026-08-03": {
+   "article_read": 3,
+   "blog_click": 5,
+   "cta_click": 1,
+   "pv": 10,
+   "service_click": 3,
+   "wechat_view": 7
   }
  },
- "lastPoll": 1785512586,
+ "lastPoll": 1785691785,
  "pages": {
-  "/": 108,
+  "/": 110,
+  "/blog/": 1,
+  "/blog/junior-high-summer": 1,
+  "/blog/shanghai-zhongkao-fudan-fuzhong": 1,
+  "/blog/thesis-topic-mistakes": 1,
+  "/blog/xiaohongshu-topic-data": 1,
   "/research": 1,
-  "/thesis": 4,
-  "/tutoring": 3,
+  "/thesis": 6,
+  "/tutoring": 4,
   "/website": 5
  },
  "referrers": {
   "bing.com": 1,
-  "fangtuo.top": 10,
+  "fangtuo.top": 18,
   "weixin110.qq.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "uppIUD7ZhbBH"
+  "32cwTwgvbHsx",
+  "5JunkR7W9FEZ"
  ],
  "totals": {
-  "pv": 121,
-  "wechat_view": 20
+  "article_read": 3,
+  "blog_click": 5,
+  "cta_click": 1,
+  "pv": 131,
+  "service_click": 3,
+  "wechat_view": 27
  },
- "updatedAt": "2026-08-02 22:00"
+ "updatedAt": "2026-08-03 11:58"
 }
