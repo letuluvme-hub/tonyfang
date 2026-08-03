@@ -24,6 +24,7 @@ PAGES = [
     ("website.html", "/website", "monthly", "0.9"),
     ("research.html", "/research", "monthly", "0.9"),
     ("blog/index.html", "/blog/", "weekly", "0.8"),
+    ("blog/shanghai-zhongkao-minge-fenpei.html", "/blog/shanghai-zhongkao-minge-fenpei", "monthly", "0.7"),
     ("blog/shanghai-zhongkao-fudan-fuzhong.html", "/blog/shanghai-zhongkao-fudan-fuzhong", "monthly", "0.7"),
     ("blog/thesis-topic-mistakes.html", "/blog/thesis-topic-mistakes", "monthly", "0.7"),
     ("blog/junior-high-summer.html", "/blog/junior-high-summer", "monthly", "0.7"),

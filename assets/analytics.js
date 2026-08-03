@@ -24,19 +24,40 @@
  *
  * 每条事件带的来源字段：
  *   r —— referrer 域名
- *   q —— 落地页 utm_source / from / ref 参数原值
- *   s —— 归一化来源：ai:ChatGPT / search:百度 / social:小红书 / ref:域名 / internal / direct
+ *   q —— 落地页 s / utm_source / from / ref 参数原值（发渠道链接用 ?s=标记，如 ?s=moments）
+ *   s —— 归一化来源：ai:ChatGPT / search:百度 / social:小红书 / ref:域名或标记 / internal / direct
+ *        微信/小红书等 App 内打开不带 referrer，按 UA 兜底认成 social:*，不再错记 direct
+ * pv 额外附带：n=1 本会话第一页（按会话统计来源只数它）；v=new/ret 新老访客；d=m/d 手机/桌面
+ *
+ * 不统计谁：本地预览（localhost/内网 IP）、Cloudflare 预览域名（*.pages.dev），
+ * 以及访问过 ?notrack=1 的设备（自己的手机/电脑各开一次即可永久排除，?notrack=0 恢复）。
  */
 (function () {
   var BAIDU_ID = '';   // ← 可选：百度统计 32 位 ID
   var CLARITY_ID = ''; // ← 可选：Clarity 项目 ID
   var NTFY_TOPIC = 'ftuo-fbfbf64b0a186b1b'; // 事件通道（与 .github/workflows/collect-stats.yml 对应）
 
+  // —— 先判断这次访问算不算数（不统计自己）——
+  // localStorage/sessionStorage 在无痕模式和部分 App 内置浏览器里会直接抛异常，统一兜住
+  function store(kind) { try { return kind === 's' ? sessionStorage : localStorage; } catch (e) { return null; } }
+  function sGet(kind, k) { try { var s = store(kind); return s ? s.getItem(k) : null; } catch (e) { return null; } }
+  function sSet(kind, k, v) { try { var s = store(kind); if (s) { s.setItem(k, v); } } catch (e) {} }
+  function sDel(kind, k) { try { var s = store(kind); if (s) { s.removeItem(k); } } catch (e) {} }
+  var isLocal = !location.hostname || location.hostname === 'localhost' || location.hostname === '127.0.0.1' ||
+                /^(192\.168|10)\./.test(location.hostname) || /\.local$/.test(location.hostname);
+  var isPreview = /\.pages\.dev$/.test(location.hostname);
+  var ntm = /[?&]notrack=([01])/.exec(location.search);
+  if (ntm && ntm[1] === '1') { sSet('l', 'ft_notrack', '1'); }
+  if (ntm && ntm[1] === '0') { sDel('l', 'ft_notrack'); }
+  var TRACK = !(isLocal || isPreview || sGet('l', 'ft_notrack') === '1');
+
   // —— 不蒜子全站计数（免注册）——
-  var bz = document.createElement('script');
-  bz.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
-  bz.async = true;
-  document.head.appendChild(bz);
+  if (TRACK) {
+    var bz = document.createElement('script');
+    bz.src = 'https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js';
+    bz.async = true;
+    document.head.appendChild(bz);
+  }
 
   // —— 可选的第三方统计 ——
   if (BAIDU_ID) {
@@ -109,8 +130,9 @@
   }
 
   var REF_HOST = document.referrer ? (document.referrer.split('/')[2] || '') : '';
-  // 落地页带的来源参数：utm_source 最通用，from/ref 是国内平台常用写法
-  var UTM = param('utm_source') || param('from') || param('ref');
+  // 落地页带的来源参数：?s= 是自己发渠道链接用的标记（如 ?s=moments 朋友圈、?s=xhs 小红书、
+  // ?s=qr 线下码），utm_source 最通用，from/ref 是国内平台常用写法
+  var UTM = param('s') || param('utm_source') || param('from') || param('ref');
 
   // 归一化来源：ai:xxx / search:xxx / social:xxx / ref:域名 / internal / direct
   var SOURCE = (function () {
@@ -125,22 +147,43 @@
       return 'ref:' + host;
     }
     if (UTM) return 'ref:' + UTM;
+    // 微信/小红书等 App 内打开外链基本不带 referrer，按 UA 兜底认渠道，
+    // 否则这部分（国内流量的大头）会整批错记成 direct
+    var ua = navigator.userAgent || '';
+    var APPS = [[/MicroMessenger/i, '微信'], [/xhsdiscover|XiaoHongShu/i, '小红书'],
+      [/Aweme|BytedanceWebview/i, '抖音'], [/WeiBo/i, '微博'], [/Zhihu/i, '知乎'],
+      [/DingTalk/i, '钉钉'], [/Lark|Feishu/i, '飞书'], [/AlipayClient/i, '支付宝'],
+      [/\bQQ\//i, 'QQ']];
+    for (var k = 0; k < APPS.length; k++) { if (APPS[k][0].test(ua)) return 'social:' + APPS[k][1]; }
     return 'direct';
   })();
 
+  // —— 会话与访客维度（按会话统计来源时只数每次会话的第一页）——
+  var isNewSession = !sGet('s', 'ft_sess');
+  if (isNewSession) { sSet('s', 'ft_sess', '1'); }
+  var isNewVisitor = !sGet('l', 'ft_seen');
+  if (isNewVisitor) { sSet('l', 'ft_seen', '1'); }
+  var isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
   // —— 事件上报 ——
   function beacon(ev, label) {
-    if (!NTFY_TOPIC) return;
+    if (!TRACK || !NTFY_TOPIC) return;
     try {
       var url = 'https://ntfy.sh/' + NTFY_TOPIC;
-      var body = JSON.stringify({
+      var payload = {
         e: ev,
         p: location.pathname,
         l: label || '',
         r: REF_HOST,
-        q: UTM,      // 落地页 utm_source/from/ref 原值
+        q: UTM,      // 落地页 s/utm_source/from/ref 原值
         s: SOURCE    // 归一化来源，stats.html 直接按它分组
-      });
+      };
+      if (ev === 'pv') {
+        if (isNewSession) { payload.n = 1; }              // 本次会话的第一页
+        payload.v = isNewVisitor ? 'new' : 'ret';
+        payload.d = isMobile ? 'm' : 'd';
+      }
+      var body = JSON.stringify(payload);
       if (navigator.sendBeacon) { navigator.sendBeacon(url, body); }
       else if (window.fetch) { fetch(url, { method: 'POST', body: body, keepalive: true }).catch(function () {}); }
     } catch (err) {}

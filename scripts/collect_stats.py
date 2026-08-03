@@ -97,6 +97,8 @@ def main():
     st.setdefault("referrers", {})
     st.setdefault("sources", {})
     st.setdefault("ai", {})
+    st.setdefault("visits", {"total": 0, "new": 0, "ret": 0})
+    st.setdefault("devices", {})
 
     prev_last = st["lastPoll"]
     seen = set(st["seenIds"])
@@ -143,6 +145,14 @@ def main():
                     name = src[3:]
                     st["ai"][name] = st["ai"].get(name, 0) + 1
                     st["days"][day]["ai_pv"] = st["days"][day].get("ai_pv", 0) + 1
+                # 会话维度：只在会话第一页（n=1）计一次，
+                # 否则一个人翻三页会被算成三个会话
+                if ev.get("n"):
+                    st["visits"]["total"] = st["visits"].get("total", 0) + 1
+                    vt = "new" if ev.get("v") == "new" else "ret"
+                    st["visits"][vt] = st["visits"].get(vt, 0) + 1
+                    dev = "m" if ev.get("d") == "m" else "d"
+                    st["devices"][dev] = st["devices"].get(dev, 0) + 1
             new += 1
         except Exception:
             continue

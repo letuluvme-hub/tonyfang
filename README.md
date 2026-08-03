@@ -30,6 +30,19 @@ python3 scripts/gen_sitemap.py   # 改完页面后重新生成 sitemap.xml
 python3 scripts/indexnow.py      # 需要时手动推一次 IndexNow
 ```
 
+### 关键词布局（2026-08 起）
+
+每页主攻的搜索词（已写进 title / description / h1 / 正文，改文案时别把词改丢；全站不提具体价格，与「降 CTA 承诺」的改版保持一致）：
+
+| 页面 | 主攻词（交易型） | 长尾（FAQ / 博客接住） |
+|---|---|---|
+| `index` + `tutoring` | 上海初中一对一辅导、上海中考辅导、初三一对一 | 名额分配到校/到区、自主招生、中考志愿填报、学情诊断 |
+| `thesis` | 毕业论文一对一指导、论文辅导（不代写） | 开题报告怎么写、论文选题、盲审、答辩准备、MBA论文 |
+| `website` | 企业官网制作、建站、落地页 | 官网和小程序区别、小生意要不要做网站 |
+| `research` | 小红书数据分析、竞品监测、赛道调研报告 | 小红书选题怎么找 |
+
+渠道现实：主机在 Cloudflare Pages（海外、无备案），百度收录慢且少；实际能来的自然流量是 Bing/Edge、Google、夸克/神马 和 AI 搜索（IndexNow 已在推 Bing/Yandex）。微信搜一搜基本只收公众号——博客值得同步发公众号；`research` 的客群主要在小红书站内搜，笔记比 SEO 有用。发出去的链接加 `?s=标记`（如 `?s=moments` 朋友圈、`?s=xhs` 小红书、`?s=qr` 线下码），stats 里就能分清渠道（记成 `ref:标记`）。
+
 ### 还需要手工做的（代码里做不了）
 
 1. **www 跳转**：`www.fangtuo.top` 目前直接返回 200，和主域内容重复。Cloudflare Pages 的 `_redirects` 只能按路径匹配，不能按域名，需要在 Cloudflare 面板加一条 Redirect Rule：`www.fangtuo.top/*` → `https://fangtuo.top/$1`（301）。canonical 已指向主域，属于兜底，但最好还是跳一下。
@@ -93,7 +106,13 @@ python3 -m http.server 8000
 
 之所以要单独看 `q`：AI 回答里给出的外链通常带 `utm_source`（ChatGPT 是 `?utm_source=chatgpt.com`，Perplexity 是 `?utm_source=perplexity`），而豆包/Kimi/元宝这类 App 内置浏览器**不发 referrer**——只看 referrer 会把 AI 流量整批错记成「直接访问」。
 
-`s` 的取值：`ai:ChatGPT` / `search:百度` / `social:小红书` / `ref:域名` / `internal` / `direct`。识别名单在 `assets/analytics.js` 顶部，`scripts/collect_stats.py` 里有一份同规则的兜底（给没有 `s` 字段的老事件用）。stats.html 顶部的「AI 搜索导流」卡片就是按 `ai:` 前缀汇总的。
+`s` 的取值：`ai:ChatGPT` / `search:百度` / `social:小红书` / `ref:域名或渠道标记` / `internal` / `direct`。识别名单在 `assets/analytics.js` 顶部，`scripts/collect_stats.py` 里有一份同规则的兜底（给没有 `s` 字段的老事件用）。stats.html 顶部的「AI 搜索导流」卡片就是按 `ai:` 前缀汇总的。
+
+补充（2026-08-03 起）：
+
+- **App 内打开按 UA 兜底**：微信/小红书/抖音等 App 内置浏览器打开外链基本不带 referrer，光看 referrer 会把这部分（国内流量的大头）错记成 `direct`；现在按 UA 认成 `social:微信` 等。
+- **会话与访客维度**：pv 事件带 `n`（=1 表示本会话第一页）、`v`（new/ret 新老访客）、`d`（m/d 手机/桌面），聚合成 stats.json 的 `visits` / `devices`，stats.html 显示会话数、新访客占比、手机端占比。「来源构成」仍按 PV 计，站内翻页会落进 `internal`，看会话规模以 `visits.total` 为准。
+- **不统计自己**：本地预览（localhost/内网 IP）和 `*.pages.dev` 预览域名自动不上报；自己的每台设备打开一次 `fangtuo.top/?notrack=1` 即永久排除（存 localStorage，`?notrack=0` 恢复；换设备或清浏览器数据后要重新打一次）。
 
 ### ⚠️ 分支拓扑（会导致线上看板显示旧数据）
 
