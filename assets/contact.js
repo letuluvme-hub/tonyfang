@@ -137,8 +137,21 @@
   if (hint) {
     hint.innerHTML = isWeChat
       ? '长按下方二维码 → 识别图中二维码 · 备注「' + remark + '」'
-      : (isMobile ? '用微信「扫一扫」扫码，或直接复制下方微信号 · 备注「' + remark + '」'
-                  : '微信扫码添加 · 备注「' + remark + '」');
+      // 手机上打开的不是微信时，二维码没法扫自己屏幕，只能复制微信号或存图再识别
+      : (isMobile ? '手机上没法扫自己屏幕，用下面两种加法 · 备注「' + remark + '」'
+                  : '手机微信「扫一扫」扫这个码 · 备注「' + remark + '」');
+  }
+
+  // 非微信的手机浏览器：补一条「存图 → 微信扫一扫 → 相册选图」的路径。
+  // 长按保存到相册后，微信「扫一扫」右上角可以从相册选图识别，这条路是通的，
+  // 只是没人会主动想到，得写出来。
+  if (qr && isMobile && !isWeChat) {
+    var save = document.createElement('div');
+    save.style.cssText = 'margin:10px auto 0;max-width:310px;font-size:12px;color:#A9A296;line-height:1.75;';
+    save.innerHTML = '<b style="color:#CFCABD;font-weight:600;">或者</b>：长按上面的二维码存到相册 → 打开微信「扫一扫」→ ' +
+      '点右上角<b style="color:#CFCABD;font-weight:600;">相册</b> → 选中刚存的图';
+    // 放在「复制微信号」主按钮之后：复制是最快的一条路，存图识别是备选
+    wrap.insertBefore(save, alt);
   }
   // 长按二维码 = 想加但没加成的信号，单独记一笔
   if (qr) {
