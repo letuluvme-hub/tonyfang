@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""按 git 的最后提交时间重新生成 sitemap.xml。
+
+手写的 lastmod 很容易忘记更新（改了正文却还写着上个月的日期），爬虫会据此判断
+「没必要回访」。改完内容后跑一次：
+
+    python3 scripts/gen_sitemap.py
+
+URL 用无后缀 clean URL，与站点实际路由（.html 会 308 跳到无后缀）保持一致。
+"""
+import os
+import subprocess
+import sys
+
+BASE = "https://fangtuo.top"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# (源文件, 线上路径, changefreq, priority)
+PAGES = [
+    ("index.html", "/", "weekly", "1.0"),
+    ("tutoring.html", "/tutoring", "monthly", "0.9"),
+    ("thesis.html", "/thesis", "monthly", "0.9"),
+    ("website.html", "/website", "monthly", "0.9"),
+    ("research.html", "/research", "monthly", "0.9"),
+    ("blog/index.html", "/blog/", "weekly", "0.8"),
+    ("blog/shanghai-zhongkao-minge-fenpei.html", "/blog/shanghai-zhongkao-minge-fenpei", "monthly", "0.7"),
+    ("blog/shanghai-zhongkao-fudan-fuzhong.html", "/blog/shanghai-zhongkao-fudan-fuzhong", "monthly", "0.7"),
+    ("blog/thesis-topic-mistakes.html", "/blog/thesis-topic-mistakes", "monthly", "0.7"),
+    ("blog/junior-high-summer.html", "/blog/junior-high-summer", "monthly", "0.7"),
+    ("blog/xiaohongshu-topic-data.html", "/blog/xiaohongshu-topic-data", "monthly", "0.7"),
+    ("blog/why-small-business-website.html", "/blog/why-small-business-website", "monthly", "0.7"),
+]
+
+
+def lastmod(path):
+    """取该文件最后一次提交的日期；拿不到（新文件未提交）就用文件 mtime。"""
+    try:
+        out = subprocess.run(
+            ["git", "log", "-1", "--format=%cd", "--date=format:%Y-%m-%d", "--", path],
+            cwd=ROOT, capture_output=True, text=True, timeout=15,
+        )
+        d = out.stdout.strip()
+        if d:
+            return d
+    except Exception:
+        pass
+    import datetime
+    ts = os.path.getmtime(os.path.join(ROOT, path))
+    return datetime.date.fromtimestamp(ts).isoformat()
+
+
+def main():
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    missing = []
+    for src, url, freq, prio in PAGES:
+        if not os.path.exists(os.path.join(ROOT, src)):
+            missing.append(src)
+            continue
+        lines.append(
+            "  <url><loc>%s%s</loc><lastmod>%s</lastmod>"
+            "<changefreq>%s</changefreq><priority>%s</priority></url>"
+            % (BASE, url, lastmod(src), freq, prio)
+        )
+    lines.append("</urlset>")
+
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+
+    print("已写入 sitemap.xml，共 %d 条" % (len(lines) - 3))
+    if missing:
+        print("警告：以下文件不存在，已跳过：%s" % ", ".join(missing))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

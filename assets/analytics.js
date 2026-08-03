@@ -8,19 +8,28 @@
  *
  * 漏斗事件：
  *   pv            —— 页面访问
- *   cta_click     —— 点击任意「加微信」按钮
+ *   cta_click     —— 点击任意咨询按钮（label 区分位置：hero/nav/price）
  *   wechat_view   —— 滚动到底部二维码区（真实触达）
- *   wechat_copy   —— 点击「复制」微信号（最强转化信号）
+ *   wechat_copy   —— 点击「复制微信号」（最强转化信号）
+ *   wechat_open   —— 微信外点「打开微信」唤起 App
+ *   tel_click     —— 点「直接打电话」
+ *   qr_press      —— 长按二维码（想加但可能没加成）
+ *   share_click   —— 点「转发给需要的人」
+ *   scroll_50 / scroll_90 —— 页面滚动深度
  *   article_read  —— 博客文章读完 75%
  *   service_click / blog_click —— 站内导流
  *
- * 每条 pv 附带的归因字段：
- *   s —— 来源（渠道标记 > App 内置浏览器 > 搜索引擎 > 外部域名 > direct），整个会话固定
- *   n —— 1 表示这是本次会话的第一个页面（按会话统计来源时只数它，避免翻几页算几个来源）
- *   v —— new / ret，首次访问还是回访
- *   d —— m / d，手机还是桌面
+ * 2026-08 增补 scroll_50/scroll_90 的原因：首页吃掉 89% 的流量却几乎没产生站内点击，
+ * 光看 pv 无法区分「没看到 CTA」还是「看到了不想点」，加滚动深度才能定位。
  *
- * 不统计谁：本地预览（localhost）、Cloudflare 预览域名（*.pages.dev），
+ * 每条事件带的来源字段：
+ *   r —— referrer 域名
+ *   q —— 落地页 s / utm_source / from / ref 参数原值（发渠道链接用 ?s=标记，如 ?s=moments）
+ *   s —— 归一化来源：ai:ChatGPT / search:百度 / social:小红书 / ref:域名或标记 / internal / direct
+ *        微信/小红书等 App 内打开不带 referrer，按 UA 兜底认成 social:*，不再错记 direct
+ * pv 额外附带：n=1 本会话第一页（按会话统计来源只数它）；v=new/ret 新老访客；d=m/d 手机/桌面
+ *
+ * 不统计谁：本地预览（localhost/内网 IP）、Cloudflare 预览域名（*.pages.dev），
  * 以及访问过 ?notrack=1 的设备（自己的手机/电脑各开一次即可永久排除，?notrack=0 恢复）。
  */
 (function () {
@@ -28,25 +37,19 @@
   var CLARITY_ID = ''; // ← 可选：Clarity 项目 ID
   var NTFY_TOPIC = 'ftuo-fbfbf64b0a186b1b'; // 事件通道（与 .github/workflows/collect-stats.yml 对应）
 
-  function param(name) {
-    var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
-    return m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : '';
-  }
+  // —— 先判断这次访问算不算数（不统计自己）——
   // localStorage/sessionStorage 在无痕模式和部分 App 内置浏览器里会直接抛异常，统一兜住
-  function box(kind) { try { return kind === 'session' ? sessionStorage : localStorage; } catch (e) { return null; } }
-  function sGet(kind, k) { try { var s = box(kind); return s ? s.getItem(k) : null; } catch (e) { return null; } }
-  function sSet(kind, k, v) { try { var s = box(kind); if (s) { s.setItem(k, v); } } catch (e) {} }
-  function sDel(kind, k) { try { var s = box(kind); if (s) { s.removeItem(k); } } catch (e) {} }
-
-  // —— 先判断这次访问算不算数 ——
-  var host = location.hostname;
-  var isLocal = !host || host === 'localhost' || host === '127.0.0.1' ||
-                /^(192\.168|10)\./.test(host) || /\.local$/.test(host);
-  var isPreview = /\.pages\.dev$/.test(host);
-  var nt = param('notrack');
-  if (nt === '1') { sSet('local', 'ft_notrack', '1'); }
-  if (nt === '0') { sDel('local', 'ft_notrack'); }
-  var TRACK = !(isLocal || isPreview || sGet('local', 'ft_notrack') === '1');
+  function store(kind) { try { return kind === 's' ? sessionStorage : localStorage; } catch (e) { return null; } }
+  function sGet(kind, k) { try { var s = store(kind); return s ? s.getItem(k) : null; } catch (e) { return null; } }
+  function sSet(kind, k, v) { try { var s = store(kind); if (s) { s.setItem(k, v); } } catch (e) {} }
+  function sDel(kind, k) { try { var s = store(kind); if (s) { s.removeItem(k); } } catch (e) {} }
+  var isLocal = !location.hostname || location.hostname === 'localhost' || location.hostname === '127.0.0.1' ||
+                /^(192\.168|10)\./.test(location.hostname) || /\.local$/.test(location.hostname);
+  var isPreview = /\.pages\.dev$/.test(location.hostname);
+  var ntm = /[?&]notrack=([01])/.exec(location.search);
+  if (ntm && ntm[1] === '1') { sSet('l', 'ft_notrack', '1'); }
+  if (ntm && ntm[1] === '0') { sDel('l', 'ft_notrack'); }
+  var TRACK = !(isLocal || isPreview || sGet('l', 'ft_notrack') === '1');
 
   // —— 不蒜子全站计数（免注册）——
   if (TRACK) {
@@ -72,53 +75,94 @@
     })(window, document, 'clarity', 'script', CLARITY_ID);
   }
 
-  // —— 来源归因 ——
-  // 微信/小红书等 App 内置浏览器打开外链时基本不带 referrer，只能靠 UA 认；
-  // 所以「没有 referrer」不等于「直接访问」，要先查 UA 再回落。
-  var APPS = [
-    [/MicroMessenger/i, 'app-wechat'],
-    [/WeiBo/i, 'app-weibo'],
-    [/xhsdiscover|XiaoHongShu/i, 'app-xiaohongshu'],
-    [/Aweme|BytedanceWebview/i, 'app-douyin'],
-    [/QQ\/|QQBrowser\/.*MQQBrowser/i, 'app-qq'],
-    [/DingTalk/i, 'app-dingtalk'],
-    [/Lark|Feishu/i, 'app-feishu'],
-    [/AlipayClient/i, 'app-alipay'],
-    [/Zhihu/i, 'app-zhihu']
+  // —— 来源识别（重点：认出 AI 搜索导流）——
+  // AI 回答里给出的外链通常带 utm_source（ChatGPT 是 ?utm_source=chatgpt.com，
+  // Perplexity 是 ?utm_source=perplexity），而不少 AI 客户端（豆包/Kimi/元宝的内置
+  // 浏览器）不发 referrer。所以两条线索都要看：referrer 域名 + utm 参数。
+  var AI = [
+    [/(^|\.)(chatgpt|openai)\.com$/, 'ChatGPT'],
+    [/(^|\.)perplexity\.ai$/, 'Perplexity'],
+    [/(^|\.)claude\.ai$/, 'Claude'],
+    [/(^|\.)gemini\.google\.com$|(^|\.)bard\.google\.com$/, 'Gemini'],
+    [/(^|\.)copilot\.microsoft\.com$/, 'Copilot'],
+    [/(^|\.)doubao\.com$/, '豆包'],
+    [/(^|\.)(kimi\.com|kimi\.moonshot\.cn|moonshot\.cn)$/, 'Kimi'],
+    [/(^|\.)yuanbao\.tencent\.com$/, '腾讯元宝'],
+    [/(^|\.)metaso\.cn$/, '秘塔搜索'],
+    [/(^|\.)(chatglm\.cn|bigmodel\.cn)$/, '智谱清言'],
+    [/(^|\.)tongyi\.(aliyun\.)?com$/, '通义'],
+    [/(^|\.)(yiyan|chat)\.baidu\.com$/, '文心一言'],
+    [/(^|\.)deepseek\.com$/, 'DeepSeek'],
+    [/(^|\.)tiangong\.cn$/, '天工'],
+    [/(^|\.)n\.cn$/, '纳米搜索'],
+    [/(^|\.)(felo\.ai|devv\.ai|you\.com|poe\.com|phind\.com|monica\.im|grok\.com|meta\.ai)$/, '其他AI']
   ];
   var SEARCH = [
-    [/(^|\.)baidu\.com$/, 'se-baidu'], [/(^|\.)google\./, 'se-google'],
-    [/(^|\.)bing\.com$/, 'se-bing'], [/(^|\.)so\.com$/, 'se-360'],
-    [/(^|\.)sogou\.com$/, 'se-sogou'], [/(^|\.)sm\.cn$/, 'se-shenma'],
-    [/(^|\.)duckduckgo\.com$/, 'se-duckduckgo'], [/(^|\.)yandex\./, 'se-yandex'],
-    [/(^|\.)toutiao\.com$/, 'se-toutiao'], [/(^|\.)quark\.cn$/, 'se-quark']
+    [/(^|\.)google\./, 'Google'], [/(^|\.)bing\.com$/, 'Bing'], [/(^|\.)baidu\.com$/, '百度'],
+    [/(^|\.)sogou\.com$/, '搜狗'], [/(^|\.)so\.com$|(^|\.)360\.cn$/, '360'], [/(^|\.)sm\.cn$/, '神马'],
+    [/(^|\.)duckduckgo\.com$/, 'DuckDuckGo'], [/(^|\.)yandex\./, 'Yandex']
   ];
+  var SOCIAL = [
+    [/(^|\.)(qq\.com|weixin\.qq\.com|weixin110\.qq\.com)$/, '微信'],
+    [/(^|\.)(xiaohongshu\.com|xhslink\.com)$/, '小红书'],
+    [/(^|\.)(douyin\.com|iesdouyin\.com)$/, '抖音'],
+    [/(^|\.)(goofish\.com|idlefish\.com)$/, '闲鱼'],
+    [/(^|\.)zhihu\.com$/, '知乎'], [/(^|\.)(weibo\.com|t\.cn)$/, '微博'],
+    [/(^|\.)bilibili\.com$/, 'B站']
+  ];
+  // utm_source 的取值不一定是域名（如 perplexity、openai），单独归一化一次
+  var UTM_AI = {
+    'chatgpt.com': 'ChatGPT', 'chatgpt': 'ChatGPT', 'openai': 'ChatGPT', 'chat.openai.com': 'ChatGPT',
+    'perplexity': 'Perplexity', 'perplexity.ai': 'Perplexity', 'claude': 'Claude', 'claude.ai': 'Claude',
+    'gemini': 'Gemini', 'copilot': 'Copilot', 'doubao': '豆包', 'kimi': 'Kimi', 'metaso': '秘塔搜索',
+    'deepseek': 'DeepSeek', 'yuanbao': '腾讯元宝'
+  };
 
-  function detectSource() {
-    // 1) 带渠道标记的链接最准：?s=xhs 或标准的 ?utm_source=xxx
-    var tag = (param('s') || param('utm_source') || '').toLowerCase().replace(/[^a-z0-9_\-]/g, '').slice(0, 24);
-    if (tag) { return tag; }
-    // 2) App 内置浏览器
-    var ua = navigator.userAgent || '';
-    for (var i = 0; i < APPS.length; i++) { if (APPS[i][0].test(ua)) { return APPS[i][1]; } }
-    // 3) referrer
-    var ref = document.referrer ? (document.referrer.split('/')[2] || '') : '';
-    if (ref) {
-      if (ref === host || ref === 'www.' + host) { return 'internal'; }
-      for (var j = 0; j < SEARCH.length; j++) { if (SEARCH[j][0].test(ref)) { return SEARCH[j][1]; } }
-      return ref.replace(/^www\./, '').slice(0, 40);
-    }
-    // 4) 什么都没有：直接输入网址 / 扫码 / 收藏夹 / 被剥掉 referrer 的客户端
-    return 'direct';
+  function match(list, host) {
+    for (var i = 0; i < list.length; i++) { if (list[i][0].test(host)) return list[i][1]; }
+    return '';
+  }
+  function param(name) {
+    try {
+      var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search);
+      return m ? decodeURIComponent(m[1]).slice(0, 40).toLowerCase() : '';
+    } catch (e) { return ''; }
   }
 
-  // 会话内固定来源：第一页认出来源后存住，站内翻页不会把来源冲成 internal
-  var prevSrc = sGet('session', 'ft_src');
-  var isNewSession = !prevSrc;
-  var source = isNewSession ? detectSource() : prevSrc;
-  if (isNewSession) { sSet('session', 'ft_src', source); }
-  var isNewVisitor = !sGet('local', 'ft_seen');
-  if (isNewVisitor) { sSet('local', 'ft_seen', '1'); }
+  var REF_HOST = document.referrer ? (document.referrer.split('/')[2] || '') : '';
+  // 落地页带的来源参数：?s= 是自己发渠道链接用的标记（如 ?s=moments 朋友圈、?s=xhs 小红书、
+  // ?s=qr 线下码），utm_source 最通用，from/ref 是国内平台常用写法
+  var UTM = param('s') || param('utm_source') || param('from') || param('ref');
+
+  // 归一化来源：ai:xxx / search:xxx / social:xxx / ref:域名 / internal / direct
+  var SOURCE = (function () {
+    var host = REF_HOST.toLowerCase();
+    var hit = UTM_AI[UTM] || (UTM ? match(AI, UTM) : '');
+    if (hit) return 'ai:' + hit;
+    if (host) {
+      hit = match(AI, host); if (hit) return 'ai:' + hit;
+      hit = match(SEARCH, host); if (hit) return 'search:' + hit;
+      hit = match(SOCIAL, host); if (hit) return 'social:' + hit;
+      if (host === location.hostname) return 'internal';
+      return 'ref:' + host;
+    }
+    if (UTM) return 'ref:' + UTM;
+    // 微信/小红书等 App 内打开外链基本不带 referrer，按 UA 兜底认渠道，
+    // 否则这部分（国内流量的大头）会整批错记成 direct
+    var ua = navigator.userAgent || '';
+    var APPS = [[/MicroMessenger/i, '微信'], [/xhsdiscover|XiaoHongShu/i, '小红书'],
+      [/Aweme|BytedanceWebview/i, '抖音'], [/WeiBo/i, '微博'], [/Zhihu/i, '知乎'],
+      [/DingTalk/i, '钉钉'], [/Lark|Feishu/i, '飞书'], [/AlipayClient/i, '支付宝'],
+      [/\bQQ\//i, 'QQ']];
+    for (var k = 0; k < APPS.length; k++) { if (APPS[k][0].test(ua)) return 'social:' + APPS[k][1]; }
+    return 'direct';
+  })();
+
+  // —— 会话与访客维度（按会话统计来源时只数每次会话的第一页）——
+  var isNewSession = !sGet('s', 'ft_sess');
+  if (isNewSession) { sSet('s', 'ft_sess', '1'); }
+  var isNewVisitor = !sGet('l', 'ft_seen');
+  if (isNewVisitor) { sSet('l', 'ft_seen', '1'); }
   var isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
 
   // —— 事件上报 ——
@@ -130,8 +174,9 @@
         e: ev,
         p: location.pathname,
         l: label || '',
-        r: document.referrer ? (document.referrer.split('/')[2] || '') : '',
-        s: source
+        r: REF_HOST,
+        q: UTM,      // 落地页 s/utm_source/from/ref 原值
+        s: SOURCE    // 归一化来源，stats.html 直接按它分组
       };
       if (ev === 'pv') {
         if (isNewSession) { payload.n = 1; }              // 本次会话的第一页
@@ -152,16 +197,35 @@
   // 页面访问
   beacon('pv');
 
+  // 供 contact.js / 页面内联脚本上报自定义事件
+  window.__ftTrack = function (ev, label) { track('funnel', ev, label); };
+
   // 点击类事件
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('a,button') : null;
     if (!el) return;
     if (el.classList.contains('copy-wx')) { track('funnel', 'wechat_copy'); return; }
     var h = el.getAttribute('href') || '';
-    if (h === '#wechat') { track('funnel', 'cta_click'); }
-    else if (/(?:^|\/)(tutoring|thesis|website|research)\.html$/.test(h)) { track('nav', 'service_click', h); }
-    else if (h.indexOf('blog/') !== -1 || (location.pathname.indexOf('/blog/') !== -1 && /\.html$/.test(h))) { track('nav', 'blog_click', h); }
+    if (h === '#wechat') { track('funnel', 'cta_click', el.getAttribute('data-cta') || 'inline'); }
+    // 站点已改用无后缀 clean URL（/tutoring），旧的 .html 写法也一并兼容
+    else if (/(?:^|\/)(tutoring|thesis|website|research)(\.html)?$/.test(h)) { track('nav', 'service_click', h); }
+    else if (h.indexOf('blog/') !== -1) { track('nav', 'blog_click', h); }
   }, true);
+
+  // 滚动深度：看到页面 50% / 90%（每页各记一次）
+  (function () {
+    var hit50 = false, hit90 = false;
+    function onScroll() {
+      var doc = document.documentElement;
+      var h = doc.scrollHeight - window.innerHeight;
+      if (h <= 0) return;
+      var d = (window.scrollY || doc.scrollTop) / h;
+      if (!hit50 && d >= 0.5) { hit50 = true; track('funnel', 'scroll_50'); }
+      if (!hit90 && d >= 0.9) { hit90 = true; track('funnel', 'scroll_90'); }
+      if (hit50 && hit90) { window.removeEventListener('scroll', onScroll); }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
 
   // 触达底部微信区
   var w = document.getElementById('wechat');

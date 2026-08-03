@@ -10,14 +10,10 @@
   "totals": {"pv": 10, "cta_click": 3, ...},
   "days":   {"2026-07-19": {"pv": 10, ...}},
   "pages":  {"/tonyfang/": 8, ...},           # 各页面 pv
-  "referrers": {"weixin.qq.com": 5, ...},     # 来源域名原始值（pv 事件，历史字段）
-  "sources": {"app-wechat": 5, ...},          # 归因后的来源，按「会话」计（只数每次会话的第一页）
-  "visits":  {"total": 30, "new": 20, "ret": 10},   # 会话数与新老访客
-  "devices": {"m": 25, "d": 5}                # 会话的设备构成
+  "referrers": {"weixin.qq.com": 5, ...},     # 来源域名（pv 事件）
+  "sources": {"ai:ChatGPT": 3, "direct": 9},  # 归一化来源（pv 事件）
+  "ai": {"ChatGPT": 3, "Perplexity": 1}       # 仅 AI 搜索来源，便于单独看
 }
-
-来源（sources）取值：渠道标记（?s=xxx / ?utm_source=xxx）> app-*（App 内置浏览器）
-> se-*（搜索引擎）> 外部域名 > direct（直接访问/扫码/无 referrer）。
 """
 import json
 import os
@@ -29,8 +25,60 @@ TOPIC = "ftuo-fbfbf64b0a186b1b"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATS = os.path.join(ROOT, "data", "stats.json")
 CST = timezone(timedelta(hours=8))
+# 新增事件必须同步加进来，否则会被当成未知事件直接丢弃
 KNOWN = {"pv", "cta_click", "wechat_view", "wechat_copy", "article_read",
-         "service_click", "blog_click"}
+         "service_click", "blog_click",
+         "wechat_open", "tel_click", "qr_press", "share_click",
+         "scroll_50", "scroll_90"}
+
+# 老版本 analytics.js 不带 s 字段（浏览器缓存里可能还留着），这里按 referrer 兜底判一次，
+# 规则与 assets/analytics.js 保持一致。
+AI_HOSTS = [
+    ("chatgpt.com", "ChatGPT"), ("openai.com", "ChatGPT"), ("perplexity.ai", "Perplexity"),
+    ("claude.ai", "Claude"), ("gemini.google.com", "Gemini"), ("bard.google.com", "Gemini"),
+    ("copilot.microsoft.com", "Copilot"), ("doubao.com", "豆包"), ("kimi.com", "Kimi"),
+    ("moonshot.cn", "Kimi"), ("yuanbao.tencent.com", "腾讯元宝"), ("metaso.cn", "秘塔搜索"),
+    ("chatglm.cn", "智谱清言"), ("bigmodel.cn", "智谱清言"), ("tongyi.aliyun.com", "通义"),
+    ("yiyan.baidu.com", "文心一言"), ("chat.baidu.com", "文心一言"), ("deepseek.com", "DeepSeek"),
+    ("tiangong.cn", "天工"), ("n.cn", "纳米搜索"), ("felo.ai", "其他AI"), ("devv.ai", "其他AI"),
+    ("you.com", "其他AI"), ("poe.com", "其他AI"), ("phind.com", "其他AI"), ("monica.im", "其他AI"),
+    ("grok.com", "其他AI"), ("meta.ai", "其他AI"),
+]
+# 结尾带点的（google. / yandex.）按前缀匹配，覆盖 google.co.jp 这类多国后缀；其余按域名精确/子域匹配
+SEARCH_HOSTS = [("google.", "Google"), ("bing.com", "Bing"), ("baidu.com", "百度"),
+                ("sogou.com", "搜狗"), ("so.com", "360"), ("sm.cn", "神马"),
+                ("duckduckgo.com", "DuckDuckGo"), ("yandex.", "Yandex")]
+
+
+def _is_host(host, needle):
+    """域名匹配：完全相等或是其子域。避免用子串匹配把 notchatgpt.com 认成 chatgpt.com。"""
+    if needle.endswith("."):
+        return host.startswith(needle) or ("." + needle) in host
+    return host == needle or host.endswith("." + needle)
+SOCIAL_HOSTS = [("weixin110.qq.com", "微信"), ("weixin.qq.com", "微信"), ("qq.com", "微信"),
+                ("xiaohongshu.com", "小红书"), ("xhslink.com", "小红书"),
+                ("douyin.com", "抖音"), ("goofish.com", "闲鱼"), ("idlefish.com", "闲鱼"),
+                ("zhihu.com", "知乎"), ("weibo.com", "微博"), ("bilibili.com", "B站")]
+SITE_HOSTS = {"fangtuo.top", "www.fangtuo.top", "letuluvme-hub.github.io"}
+
+
+def classify(ref):
+    """没有 s 字段时，按 referrer 域名兜底归类。"""
+    host = (ref or "").lower()
+    if not host:
+        return "direct"
+    for needle, name in AI_HOSTS:
+        if _is_host(host, needle):
+            return "ai:" + name
+    for needle, name in SEARCH_HOSTS:
+        if _is_host(host, needle):
+            return "search:" + name
+    for needle, name in SOCIAL_HOSTS:
+        if _is_host(host, needle):
+            return "social:" + name
+    if host in SITE_HOSTS:
+        return "internal"
+    return "ref:" + host
 
 def load():
     try:
@@ -48,6 +96,7 @@ def main():
     st.setdefault("pages", {})
     st.setdefault("referrers", {})
     st.setdefault("sources", {})
+    st.setdefault("ai", {})
     st.setdefault("visits", {"total": 0, "new": 0, "ret": 0})
     st.setdefault("devices", {})
 
@@ -89,11 +138,16 @@ def main():
                 ref = str(ev.get("r", ""))[:80]
                 if ref:
                     st["referrers"][ref] = st["referrers"].get(ref, 0) + 1
-                # 来源/新老/设备只在会话的第一页（n=1）计一次，
-                # 否则同一个人翻三页就会被算成三个来源。
+                # 来源归类：优先用埋点算好的 s，老事件用 referrer 兜底
+                src = str(ev.get("s", ""))[:60] or classify(ref)
+                st["sources"][src] = st["sources"].get(src, 0) + 1
+                if src.startswith("ai:"):
+                    name = src[3:]
+                    st["ai"][name] = st["ai"].get(name, 0) + 1
+                    st["days"][day]["ai_pv"] = st["days"][day].get("ai_pv", 0) + 1
+                # 会话维度：只在会话第一页（n=1）计一次，
+                # 否则一个人翻三页会被算成三个会话
                 if ev.get("n"):
-                    src = str(ev.get("s", "") or "direct")[:40]
-                    st["sources"][src] = st["sources"].get(src, 0) + 1
                     st["visits"]["total"] = st["visits"].get("total", 0) + 1
                     vt = "new" if ev.get("v") == "new" else "ret"
                     st["visits"][vt] = st["visits"].get(vt, 0) + 1

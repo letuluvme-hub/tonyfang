@@ -1,57 +1,19 @@
-# 所有爬虫默认放行
+# ⚠️ 线上实际生效的 robots.txt = Cloudflare 托管规则 + 本文件（托管部分被插在最前面）。
+# Cloudflare 面板（AI Crawl Control）当前的策略是「可搜索、不可训练」：
+#   Content-Signal: search=yes, ai-train=no, use=reference
+#   Disallow: /  →  GPTBot、ClaudeBot、Google-Extended、Bytespider、CCBot、
+#                   Amazonbot、Applebot-Extended、meta-externalagent（均为训练类爬虫）
+# 未被限制、仍可正常抓取的是检索类爬虫：OAI-SearchBot、ChatGPT-User、PerplexityBot、
+# Claude-SearchBot、Claude-User、DuckAssistBot、Googlebot、Bingbot、Baiduspider 等
+# —— 也就是说「被 AI 搜索引用」这条路是通的，被切断的只是「进训练集」。
+#
+# 本文件因此不再显式列出各家 AI 爬虫：那样会和托管规则里的 Disallow 直接矛盾，
+# 而 robots.txt 在同名 User-agent 出现多组规则时的合并行为各家实现并不一致。
+# 要调整放行范围，请改 Cloudflare 面板，不要在这里加显式分组。
+
 User-agent: *
 Allow: /
-
-# 显式放行主流 AI 爬虫（训练与实时检索）
-User-agent: GPTBot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-User
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: anthropic-ai
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Perplexity-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Bytespider
-Allow: /
-
-User-agent: Amazonbot
-Allow: /
-
-User-agent: CCBot
-Allow: /
-
-User-agent: DuckAssistBot
-Allow: /
-
-User-agent: meta-externalagent
-Allow: /
-
-User-agent: MistralAI-User
-Allow: /
+Disallow: /stats
+Disallow: /data/
 
 Sitemap: https://fangtuo.top/sitemap.xml

@@ -21,7 +21,7 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
 <div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;min-height:100vh;box-sizing:border-box;">
 
   <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
-    <a href="index.html" style="display:flex;align-items:center;gap:8px;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
       <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">访问数据</span>
     </a>
@@ -41,14 +41,27 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
       </div>
     </div>
 
+    <!-- AI 搜索导流 -->
+    <div id="ai-card" style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px;margin-bottom:14px;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;">
+        <span style="font-size:12.5px;color:#8B8578;">AI 搜索导流（累计）</span>
+        <span id="ai-total" style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;">·</span>
+      </div>
+      <div id="ai-detail" style="font-size:11.5px;color:#A9A296;margin-top:4px;"></div>
+    </div>
+
     <!-- 转化漏斗 -->
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:22px 0 10px;">转化漏斗（累计）</h2>
     <div id="funnel" style="display:flex;flex-direction:column;gap:8px;"></div>
 
+    <!-- 补充动作 -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">其他动作（累计）</h2>
+    <div id="extra" style="display:flex;flex-wrap:wrap;gap:10px;"></div>
+
     <!-- 近 14 天 -->
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">近 14 天</h2>
     <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;overflow-x:auto;">
-      <table id="days"><thead><tr><th>日期</th><th>访问</th><th>点CTA</th><th>见码</th><th>复制</th><th>读完</th></tr></thead><tbody></tbody></table>
+      <table id="days"><thead><tr><th>日期</th><th>访问</th><th>过半</th><th>点CTA</th><th>见码</th><th>复制</th></tr></thead><tbody></tbody></table>
     </div>
 
     <!-- 页面排行 -->
@@ -57,14 +70,13 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
       <table id="pages"><thead><tr><th>页面</th><th>PV</th></tr></thead><tbody></tbody></table>
     </div>
 
-    <!-- 流量来源 -->
-    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 4px;">流量来源</h2>
-    <div style="font-size:11.5px;color:#A9A296;margin-bottom:10px;">按「会话」计：一个人连着翻几页只算一次</div>
+    <!-- 来源构成 -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">来源构成</h2>
     <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
-      <table id="sources"><thead><tr><th>来源</th><th>会话</th><th>占比</th></tr></thead><tbody></tbody></table>
+      <table id="sources"><thead><tr><th>来源</th><th>PV</th></tr></thead><tbody></tbody></table>
     </div>
 
-    <!-- 访客构成 -->
+    <!-- 访客构成（按会话，2026-08 起有数据） -->
     <div id="visitor-box" style="display:none;gap:10px;margin-top:14px;">
       <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:12px;text-align:center;">
         <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;" id="v-total">·</div>
@@ -79,16 +91,21 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
         <div style="font-size:11px;color:#A9A296;">手机端</div>
       </div>
     </div>
-    <p id="src-hint" style="font-size:11.5px;color:#B0A99B;margin-top:10px;display:none;">归因从 2026-08 起生效，之前的访问没有来源数据。想让来源更准，就给每个渠道用带标记的链接（见 README「渠道链接」）。</p>
 
-    <!-- 原始 referrer（历史字段） -->
-    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 4px;">来源域名（原始）</h2>
-    <div style="font-size:11.5px;color:#A9A296;margin-bottom:10px;">浏览器上报的 referrer，含站内跳转；App 内打开一般没有</div>
+    <!-- 来源域名 -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">来源域名</h2>
     <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
       <table id="refs"><thead><tr><th>来源</th><th>次数</th></tr></thead><tbody></tbody></table>
     </div>
 
-    <p style="font-size:11.5px;color:#B0A99B;margin-top:22px;">数据由 GitHub Actions 每 6 小时自动聚合（仓库 Actions 页可手动 Run「Collect stats」立即更新）。漏斗事件为匿名统计，不含任何个人信息。本页未收录进搜索引擎。自己的访问不计入：本地预览自动排除，自己的手机/电脑各打开一次 <code style="font-size:11px;">?notrack=1</code> 即可永久排除。</p>
+    <!-- 近 12 小时实时（直连事件通道，不依赖 6 小时聚合） -->
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">近 12 小时（实时）</h2>
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
+      <table id="live"><thead><tr><th>来源</th><th>PV</th></tr></thead><tbody><tr><td colspan="2" style="color:#A9A296;">读取中…</td></tr></tbody></table>
+    </div>
+    <div id="live-note" style="font-size:11px;color:#B0A99B;margin-top:6px;"></div>
+
+    <p style="font-size:11.5px;color:#B0A99B;margin-top:22px;">上方累计数据由 GitHub Actions 每 6 小时聚合（仓库 Actions 页可手动 Run「Collect stats」立即更新）；「近 12 小时」直接读事件通道，不受聚合间隔影响。漏斗事件为匿名统计，不含任何个人信息。本页未收录进搜索引擎。自己的访问不计入：本地预览自动排除，自己的手机/电脑各打开一次 <code style="font-size:11px;">fangtuo.top/?notrack=1</code> 即可永久排除（<code style="font-size:11px;">?notrack=0</code> 恢复）。</p>
   </div>
 </div>
 
@@ -102,9 +119,21 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
 
   var FUNNEL = [
     ['pv', '页面访问', '#26251F'],
-    ['cta_click', '点击「加微信」按钮', '#A8763E'],
+    ['scroll_50', '看到页面一半', '#8B8578'],
+    ['cta_click', '点击咨询按钮', '#A8763E'],
     ['wechat_view', '看到二维码区', '#3D5A80'],
-    ['wechat_copy', '复制微信号', '#B5442E']
+    ['wechat_copy', '复制微信号（有效线索）', '#B5442E']
+  ];
+
+  // 漏斗之外的补充动作：都是「想联系」的信号，用来判断卡在哪一环
+  var EXTRA = [
+    ['qr_press', '长按二维码'],
+    ['wechat_open', '唤起微信 App'],
+    ['tel_click', '点打电话'],
+    ['share_click', '点转发'],
+    ['service_click', '首页→服务页'],
+    ['blog_click', '点开文章'],
+    ['article_read', '文章读完']
   ];
 
   fetch('data/stats.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (st) {
@@ -126,14 +155,25 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
       wrap.appendChild(row);
     });
 
+    // 补充动作
+    var ex = document.getElementById('extra');
+    EXTRA.forEach(function (f) {
+      var cell = document.createElement('div');
+      cell.style.cssText = 'flex:0 0 calc(33.333% - 7px);background:#FFFFFF;border:1px solid #ECE8DF;' +
+        'border-radius:10px;padding:10px 6px;text-align:center;box-sizing:border-box;';
+      cell.innerHTML = '<div style="font-family:\'Noto Serif SC\',serif;font-size:19px;font-weight:900;">' +
+        (t[f[0]] || 0) + '</div><div style="font-size:10.5px;color:#A9A296;line-height:1.4;">' + f[1] + '</div>';
+      ex.appendChild(cell);
+    });
+
     // 近 14 天
     var days = Object.keys(st.days || {}).sort().slice(-14).reverse();
     var tb = document.querySelector('#days tbody');
     if (!days.length) { tb.innerHTML = '<tr><td colspan="6" style="color:#A9A296;">暂无数据（等待第一次聚合）</td></tr>'; }
     days.forEach(function (d) {
       var v = st.days[d];
-      tb.insertAdjacentHTML('beforeend', '<tr><td>' + d.slice(5) + '</td><td>' + (v.pv || 0) + '</td><td>' + (v.cta_click || 0) +
-        '</td><td>' + (v.wechat_view || 0) + '</td><td>' + (v.wechat_copy || 0) + '</td><td>' + (v.article_read || 0) + '</td></tr>');
+      tb.insertAdjacentHTML('beforeend', '<tr><td>' + d.slice(5) + '</td><td>' + (v.pv || 0) + '</td><td>' + (v.scroll_50 || 0) + '</td><td>' + (v.cta_click || 0) +
+        '</td><td>' + (v.wechat_view || 0) + '</td><td>' + (v.wechat_copy || 0) + '</td></tr>');
     });
 
     // 页面排行 / 来源
@@ -148,55 +188,81 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
     }
     fill('#pages', st.pages, 15);
     fill('#refs', st.referrers, 10);
+    fill('#sources', st.sources, 12);
 
-    // 流量来源（按会话）
-    var SRC_LABEL = {
-      'direct': '直接访问 / 扫码 / 收藏夹',
-      'internal': '站内跳转',
-      'app-wechat': '微信内打开', 'app-weibo': '微博内打开',
-      'app-xiaohongshu': '小红书内打开', 'app-douyin': '抖音内打开',
-      'app-qq': 'QQ 内打开', 'app-dingtalk': '钉钉内打开',
-      'app-feishu': '飞书内打开', 'app-alipay': '支付宝内打开',
-      'app-zhihu': '知乎内打开',
-      'se-baidu': '百度搜索', 'se-google': '谷歌搜索', 'se-bing': '必应搜索',
-      'se-360': '360 搜索', 'se-sogou': '搜狗搜索', 'se-shenma': '神马搜索',
-      'se-duckduckgo': 'DuckDuckGo', 'se-yandex': 'Yandex',
-      'se-toutiao': '头条搜索', 'se-quark': '夸克搜索'
-    };
-    function srcLabel(k) {
-      if (SRC_LABEL[k]) { return SRC_LABEL[k]; }
-      if (k.indexOf('.') > -1) { return k; }        // 外部网站域名
-      return '渠道标记 · ' + k;                      // 自己发出去的 ?s=xxx 链接
-    }
-
-    var sources = st.sources || {};
-    var srcKeys = Object.keys(sources).sort(function (a, b) { return sources[b] - sources[a]; });
-    var srcTotal = srcKeys.reduce(function (n, k) { return n + sources[k]; }, 0);
-    var stb = document.querySelector('#sources tbody');
-    if (!srcKeys.length) {
-      stb.innerHTML = '<tr><td colspan="3" style="color:#A9A296;">暂无数据（新版归因上线后开始累积）</td></tr>';
-    } else {
-      srcKeys.slice(0, 12).forEach(function (k) {
-        var pct = srcTotal ? Math.round(sources[k] / srcTotal * 1000) / 10 : 0;
-        stb.insertAdjacentHTML('beforeend', '<tr><td style="word-break:break-all;">' + srcLabel(k) +
-          '</td><td>' + sources[k] + '</td><td style="color:#8B8578;">' + pct + '%</td></tr>');
-      });
-    }
-    document.getElementById('src-hint').style.display = 'block';
-
-    // 访客构成
+    // 访客构成（按会话，来自 pv 事件的 n/v/d 字段，2026-08 起有数据）
     var vs = st.visits || {}, dv = st.devices || {};
-    var vTotal = vs.total || 0;
-    if (vTotal) {
+    if (vs.total) {
       var mob = dv.m || 0, dsk = dv.d || 0;
-      document.getElementById('v-total').textContent = vTotal;
-      document.getElementById('v-new').textContent = Math.round((vs.new || 0) / vTotal * 100) + '%';
+      document.getElementById('v-total').textContent = vs.total;
+      document.getElementById('v-new').textContent = Math.round((vs.new || 0) / vs.total * 100) + '%';
       document.getElementById('v-mobile').textContent = (mob + dsk) ? Math.round(mob / (mob + dsk) * 100) + '%' : '—';
       document.getElementById('visitor-box').style.display = 'flex';
     }
+
+    // AI 搜索导流
+    var ai = st.ai || {};
+    var names = Object.keys(ai).sort(function (a, b) { return ai[b] - ai[a]; });
+    var aiTotal = names.reduce(function (s, k) { return s + ai[k]; }, 0);
+    document.getElementById('ai-total').textContent = aiTotal;
+    document.getElementById('ai-detail').textContent = aiTotal
+      ? names.map(function (k) { return k + ' ' + ai[k]; }).join(' · ') +
+        '（占全站 ' + (base ? Math.round(aiTotal / base * 1000) / 10 : 0) + '%）'
+      : '暂无来自 ChatGPT / Perplexity / 豆包 / Kimi 等 AI 入口的访问';
   }).catch(function () {
     document.getElementById('updated').textContent = 'stats.json 加载失败';
   });
+
+  // —— 近 12 小时实时：直接读事件通道 ——
+  // 与 assets/analytics.js 的归类保持一致；老事件没有 s 字段时按 referrer 兜底。
+  var AI_HOSTS = ['chatgpt.com', 'openai.com', 'perplexity.ai', 'claude.ai', 'gemini.google.com',
+    'copilot.microsoft.com', 'doubao.com', 'kimi.com', 'moonshot.cn', 'yuanbao.tencent.com',
+    'metaso.cn', 'chatglm.cn', 'tongyi.aliyun.com', 'yiyan.baidu.com', 'deepseek.com',
+    'tiangong.cn', 'n.cn', 'felo.ai', 'devv.ai', 'you.com', 'poe.com', 'monica.im'];
+  function isHost(h, needle) {
+    // 只认「完全相等」或「以 .needle 结尾」，不能用 indexOf 比位置：
+    // indexOf 未命中返回 -1，当 h 与 needle 等长时 h.length-needle.length-1 也是 -1，会假匹配。
+    return h === needle || (h.length > needle.length && h.slice(-(needle.length + 1)) === '.' + needle);
+  }
+  function fallback(ref) {
+    var h = (ref || '').toLowerCase();
+    if (!h) return 'direct';
+    for (var i = 0; i < AI_HOSTS.length; i++) {
+      if (isHost(h, AI_HOSTS[i])) return 'ai:' + AI_HOSTS[i];
+    }
+    if (h === location.hostname || isHost(h, 'fangtuo.top')) return 'internal';
+    return 'ref:' + h;
+  }
+
+  fetch('https://ntfy.sh/ftuo-fbfbf64b0a186b1b/json?poll=1&since=12h', { cache: 'no-store' })
+    .then(function (r) { return r.text(); })
+    .then(function (txt) {
+      var counts = {}, pv = 0, evs = 0;
+      txt.split('\n').forEach(function (line) {
+        if (!line.trim()) return;
+        try {
+          var m = JSON.parse(line);
+          if (m.event !== 'message') return;
+          var ev = JSON.parse(m.message || '{}');
+          evs++;
+          if (ev.e !== 'pv') return;
+          pv++;
+          var src = ev.s || fallback(ev.r);
+          counts[src] = (counts[src] || 0) + 1;
+        } catch (e) {}
+      });
+      var tb = document.querySelector('#live tbody');
+      var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+      tb.innerHTML = keys.length
+        ? keys.map(function (k) { return '<tr><td style="word-break:break-all;">' + k + '</td><td>' + counts[k] + '</td></tr>'; }).join('')
+        : '<tr><td colspan="2" style="color:#A9A296;">近 12 小时无访问</td></tr>';
+      document.getElementById('live-note').textContent =
+        '共 ' + evs + ' 条事件 / ' + pv + ' 次访问（事件通道仅保留 12 小时）';
+    })
+    .catch(function () {
+      document.querySelector('#live tbody').innerHTML =
+        '<tr><td colspan="2" style="color:#A9A296;">事件通道读取失败</td></tr>';
+    });
 })();
 </script>
 </body>
