@@ -30,6 +30,9 @@
   // 线上是无后缀 clean URL（/tutoring），本地预览才是 /tutoring.html —— 两种都要认，
   // 否则线上永远匹配不到，备注词全部退回默认的「咨询」。
   var key = (path.match(/(tutoring|thesis|website|research)(\.html)?$/) || [])[1];
+  // 首页主推论文（hero CTA 承诺的是「领书面开题诊断」），备注词跟着 CTA 走；
+  // 家长等其他访客从分流条进各自服务页，那边的备注词各归各。
+  if (!key && (path === '/' || /(^|\/)index\.html$/.test(path))) { key = 'thesis'; }
   if (!key && path.indexOf('/blog/') !== -1) {
     if (/junior-high|zhongkao/.test(path)) { key = 'tutoring'; }
     else if (/thesis/.test(path)) { key = 'thesis'; }
