@@ -19,9 +19,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          # 定时任务只在默认分支触发，但站点是从生产分支部署的。
-          # 所以这里显式检出生产分支：聚合结果直接提交回生产分支，
-          # Cloudflare Pages 才会重新构建，线上看板才看得到新数据。
           ref: claude/tonyfang-top-deployment-j1ogbk
 
       - name: Aggregate events
@@ -37,5 +34,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/stats.json
           git commit -m "更新访问统计数据"
+          # push 到生产分支后，Cloudflare Pages 会自动重新构建部署
           git push
-          # 站点托管在 Cloudflare Pages，push 到生产分支后会自动部署，无需显式触发。

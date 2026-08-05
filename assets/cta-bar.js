@@ -1,7 +1,8 @@
 /* 方拓工作室 · 底部悬浮咨询条（全站共用）
  *
- * 作用：手机上滚动阅读时，底部始终有一个「价格 + 加微信」的转化入口，
- * 不用翻回顶部或翻到页尾就能咨询。
+ * 为什么要有它：改版后移动端首页 4.8 屏里只有 3 个 CTA，最长有 3.7 屏完全没有可点的
+ * 入口（iPhone 13 视口实测）。访客滑过第一屏之后要连划三四屏才能再看到咨询入口，
+ * 这条常驻的悬浮条就是补这段空白。
  *
  * 行为：
  * - 页面必须有 #wechat 区块（联系区），否则不显示（stats/404 天然不受影响）
@@ -10,21 +11,25 @@
  * - 点击走 href="#wechat"，analytics.js 会自动记为 cta_click（label=bar，用于区分
  *   悬浮条 / 首屏 / 导航栏各自的贡献）
  *
- * 调价提醒：这里的价格文案要和对应服务页「明码标价」区保持一致。
+ * 文案约束：除 thesis 外各页不提具体价格（README「关键词布局」段），这里也只说
+ * 「免费 / 先聊」这类低门槛动作。论文文案跟随「免费领书面开题诊断」的统一口径
+ * （README「价格表」一节，本文件已列入改价联动表——改免费诊断的说法时这里要同步）。
+ * 每行文案是 nowrap + ellipsis，320px 窄屏下第一行控制在 12 个汉字内才不会被截断。
  */
 (function () {
   var target = document.getElementById('wechat');
   if (!target || !document.body) return;
 
   var msgs = {
-    tutoring: { t: '体验课 ¥99 · 不满意全额退', s: '第一次学情诊断免费' },
-    thesis:   { t: '单次咨询 ¥299 · 套餐 ¥1499 起', s: '先免费评估 30 分钟' },
-    website:  { t: '落地页 ¥1999 起 · 官网 ¥4999 起', s: '发需求 24 小时内回报价' },
-    research: { t: '赛道快报 ¥1999 起', s: '带着问题聊，免费' }
+    tutoring: { t: '学情诊断，第一次免费', s: '先聊清楚再谈钱，不合适不接单' },
+    thesis:   { t: '免费领书面开题诊断', s: '发题目或稿子，48 小时回意见' },
+    website:  { t: '发需求，24 小时内回报价', s: '先免费评估，不合适不接单' },
+    research: { t: '带着问题来聊，先不花钱', s: '只用公开数据，不碰隐私' }
   };
   var m;
   var path = location.pathname;
-  var key = (path.match(/(tutoring|thesis|website|research)\.html$/) || [])[1];
+  // 线上是无后缀的 clean URL（/tutoring），本地预览可能带 .html，两种都认
+  var key = (path.match(/(?:^|\/)(tutoring|thesis|website|research)(?:\.html)?$/) || [])[1];
   if (key) { m = msgs[key]; }
   else if (path.indexOf('/blog/') !== -1) {
     // 博客按文章分类兜底到对应服务的文案
@@ -33,7 +38,7 @@
     else if (/website/.test(path)) { m = msgs.website; }
     else if (/xiaohongshu|data/.test(path)) { m = msgs.research; }
     else { m = { t: '有类似的问题？', s: '聊 30 分钟，不花钱' }; }
-  } else { m = { t: '明码标价 · 免费咨询', s: '先聊清楚再谈钱，不合适不接单' }; }
+  } else { m = { t: '先聊清楚再谈钱', s: '咨询免费 · 不合适不接单' }; }
 
   var bar = document.createElement('div');
   bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9990;transform:translateY(110%);transition:transform .3s ease;';
@@ -54,11 +59,11 @@
   var btn = document.createElement('a');
   btn.href = '#wechat';
   btn.setAttribute('data-cta', 'bar');   // analytics.js 用它区分 CTA 位置
-  // 「加微信」是个高承诺动作（要把陌生人放进通讯录），14 天 0 点击。
-  // 改成先强调「免费/不花钱」这个低门槛动作，加微信只是顺带的手段。
+  // 「加微信」是个高承诺动作（要把陌生人放进通讯录）。改成先强调「免费」这个
+  // 低门槛动作，加微信只是顺带的手段——和导航栏、首屏按钮的说法保持一致。
   btn.textContent = '免费咨询';
   btn.style.cssText = 'flex-shrink:0;background:#B5442E;color:#FAF9F6;font-size:14.5px;font-weight:700;' +
-    'letter-spacing:1px;padding:11px 22px;border-radius:999px;text-decoration:none;';
+    'letter-spacing:1px;padding:11px 20px;border-radius:999px;text-decoration:none;';
   inner.appendChild(txt); inner.appendChild(btn);
   bar.appendChild(inner);
   document.body.appendChild(bar);

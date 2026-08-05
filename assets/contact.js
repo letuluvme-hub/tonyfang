@@ -12,7 +12,7 @@
  *   - 「复制微信号」升级为整行主按钮；复制后就地展开「去微信怎么加」四步指引
  *   - 非微信环境额外给「打开微信」（weixin:// 唤起 App）和「直接打电话」兜底
  *   - 二维码提示按环境分流：微信内提示长按识别，微信外提示扫一扫
- *   - 按页面自动生成备注词（辅导/论文/网站/调研），降低「加了说什么」的犹豫
+ *   - 按页面自动生成备注词（辅导/论文诊断/建站/调研），降低「加了说什么」的犹豫
  *
  * 埋点：新按钮沿用 class="copy-wx"，analytics.js 的事件委托会继续记 wechat_copy；
  * 另外新增 wechat_open（唤起微信）、tel_click（打电话）两个事件。
@@ -27,14 +27,21 @@
 
   // 按页面给备注词，用户加好友时直接照抄
   var path = location.pathname;
-  var key = (path.match(/(tutoring|thesis|website|research)\.html$/) || [])[1];
+  // 线上是无后缀 clean URL（/tutoring），本地预览才是 /tutoring.html —— 两种都要认，
+  // 否则线上永远匹配不到，备注词全部退回默认的「咨询」。
+  var key = (path.match(/(tutoring|thesis|website|research)(\.html)?$/) || [])[1];
+  // 首页主推论文（hero CTA 承诺的是「领书面开题诊断」），备注词跟着 CTA 走；
+  // 家长等其他访客从分流条进各自服务页，那边的备注词各归各。
+  if (!key && (path === '/' || /(^|\/)index\.html$/.test(path))) { key = 'thesis'; }
   if (!key && path.indexOf('/blog/') !== -1) {
     if (/junior-high|zhongkao/.test(path)) { key = 'tutoring'; }
     else if (/thesis/.test(path)) { key = 'thesis'; }
     else if (/website/.test(path)) { key = 'website'; }
     else if (/xiaohongshu|data/.test(path)) { key = 'research'; }
   }
-  var remark = { tutoring: '辅导', thesis: '论文', website: '建站', research: '调研' }[key] || '咨询';
+  // 论文页用「论文诊断」而不是「论文」：改版后首单交付物是免费的书面开题诊断，
+  // 备注词跟 CTA 文案对上，加好友时对方一看就知道是来领诊断的。
+  var remark = { tutoring: '辅导', thesis: '论文诊断', website: '建站', research: '调研' }[key] || '咨询';
 
   function track(ev) {
     if (window.__ftTrack) { window.__ftTrack(ev); }
