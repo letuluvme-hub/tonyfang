@@ -50,6 +50,9 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
       <div id="ai-detail" style="font-size:11.5px;color:#A9A296;margin-top:4px;"></div>
     </div>
 
+    <!-- 解读门槛：防止再拿个位数据推 UX 结论（2026-08-05 加，见 README） -->
+    <div id="gate" style="border-radius:12px;padding:12px 14px;margin-bottom:14px;font-size:12px;line-height:1.6;"></div>
+
     <!-- 转化漏斗 -->
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:22px 0 10px;">转化漏斗（累计）</h2>
     <div id="funnel" style="display:flex;flex-direction:column;gap:8px;"></div>
@@ -142,6 +145,40 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
     // 漏斗
     var t = st.totals || {};
     var base = t.pv || 0;
+
+    // 解读门槛：单周 PV ≥ 100 且非 direct ≥ 30%，两条都满足才值得解读漏斗。
+    // 08-03 那次 10 次访问点满全站每一类元素（埋点自测），据此改版的前提后来被推翻，
+    // 这块就是为了别再对个位数做解读。非 direct 占比只有累计口径（stats.json 的
+    // sources 不按天存），够用了——它是个慢变量。
+    (function () {
+      // 按自然日算 7 天，不能用 slice(-7)：0 访问的日子根本不写进 stats.json，
+      // 取「最后 7 条记录」实际会横跨十几天，把周 PV 灌高
+      var dk = Object.keys(st.days || {}).sort();
+      var last = dk.length ? dk[dk.length - 1] : '';
+      var from = last ? new Date(new Date(last + 'T00:00:00Z') - 6 * 864e5)
+        .toISOString().slice(0, 10) : '';
+      var wk = dk.filter(function (d) { return d >= from; })
+        .reduce(function (n, d) { return n + (st.days[d].pv || 0); }, 0);
+      var src = st.sources || {};
+      var all = 0, nd = 0;
+      Object.keys(src).forEach(function (k) {
+        all += src[k];
+        if (k !== 'direct' && k !== 'internal') { nd += src[k]; }
+      });
+      var pct = all ? Math.round(nd / all * 1000) / 10 : 0;
+      var okPv = wk >= 100, okSrc = pct >= 30, pass = okPv && okSrc;
+      var mark = function (o) { return o ? '✓' : '✗'; };
+      var g = document.getElementById('gate');
+      g.style.background = pass ? '#EDF4EF' : '#FAF4EC';
+      g.style.border = '1px solid ' + (pass ? '#C3DDCB' : '#E6DCC8');
+      g.style.color = pass ? '#3B6B4E' : '#87745C';
+      g.innerHTML = '<b style="font-size:12.5px;">' +
+        (pass ? '数据量够了，可以解读漏斗' : '数据量不够，先别解读漏斗') + '</b><br>' +
+        mark(okPv) + ' 近 7 天 PV <b>' + wk + '</b> / 需 ≥ 100 &nbsp;&nbsp;' +
+        mark(okSrc) + ' 非直接来源 <b>' + pct + '%</b> / 需 ≥ 30%' +
+        (pass ? '' : '<br><span style="color:#A9A296;">在此之前只看「渠道有没有跑通」，' +
+          '不要拿个位数的点击推 UX 结论。自己的设备记得各开一次 ?notrack=1。</span>');
+    })();
     var wrap = document.getElementById('funnel');
     FUNNEL.forEach(function (f) {
       var n = t[f[0]] || 0;
