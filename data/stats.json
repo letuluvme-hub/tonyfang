@@ -46,15 +46,15 @@
    "wechat_view": 10
   },
   "2026-08-05": {
-   "pv": 1
+   "pv": 2
   }
  },
  "devices": {
-  "d": 1
+  "d": 2
  },
- "lastPoll": 1785874509,
+ "lastPoll": 1785940440,
  "pages": {
-  "/": 113,
+  "/": 114,
   "/blog/": 1,
   "/blog/junior-high-summer": 1,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 1,
@@ -72,10 +72,10 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "AqHxDxPuIEhz"
+  "7TpNVTxiMVFM"
  ],
  "sources": {
-  "direct": 112,
+  "direct": 113,
   "internal": 19,
   "search:Bing": 1,
   "search:Google": 1,
@@ -85,15 +85,15 @@
   "article_read": 3,
   "blog_click": 5,
   "cta_click": 4,
-  "pv": 135,
+  "pv": 136,
   "service_click": 4,
   "wechat_copy": 1,
   "wechat_view": 30
  },
- "updatedAt": "2026-08-05 17:08",
+ "updatedAt": "2026-08-05 22:36",
  "visits": {
-  "new": 1,
+  "new": 2,
   "ret": 0,
-  "total": 1
+  "total": 2
  }
 }
