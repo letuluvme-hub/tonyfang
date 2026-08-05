@@ -13,7 +13,7 @@
 | `thesis.html` | 拓题 · 论文写作指导 |
 | `website.html` | 拓站 · 网站全栈开发 |
 | `research.html` | 拓市 · 数据调研 |
-| `blog/index.html` | 边做边写 · 博客列表（4 篇文章，覆盖四项服务的实操方法） |
+| `blog/index.html` | 边做边写 · 博客列表（11 篇文章：论文 4、中考 3、建站 2、数据 2；四个服务页各有对应的「实操笔记」板块，新增文章记得同步） |
 | `404.html` | 品牌化 404 页（Cloudflare Pages 自动启用） |
 
 ## SEO / AI 搜索
