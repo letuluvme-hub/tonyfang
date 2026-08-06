@@ -49,68 +49,73 @@
    "pv": 2
   },
   "2026-08-06": {
-   "article_read": 2,
-   "blog_click": 5,
-   "pv": 17,
-   "scroll_50": 8,
-   "scroll_90": 5,
-   "service_click": 2,
+   "article_read": 7,
+   "blog_click": 14,
+   "pv": 31,
+   "scroll_50": 17,
+   "scroll_90": 8,
+   "service_click": 3,
    "share_click": 1,
-   "wechat_view": 6
+   "wechat_view": 12
   }
  },
  "devices": {
-  "d": 5,
-  "m": 8
+  "d": 6,
+  "m": 18
  },
- "lastPoll": 1785951312,
+ "lastPoll": 1785978273,
  "pages": {
-  "/": 122,
-  "/blog/": 1,
+  "/": 126,
+  "/blog/": 4,
+  "/blog/english-vocab-forgetting": 1,
+  "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
-  "/blog/shanghai-zhongkao-fudan-fuzhong": 1,
+  "/blog/shanghai-zhongkao-fudan-fuzhong": 2,
   "/blog/thesis-blind-review-checklist": 1,
   "/blog/thesis-literature-review": 1,
   "/blog/thesis-proposal-rejections": 2,
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-topic-data": 1,
+  "/blog/zhongkao-2026-chinese-review": 1,
+  "/blog/zhongkao-2026-math-review": 1,
+  "/blog/zhongkao-2026-science-review": 1,
   "/research": 1,
   "/thesis": 9,
-  "/tutoring": 6,
+  "/tutoring": 7,
   "/website": 5
  },
  "referrers": {
   "bing.com": 1,
-  "fangtuo.top": 33,
+  "fangtuo.top": 44,
   "weixin110.qq.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "0jnoSE315pOW"
+  "2UWNYUprBoQB"
  ],
  "sources": {
-  "direct": 116,
-  "internal": 33,
+  "direct": 119,
+  "internal": 44,
   "search:Bing": 1,
   "search:Google": 1,
   "social:微信": 2
  },
  "totals": {
-  "article_read": 5,
-  "blog_click": 10,
+  "article_read": 10,
+  "blog_click": 19,
   "cta_click": 4,
-  "pv": 153,
-  "scroll_50": 8,
-  "scroll_90": 5,
-  "service_click": 6,
+  "pv": 167,
+  "scroll_50": 17,
+  "scroll_90": 8,
+  "service_click": 7,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 36
+  "wechat_view": 42
  },
- "updatedAt": "2026-08-06 03:57",
+ "updatedAt": "2026-08-06 11:42",
  "visits": {
   "new": 4,
-  "ret": 9,
-  "total": 13
+  "ret": 20,
+  "total": 24
  }
 }
