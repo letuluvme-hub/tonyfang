@@ -25,6 +25,7 @@ PAGES = [
     ("research.html", "/research", "monthly", "0.9"),
     ("blog/index.html", "/blog/", "weekly", "0.8"),
     ("blog/shanghai-zhongkao-2026-zhenti.html", "/blog/shanghai-zhongkao-2026-zhenti", "monthly", "0.7"),
+    ("blog/zhongkao-2026-math-questions.html", "/blog/zhongkao-2026-math-questions", "monthly", "0.7"),
     ("blog/thesis-proposal-rejections.html", "/blog/thesis-proposal-rejections", "monthly", "0.7"),
     ("blog/thesis-literature-review.html", "/blog/thesis-literature-review", "monthly", "0.7"),
     ("blog/thesis-blind-review-checklist.html", "/blog/thesis-blind-review-checklist", "monthly", "0.7"),
