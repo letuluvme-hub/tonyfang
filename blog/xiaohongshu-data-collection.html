@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<title>不会写代码，怎么把小红书公开数据抓下来：三个笨办法 — 方拓工作室</title>
+<meta name="description" content="做小红书调研不一定要会爬虫。手动抄表、浏览器插件、第三方数据平台——三个不写代码的采集办法，加一条必须守住的合规红线。">
+<meta name="keywords" content="小红书数据采集,不会代码采集数据,小红书调研,公开数据,数据调研">
+<meta property="og:title" content="不会写代码，怎么把小红书公开数据抓下来：三个笨办法 — 方拓工作室">
+<meta property="og:description" content="做小红书调研不一定要会爬虫。手动抄表、浏览器插件、第三方数据平台——三个不写代码的采集办法，加一条必须守住的合规红线。">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://fangtuo.top/blog/xiaohongshu-data-collection">
+<meta property="og:url" content="https://fangtuo.top/blog/xiaohongshu-data-collection">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#FAF9F6">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"不会写代码，怎么把小红书公开数据抓下来：三个笨办法","description":"做小红书调研不一定要会爬虫。手动抄表、浏览器插件、第三方数据平台——三个不写代码的采集办法，加一条必须守住的合规红线。","datePublished":"2026-06-16","dateModified":"2026-06-16","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/xiaohongshu-data-collection","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+html{scroll-behavior:smooth;}
+body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+a{color:#26251F;text-decoration:none;}
+a:hover{color:#B5442E;}
+@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+</style>
+<link rel="stylesheet" href="/assets/desktop.css">
+</head>
+<body>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+
+  <article style="padding:26px 22px 8px;">
+    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#7A5C8A;letter-spacing:2px;border:1px solid #D3C6DC;padding:3px 10px;border-radius:999px;background:#FAF9F6;">数据</span></div>
+    <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">不会写代码，怎么把小红书公开数据抓下来：三个笨办法</h1>
+    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 6 月 16 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">后台常有人问我：「想调研小红书上的赛道，但我不会写代码，是不是就做不了？」恰恰相反——我见过太多人卡在「先去学爬虫」这一步，三个月过去了，Python 没学会，调研一行没动。其实回答大多数生意问题，根本用不到程序，下面三个笨办法就够了。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">先把丑话说在前面，三条红线：<b>只采公开内容</b>（登录才能看的、别人主页设了隐私的，不碰）；<b>不碰个人隐私</b>（采内容数据，不采集整理个人身份信息）；<b>控制频率</b>（你是来做调研的，不是来给平台服务器添乱的）。守住这三条，公开数据的正常浏览和记录是没问题的。</p><figure style="margin:20px 0 22px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 12px 8px;"><svg viewBox="0 0 330 96" style="display:block;width:100%;height:auto;" role="img" aria-label="小红书数据采集流程：定关键词、采集前50篇、存成表格、每周固定更新">
+<defs><marker id="ar1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#B0A99B"/></marker></defs>
+<g font-family="-apple-system,'PingFang SC',sans-serif">
+<rect x="4" y="26" width="72" height="44" rx="8" fill="#EFEAF3" stroke="#D3C6DC"/><text x="40" y="45" text-anchor="middle" font-size="11" fill="#3F3D36">定关键词</text><text x="40" y="60" text-anchor="middle" font-size="9" fill="#8B8578">≤3 个</text>
+<rect x="88" y="26" width="72" height="44" rx="8" fill="#EFEAF3" stroke="#D3C6DC"/><text x="124" y="45" text-anchor="middle" font-size="11" fill="#3F3D36">采前 50 篇</text><text x="124" y="60" text-anchor="middle" font-size="9" fill="#8B8578">手动或工具</text>
+<rect x="172" y="26" width="72" height="44" rx="8" fill="#EFEAF3" stroke="#D3C6DC"/><text x="208" y="45" text-anchor="middle" font-size="11" fill="#3F3D36">存成表格</text><text x="208" y="60" text-anchor="middle" font-size="9" fill="#8B8578">固定表头</text>
+<rect x="256" y="26" width="70" height="44" rx="8" fill="#7A5C8A"/><text x="291" y="45" text-anchor="middle" font-size="11" fill="#FAF9F6">每周更新</text><text x="291" y="60" text-anchor="middle" font-size="9" fill="#D3C6DC">同一时间</text>
+<line x1="76" y1="48" x2="86" y2="48" stroke="#B0A99B" stroke-width="1.5" marker-end="url(#ar1)"/>
+<line x1="160" y1="48" x2="170" y2="48" stroke="#B0A99B" stroke-width="1.5" marker-end="url(#ar1)"/>
+<line x1="244" y1="48" x2="254" y2="48" stroke="#B0A99B" stroke-width="1.5" marker-end="url(#ar1)"/>
+<text x="165" y="14" text-anchor="middle" font-size="10" fill="#8B8578">只采公开内容 · 控制频率 · 不碰个人隐私</text>
+</g></svg><figcaption style="font-size:12px;color:#A9A296;text-align:center;padding:8px 6px 4px;">图：不写代码的采集流程——关键在「固定」二字，固定关键词、固定条数、固定时间</figcaption></figure><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">办法一：手动抄表，一小时见效</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">最笨也最被低估的办法。打开小红书，搜你的关键词，按默认排序把<b>前 50 篇</b>笔记逐条抄进表格。表头固定这几列：标题、点赞、收藏、评论、发布时间、账号名、账号粉丝数。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">50 篇听着多，熟练后一小时抄完。而且手抄有个意外的好处：你被迫把每条标题都读了一遍，抄到第三十条，这个赛道的标题套路你已经背下来了——这是任何工具都给不了的体感。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">办法二：浏览器插件，半自动</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">在电脑浏览器上打开小红书网页版，配一个通用的网页表格抓取插件（这类插件搜「table scraper」有很多），能把列表页上看得见的字段半自动存成表格。速度比手抄快几倍，但有两个注意：一是抓下来的数据比较脏，「1.2万」「昨天」这种都要再处理；二是别开着插件连续翻几百页——回到红线第三条。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">办法三：第三方数据平台，花小钱办事</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">市面上有一批做小红书数据的第三方平台（新红、蝉小红这类），账号粉丝趋势、笔记互动数据、赛道榜单都是现成的。大多有免费额度，够你做一次小调研；月付一两百的档位，对要持续盯赛道的人来说不算贵。适合的场景：要看<b>历史趋势</b>（手抄只能从今天开始记）或者要比较很多账号的时候。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">什么时候才需要写代码</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">三种信号：监测的关键词和账号多到手动做不完；需要每天/每周定时自动更新；数据要直接进看板或报表。到了这一步，才值得上程序——或者花钱请人做。在此之前，笨办法的性价比都更高。</p><div style="background:#EFEAF3;border:1px solid #D3C6DC;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#7A5C8A;letter-spacing:2px;margin-bottom:10px;">开工前 · 自查</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">关键词不超过 3 个，贪多做不完</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">表头先定好再动手，中途加列最要命</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">每周同一时间采，数据才可比</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">只采公开内容，控制频率，不碰个人隐私</span></div></div><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">最后说句实话：采集是调研里最不值钱的一步，值钱的是采回来之后怎么读。工具再顺手，问题问错了也白搭——先想清楚你要回答什么问题，再决定用哪个笨办法。</p>
+<div style="background:#EFEAF3;border:1px solid #D3C6DC;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">量大、要自动更新，笨办法顶不住了？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">到了需要程序定时采集、自动出报表的阶段，把你的赛道和想看的指标发给我，先聊聊值不值得上工具。</div><a href="/research" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看数据调研怎么做</a></div>
+  </article>
+
+  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+    <div style="position:relative;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
+      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+    </div>
+  </div>
+
+  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
+      <a href="/" style="color:#6E6A62;">首页</a>
+      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
+      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
+      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
+      <a href="/website" style="color:#6E6A62;">网站开发</a>
+      <a href="/research" style="color:#6E6A62;">数据调研</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy-wx').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = '15900858511';
+      function done() { b.textContent = '已复制'; setTimeout(function () { b.textContent = '复制'; }, 1500); }
+      function fallback() {
+        var i = document.createElement('input');
+        i.value = t; i.setAttribute('readonly', ''); document.body.appendChild(i); i.select(); i.setSelectionRange(0, t.length);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(i);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+<script src="../assets/cta-bar.js" defer></script>
+</body>
+</html>

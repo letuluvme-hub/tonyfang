@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<title>采回来的小红书数据一团乱？五步洗成能用的表 — 方拓工作室</title>
+<meta name="description" content="「1.2万」和「12000」混在一列、发布时间写着「昨天」、同一篇笔记出现三次——采集回来的数据先别急着分析，五步清洗，Excel 就够用。">
+<meta name="keywords" content="数据清洗,小红书数据分析,Excel数据处理,数据调研,互动数据">
+<meta property="og:title" content="采回来的小红书数据一团乱？五步洗成能用的表 — 方拓工作室">
+<meta property="og:description" content="「1.2万」和「12000」混在一列、发布时间写着「昨天」、同一篇笔记出现三次——采集回来的数据先别急着分析，五步清洗，Excel 就够用。">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://fangtuo.top/blog/xiaohongshu-data-cleaning">
+<meta property="og:url" content="https://fangtuo.top/blog/xiaohongshu-data-cleaning">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#FAF9F6">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"采回来的小红书数据一团乱？五步洗成能用的表","description":"「1.2万」和「12000」混在一列、发布时间写着「昨天」、同一篇笔记出现三次——采集回来的数据先别急着分析，五步清洗，Excel 就够用。","datePublished":"2026-07-30","dateModified":"2026-07-30","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/xiaohongshu-data-cleaning","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+html{scroll-behavior:smooth;}
+body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+a{color:#26251F;text-decoration:none;}
+a:hover{color:#B5442E;}
+@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+</style>
+<link rel="stylesheet" href="/assets/desktop.css">
+</head>
+<body>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+
+  <article style="padding:26px 22px 8px;">
+    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#7A5C8A;letter-spacing:2px;border:1px solid #D3C6DC;padding:3px 10px;border-radius:999px;background:#FAF9F6;">数据</span></div>
+    <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">采回来的小红书数据一团乱？五步洗成能用的表</h1>
+    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 7 月 30 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">上一篇讲了<a href="/blog/xiaohongshu-data-collection" style="color:#B5442E;text-decoration:underline;">不写代码怎么采集</a>，很多人照着做了，然后卡在下一步：表格是有了，但「1.2万」和「12000」混在一列没法排序，发布时间一列写着「昨天」「3 天前」，同一篇笔记因为多次采集出现了三行。这样的表直接分析，结论一定是错的。先洗，再看。五步，Excel 或 WPS 就够。</p><figure style="margin:20px 0 22px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 12px 8px;"><svg viewBox="0 0 330 110" style="display:block;width:100%;height:auto;" role="img" aria-label="数据清洗三步：一团乱的原始表，经过五步清洗，变成能算指标的干净表">
+<defs><marker id="ar2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#B0A99B"/></marker></defs>
+<g font-family="-apple-system,'PingFang SC',sans-serif">
+<rect x="4" y="18" width="92" height="74" rx="8" fill="#FAF9F6" stroke="#ECE8DF"/>
+<text x="50" y="36" text-anchor="middle" font-size="11" fill="#3F3D36" font-weight="700">原始表</text>
+<text x="50" y="52" text-anchor="middle" font-size="9" fill="#B5442E">“1.2万” “昨天”</text>
+<text x="50" y="66" text-anchor="middle" font-size="9" fill="#B5442E">重复行 · 空值</text>
+<text x="50" y="80" text-anchor="middle" font-size="9" fill="#B5442E">格式各写各的</text>
+<rect x="118" y="18" width="92" height="74" rx="8" fill="#EFEAF3" stroke="#D3C6DC"/>
+<text x="164" y="36" text-anchor="middle" font-size="11" fill="#3F3D36" font-weight="700">五步清洗</text>
+<text x="164" y="52" text-anchor="middle" font-size="9" fill="#6E6A62">去重 · 数字归一</text>
+<text x="164" y="66" text-anchor="middle" font-size="9" fill="#6E6A62">日期归一 · 打标</text>
+<text x="164" y="80" text-anchor="middle" font-size="9" fill="#6E6A62">算派生指标</text>
+<rect x="232" y="18" width="94" height="74" rx="8" fill="#7A5C8A"/>
+<text x="279" y="36" text-anchor="middle" font-size="11" fill="#FAF9F6" font-weight="700">能用的表</text>
+<text x="279" y="52" text-anchor="middle" font-size="9" fill="#D3C6DC">一行一篇笔记</text>
+<text x="279" y="66" text-anchor="middle" font-size="9" fill="#D3C6DC">一列一个含义</text>
+<text x="279" y="80" text-anchor="middle" font-size="9" fill="#D3C6DC">排序筛选随便算</text>
+<line x1="96" y1="55" x2="116" y2="55" stroke="#B0A99B" stroke-width="1.5" marker-end="url(#ar2)"/>
+<line x1="210" y1="55" x2="230" y2="55" stroke="#B0A99B" stroke-width="1.5" marker-end="url(#ar2)"/>
+</g></svg><figcaption style="font-size:12px;color:#A9A296;text-align:center;padding:8px 6px 4px;">图：清洗前后的差别——能用的表只有一个标准：一行一篇笔记，一列一个含义</figcaption></figure><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第一步：去重</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">多次采集必然有重叠。用笔记链接（或「标题+账号名」）作为唯一标识，Excel 的「删除重复项」一键解决。注意保留<b>采集时间最新</b>的那一行——同一篇笔记，上周和这周的点赞数不一样，新的才是现状。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第二步：数字归一</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">「1.2万」「3456」「10w+」必须统一成纯数字，否则排序和求和全是错的。量不大就手改，量大用公式：查找「万」字，有则去掉后乘以 10000。处理完做个抽查：把这一列降序排一遍，看头尾有没有明显荒唐的值（比如一个 12 亿的点赞，多半是「1.2亿」被错处理了）。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第三步：日期归一</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">「昨天」「3 天前」「07-12」统一成标准日期（2026/07/12 这种格式）。相对时间要用<b>采集那天</b>倒推——所以采集时记下采集日期非常重要，这也是上一篇强调「每周固定时间采」的原因之一。日期归一之后，「近 30 天发文量」这类关键指标才算得出来。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第四步：打标签，补两列</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">原始数据只有平台给的字段，真正值钱的是你补的两列：<b>题材</b>（教程 / 测评 / 清单 / 经验分享……）和<b>形式</b>（图文 / 视频 / 合集）。这两列只能人工打标——50 篇也就二十分钟，打完你对这个赛道的理解会上一个台阶。标签体系别贪细，一层、五六个值封顶，否则每类只有两三篇，什么也比不出来。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">第五步：算派生指标</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">最后加两列公式：<b>互动效率</b>（互动量 ÷ 账号粉丝数，跨大小号可比）和<b>发布至今天数</b>（用来判断一篇的互动是不是还在涨）。这两列一出来，「哪类题材的普通账号也能拿到互动」这种问题，一个数据透视表就有答案。</p><div style="background:#EFEAF3;border:1px solid #D3C6DC;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#7A5C8A;letter-spacing:2px;margin-bottom:10px;">洗完的验收标准</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">一行一篇笔记，没有重复行</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">数字列全是纯数字，能直接排序求和</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">日期列全是标准格式，能算区间</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">有题材、形式两列人工标签</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#7A5C8A;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">有互动效率、发布天数两列派生指标</span></div></div><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">五步走完，这张表就「能用」了。下一步怎么读？回到<a href="/blog/xiaohongshu-topic-data" style="color:#B5442E;text-decoration:underline;">选题验证那篇</a>的三个指标：供给量、互动中位数、头部集中度——现在你手里这张干净的表，每一个都算得出来。</p>
+<div style="background:#EFEAF3;border:1px solid #D3C6DC;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">表洗好了，不知道怎么读出结论？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">把你的表发给我看看，先免费聊聊这份数据能回答什么问题、还缺什么。要出正式报告或搭自动看板，我来接手。</div><a href="/research" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看数据调研怎么做</a></div>
+  </article>
+
+  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+    <div style="position:relative;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
+      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+    </div>
+  </div>
+
+  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
+      <a href="/" style="color:#6E6A62;">首页</a>
+      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
+      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
+      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
+      <a href="/website" style="color:#6E6A62;">网站开发</a>
+      <a href="/research" style="color:#6E6A62;">数据调研</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy-wx').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = '15900858511';
+      function done() { b.textContent = '已复制'; setTimeout(function () { b.textContent = '复制'; }, 1500); }
+      function fallback() {
+        var i = document.createElement('input');
+        i.value = t; i.setAttribute('readonly', ''); document.body.appendChild(i); i.select(); i.setSelectionRange(0, t.length);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(i);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+<script src="../assets/cta-bar.js" defer></script>
+</body>
+</html>
