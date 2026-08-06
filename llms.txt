@@ -34,10 +34,16 @@
 
 - [博客列表](https://letuluvme-hub.github.io/tonyfang/blog/index.html)
 - [秋季要开题的人，暑假先做这三件事](https://letuluvme-hub.github.io/tonyfang/blog/thesis-proposal-summer-prep.html)：把方向收敛成问题、20 篇文献画一张研究地图、亲手验证数据可得性，开学后从容一个档位。
+- [采回来的小红书数据一团乱？五步洗成能用的表](https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-data-cleaning.html)：去重、数字归一、日期归一、打标签、算派生指标，五步清洗，Excel 就够用。
+- [单词背了就忘，不是记性差，是复习排班错了](https://letuluvme-hub.github.io/tonyfang/blog/english-vocab-forgetting.html)：用 1、2、4、7、15 天的复习排班，把「背单词」改成「和单词见面」。
 - [上海中考想进复旦附中怎么规划：松江考生的三条路径](https://letuluvme-hub.github.io/tonyfang/blog/shanghai-zhongkao-fudan-fuzhong.html)：一个真实咨询案例：用 2025 年分数线拆解自招、名额分配、裸考三条路，附目标分拆解和分年级规划。
+- [导师总不回消息？大概率是你的消息没法回](https://letuluvme-hub.github.io/tonyfang/blog/advisor-communication.html)：把开放题变选择题、一次一个问题、说明白要什么，让导师回你的成本降到十秒。
 - [竞品账号监测：每周半小时到底看什么](https://letuluvme-hub.github.io/tonyfang/blog/competitor-monitoring-weekly.html)：盯竞品不是刷竞品。5–8 个账号建池子，每周固定看四个数，连记八周趋势自己会说话。
+- [第一次做网站，钱到底花在哪：一笔一笔算给你看](https://letuluvme-hub.github.io/tonyfang/blog/website-cost-breakdown.html)：开发费、域名、服务器、备案、维护费的合理区间，和最容易踩的三个坑。
 - [毕业论文选题的三个常见误区](https://letuluvme-hub.github.io/tonyfang/blog/thesis-topic-mistakes.html)：每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。
 - [初中生暑假怎么安排最有效](https://letuluvme-hub.github.io/tonyfang/blog/junior-high-summer.html)：暑假的正确用法是「还债」和「攒本钱」，不是把下学期先学一遍。
+- [数学总丢「冤枉分」？别再怪粗心了，三周抠掉计算失误](https://letuluvme-hub.github.io/tonyfang/blog/math-careless-mistakes.html)：先给三张卷子做丢分尸检，把「粗心」拆成四类，再用三周针对性训练抠掉计算失误。
+- [不会写代码，怎么把小红书公开数据抓下来：三个笨办法](https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-data-collection.html)：手动抄表、浏览器插件、第三方数据平台，加一条必须守住的合规红线。
 - [落地页没转化？先查这五个地方](https://letuluvme-hub.github.io/tonyfang/blog/landing-page-five-checks.html)：打开速度、首屏一句话、联系摩擦、信任感、埋点——五个检查点按顺序过，问题当场现形。
 - [小红书选题怎么用数据验证](https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-topic-data.html)：选题靠灵感，流量就只能靠运气。三个公开数据指标，让数据先替你投一票。
 - [论文评审意见怎么改：从「看完崩溃」到「逐条回应」](https://letuluvme-hub.github.io/tonyfang/blog/thesis-review-comments.html)：四类意见分开处理，一张三栏表贯穿改稿、修改说明和答辩。
