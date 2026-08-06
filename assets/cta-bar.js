@@ -43,6 +43,7 @@
   var bar = document.createElement('div');
   bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9990;transform:translateY(110%);transition:transform .3s ease;';
   var inner = document.createElement('div');
+  inner.id = 'ft-cta-bar-inner';   // desktop.css 用它在宽屏下跟随正文列宽度
   inner.style.cssText = 'max-width:375px;margin:0 auto;display:flex;align-items:center;gap:12px;' +
     'background:rgba(38,37,31,0.97);padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));' +
     'box-shadow:0 -6px 24px rgba(38,37,31,0.25);' +
