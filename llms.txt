@@ -60,6 +60,7 @@
 ## 实操笔记（博客）
 
 - [实操笔记（博客列表）](https://fangtuo.top/blog/)
+- [2026 上海中考真题与各科解析总览：作文题原文、数学压轴考点、整卷去哪找](https://fangtuo.top/blog/shanghai-zhongkao-2026-zhenti)：一页收齐作文真题原文、数学 23/24 题压轴考点、四科考情速览与整卷获取渠道，链接到各科深度复盘。
 - [开题报告被打回，多半是这四个地方](https://fangtuo.top/blog/thesis-proposal-rejections)：被打回的理由高度集中：问题和题目对不上、综述不收口、方法写成教科书、路线图空转。逐个给判别方法和改法。
 - [文献综述不是文献罗列：三步搭出「综述感」](https://fangtuo.top/blog/thesis-literature-review)：「张三认为、李四提出」是读书笔记不是综述。按问题分组、每组收口、最后落到你的研究问题，附一张六列整理表。
 - [盲审前自查：评审老师最先看的五个地方](https://fangtuo.top/blog/thesis-blind-review-checklist)：摘要、目录、问题与结论闭环、图表规范、参考文献——送审前留一周，按清单把这五处过一遍。
