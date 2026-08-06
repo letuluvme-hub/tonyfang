@@ -1,0 +1,52 @@
+/* 方拓工作室 · 桌面端体验增强（全站共用）
+ *
+ * 全站页面都是移动优先的单列布局：正文容器内联样式写死 max-width:375px。
+ * 手机上没问题，但桌面浏览器里就是灰底上一条窄窄的"手机屏"，两侧大片空白。
+ *
+ * 这份样式表只在 ≥900px 视口生效，做三件事：
+ * 1. 把正文列放宽到 640px（中文约 33 字/行，仍是舒适阅读宽度），配合更大的左右留白；
+ * 2. 给页面加边框与投影，让宽屏下的单列有"纸面"质感而不是被拉稀的手机页；
+ * 3. 底部悬浮咨询条跟随正文列宽度对齐（见 cta-bar.js 里的 #ft-cta-bar-inner）。
+ *
+ * 内联样式优先级高于外部表，所以这里必须用 !important 覆盖。
+ * 内页各区块左右内边距统一是 22px，用 [style*="padding"][style*="22px"] 只命中
+ * 这些区块，避免误伤 404 页的 logo（margin-bottom:22px）、首页数据行（30px）等。
+ */
+@media (min-width: 900px) {
+
+  /* 正文列：375px → 640px，并加强框感 */
+  body > div:first-of-type {
+    max-width: 640px !important;
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16) !important;
+  }
+
+  /* 各区块左右留白：22px → 48px（只命中内边距含 22px 的直接子区块） */
+  body > div:first-of-type > div[style*="padding"][style*="22px"] {
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
+
+  /* 首页汉堡菜单下拉面板与放宽后的头部左右对齐 */
+  #menu-panel {
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
+
+  /* 底部悬浮咨询条：与正文列同宽，并把上沿做成圆角 */
+  #ft-cta-bar-inner {
+    max-width: 640px !important;
+    border-radius: 14px 14px 0 0;
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
+
+  /* 桌面没有"长按识别"，隔着屏幕拿手机扫码，二维码放大一档更好扫。
+     二维码图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大 */
+  #wechat [style*="132px"] {
+    width: 160px !important;
+  }
+  #wechat [style*="height:132px"] {
+    height: 160px !important;
+  }
+}
