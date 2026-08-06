@@ -338,20 +338,31 @@ a:hover{color:#B5442E;}
   var chips = document.querySelectorAll('#chips .chip');
   var cards = document.querySelectorAll('#post-list .post-card');
   var count = document.getElementById('post-count');
+  function apply(cat) {
+    var known = false;
+    chips.forEach(function (c) {
+      var on = c.getAttribute('data-cat') === cat;
+      if (on) known = true;
+      c.classList.toggle('on', on);
+    });
+    if (!known) { cat = 'all'; chips[0].classList.add('on'); }
+    var n = 0;
+    cards.forEach(function (card) {
+      var show = (cat === 'all' || card.getAttribute('data-cat') === cat);
+      card.classList.toggle('hide', !show);
+      if (show) n++;
+    });
+    if (count) count.textContent = n;
+  }
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
       var cat = chip.getAttribute('data-cat');
-      chips.forEach(function (c) { c.classList.remove('on'); });
-      chip.classList.add('on');
-      var n = 0;
-      cards.forEach(function (card) {
-        var show = (cat === 'all' || card.getAttribute('data-cat') === cat);
-        card.classList.toggle('hide', !show);
-        if (show) n++;
-      });
-      if (count) count.textContent = n;
+      apply(cat);
+      history.replaceState(null, '', cat === 'all' ? location.pathname : location.pathname + '?cat=' + cat);
     });
   });
+  var m = /[?&]cat=([a-z]+)/.exec(location.search) || /^#([a-z]+)$/.exec(location.hash);
+  if (m) { apply(m[1]); }
 })();
 (function () {
   document.querySelectorAll('.copy-wx').forEach(function (b) {
