@@ -1,6 +1,21 @@
 # 方拓个人工作室官网
 
-移动端优先的静态网站，设计稿来自 Claude Design 项目「方同学个人品牌网站」，已转换为无框架依赖的纯 HTML + 原生 JS。
+> ## ⚠️ 这个分支不部署
+>
+> 线上是 **https://fangtuo.top/** ，由 Cloudflare Pages 从 `claude/tonyfang-top-deployment-j1ogbk` 分支构建。
+> **改代码请切到那个分支** —— 推到本分支，线上不会有任何变化。
+>
+> 本分支（`claude/design-project-import-yqglix`）是仓库默认分支，保留它只为让 GitHub Actions 的
+> `schedule` 能触发（schedule 只在默认分支生效）。`collect-stats.yml` 检出并写回生产分支，
+> 因此**本分支的 `data/stats.json` 不代表线上数据**，看数据请去 https://fangtuo.top/stats 。
+>
+> 本分支内容每隔一段时间从生产分支同步一次，两次同步之间会逐渐落后；**一切以生产分支为准**。
+> 同步方式：合并生产分支后把文件树对齐过去（`git read-tree -u --reset` 生产分支），冲突一律取生产分支，
+> 只保留本段提示。
+>
+> **待办**：把仓库默认分支改成 `claude/tonyfang-top-deployment-j1ogbk`（Settings → General →
+> Default branch）。改完之后 schedule 直接在生产分支触发，本分支和这段提示、以及定期同步都不再需要，
+> 可以直接删掉本分支。注意**只设默认、不要重命名分支**——Cloudflare Pages 的构建分支是按名字订阅的。
 
 **线上地址**：https://fangtuo.top/ （自定义域名，Cloudflare Pages 托管，push 到 `claude/tonyfang-top-deployment-j1ogbk` 分支即自动构建上线）
 
