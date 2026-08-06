@@ -33,8 +33,12 @@
 ## 博客（边做边写）
 
 - [博客列表](https://letuluvme-hub.github.io/tonyfang/blog/index.html)
+- [秋季要开题的人，暑假先做这三件事](https://letuluvme-hub.github.io/tonyfang/blog/thesis-proposal-summer-prep.html)：把方向收敛成问题、20 篇文献画一张研究地图、亲手验证数据可得性，开学后从容一个档位。
 - [上海中考想进复旦附中怎么规划：松江考生的三条路径](https://letuluvme-hub.github.io/tonyfang/blog/shanghai-zhongkao-fudan-fuzhong.html)：一个真实咨询案例：用 2025 年分数线拆解自招、名额分配、裸考三条路，附目标分拆解和分年级规划。
+- [竞品账号监测：每周半小时到底看什么](https://letuluvme-hub.github.io/tonyfang/blog/competitor-monitoring-weekly.html)：盯竞品不是刷竞品。5–8 个账号建池子，每周固定看四个数，连记八周趋势自己会说话。
 - [毕业论文选题的三个常见误区](https://letuluvme-hub.github.io/tonyfang/blog/thesis-topic-mistakes.html)：每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。
 - [初中生暑假怎么安排最有效](https://letuluvme-hub.github.io/tonyfang/blog/junior-high-summer.html)：暑假的正确用法是「还债」和「攒本钱」，不是把下学期先学一遍。
+- [落地页没转化？先查这五个地方](https://letuluvme-hub.github.io/tonyfang/blog/landing-page-five-checks.html)：打开速度、首屏一句话、联系摩擦、信任感、埋点——五个检查点按顺序过，问题当场现形。
 - [小红书选题怎么用数据验证](https://letuluvme-hub.github.io/tonyfang/blog/xiaohongshu-topic-data.html)：选题靠灵感，流量就只能靠运气。三个公开数据指标，让数据先替你投一票。
+- [论文评审意见怎么改：从「看完崩溃」到「逐条回应」](https://letuluvme-hub.github.io/tonyfang/blog/thesis-review-comments.html)：四类意见分开处理，一张三栏表贯穿改稿、修改说明和答辩。
 - [小生意到底要不要做个网站](https://letuluvme-hub.github.io/tonyfang/blog/why-small-business-website.html)：我是做网站的，但我常劝人别做。什么生意需要、什么不需要，一次说清。
