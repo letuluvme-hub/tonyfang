@@ -60,14 +60,14 @@
 ## 实操笔记（博客）
 
 - [实操笔记（博客列表）](https://fangtuo.top/blog/)
-- [开题报告被打回，多半是这四个地方](https://fangtuo.top/blog/thesis-proposal-rejections)：研究问题和题目对不上、综述不收口、方法写成教科书、技术路线画成空流程图——四个位置逐个给判别方法和改法，附送审前四条自查。
+- [开题报告被打回，多半是这四个地方](https://fangtuo.top/blog/thesis-proposal-rejections)：研究问题和题目对不上、综述不收口、方法写成教科书、技术路线画成空流程图。四个位置逐个给判别方法和改法，附送审前四条自查。
 - [文献综述不是文献罗列：三步搭出「综述感」](https://fangtuo.top/blog/thesis-literature-review)：按问题分组、每组末尾写「做到哪缺什么」、最后收口到研究问题；附六列文献整理表和「遮住作者名通读」自查法。
-- [盲审前自查：评审老师最先看的五个地方](https://fangtuo.top/blog/thesis-blind-review-checklist)：摘要五句结构、目录连读成线、研究问题与结论闭环、图表规范、参考文献三破绽——送审前一周按清单过。
+- [盲审前自查：评审老师最先看的五个地方](https://fangtuo.top/blog/thesis-blind-review-checklist)：摘要五句结构、目录连读成线、研究问题与结论对应、图表规范、参考文献三破绽——送审前一周按清单过。
 - [落地页和官网不是一回事：花钱之前先分清](https://fangtuo.top/blog/website-landing-page-difference)：官网给查你的人看、求稳求全；落地页给广告带来的人看、一页只干一件事。三个问题判断先做哪个。
 - [竞品在小红书推什么：一张表就能做的监测法](https://fangtuo.top/blog/xiaohongshu-competitor-tracking)：定 3-5 个同量级竞品、每周采五个公开指标（笔记数、点赞中位数、最高赞选题、形式、评论区高频问题）、连看四周找节奏与形式变化。
 - [上海中考名额分配到校/到区是什么？800 分怎么算、谁能报](https://fangtuo.top/blog/shanghai-zhongkao-minge-fenpei)：市重点一半以上的名额走名额分配。到校和到区的区别、800 分构成、「在籍满 3 年」资格、2026 年起到校 2 个平行志愿，以及民办/公办头部/公办中游三类孩子各怎么用。
 - [上海中考想进复旦附中怎么规划：松江考生的三条路径](https://fangtuo.top/blog/shanghai-zhongkao-fudan-fuzhong)：一个真实咨询案例：用 2025 年分数线拆解自招、名额分配、裸考三条路，附目标分拆解和分年级规划。
 - [毕业论文选题的三个常见误区](https://fangtuo.top/blog/thesis-topic-mistakes)：每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。
-- [初中生暑假怎么安排最有效](https://fangtuo.top/blog/junior-high-summer)：暑假的正确用法是「还债」和「攒本钱」，不是把下学期先学一遍。
-- [小红书选题怎么用数据验证](https://fangtuo.top/blog/xiaohongshu-topic-data)：选题靠灵感，流量就只能靠运气。三个公开数据指标，让数据先替你投一票。
+- [初中生暑假怎么安排最有效](https://fangtuo.top/blog/junior-high-summer)：暑假最该干的两件事是「还债」和「攒本钱」。
+- [小红书选题怎么用数据验证](https://fangtuo.top/blog/xiaohongshu-topic-data)：选题靠灵感，流量就只能靠运气。三个公开数据指标，发之前先验一验。
 - [小生意到底要不要做个网站](https://fangtuo.top/blog/why-small-business-website)：我是做网站的，但我常劝人别做。什么生意需要、什么不需要，一次说清。
