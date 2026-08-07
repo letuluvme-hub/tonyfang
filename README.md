@@ -30,6 +30,25 @@
 | `research.html` | 拓市 · 数据调研 |
 | `blog/index.html` | 边做边写 · 博客列表（11 篇文章：论文 4、中考 3、建站 2、数据 2；四个服务页各有对应的「实操笔记」板块，新增文章记得同步） |
 | `404.html` | 品牌化 404 页（Cloudflare Pages 自动启用） |
+| `ku/index.html` | 苦集灭道科普页，独立子域名 https://ku.fangtuo.top/ ，与工作室业务无关，不进导航也不进 sitemap |
+
+## 两个 Pages 项目
+
+同一个仓库、同一个生产分支，在 Cloudflare 上挂了两个 Pages 项目：
+
+| 项目 | 构建输出目录 | 域名 | 触发路径 |
+|---|---|---|---|
+| `fangtuo` | 仓库根目录 | fangtuo.top、www.fangtuo.top | `*`（任何改动都构建） |
+| `ku-fangtuo` | `ku` | ku.fangtuo.top | `ku/*`（只有改 `ku/` 才构建） |
+
+`ku-fangtuo` 把 `ku/` 当成站点根目录，所以 `ku/index.html` 就是 ku.fangtuo.top 的首页。
+`path_includes` 限定成 `ku/*`，`collect-stats.yml` 每小时写回 `data/stats.json` 时不会白白触发一次构建。
+
+副作用是同一份内容在 fangtuo.top/ku/ 也能访问。页面里的 canonical 指向 ku.fangtuo.top，
+搜索引擎会归到子域名那一份，主站这份不做入口、不放链接。
+
+子域名的 DNS 是一条 CNAME：`ku` → `ku-fangtuo.pages.dev`，走 Cloudflare 代理（橙云）。
+换项目名或删项目之前记得先处理这条记录，否则子域名会指向一个不存在的 Pages 项目。
 
 ## SEO / AI 搜索
 
