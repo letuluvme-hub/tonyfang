@@ -1,21 +1,21 @@
 # 方拓个人工作室官网
 
-> ## ⚠️ 这个分支不部署
+> ## ✅ 这个分支就是线上
 >
-> 线上是 **https://fangtuo.top/** ，由 Cloudflare Pages 从 `claude/tonyfang-top-deployment-j1ogbk` 分支构建。
-> **改代码请切到那个分支** —— 推到本分支，线上不会有任何变化。
+> 本分支 `claude/tonyfang-top-deployment-j1ogbk` 由 Cloudflare Pages 构建 **https://fangtuo.top/** ，
+> push 即上线。**改代码就在这个分支改。**
 >
-> 本分支（`claude/design-project-import-yqglix`）是仓库默认分支，保留它只为让 GitHub Actions 的
-> `schedule` 能触发（schedule 只在默认分支生效）。`collect-stats.yml` 检出并写回生产分支，
-> 因此**本分支的 `data/stats.json` 不代表线上数据**，看数据请去 https://fangtuo.top/stats 。
+> 仓库的默认分支是 `claude/design-project-import-yqglix`，它**不部署**，只用来让 GitHub Actions 的
+> `schedule` 能触发（schedule 只在默认分支生效）；内容从本分支定期同步过去，两次同步之间会落后，
+> 一切以本分支为准。往默认分支推东西，线上不会有任何变化——这个坑已经踩过一次
+> （三篇择校文合进默认分支后当成「已上线」，实际线上一直没有）。
 >
-> 本分支内容每隔一段时间从生产分支同步一次，两次同步之间会逐渐落后；**一切以生产分支为准**。
-> 同步方式：合并生产分支后把文件树对齐过去（`git read-tree -u --reset` 生产分支），冲突一律取生产分支，
-> 只保留本段提示。
+> 默认分支的 README 顶部有一段与此对应的「本分支不部署」提示。**同步时那段提示不要带到本分支来**
+> ——它写的是默认分支的情况，出现在这里就是假的。
 >
 > **待办**：把仓库默认分支改成 `claude/tonyfang-top-deployment-j1ogbk`（Settings → General →
-> Default branch）。改完之后 schedule 直接在生产分支触发，本分支和这段提示、以及定期同步都不再需要，
-> 可以直接删掉本分支。注意**只设默认、不要重命名分支**——Cloudflare Pages 的构建分支是按名字订阅的。
+> Default branch）。改完之后 schedule 直接在本分支触发，那个分支、那段提示和定期同步都不再需要。
+> 注意**只设默认、不要重命名分支**——Cloudflare Pages 的构建分支是按名字订阅的。
 
 **线上地址**：https://fangtuo.top/ （自定义域名，Cloudflare Pages 托管，push 到 `claude/tonyfang-top-deployment-j1ogbk` 分支即自动构建上线）
 
@@ -28,9 +28,39 @@
 | `thesis.html` | 拓题 · 论文写作指导 |
 | `website.html` | 拓站 · 网站全栈开发 |
 | `research.html` | 拓市 · 数据调研 |
-| `blog/index.html` | 边做边写 · 博客列表（11 篇文章：论文 4、中考 3、建站 2、数据 2；四个服务页各有对应的「实操笔记」板块，新增文章记得同步） |
+| `blog/index.html` | 边做边写 · 博客列表（35 篇：中考 20、论文 7、建站 4、数据 4；顶部按分类筛选）。列表内容由脚本生成，见下节 |
 | `404.html` | 品牌化 404 页（Cloudflare Pages 自动启用） |
 | `ku/index.html` | 苦集灭道科普页，独立子域名 https://ku.fangtuo.top/ ，与工作室业务无关，不进导航也不进 sitemap |
+
+## 博客：注册表 + 生成脚本
+
+一篇文章要出现在 6 个地方（列表卡片、列表页 JSON-LD、sitemap、`llms.txt`、`llms-full.txt`、对应服务页的笔记板块）。以前靠手工同步，漏过两次：一次是三篇择校文只进了列表页和 sitemap，另一次更彻底——整批文章合进了不部署的默认分支，线上一直没有。现在**文章信息只写在 `data/posts.json`，派生内容一律由脚本生成**。
+
+```bash
+python3 scripts/gen_blog.py       # 改完注册表跑这一条，它会顺带调 gen_sitemap.py
+```
+
+脚本重写这几处，**不要再手改**（HTML 里有 `posts:start/end`、`series:start/end` 标记）：
+
+| 位置 | 生成内容 |
+|---|---|
+| `blog/index.html` | 篇数、分类筛选条（计数按实际条目算）、文章卡片列表 |
+| `blog/index.html` `<head>` | Blog JSON-LD |
+| `blog/<slug>.html` | 系列文章正文末尾的系列导航（篇数、当前篇自动标出） |
+| `llms.txt` | 「## 实操笔记（博客）」整节 |
+| `sitemap.xml` | 全量重新生成（博客部分也读注册表） |
+
+跑完会自查，有问题就列出来并以非 0 退出：正文文件在不在、`llms-full.txt` 的全文摘要补了没、注册表 `summary` 空没空、系列序号连不连续、**正文 h1 与 JSON-LD headline 跟注册表标题一致否**、`date` 与 `mmdd` 对不对得上。
+
+新增一篇文章的完整流程：
+
+1. 写 `blog/<slug>.html` 正文
+2. 在 `data/posts.json` 的 `posts` 里加一条，**放在你想让它出现的位置——数组顺序就是列表页顺序**
+   （字段：`slug` / `title` / `date` / `mmdd` / `cat` / `excerpt` / `summary`；配了图解的加 `tag: "图"`；
+   成系列的加 `series` + `seriesIndex` + 可选 `navTitle`）
+3. `python3 scripts/gen_blog.py`
+4. 按它的提示把 `llms-full.txt` 的全文摘要补上（长文，脚本只提醒不代写）
+5. 服务页的「实操笔记」板块是人工挑选的推荐位，需要时手动换（脚本不动它）
 
 ## 两个 Pages 项目
 
@@ -53,14 +83,15 @@
 ## SEO / AI 搜索
 
 - `robots.txt`：**线上生效的是 Cloudflare 托管规则 + 本文件**，托管部分被插在最前面。Cloudflare 面板（AI Crawl Control）当前策略为「可搜索、不可训练」：`Content-Signal: search=yes,ai-train=no`，并对 GPTBot、ClaudeBot、Google-Extended、Bytespider、CCBot、Amazonbot、Applebot-Extended、meta-externalagent 这些**训练类**爬虫 `Disallow: /`。检索类爬虫（OAI-SearchBot、ChatGPT-User、PerplexityBot、Claude-SearchBot、Googlebot、Bingbot、Baiduspider）不受限制——「被 AI 搜索引用」这条路是通的，被切断的只是「进训练集」。**要调整放行范围请改 Cloudflare 面板，不要在仓库文件里加显式 UA 分组**（同名 User-agent 出现多组时各家爬虫的合并行为不一致，会产生歧义）。仓库这份只负责禁止抓取 `/stats` 与 `/data/`
-- `sitemap.xml`：由 `scripts/gen_sitemap.py` 按 git 提交时间生成，**改完内容跑一次**，避免 lastmod 长期不更新导致爬虫认为无需回访
+- `sitemap.xml`：由 `scripts/gen_sitemap.py` 按 git 提交时间生成（博客部分读 `data/posts.json`），**改完内容跑一次**，避免 lastmod 长期不更新导致爬虫认为无需回访。动过博客就直接跑 `scripts/gen_blog.py`，它会连着把 sitemap 一起生成
 - `llms.txt` / `llms-full.txt`：AI 友好的站点摘要，含「服务事实速查」（周期、形式、交付物、保密条款）—— AI 回答里最常被引用的就是这类具体事实
 - 每页：canonical、Open Graph（含 `assets/og-cover.png` 分享图）、语义化 h1/h2
 - 结构化数据：首页 Person + WebSite + ProfessionalService（含 areaServed 与四项服务的 OfferCatalog）；服务页 Service + FAQPage；博客 Blog + BlogPosting
 - **IndexNow**：`d3b0ba86f1400a1397cb2dbb0cbd9f22.txt` 是校验用的 key 文件（内容必须等于文件名里的 key，且能在 `https://fangtuo.top/<key>.txt` 访问到）。`.github/workflows/indexnow.yml` 在每次推送生产分支后把 sitemap 里的 URL 提交给 Bing / Yandex —— ChatGPT 等 AI 搜索的实时检索建立在 Bing 索引之上，新站靠这个比等自然爬取快得多
 
 ```bash
-python3 scripts/gen_sitemap.py   # 改完页面后重新生成 sitemap.xml
+python3 scripts/gen_blog.py      # 改完博客：重生成列表/JSON-LD/系列导航/llms.txt/sitemap 并自查
+python3 scripts/gen_sitemap.py   # 只改了固定页面时，单独重新生成 sitemap.xml
 python3 scripts/indexnow.py      # 需要时手动推一次 IndexNow
 ```
 

@@ -63,10 +63,10 @@
 - [上海「四校」逐校拆解：上中、华二、复附、交附到底有什么不同](https://fangtuo.top/blog/shanghai-sixiao-overview)：四校统招线只差 3–5 分，真正的区别在办学风格——上中理科最强管理最严、华二竞赛金牌最多、复附人文通识最好且进复旦占比最高、交附工科科创突出且进交大占比最高。附四校对比表与「按学科倾向 + 按孩子性格」两条选校判断。
 - [八大金刚逐校盘点：四校之外最值得冲的八所上海市重点](https://fangtuo.top/blog/shanghai-bada-jingang)：七宝（准四校）、南模、建平、格致、大同、延安、控江、复兴逐校分析统招线、一本率与特色。三条实操建议：本区八大优先（名额分配是最大通道）、七宝是唯一值得跨区冲的、进校后实验班与普通班的差距比校际差距更大。
 - [四校分校与郊区五虎：不在市中心也能上好高中](https://fangtuo.top/blog/shanghai-fenxiao-wuhu)：华二紫竹/闵行/宝山/普陀/松江、交附嘉定/闵行、复附浦东/青浦、上中东校逐校定位，以及郊区五虎（松江二中、金山中学、青浦高级、奉贤中学、崇明中学）。郊区考生的三层择校策略：冲四校本部 / 本区分校与五虎 / 区重点实验班。
-- [2026 上海中考物理真题精讲](https://fangtuo.top/blog/zhongkao-2026-physics-questions)：六道真题逐题讲（鱼在云中游、衡器、地铁安全线、热熔胶、测电阻、浮力），每题给知识点和标准答法。
-- [2026 上海中考化学真题精讲](https://fangtuo.top/blog/zhongkao-2026-chemistry-questions)：四大情境题逐题讲（中国蓝、尿素工艺、废水处理、铁系脱氧剂），剥掉情境找课本方法。
-- [2026 上海中考跨学科案例分析精讲](https://fangtuo.top/blog/zhongkao-2026-crosssubject-questions)：果洛「校园诱虫」案例四任务逐个讲答法。
-- [2026 上海中考理化真题精讲 · 分科导航](https://fangtuo.top/blog/zhongkao-2026-science-questions)：综合测试 150 分构成与物理/化学/跨学科三页入口。
+- [2026 上海中考物理真题精讲：六道真题逐题讲](https://fangtuo.top/blog/zhongkao-2026-physics-questions)：六道真题逐题讲（鱼在云中游、衡器、地铁安全线、热熔胶、测电阻、浮力），每题给知识点和标准答法。
+- [2026 上海中考化学真题精讲：四大情境题逐题讲](https://fangtuo.top/blog/zhongkao-2026-chemistry-questions)：四大情境题逐题讲（中国蓝、尿素工艺、废水处理、铁系脱氧剂），剥掉情境找课本方法。
+- [2026 上海中考跨学科案例分析：果洛诱虫四任务逐个讲](https://fangtuo.top/blog/zhongkao-2026-crosssubject-questions)：果洛「校园诱虫」案例四任务逐个讲答法。
+- [2026 上海中考理化真题精讲 · 分科导航：物理 / 化学 / 跨学科](https://fangtuo.top/blog/zhongkao-2026-science-questions)：综合测试 150 分构成与物理/化学/跨学科三页入口。
 - [2026 上海中考数学逐题精讲：全卷 24 题考点、答案与练法](https://fangtuo.top/blog/zhongkao-2026-math-questions)：24 道题逐题列考点和参考答案，第 18–24 题逐题讲思路，新定义三步法、圆综合第三问的三个解题入口，附丢分归类用法。
 - [2026 上海中考真题与各科解析总览：作文题原文、数学压轴考点、整卷去哪找](https://fangtuo.top/blog/shanghai-zhongkao-2026-zhenti)：一页收齐作文真题原文、数学 23/24 题压轴考点、四科考情速览与整卷获取渠道，链接到各科深度复盘。
 - [开题报告被打回，多半是这四个地方](https://fangtuo.top/blog/thesis-proposal-rejections)：被打回的理由研究问题和题目对不上、综述不收口、方法写成教科书、技术路线画成空流程图。四个位置逐个给判别方法和改法，附送审前四条自查。
