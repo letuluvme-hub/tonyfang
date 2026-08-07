@@ -60,21 +60,21 @@
   },
   "2026-08-07": {
    "article_read": 4,
-   "blog_click": 8,
-   "pv": 12,
+   "blog_click": 9,
+   "pv": 15,
    "scroll_50": 7,
    "scroll_90": 2,
    "wechat_view": 2
   }
  },
  "devices": {
-  "d": 8,
+  "d": 9,
   "m": 34
  },
- "lastPoll": 1786056875,
+ "lastPoll": 1786088146,
  "pages": {
-  "/": 129,
-  "/blog/": 7,
+  "/": 130,
+  "/blog/": 8,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
@@ -87,6 +87,7 @@
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chinese-review": 1,
+  "/blog/zhongkao-2026-crosssubject-questions": 1,
   "/blog/zhongkao-2026-math-questions": 3,
   "/blog/zhongkao-2026-math-review": 5,
   "/blog/zhongkao-2026-physics-questions": 1,
@@ -99,27 +100,26 @@
  },
  "referrers": {
   "bing.com": 1,
-  "fangtuo.top": 56,
+  "fangtuo.top": 58,
   "weixin110.qq.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "DZ7a9sMdYg1b",
-  "J23P3wR1Ttd1",
-  "bwK1soPMfCFO"
+  "8JkoDNmv71PG",
+  "Is3FBCsKvU9a"
  ],
  "sources": {
-  "direct": 126,
-  "internal": 56,
+  "direct": 127,
+  "internal": 58,
   "search:Bing": 1,
   "search:Google": 1,
   "social:微信": 2
  },
  "totals": {
   "article_read": 16,
-  "blog_click": 30,
+  "blog_click": 31,
   "cta_click": 4,
-  "pv": 186,
+  "pv": 189,
   "scroll_50": 28,
   "scroll_90": 10,
   "service_click": 7,
@@ -127,10 +127,10 @@
   "wechat_copy": 1,
   "wechat_view": 46
  },
- "updatedAt": "2026-08-07 11:18",
+ "updatedAt": "2026-08-07 15:44",
  "visits": {
-  "new": 7,
+  "new": 8,
   "ret": 35,
-  "total": 42
+  "total": 43
  }
 }
