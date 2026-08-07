@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苦集灭道 · 五分钟看懂佛学的"人生皆苦"</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=ZCOOL+XiaoWei&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ciqing-deep:#0D1729;
+  --ciqing:#16243F;
+  --ciqing-soft:#1B2C4B;
+  --rule:#2C4166;
+  --nijin:#C8A863;
+  --nijin-bright:#E3C88A;
+  --shilv:#7FA893;
+  --dian:#7E9BC9;
+  --zhusha:#B5483C;
+  --jingbai:#E9E5DB;
+  --jinghui:#93A1B8;
+
+  --display:'ZCOOL XiaoWei','Songti SC','STSong','SimSun',serif;
+  --body:'Noto Serif SC','Songti SC','STSong',serif;
+  --latin:'Spectral',Georgia,serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ciqing-deep);
+  color:var(--jingbai);
+  font-family:var(--body);
+  font-weight:300;
+  line-height:1.85;
+  letter-spacing:.02em;
+  overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 80% at 50% -10%, rgba(200,168,99,.10), transparent 60%);
+}
+.wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ---------- shared section shell ---------- */
+.band{padding:88px 0;border-top:1px solid var(--rule)}
+.band-head{margin-bottom:44px}
+.eyebrow{
+  font-family:var(--latin);font-style:italic;font-size:.82rem;
+  letter-spacing:.22em;color:var(--nijin);opacity:.85;
+  display:flex;align-items:center;gap:14px;margin-bottom:14px;
+}
+.eyebrow::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--rule),transparent)}
+h2{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.8rem,4.4vw,2.7rem);
+  letter-spacing:.06em;line-height:1.3;color:var(--jingbai);
+}
+.band-sub{margin-top:14px;color:var(--jinghui);max-width:60ch;font-size:1rem}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 96px;position:relative}
+.hero::before{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background:repeating-linear-gradient(90deg,transparent 0 63px,rgba(200,168,99,.055) 63px 64px);
+  mask-image:linear-gradient(180deg,transparent,#000 22%,#000 72%,transparent);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 72%,transparent);
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:auto 1fr;gap:clamp(28px,6vw,72px);align-items:center}
+.hero-glyphs{
+  display:flex;flex-direction:column;gap:20px;
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule);
+  padding:26px 26px;
+}
+.glyph{display:flex;align-items:baseline;gap:12px}
+.glyph b{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2.4rem,7vw,3.6rem);line-height:1;
+  color:var(--nijin);
+  text-shadow:0 0 26px rgba(200,168,99,.28);
+}
+.glyph i{
+  font-family:var(--latin);font-style:italic;font-size:.75rem;
+  color:var(--jinghui);letter-spacing:.1em;white-space:nowrap;
+}
+h1{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.9rem,5.2vw,3.05rem);
+  line-height:1.42;letter-spacing:.04em;
+}
+h1 em{font-style:normal;color:var(--nijin-bright)}
+.hero-lede{margin-top:22px;color:var(--jinghui);max-width:46ch;font-size:1.02rem}
+.hero-map{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.chip{
+  border:1px solid var(--rule);border-radius:2px;
+  padding:7px 14px;font-size:.86rem;color:var(--jingbai);
+  background:rgba(27,44,75,.5);white-space:nowrap;
+}
+.chip s{text-decoration:none;color:var(--nijin);font-family:var(--display);font-size:1.05rem;margin-right:7px}
+
+/* ---------- 什么是苦 ---------- */
+.define{
+  border-left:2px solid var(--zhusha);
+  padding:6px 0 6px 26px;max-width:66ch;
+}
+.define p+p{margin-top:16px}
+.define strong{color:var(--nijin-bright);font-weight:400}
+.define-note{margin-top:26px;font-size:.92rem;color:var(--jinghui)}
+
+/* ---------- 八苦 ---------- */
+.grouplabel{
+  font-family:var(--display);font-size:.95rem;letter-spacing:.24em;
+  color:var(--nijin);margin:0 0 18px;display:flex;align-items:center;gap:12px;
+}
+.grouplabel span{font-family:var(--body);font-size:.8rem;letter-spacing:.02em;color:var(--jinghui)}
+.dukkha-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dukkha-card{
+  background:linear-gradient(180deg,var(--ciqing),rgba(22,36,63,.35));
+  border:1px solid var(--rule);border-radius:3px;
+  padding:22px 20px 24px;
+  transition:border-color .35s ease,transform .35s ease;
+}
+.dukkha-card:hover{border-color:var(--nijin);transform:translateY(-3px)}
+.dukkha-card h3{
+  font-family:var(--display);font-weight:400;font-size:1.5rem;
+  letter-spacing:.08em;color:var(--nijin-bright);margin-bottom:10px;
+}
+.dukkha-card p{font-size:.95rem;line-height:1.75}
+.dukkha-card .eg{
+  margin-top:14px;padding-top:13px;border-top:1px dashed var(--rule);
+  font-size:.86rem;color:var(--jinghui);
+}
+.dukkha-root{
+  margin-top:22px;
+  background:linear-gradient(100deg,rgba(181,72,60,.13),rgba(22,36,63,.55) 55%);
+  border:1px solid var(--rule);border-left:2px solid var(--zhusha);border-radius:3px;
+  padding:28px 30px;
+}
+.dukkha-root h3{
+  font-family:var(--display);font-weight:400;font-size:1.6rem;
+  letter-spacing:.08em;color:var(--nijin-bright);margin-bottom:6px;
+}
+.dukkha-root .tag{
+  display:inline-block;font-size:.74rem;letter-spacing:.16em;color:var(--zhusha);
+  border:1px solid rgba(181,72,60,.5);padding:2px 9px;border-radius:2px;margin-bottom:14px;
+}
+.dukkha-root p{max-width:70ch}
+.five{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.five span{
+  font-size:.84rem;color:var(--jinghui);
+  border:1px solid var(--rule);padding:5px 11px;border-radius:2px;
+}
+.five span b{font-family:var(--display);color:var(--nijin);font-weight:400;margin-right:5px;font-size:1rem}
+
+/* ---------- 三苦 ---------- */
+.three-stack{display:flex;flex-direction:column;gap:0}
+.three-row{
+  display:grid;grid-template-columns:190px 1fr 92px;gap:26px;align-items:start;
+  padding:28px 26px;border:1px solid var(--rule);border-bottom:none;
+}
+.three-row:last-child{border-bottom:1px solid var(--rule)}
+.three-row:nth-child(1){background:rgba(27,44,75,.55)}
+.three-row:nth-child(2){background:rgba(22,36,63,.6)}
+.three-row:nth-child(3){background:rgba(13,23,41,.9)}
+.three-row h3{
+  font-family:var(--display);font-weight:400;font-size:1.45rem;
+  letter-spacing:.08em;color:var(--nijin-bright);
+}
+.three-row h3 i{
+  display:block;font-family:var(--latin);font-style:italic;
+  font-size:.74rem;letter-spacing:.12em;color:var(--jinghui);margin-top:5px;
+}
+.three-row p{font-size:.98rem}
+.three-row .eg{margin-top:10px;font-size:.87rem;color:var(--jinghui)}
+.depth{text-align:right;font-size:.72rem;color:var(--jinghui);letter-spacing:.08em;line-height:1.6}
+.dots{display:block;margin-bottom:6px;letter-spacing:.24em;color:var(--nijin);font-size:.9rem}
+
+/* ---------- 四谛 ---------- */
+.truth-split{
+  display:grid;grid-template-columns:1fr 1fr;gap:0;
+  border:1px solid var(--rule);
+}
+.truth-col{padding:0}
+.truth-col+.truth-col{border-left:1px solid var(--rule)}
+.truth-colhead{
+  padding:14px 24px;font-size:.8rem;letter-spacing:.18em;
+  border-bottom:1px solid var(--rule);
+}
+.truth-col--world .truth-colhead{color:var(--nijin);background:rgba(200,168,99,.07)}
+.truth-col--beyond .truth-colhead{color:var(--shilv);background:rgba(127,168,147,.07)}
+.truth-item{padding:26px 24px 28px}
+.truth-item+.truth-item{border-top:1px dashed var(--rule)}
+.truth-top{display:flex;align-items:baseline;gap:12px;margin-bottom:4px}
+.truth-top h3{font-family:var(--display);font-weight:400;font-size:1.55rem;letter-spacing:.08em}
+.truth-col--world .truth-top h3{color:var(--nijin-bright)}
+.truth-col--beyond .truth-top h3{color:var(--shilv)}
+.cause{font-size:.72rem;letter-spacing:.14em;padding:2px 8px;border-radius:2px;border:1px solid var(--rule);color:var(--jinghui)}
+.truth-quote{
+  font-family:var(--display);font-size:1.06rem;color:var(--jingbai);
+  letter-spacing:.05em;margin:10px 0 12px;
+}
+.truth-item p{font-size:.95rem}
+.truth-item p.small{margin-top:10px;font-size:.87rem;color:var(--jinghui)}
+.truth-note{
+  margin-top:22px;border:1px solid var(--rule);border-radius:3px;
+  padding:22px 26px;background:rgba(27,44,75,.4);
+}
+.truth-note h4{font-family:var(--display);font-weight:400;font-size:1.1rem;color:var(--nijin);letter-spacing:.06em;margin-bottom:8px}
+.truth-note p{font-size:.94rem;max-width:72ch}
+
+/* ---------- 八正道 · 法轮 ---------- */
+.wheel-layout{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:center}
+.wheel-box{position:relative}
+svg#wheel{width:100%;height:auto;display:block;overflow:visible}
+svg#wheel .rim{fill:none;stroke:var(--rule);stroke-width:1.2}
+svg#wheel .rim-in{fill:none;stroke:var(--rule);stroke-width:1;opacity:.6}
+svg#wheel .hub{fill:rgba(200,168,99,.10);stroke:var(--nijin);stroke-width:1.2}
+svg#wheel .hubtext{font-family:var(--display);font-size:19px;fill:var(--nijin);text-anchor:middle}
+svg#wheel .spoke{stroke-width:1.4;opacity:.55;transition:opacity .3s,stroke-width .3s}
+svg#wheel .node{stroke-width:1.4;fill:var(--ciqing-deep);transition:r .3s,fill .3s}
+svg#wheel .lbl{font-family:var(--display);font-size:16px;letter-spacing:.06em;transition:fill .3s}
+svg#wheel .hit{fill:transparent;cursor:pointer;outline:none}
+svg#wheel g.spokegrp:hover .spoke,svg#wheel g.spokegrp.on .spoke{opacity:1;stroke-width:2.4}
+svg#wheel g.spokegrp:hover .node,svg#wheel g.spokegrp.on .node{r:8}
+svg#wheel g.spokegrp.on .node{fill:currentColor}
+svg#wheel g.spokegrp .hit:focus-visible+.lbl,svg#wheel g.spokegrp:hover .lbl{fill:var(--jingbai)}
+svg#wheel g.spokegrp .hit:focus-visible~.node{stroke:var(--jingbai)}
+
+.legend{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.legend button{
+  font-family:var(--body);font-size:.85rem;color:var(--jinghui);cursor:pointer;
+  background:transparent;border:1px solid var(--rule);border-radius:2px;padding:6px 13px;
+  transition:color .25s,border-color .25s;
+}
+.legend button:hover{color:var(--jingbai);border-color:var(--nijin)}
+.legend button b{font-family:var(--display);font-weight:400;font-size:1rem;margin-right:6px}
+.legend .l-hui b{color:var(--nijin)}
+.legend .l-jie b{color:var(--shilv)}
+.legend .l-ding b{color:var(--dian)}
+
+.detail{border:1px solid var(--rule);border-radius:3px;padding:30px 30px 34px;background:rgba(22,36,63,.5);min-height:230px}
+.detail .cat{font-size:.75rem;letter-spacing:.18em;margin-bottom:12px}
+.detail h3{font-family:var(--display);font-weight:400;font-size:2rem;letter-spacing:.1em;margin-bottom:6px}
+.detail .pali{font-family:var(--latin);font-style:italic;font-size:.82rem;color:var(--jinghui);letter-spacing:.1em;margin-bottom:16px}
+.detail p{font-size:1rem}
+.detail .eg{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:.88rem;color:var(--jinghui)}
+.hint{margin-top:16px;font-size:.82rem;color:var(--jinghui);opacity:.75}
+
+/* ---------- 结语 ---------- */
+.close{padding:96px 0 110px;border-top:1px solid var(--rule);text-align:center}
+.close blockquote{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(1.35rem,3.6vw,2rem);line-height:1.72;letter-spacing:.06em;
+  color:var(--nijin-bright);max-width:26ch;margin:0 auto;
+}
+.close p{margin-top:28px;color:var(--jinghui);max-width:52ch;margin-left:auto;margin-right:auto;font-size:.97rem}
+.close .seal{
+  display:inline-block;margin-top:40px;width:52px;height:52px;line-height:52px;
+  border:1px solid var(--zhusha);color:var(--zhusha);border-radius:2px;
+  font-family:var(--display);font-size:1.35rem;
+}
+footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghui);opacity:.6}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:900px){
+  .dukkha-grid{grid-template-columns:repeat(2,1fr)}
+  .wheel-layout{grid-template-columns:1fr}
+  .truth-split{grid-template-columns:1fr}
+  .truth-col+.truth-col{border-left:none;border-top:1px solid var(--rule)}
+}
+@media(max-width:680px){
+  .band{padding:64px 0}
+  .hero{padding:52px 0 68px}
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .hero-glyphs{flex-direction:row;justify-content:space-between;padding:20px 16px}
+  .glyph{flex-direction:column;align-items:center;gap:8px}
+  .glyph i{font-size:.62rem}
+  .three-row{grid-template-columns:1fr;gap:12px;padding:24px 20px}
+  .depth{text-align:left}
+  .dots{display:inline;margin-right:10px}
+}
+@media(max-width:440px){
+  .dukkha-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-glyphs">
+      <div class="glyph"><b>苦</b><i>dukkha</i></div>
+      <div class="glyph"><b>集</b><i>samudaya</i></div>
+      <div class="glyph"><b>灭</b><i>nirodha</i></div>
+      <div class="glyph"><b>道</b><i>magga</i></div>
+    </div>
+    <div>
+      <h1>佛说"人生皆苦"，<br>不是让你认命，<br><em>是递给你一张病历。</em></h1>
+      <p class="hero-lede">苦集灭道是佛陀成道后讲的第一堂课，也是整个佛学的骨架。四个字对应四句话：你有病、病因在这、这病能治、药方在此。</p>
+      <div class="hero-map">
+        <span class="chip"><s>苦</s>什么病</span>
+        <span class="chip"><s>集</s>为什么得病</span>
+        <span class="chip"><s>灭</s>治好是什么样</span>
+        <span class="chip"><s>道</s>怎么治</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 什么是苦 ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="band-head rv">
+      <p class="eyebrow">dukkha</p>
+      <h2>先说清楚：这里的"苦"不等于"痛苦"</h2>
+    </div>
+    <div class="define rv">
+      <p>巴利文原词是 <strong>dukkha</strong>，字面意思接近"轴心装歪了的车轮"——转是能转，但一路颠簸，永远不顺。翻译成中文的"苦"其实窄了。</p>
+      <p>它真正指的是<strong>不圆满、不安稳、靠不住</strong>。你现在很快乐，这个快乐也是 dukkha——因为它留不住。</p>
+      <p>所以佛陀不是在说"人生很惨"，而是在说：<strong>你追求的所有东西，结构上都撑不住你的期待。</strong>这是一个关于稳定性的判断，不是一句情绪化的抱怨。</p>
+      <p class="define-note">下面两套框架，是佛经里对"苦"最常见的两种拆法：八苦讲的是<em>形态</em>，三苦讲的是<em>层次</em>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 八苦 ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="band-head rv">
+      <p class="eyebrow">eight forms</p>
+      <h2>八苦：苦长什么样</h2>
+      <p class="band-sub">前四种关于这具身体，你躲不开；中间三种关于人和事，你争不过；最后一种是前面七种的总开关。</p>
+    </div>
+
+    <p class="grouplabel rv">身 · 四苦 <span>肉身自带，无人例外</span></p>
+    <div class="dukkha-grid">
+      <article class="dukkha-card rv">
+        <h3>生</h3>
+        <p>出生本身就是一场剧烈的挣扎，而且这件事你没有投票权。</p>
+        <p class="eg">没人问过你想不想来，来了就得一路往下走。</p>
+      </article>
+      <article class="dukkha-card rv">
+        <h3>老</h3>
+        <p>身体和能力一点点被收回去，你只能同意。</p>
+        <p class="eg">某天你发现要把手机拿远一点，才看得清上面的字。</p>
+      </article>
+      <article class="dukkha-card rv">
+        <h3>病</h3>
+        <p>身体不听你指挥的那部分，比你以为的多得多。</p>
+        <p class="eg">再自律的人，也挡不住一份突然变了色的体检报告。</p>
+      </article>
+      <article class="dukkha-card rv">
+        <h3>死</h3>
+        <p>你攒下的所有东西，最后要一次性全部交还。</p>
+        <p class="eg">房子、存款、名声、关系，一样都带不走。</p>
+      </article>
+    </div>
+
+    <p class="grouplabel rv" style="margin-top:44px">心 · 三苦 <span>人和事带来的，越在意越疼</span></p>
+    <div class="dukkha-grid">
+      <article class="dukkha-card rv">
+        <h3>爱别离</h3>
+        <p>在乎的人和事，终究会跟你分开。</p>
+        <p class="eg">孩子长大要走，父母老了要走，常去的那家店说关就关。</p>
+      </article>
+      <article class="dukkha-card rv">
+        <h3>怨憎会</h3>
+        <p>最想躲开的人和事，偏偏绕不过去。</p>
+        <p class="eg">你最不想合作的那个人，正好和你分到同一个项目。</p>
+      </article>
+      <article class="dukkha-card rv">
+        <h3>求不得</h3>
+        <p>想要的偏偏拿不到，而且越用力越拿不到。</p>
+        <p class="eg">那个 offer、那套房、那个人的回复——用力追，像在追风。</p>
+      </article>
+      <article class="dukkha-card rv" style="display:flex;align-items:center;justify-content:center;border-style:dashed;opacity:.75">
+        <p style="text-align:center;color:var(--jinghui);font-size:.88rem;line-height:1.8">这七种<br>都只是症状 →</p>
+      </article>
+    </div>
+
+    <div class="dukkha-root rv">
+      <span class="tag">第八苦 · 总开关</span>
+      <h3>五阴炽盛</h3>
+      <p>前面七种苦，是火苗；这一条是柴堆。"五阴"（也叫五蕴）是构成一个人的五个零件，它们一刻不停地运转、互相点火，苦就是这台机器运转时必然冒出的烟。只要机器还在转，苦就有源头——所以这一条不是并列的第八种，而是前面七种的<em style="color:var(--nijin-bright);font-style:normal">根</em>。</p>
+      <div class="five">
+        <span><b>色</b>身体与物质</span>
+        <span><b>受</b>感受：舒服 / 难受</span>
+        <span><b>想</b>念头与判断</span>
+        <span><b>行</b>冲动与习惯</span>
+        <span><b>识</b>觉知与意识</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 三苦 ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="band-head rv">
+      <p class="eyebrow">three layers</p>
+      <h2>三苦：苦有多深</h2>
+      <p class="band-sub">同一件事，看得越细，苦越微妙。这三层是递进的：第一层人人有感，第三层要静下来才觉察得到。</p>
+    </div>
+    <div class="three-stack">
+      <div class="three-row rv">
+        <h3>苦苦<i>dukkha-dukkha</i></h3>
+        <div>
+          <p>最直接的那种苦——疼、饿、失去、被否定。苦上加苦，不用解释。</p>
+          <p class="eg">牙疼、失恋、被裁员、账户绿了一片。</p>
+        </div>
+        <div class="depth"><span class="dots">●○○</span>谁都<br>感觉得到</div>
+      </div>
+      <div class="three-row rv">
+        <h3>坏苦<i>viparinama-dukkha</i></h3>
+        <div>
+          <p>快乐会坏掉。因为好的东西必然会变，所以享受里就已经埋着失落——不是快乐之后有苦，是快乐本身就是苦的一种形式。</p>
+          <p class="eg">假期第一天很开心，第五天开始焦虑要上班了。</p>
+        </div>
+        <div class="depth"><span class="dots">●●○</span>想一想<br>才明白</div>
+      </div>
+      <div class="three-row rv">
+        <h3>行苦<i>sankhara-dukkha</i></h3>
+        <div>
+          <p>最微细的一层。就算此刻不疼不痒、也没在乐，"存在"这件事本身还是在不停迁流变化，没有一秒是踏实的。这是苦最本来的样子。</p>
+          <p class="eg">明明什么事都没有，心里还是有一种说不出的悬空感。</p>
+        </div>
+        <div class="depth"><span class="dots">●●●</span>要定下来<br>才觉察得到</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 四谛 ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="band-head rv">
+      <p class="eyebrow">four noble truths</p>
+      <h2>四谛：两组因果，一张药方</h2>
+      <p class="band-sub">四谛不是四个平行的道理，是两组因果关系。左边解释你为什么困在这里，右边解释怎么出去。</p>
+    </div>
+    <div class="truth-split rv">
+      <div class="truth-col truth-col--world">
+        <p class="truth-colhead">世间因果 · 你怎么困住的</p>
+        <div class="truth-item">
+          <div class="truth-top"><h3>苦谛</h3><span class="cause">果</span></div>
+          <p class="truth-quote">"你确实有病。"</p>
+          <p>先承认问题存在。医生说你有病不是在骂你，是治疗的第一步。八苦、三苦讲的都是这一谛。</p>
+          <p class="small">不承认，后面三条都无从谈起。</p>
+        </div>
+        <div class="truth-item">
+          <div class="truth-top"><h3>集谛</h3><span class="cause">因</span></div>
+          <p class="truth-quote">"病因在这里。"</p>
+          <p>苦的根源是<em style="font-style:normal;color:var(--nijin-bright)">渴爱</em>——想抓住、想占有、想让它别变。再往上追是<em style="font-style:normal;color:var(--nijin-bright)">无明</em>：没看清事情本来的样子。</p>
+          <p class="small">关键在于：苦不是老天给的，是自己造的。这句话听着扎心，其实是把主动权还给了你——自己造的，就能自己停。</p>
+        </div>
+      </div>
+      <div class="truth-col truth-col--beyond">
+        <p class="truth-colhead">出世间因果 · 你怎么出去</p>
+        <div class="truth-item">
+          <div class="truth-top"><h3>灭谛</h3><span class="cause">果</span></div>
+          <p class="truth-quote">"这个病能治好。"</p>
+          <p>因断了，果就断了。贪、嗔、痴彻底熄灭的状态就是<em style="font-style:normal;color:var(--shilv)">涅槃</em>。</p>
+          <p class="small">常见误解：涅槃不是死后去的某个地方，而是一种活着就能达到的状态。字面意思就是"火灭了"。</p>
+        </div>
+        <div class="truth-item">
+          <div class="truth-top"><h3>道谛</h3><span class="cause">因</span></div>
+          <p class="truth-quote">"药方在这儿。"</p>
+          <p>具体方法就是八正道——既不放纵享乐，也不苦行折磨自己，走中间那条路，所以叫<em style="font-style:normal;color:var(--shilv)">中道</em>。</p>
+          <p class="small">四谛里只有这一条是要你动手做的。往下看。</p>
+        </div>
+      </div>
+    </div>
+    <div class="truth-note rv">
+      <h4>一个容易被忽略的细节：顺序是倒的</h4>
+      <p>两组都是先说果、后说因（苦→集，灭→道）。因为佛陀在教学，不是在写论文：先让你看见问题、看见目标，你才会有动力去问原因和方法。医生也不会一上来就给你讲病理学。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 八正道 ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="band-head rv">
+      <p class="eyebrow">the eightfold path</p>
+      <h2>八正道：法轮的八根辐条</h2>
+      <p class="band-sub">佛教用轮子做标志，八根辐条就是这八条。它们不是八个台阶，而是八个同时要转起来的方向，归纳成三类：慧、戒、定。点一根辐条看看。</p>
+    </div>
+    <div class="wheel-layout">
+      <div class="wheel-box rv">
+        <svg id="wheel" viewBox="0 0 440 440" role="group" aria-label="八正道法轮，可点击每根辐条"></svg>
+      </div>
+      <div class="rv">
+        <div class="legend">
+          <button class="l-hui" data-g="慧"><b>慧</b>看得对</button>
+          <button class="l-jie" data-g="戒"><b>戒</b>做得对</button>
+          <button class="l-ding" data-g="定"><b>定</b>心稳得住</button>
+        </div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+        <p class="hint">提示：点击轮子上的任一辐条，或用键盘 Tab 切换。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 结语 ============ -->
+<section class="close">
+  <div class="wrap">
+    <blockquote>佛陀讲苦，<br>是为了讲不苦。</blockquote>
+    <p>四谛里，"苦"只占四分之一。剩下四分之三讲的都是原因、出路和方法。把佛学读成悲观主义，等于读完病历就走，没看后面的处方。</p>
+    <p style="margin-top:14px">禅宗有句话：指月之指。所有这些分类都是那根手指，别盯着手指看。</p>
+    <span class="seal">禅</span>
+  </div>
+  <footer>本页为通俗介绍，对应《转法轮经》与《中阿含经》所载四圣谛基本框架。</footer>
+</section>
+
+<script>
+const PATHS = [
+  {n:'正见',   p:'sammā-diṭṭhi',   g:'慧', d:'看清事情本来的样子，不给它加戏。承认因果，承认无常，承认自己会死。',        e:'亏钱了先看清是判断错了，而不是先怪市场针对你。'},
+  {n:'正思维', p:'sammā-saṅkappa', g:'慧', d:'起心动念不往贪、恨、伤害这三个方向走。想法是行为的上游。',                e:'想到讨厌的人时，停在"不喜欢"，不往"希望他倒霉"滑。'},
+  {n:'正语',   p:'sammā-vācā',     g:'戒', d:'四件事不做：说谎、挑拨、刻薄、废话。说话是最容易造业的地方。',              e:'转发那条八卦之前，先问一句：真的吗？必要吗？'},
+  {n:'正业',   p:'sammā-kammanta', g:'戒', d:'行为上不伤害。最基本的是不杀、不偷、不邪淫。',                            e:'不占别人便宜——哪怕对方永远不会发现。'},
+  {n:'正命',   p:'sammā-ājīva',    g:'戒', d:'靠不伤害别人的方式谋生。饭碗本身要干净。',                                e:'不靠误导、坑人、卖伤害性的东西赚钱。'},
+  {n:'正精进', p:'sammā-vāyāma',   g:'定', d:'该断的断，该养的养，持续用力但不较劲。修行是长跑不是冲刺。',              e:'每天坐十分钟，比一个月坐一次五小时有用。'},
+  {n:'正念',   p:'sammā-sati',     g:'定', d:'对当下正在发生的事保持清醒的觉知，不评判、不走神。',                      e:'吃饭时知道自己在吃饭，而不是在刷手机。'},
+  {n:'正定',   p:'sammā-samādhi',  g:'定', d:'心能稳稳地定在一处，不被念头拖走。这是深入观察的前提。',                  e:'心像一杯浑水，静下来了，才看得见底。'}
+];
+const COLOR = {'慧':'#C8A863','戒':'#7FA893','定':'#7E9BC9'};
+const CAT   = {'慧':'慧 · 看得对','戒':'戒 · 做得对','定':'定 · 心稳得住'};
+
+const NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('wheel');
+const CX=220, CY=220, R_HUB=34, R_RIM=136, R_NODE=136, R_LBL=172;
+
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+
+svg.appendChild(el('circle',{class:'rim',cx:CX,cy:CY,r:R_RIM+10}));
+svg.appendChild(el('circle',{class:'rim-in',cx:CX,cy:CY,r:R_RIM}));
+
+const groups=[];
+PATHS.forEach((item,i)=>{
+  const ang=(-90+i*45)*Math.PI/180;
+  const cos=Math.cos(ang), sin=Math.sin(ang);
+  const c=COLOR[item.g];
+  const g=el('g',{class:'spokegrp',style:'color:'+c});
+
+  g.appendChild(el('line',{class:'spoke',x1:CX+cos*R_HUB,y1:CY+sin*R_HUB,x2:CX+cos*R_RIM,y2:CY+sin*R_RIM,stroke:c}));
+
+  const hit=el('line',{class:'hit',x1:CX+cos*R_HUB,y1:CY+sin*R_HUB,x2:CX+cos*(R_LBL+8),y2:CY+sin*(R_LBL+8),stroke:'transparent','stroke-width':46,tabindex:'0',role:'button','aria-label':item.n});
+  g.appendChild(hit);
+
+  const lx=CX+cos*R_LBL, ly=CY+sin*R_LBL;
+  let anchor='middle', dy='0.35em';
+  if(cos>0.2) anchor='start'; else if(cos<-0.2) anchor='end';
+  if(sin<-0.7) dy='-0.1em'; else if(sin>0.7) dy='0.85em';
+  const lbl=el('text',{class:'lbl',x:lx,y:ly,'text-anchor':anchor,dy:dy,fill:c});
+  lbl.textContent=item.n;
+  g.appendChild(lbl);
+
+  g.appendChild(el('circle',{class:'node',cx:CX+cos*R_NODE,cy:CY+sin*R_NODE,r:5.5,stroke:c}));
+
+  svg.appendChild(g);
+  groups.push(g);
+  const pick=()=>select(i);
+  hit.addEventListener('click',pick);
+  hit.addEventListener('focus',pick);
+  hit.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});
+});
+
+svg.appendChild(el('circle',{class:'hub',cx:CX,cy:CY,r:R_HUB}));
+const hubT=el('text',{class:'hubtext',x:CX,y:CY,dy:'0.36em'});
+hubT.textContent='法輪';
+svg.appendChild(hubT);
+
+const detail=document.getElementById('detail');
+function select(i){
+  const it=PATHS[i], c=COLOR[it.g];
+  groups.forEach((g,j)=>g.classList.toggle('on',j===i));
+  detail.innerHTML =
+    '<p class="cat" style="color:'+c+'">'+CAT[it.g]+'</p>'+
+    '<h3 style="color:'+c+'">'+it.n+'</h3>'+
+    '<p class="pali">'+it.p+'</p>'+
+    '<p>'+it.d+'</p>'+
+    '<p class="eg">比如：'+it.e+'</p>';
+}
+select(0);
+
+document.querySelectorAll('.legend button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const idx=PATHS.findIndex(p=>p.g===b.dataset.g);
+    if(idx>-1) select(idx);
+  });
+});
+
+/* scroll reveal */
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((n,i)=>{n.style.transitionDelay=(i%4)*70+'ms';io.observe(n);});
+</script>
+</body>
+</html>

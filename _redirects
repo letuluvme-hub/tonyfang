@@ -1,0 +1,4 @@
+# ku.fangtuo.top 子域名指向 /ku/ 下的页面（需先在 Cloudflare Pages 项目里
+# 把 ku.fangtuo.top 添加为自定义域名，DNS 记录会自动创建）
+https://ku.fangtuo.top/ /ku/ 200
+https://ku.fangtuo.top/* /ku/:splat 200
