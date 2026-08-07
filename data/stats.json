@@ -59,26 +59,29 @@
    "wechat_view": 14
   },
   "2026-08-07": {
-   "article_read": 4,
-   "blog_click": 9,
-   "pv": 15,
-   "scroll_50": 7,
-   "scroll_90": 2,
-   "wechat_view": 2
+   "article_read": 8,
+   "blog_click": 16,
+   "pv": 27,
+   "scroll_50": 12,
+   "scroll_90": 4,
+   "wechat_view": 4
   }
  },
  "devices": {
-  "d": 9,
-  "m": 34
+  "d": 11,
+  "m": 38
  },
- "lastPoll": 1786088146,
+ "lastPoll": 1786109758,
  "pages": {
-  "/": 130,
-  "/blog/": 8,
+  "/": 132,
+  "/blog/": 10,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
   "/blog/math-careless-mistakes": 1,
+  "/blog/shanghai-bada-jingang": 1,
+  "/blog/shanghai-fenxiao-wuhu": 1,
+  "/blog/shanghai-sixiao-overview": 4,
   "/blog/shanghai-zhongkao-2026-zhenti": 2,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 2,
   "/blog/thesis-blind-review-checklist": 1,
@@ -87,7 +90,7 @@
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chinese-review": 1,
-  "/blog/zhongkao-2026-crosssubject-questions": 1,
+  "/blog/zhongkao-2026-crosssubject-questions": 3,
   "/blog/zhongkao-2026-math-questions": 3,
   "/blog/zhongkao-2026-math-review": 5,
   "/blog/zhongkao-2026-physics-questions": 1,
@@ -99,38 +102,37 @@
   "/website": 5
  },
  "referrers": {
-  "bing.com": 1,
-  "fangtuo.top": 58,
+  "bing.com": 2,
+  "fangtuo.top": 67,
   "weixin110.qq.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "8JkoDNmv71PG",
-  "Is3FBCsKvU9a"
+  "riaMK2Hlf4MP"
  ],
  "sources": {
-  "direct": 127,
-  "internal": 58,
-  "search:Bing": 1,
+  "direct": 129,
+  "internal": 67,
+  "search:Bing": 2,
   "search:Google": 1,
   "social:微信": 2
  },
  "totals": {
-  "article_read": 16,
-  "blog_click": 31,
+  "article_read": 20,
+  "blog_click": 38,
   "cta_click": 4,
-  "pv": 189,
-  "scroll_50": 28,
-  "scroll_90": 10,
+  "pv": 201,
+  "scroll_50": 33,
+  "scroll_90": 12,
   "service_click": 7,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 46
+  "wechat_view": 48
  },
- "updatedAt": "2026-08-07 15:44",
+ "updatedAt": "2026-08-07 21:41",
  "visits": {
-  "new": 8,
-  "ret": 35,
-  "total": 43
+  "new": 10,
+  "ret": 39,
+  "total": 49
  }
 }
