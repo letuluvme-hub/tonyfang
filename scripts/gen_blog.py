@@ -50,7 +50,59 @@ def write(p, s):
 
 def load():
     reg = json.loads(read(REG))
-    return reg["categories"], reg["posts"]
+    return reg["categories"], reg["posts"], reg.get("groups", [])
+
+
+def group_card(g, members, cats, color):
+    """系列卡：一张卡代表一整组文章，把原本被压平的父子关系显式画出来。
+
+    组里第一篇是入口（lead），其余按 groupSection 分小节列出。
+    列表项少了，层级却看得见——10 张等重卡片摊在时间流里是读不出结构的。
+    """
+    name = next(c["name"] for c in cats if c["slug"] == g["cat"])
+    # lead 是真·总览篇时，标题点进总览、它不再重复出现在子篇里；
+    # 否则（如择校三部曲，第一篇只是第一篇）标题不做链接，成员全部列出
+    has_overview = g.get("leadKind") == "overview"
+    lead = next((m for m in members if m["slug"] == g["lead"]), members[0])
+    rest = [m for m in members if m is not lead] if has_overview else list(members)
+    c = color[g["cat"]]
+
+    out = ['    <div class="post-card series-card" data-cat="%s" data-n="%d" style="border-left-color:%s;">'
+           % (g["cat"], len(members), c)]
+    out.append('      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;">')
+    out.append('        <span style="font-family:monospace;font-size:10.5px;color:%s;letter-spacing:1px;">%s · 系列</span>'
+               % (c, name))
+    out.append('        <span style="font-family:monospace;font-size:11px;color:#B0A99B;">%d 篇</span>' % len(members))
+    out.append("      </div>")
+    open_t = ('<a href="/blog/%s" style="display:block;">' % lead["slug"]) if has_overview else "<div>"
+    out.append("      " + open_t)
+    out.append("        <div style=\"font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;"
+               'font-weight:700;line-height:1.5;margin-bottom:4px;">%s</div>' % g["name"])
+    out.append('        <div style="font-size:13px;color:#8B8578;">%s</div>' % g["blurb"])
+    out.append("      " + ("</a>" if has_overview else "</div>"))
+
+    sections = g.get("sectionOrder") or []
+    buckets = [(s, [m for m in rest if m.get("groupSection") == s]) for s in sections]
+    loose = [m for m in rest if not m.get("groupSection")]
+    if loose:
+        buckets.insert(0, (None, loose))
+
+    for label, items in buckets:
+        if not items:
+            continue
+        out.append('      <div style="border-top:1px solid #F0EDE4;margin-top:10px;padding-top:8px;">')
+        if label:
+            out.append('        <div style="font-family:monospace;font-size:10px;color:#A9A296;'
+                       'letter-spacing:1px;margin-bottom:2px;">%s</div>' % label)
+        for m in items:
+            out.append('        <a href="/blog/%s" style="display:flex;gap:8px;align-items:baseline;padding:5px 0;">'
+                       '<span style="color:%s;flex-shrink:0;font-size:11px;">◦</span>'
+                       '<span style="flex:1;font-size:13.5px;color:#4A473F;">%s</span>'
+                       '<span style="flex-shrink:0;font-family:monospace;font-size:10.5px;color:#C4BFB3;">%s</span></a>'
+                       % (m["slug"], c, m.get("navTitle") or m["title"], m["mmdd"]))
+        out.append("      </div>")
+    out.append("    </div>")
+    return "\n".join(out)
 
 
 def label_of(p, cats):
@@ -59,7 +111,7 @@ def label_of(p, cats):
     return "%s · %s" % (name, p["tag"]) if p.get("tag") else name
 
 
-def build_block(cats, posts):
+def build_block(cats, posts, groups):
     """篇数 + 筛选条 + 卡片列表，整段生成。"""
     color = {c["slug"]: c["color"] for c in cats}
     counts = {}
@@ -87,7 +139,21 @@ def build_block(cats, posts):
     out.append("  </div>")
     out.append("")
     out.append('  <div style="padding:6px 22px 8px;" id="post-list">')
+    gmap = {g["id"]: g for g in groups}
+    members = {}
     for p in posts:
+        if p.get("group"):
+            members.setdefault(p["group"], []).append(p)
+    emitted = set()
+    for p in posts:
+        gid = p.get("group")
+        if gid:
+            if gid in emitted:
+                continue
+            emitted.add(gid)
+            out.append("")
+            out.append(group_card(gmap[gid], members[gid], cats, color))
+            continue
         out.append("")
         out.append('    <a href="/blog/%s" class="post-card" data-cat="%s" style="border-left-color:%s;">'
                    % (p["slug"], p["cat"], color[p["cat"]]))
@@ -191,7 +257,7 @@ def write_series(cats, posts):
 
 
 def main():
-    cats, posts = load()
+    cats, posts, groups = load()
 
     idx = read(INDEX)
     if START not in idx:
@@ -199,9 +265,9 @@ def main():
         i = idx.index('  <div style="padding:30px 22px 4px;">')
         # 必须带换行前缀：卡片内部的 "      </div>" 也含 "  </div>" 子串
         j = idx.index("\n  </div>", idx.index('id="post-list"')) + len("\n  </div>")
-        idx = idx[:i] + build_block(cats, posts) + idx[j:]
+        idx = idx[:i] + build_block(cats, posts, groups) + idx[j:]
     else:
-        idx = splice(idx, START, END, build_block(cats, posts))
+        idx = splice(idx, START, END, build_block(cats, posts, groups))
     old = re.search(r'<script type="application/ld\+json">\{"@context"[^<]*?"@type":"Blog".*?</script>', idx, re.S)
     if not old:
         sys.exit("blog/index.html 里找不到 Blog JSON-LD")
@@ -249,6 +315,28 @@ def main():
             warn.append("llms-full.txt 缺《%s》的全文摘要（需手写）" % p["title"])
         if p["date"][5:].replace("-", "-") != p["mmdd"]:
             warn.append("《%s》的 date(%s) 与 mmdd(%s) 对不上" % (p["title"], p["date"], p["mmdd"]))
+    # 服务页的「实操笔记」板块是人工挑选的推荐位（脚本不改它），但引用要对得上：
+    # slug 得存在、分类深链的 cat 得有效、「全部 N 篇」的 N 得是真实篇数
+    known = {p["slug"] for p in posts}
+    bycat = {}
+    for p in posts:
+        bycat[p["cat"]] = bycat.get(p["cat"], 0) + 1
+    catslugs = {c["slug"] for c in cats}
+    for page in ("index.html", "tutoring.html", "thesis.html", "website.html", "research.html"):
+        f = os.path.join(ROOT, page)
+        if not os.path.exists(f):
+            continue
+        s = read(f)
+        for slug in set(re.findall(r'href="/blog/([a-z0-9-]+)"', s)):
+            if slug not in known:
+                warn.append("%s 引用了不存在的文章 /blog/%s" % (page, slug))
+        for cat, n in re.findall(r'href="/blog/\?cat=([a-z]+)"[^>]*>全部 (\d+) 篇', s):
+            if cat not in catslugs:
+                warn.append("%s 的分类深链 ?cat=%s 不是有效分类" % (page, cat))
+            elif int(n) != bycat.get(cat, 0):
+                warn.append("%s 写着「全部 %s 篇」，但 %s 实际有 %d 篇"
+                            % (page, n, cat, bycat.get(cat, 0)))
+
     ser = {}
     for p in posts:
         if p.get("series"):
