@@ -45,32 +45,39 @@ a:hover{color:#B5442E;}
 
   <div style="padding:30px 22px 8px;">
     <h1 style="margin:0 0 6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:28px;font-weight:900;letter-spacing:2px;">实操笔记</h1>
-    <p style="margin:0 0 20px;font-size:14px;color:#8B8578;">边做事，边把有用的方法写下来。</p>
-    <a href="/blog/shanghai-sixiao-overview" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <p style="margin:0 0 14px;font-size:14px;color:#8B8578;">边做事，边把有用的方法写下来。</p>
+    <div id="blog-filter" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;">
+      <button type="button" data-filter="all" data-label="全部" aria-pressed="true" style="font-family:inherit;font-size:12px;line-height:1.4;background:#26251F;color:#FAF9F6;border:1px solid #26251F;border-radius:999px;padding:5px 11px;cursor:pointer;-webkit-appearance:none;appearance:none;">全部 14</button>
+      <button type="button" data-filter="zhongkao" data-label="中考" aria-pressed="false" style="font-family:inherit;font-size:12px;line-height:1.4;background:#F3F1EA;color:#6E6A62;border:1px solid #E6E2D8;border-radius:999px;padding:5px 11px;cursor:pointer;-webkit-appearance:none;appearance:none;">中考 6</button>
+      <button type="button" data-filter="lunwen" data-label="论文" aria-pressed="false" style="font-family:inherit;font-size:12px;line-height:1.4;background:#F3F1EA;color:#6E6A62;border:1px solid #E6E2D8;border-radius:999px;padding:5px 11px;cursor:pointer;-webkit-appearance:none;appearance:none;">论文 4</button>
+      <button type="button" data-filter="jianzhan" data-label="建站" aria-pressed="false" style="font-family:inherit;font-size:12px;line-height:1.4;background:#F3F1EA;color:#6E6A62;border:1px solid #E6E2D8;border-radius:999px;padding:5px 11px;cursor:pointer;-webkit-appearance:none;appearance:none;">建站 2</button>
+      <button type="button" data-filter="shuju" data-label="数据" aria-pressed="false" style="font-family:inherit;font-size:12px;line-height:1.4;background:#F3F1EA;color:#6E6A62;border:1px solid #E6E2D8;border-radius:999px;padding:5px 11px;cursor:pointer;-webkit-appearance:none;appearance:none;">数据 2</button>
+    </div>
+    <a href="/blog/shanghai-sixiao-overview" data-cat="zhongkao" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考</span>
+        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考 · 择校 1/3</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-07</span>
       </div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">上海「四校」逐校拆解：上中、华二、复附、交附到底有什么不同</div>
       <div style="font-size:13px;color:#8B8578;">四校是全市第一梯队，但风格迥异。逐校拆解办学特色、优势学科、升学数据和招生偏好，帮家长选对方向。</div>
     </a>
-    <a href="/blog/shanghai-bada-jingang" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/shanghai-bada-jingang" data-cat="zhongkao" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考</span>
+        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考 · 择校 2/3</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-07</span>
       </div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">八大金刚逐校盘点：四校之外最值得冲的八所市重点</div>
       <div style="font-size:13px;color:#8B8578;">南模、格致、大同、七宝、延安、建平、控江、复兴——逐校分析办学特色、一本率和录取门槛。</div>
     </a>
-    <a href="/blog/shanghai-fenxiao-wuhu" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/shanghai-fenxiao-wuhu" data-cat="zhongkao" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
-        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考</span>
+        <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考 · 择校 3/3</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-07</span>
       </div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">四校分校与郊区五虎：不在市中心也能上好高中</div>
       <div style="font-size:13px;color:#8B8578;">华二紫竹、交附嘉定、松江二中、金山中学……录取线低一档但教学质量不差，详解各校实力和选择策略。</div>
     </a>
-    <a href="/blog/thesis-proposal-rejections" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/thesis-proposal-rejections" data-cat="lunwen" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#3D5A80;letter-spacing:1px;">论文</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-05</span>
@@ -78,7 +85,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">开题报告被打回，多半是这四个地方</div>
       <div style="font-size:13px;color:#8B8578;">被打回的理由高度集中：问题和题目对不上、综述不收口、方法写成教科书、路线图空转。逐个给判别方法和改法。</div>
     </a>
-    <a href="/blog/thesis-literature-review" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/thesis-literature-review" data-cat="lunwen" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#3D5A80;letter-spacing:1px;">论文</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-05</span>
@@ -86,7 +93,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">文献综述不是文献罗列：三步搭出「综述感」</div>
       <div style="font-size:13px;color:#8B8578;">「张三认为、李四提出」是读书笔记不是综述。按问题分组、每组收口、最后落到你的研究问题，附一张六列整理表。</div>
     </a>
-    <a href="/blog/thesis-blind-review-checklist" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/thesis-blind-review-checklist" data-cat="lunwen" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#3D5A80;letter-spacing:1px;">论文</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-05</span>
@@ -94,7 +101,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">盲审前自查：评审老师最先看的五个地方</div>
       <div style="font-size:13px;color:#8B8578;">摘要、目录、问题与结论闭环、图表规范、参考文献——送审前留一周，按清单把这五处过一遍。</div>
     </a>
-    <a href="/blog/website-landing-page-difference" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/website-landing-page-difference" data-cat="jianzhan" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#4A7A6B;letter-spacing:1px;">建站</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-05</span>
@@ -102,7 +109,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">落地页和官网不是一回事：花钱之前先分清</div>
       <div style="font-size:13px;color:#8B8578;">十个说要做官网的客户，一半真正需要的是落地页。官网给查你的人看，落地页给广告带来的人看，三问帮你定先做哪个。</div>
     </a>
-    <a href="/blog/xiaohongshu-competitor-tracking" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/xiaohongshu-competitor-tracking" data-cat="shuju" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#7A5C8A;letter-spacing:1px;">数据</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-05</span>
@@ -110,7 +117,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">竞品在小红书推什么：一张表就能做的监测法</div>
       <div style="font-size:13px;color:#8B8578;">定竞品清单、每周采五个公开指标、连看四周找变化。不用工具，半小时把竞品动向变成能决策的信息。</div>
     </a>
-    <a href="/blog/shanghai-zhongkao-minge-fenpei" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/shanghai-zhongkao-minge-fenpei" data-cat="zhongkao" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">08-03</span>
@@ -118,7 +125,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">上海中考名额分配到校/到区是什么？800 分怎么算、谁能报</div>
       <div style="font-size:13px;color:#8B8578;">市重点一半以上的名额走这条路，却是家长最容易弄错的一块。到校和到区的区别、在籍 3 年卡掉谁、2026 年起到校能填 2 个平行志愿。</div>
     </a>
-    <a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/shanghai-zhongkao-fudan-fuzhong" data-cat="zhongkao" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">07-20</span>
@@ -126,7 +133,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">上海中考想进复旦附中怎么规划：松江考生的三条路径</div>
       <div style="font-size:13px;color:#8B8578;">一个真实咨询案例：用 2025 年分数线拆解自招、名额分配、裸考三条路，附目标分拆解和分年级规划。</div>
     </a>
-    <a href="/blog/thesis-topic-mistakes" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/thesis-topic-mistakes" data-cat="lunwen" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#3D5A80;letter-spacing:1px;">论文</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">07-02</span>
@@ -134,7 +141,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">毕业论文选题的三个常见误区</div>
       <div style="font-size:13px;color:#8B8578;">每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。</div>
     </a>
-    <a href="/blog/junior-high-summer" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/junior-high-summer" data-cat="zhongkao" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;">中考</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">06-20</span>
@@ -142,7 +149,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">初中生暑假怎么安排最有效</div>
       <div style="font-size:13px;color:#8B8578;">暑假的正确用法是「还债」和「攒本钱」，不是把下学期先学一遍。</div>
     </a>
-    <a href="/blog/xiaohongshu-topic-data" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/xiaohongshu-topic-data" data-cat="shuju" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#7A5C8A;letter-spacing:1px;">数据</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">06-05</span>
@@ -150,7 +157,7 @@ a:hover{color:#B5442E;}
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;line-height:1.5;margin-bottom:4px;">小红书选题怎么用数据验证</div>
       <div style="font-size:13px;color:#8B8578;">选题靠灵感，流量就只能靠运气。三个公开数据指标，让数据先替你投一票。</div>
     </a>
-    <a href="/blog/why-small-business-website" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
+    <a href="/blog/why-small-business-website" data-cat="jianzhan" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
         <span style="font-family:monospace;font-size:10.5px;color:#4A7A6B;letter-spacing:1px;">建站</span>
         <span style="font-family:monospace;font-size:11px;color:#B0A99B;">05-18</span>
@@ -200,6 +207,55 @@ a:hover{color:#B5442E;}
       } else { fallback(); }
     });
   });
+})();
+</script>
+<script>
+(function () {
+  var bar = document.getElementById('blog-filter');
+  if (!bar) return;
+  var chips = bar.querySelectorAll('[data-filter]');
+  var cards = document.querySelectorAll('a[data-cat]');
+  var VALID = {};
+  // 用实际卡片数刷新计数，之后加文章不用手改数字
+  chips.forEach(function (ch) {
+    var cat = ch.getAttribute('data-filter');
+    VALID[cat] = true;
+    var n = 0;
+    cards.forEach(function (c) { if (cat === 'all' || c.getAttribute('data-cat') === cat) n++; });
+    ch.textContent = ch.getAttribute('data-label') + ' ' + n;
+    if (n === 0) ch.style.display = 'none';
+  });
+
+  function apply(cat) {
+    cards.forEach(function (c) {
+      c.style.display = (cat === 'all' || c.getAttribute('data-cat') === cat) ? 'block' : 'none';
+    });
+    chips.forEach(function (ch) {
+      var on = ch.getAttribute('data-filter') === cat;
+      ch.style.background = on ? '#26251F' : '#F3F1EA';
+      ch.style.color = on ? '#FAF9F6' : '#6E6A62';
+      ch.style.borderColor = on ? '#26251F' : '#E6E2D8';
+      ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  chips.forEach(function (ch) {
+    ch.addEventListener('click', function () {
+      var cat = ch.getAttribute('data-filter');
+      apply(cat);
+      try {
+        history.replaceState(null, '', cat === 'all' ? location.pathname : location.pathname + '#' + cat);
+      } catch (e) {}
+    });
+  });
+
+  // 支持 /blog/#zhongkao 这样的深链，服务页可直接跳到对应分类
+  function fromHash() {
+    var h = (location.hash || '').replace('#', '');
+    apply(VALID[h] && h !== 'all' ? h : 'all');
+  }
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 })();
 </script>
 <script src="../assets/analytics.js" defer></script>
