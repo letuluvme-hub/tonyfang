@@ -27,6 +27,13 @@
     padding-right: 48px !important;
   }
 
+  /* 博客筛选条的内边距写在类里、不是内联，上面那条选择器够不着，
+     不单列就会在宽屏下比上下区块窄一截、左边缘对不齐 */
+  .chips {
+    padding-left: 48px !important;
+    padding-right: 48px !important;
+  }
+
   /* 首页汉堡菜单下拉面板与放宽后的头部左右对齐 */
   #menu-panel {
     padding-left: 48px !important;

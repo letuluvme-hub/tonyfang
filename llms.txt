@@ -69,10 +69,6 @@
 - [2026 上海中考化学真题精讲：四大情境题逐题讲](https://fangtuo.top/blog/zhongkao-2026-chemistry-questions)：四大情境题逐题讲（中国蓝、尿素工艺、废水处理、铁系脱氧剂），剥掉情境找课本方法。
 - [2026 上海中考跨学科案例分析：果洛诱虫四任务逐个讲](https://fangtuo.top/blog/zhongkao-2026-crosssubject-questions)：果洛「校园诱虫」案例四任务逐个讲答法。
 - [2026 上海中考真题与各科解析总览：作文题原文、数学压轴考点、整卷去哪找](https://fangtuo.top/blog/shanghai-zhongkao-2026-zhenti)：一页收齐作文真题原文、数学 23/24 题压轴考点、四科考情速览与整卷获取渠道，链接到各科深度复盘。
-- [2026 上海中考复盘 · 综合测试：物理化学都在考「你真做过实验吗」](https://fangtuo.top/blog/zhongkao-2026-science-review)：物理卷测电阻要选器材、判故障，浮力要选图像、给推理，背结论答不了这种题。
-- [2026 上海中考复盘 · 英语：卷子越来越「活」，死背单词的收益在下降](https://fangtuo.top/blog/zhongkao-2026-english-review)：官方评析官方评析说真实情境、语用为本、思维品质，翻译过来就是考「用英语做事」。
-- [2026 上海中考复盘 · 数学：普遍喊难的一年，难在哪、下一届怎么办](https://fangtuo.top/blog/zhongkao-2026-math-review)：比去年难是普遍感受。23 题新定义、24 题圆的第三问是分水岭，难年里基础分反而更值钱。
-- [2026 上海中考复盘 · 语文：「如愿以偿之后」，好写，但不好写好](https://fangtuo.top/blog/zhongkao-2026-chinese-review)：作文题没有审题障碍，人人有话说，分差全在「之后」两个字的立意层次上。
 - [开题报告被打回，多半是这四个地方](https://fangtuo.top/blog/thesis-proposal-rejections)：被打回的理由研究问题和题目对不上、综述不收口、方法写成教科书、技术路线画成空流程图。四个位置逐个给判别方法和改法，附送审前四条自查。
 - [文献综述不是文献罗列：三步搭出「综述感」](https://fangtuo.top/blog/thesis-literature-review)：按问题分组、每组末尾写「做到哪缺什么」、最后收口到研究问题；附六列文献整理表和「遮住作者名通读」自查法。
 - [盲审前自查：评审老师最先看的五个地方](https://fangtuo.top/blog/thesis-blind-review-checklist)：摘要五句结构、目录连读成线、研究问题与结论对应、图表规范、参考文献三破绽。送审前一周按清单过。
@@ -88,7 +84,11 @@
 - [初二物理开局就掉队？多半是这两个习惯没换过来](https://fangtuo.top/blog/junior-physics-habits)：还在用背诵学科的学法学物理，凭直觉答题、把公式当算术。
 - [第一次做网站，钱到底花在哪：一笔一笔算给你看](https://fangtuo.top/blog/website-cost-breakdown)：开发费、域名、服务器、备案、维护费，每一笔的合理区间和最容易踩的三个坑。
 - [毕业论文选题的三个常见误区](https://fangtuo.top/blog/thesis-topic-mistakes)：每年带学生做论文，一半的痛苦在选题阶段就注定了。三个误区，一个自查清单。
+- [2026 上海中考复盘 · 综合测试：物理化学都在考「你真做过实验吗」](https://fangtuo.top/blog/zhongkao-2026-science-review)：物理卷测电阻要选器材、判故障，浮力要选图像、给推理，背结论答不了这种题。
+- [2026 上海中考复盘 · 英语：卷子越来越「活」，死背单词的收益在下降](https://fangtuo.top/blog/zhongkao-2026-english-review)：官方评析说真实情境、语用为本、思维品质，翻译过来就是考「用英语做事」。
+- [2026 上海中考复盘 · 数学：普遍喊难的一年，难在哪、下一届怎么办](https://fangtuo.top/blog/zhongkao-2026-math-review)：比去年难是普遍感受。23 题新定义、24 题圆的第三问是分水岭，难年里基础分反而更值钱。
 - [数学总丢「冤枉分」？别再怪粗心了，三周抠掉计算失误](https://fangtuo.top/blog/math-careless-mistakes)：「都会，就是粗心」是最大的假象。先给三张卷子做丢分尸检，再用三周针对性训练抠掉它。
+- [2026 上海中考复盘 · 语文：「如愿以偿之后」，好写，但不好写好](https://fangtuo.top/blog/zhongkao-2026-chinese-review)：作文题没有审题障碍，人人有话说，分差全在「之后」两个字的立意层次上。
 - [初中生暑假怎么安排最有效](https://fangtuo.top/blog/junior-high-summer)：暑假最该干的两件事是「还债」和「攒本钱」。
 - [不会写代码，怎么把小红书公开数据抓下来：三个笨办法](https://fangtuo.top/blog/xiaohongshu-data-collection)：做调研不一定要会爬虫。手动抄表、浏览器插件、第三方平台，三个笨办法加一条合规红线。
 - [落地页没转化？先查这五个地方](https://fangtuo.top/blog/landing-page-five-checks)：广告在跑、有人看，就是没人联系你？速度、首屏、摩擦、信任、埋点，按顺序查，问题当场现形。
