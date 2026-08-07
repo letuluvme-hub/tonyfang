@@ -51,6 +51,12 @@ body::before{
 }
 .wrap{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 24px}
 
+/* ZCOOL XiaoWei 的「灭」(U+706D) 字形是残的，顶上一横没画出来，渲染成一个「火」。
+   凡是用标题字体 var(--display) 显示「灭」的地方，套一层 <span class="mie">，
+   只把这一个字换成 Noto Serif SC。两个字体笔形接近，放在一起看不出接缝。
+   以后在标题一类地方再写到「灭」，记得同样包一层。 */
+.mie{font-family:'Noto Serif SC','Songti SC','STSong',serif}
+
 /* ---------- shared section shell ---------- */
 .band{padding:88px 0;border-top:1px solid var(--rule)}
 .band-head{margin-bottom:44px}
@@ -255,6 +261,53 @@ svg#wheel g.spokegrp .hit:focus-visible~.node{stroke:var(--jingbai)}
 .detail .eg{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule);font-size:.88rem;color:var(--jinghui)}
 .hint{margin-top:16px;font-size:.82rem;color:var(--jinghui);opacity:.75}
 
+/* ---------- 五蕴走一遍（挂在五阴炽盛下面） ---------- */
+.walk{margin-top:24px;padding-top:20px;border-top:1px dashed var(--rule)}
+.walk h4{
+  font-family:var(--display);font-weight:400;font-size:1.12rem;
+  letter-spacing:.06em;color:var(--nijin);margin-bottom:12px;
+}
+.walk p{font-size:.95rem;max-width:70ch}
+.walk p+p{margin-top:12px}
+.walk b{font-family:var(--display);font-weight:400;color:var(--nijin-bright);font-size:1.08em;letter-spacing:.04em}
+
+/* ---------- 四谛套到一件小事上 ---------- */
+.apply{
+  margin-top:22px;border:1px solid var(--rule);border-radius:3px;
+  padding:26px 30px 28px;background:rgba(22,36,63,.42);
+}
+.apply h4{
+  font-family:var(--display);font-weight:400;font-size:1.15rem;
+  color:var(--nijin);letter-spacing:.06em;margin-bottom:8px;
+}
+.apply .lead{color:var(--jingbai);font-size:1rem;margin-bottom:22px;max-width:60ch}
+.apply-rows{display:flex;flex-direction:column;gap:16px}
+.apply-rows>div{display:grid;grid-template-columns:32px 1fr;gap:18px;align-items:start}
+.apply-rows .t{
+  font-family:var(--display);font-size:1.4rem;line-height:1.25;
+  color:var(--nijin-bright);text-align:center;
+}
+.apply-rows p{font-size:.94rem;max-width:66ch}
+
+/* ---------- 词汇对照 ---------- */
+.gloss{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.gloss-item{
+  border:1px solid var(--rule);border-radius:3px;padding:20px 22px 22px;
+  background:linear-gradient(180deg,var(--ciqing),rgba(22,36,63,.3));
+  transition:border-color .35s ease;
+}
+.gloss-item:hover{border-color:var(--nijin)}
+.gloss-item h3{
+  font-family:var(--display);font-weight:400;font-size:1.28rem;
+  letter-spacing:.08em;color:var(--nijin-bright);margin-bottom:8px;
+  display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;
+}
+.gloss-item h3 i{
+  font-family:var(--latin);font-style:italic;font-size:.72rem;
+  letter-spacing:.1em;color:var(--jinghui);
+}
+.gloss-item p{font-size:.93rem;line-height:1.78}
+
 /* ---------- 结语 ---------- */
 .close{padding:96px 0 110px;border-top:1px solid var(--rule);text-align:center}
 .close blockquote{
@@ -291,6 +344,9 @@ footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghu
   .three-row{grid-template-columns:1fr;gap:12px;padding:24px 20px}
   .depth{text-align:left}
   .dots{display:inline;margin-right:10px}
+  .gloss{grid-template-columns:1fr}
+  .apply{padding:22px 20px 24px}
+  .apply-rows>div{grid-template-columns:26px 1fr;gap:14px}
 }
 @media(max-width:440px){
   .dukkha-grid{grid-template-columns:1fr}
@@ -310,7 +366,7 @@ footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghu
     <div class="hero-glyphs">
       <div class="glyph"><b>苦</b><i>dukkha</i></div>
       <div class="glyph"><b>集</b><i>samudaya</i></div>
-      <div class="glyph"><b>灭</b><i>nirodha</i></div>
+      <div class="glyph"><b><span class="mie">灭</span></b><i>nirodha</i></div>
       <div class="glyph"><b>道</b><i>magga</i></div>
     </div>
     <div>
@@ -319,7 +375,7 @@ footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghu
       <div class="hero-map">
         <span class="chip"><s>苦</s>什么病</span>
         <span class="chip"><s>集</s>为什么得病</span>
-        <span class="chip"><s>灭</s>治好是什么样</span>
+        <span class="chip"><s><span class="mie">灭</span></s>治好是什么样</span>
         <span class="chip"><s>道</s>怎么治</span>
       </div>
     </div>
@@ -408,6 +464,12 @@ footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghu
         <span><b>行</b>冲动与习惯</span>
         <span><b>识</b>觉知与意识</span>
       </div>
+      <div class="walk">
+        <h4>这五个零件每天转几千遍</h4>
+        <p>手机震了一下，你拿起来看。</p>
+        <p>屏幕上的光和字先进来，这一层叫<b>色</b>。心里咯噔一下，舒服还是不舒服，属于<b>受</b>。接着判断出来了，他这句什么意思，是不是在敷衍我。这是<b>想</b>。手指已经在打字，或者你决定晾他半小时，<b>行</b>管的就是这一段。整个过程你醒着，那是<b>识</b>。</p>
+        <p>五个零件转完大概两三秒。难办的地方在于它不听你的。你告诉自己别再猜那句话了，它照样接着猜。</p>
+      </div>
     </div>
   </div>
 </section>
@@ -476,7 +538,7 @@ footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghu
       <div class="truth-col truth-col--beyond">
         <p class="truth-colhead">出世间因果 · 你怎么出去</p>
         <div class="truth-item">
-          <div class="truth-top"><h3>灭谛</h3><span class="cause">果</span></div>
+          <div class="truth-top"><h3><span class="mie">灭</span>谛</h3><span class="cause">果</span></div>
           <p class="truth-quote">"这个病能治好。"</p>
           <p>因断了，果就断了。贪、嗔、痴彻底熄灭的状态就是<em style="font-style:normal;color:var(--shilv)">涅槃</em>。</p>
           <p class="small">常见误解：涅槃不是死后去的某个地方，而是一种活着就能达到的状态。字面意思就是"火灭了"。</p>
@@ -492,6 +554,28 @@ footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghu
     <div class="truth-note rv">
       <h4>一个容易被忽略的细节：顺序是倒的</h4>
       <p>两组都是先说果、后说因（苦→集，灭→道）。因为佛陀在教学，不是在写论文：先让你看见问题、看见目标，你才会有动力去问原因和方法。医生也不会一上来就给你讲病理学。</p>
+    </div>
+    <div class="apply rv">
+      <h4>拿一件小事走一遍</h4>
+      <p class="lead">你发出去一条消息，对方一直没回。</p>
+      <div class="apply-rows">
+        <div>
+          <span class="t">苦</span>
+          <p>这一个小时你反复解锁手机，事情做不进去。苦谛指的就是这一块。</p>
+        </div>
+        <div>
+          <span class="t">集</span>
+          <p>难受的来源是你要一个确定的回应，而它偏偏不来。想抓住一个还没发生的结果，集谛讲的渴爱就是这个。</p>
+        </div>
+        <div>
+          <span class="t"><span class="mie">灭</span></span>
+          <p>如果你真的不再需要那个回应，手机还是那个手机，一小时也还是一小时。难受的部分自己就没了。灭谛描述的就是这种状态，范围比一条消息大得多，说的是把这种抓取整个停掉。</p>
+        </div>
+        <div>
+          <span class="t">道</span>
+          <p>正念让你在第七次解锁之前就发现自己又在解锁。正见让你看清对方回不回这件事本来就不归你管。这两条都属于道谛。</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -517,6 +601,51 @@ footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghu
         <div class="detail" id="detail" aria-live="polite"></div>
         <p class="hint">提示：点击轮子上的任一辐条，或用键盘 Tab 切换。</p>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 词汇对照 ============ -->
+<section class="band">
+  <div class="wrap">
+    <div class="band-head rv">
+      <p class="eyebrow">glossary</p>
+      <h2>几个词的白话对照</h2>
+      <p class="band-sub">这几个词上面反复出现过，单独拎出来讲一遍，回头再看不用猜。</p>
+    </div>
+    <div class="gloss">
+      <article class="gloss-item rv">
+        <h3>渴爱<i>taṇhā</i></h3>
+        <p>想要，并且要它一直保持这样。范围比男女之爱大得多，想活下去、想被人看见都算在里面。</p>
+      </article>
+      <article class="gloss-item rv">
+        <h3>无明<i>avijjā</i></h3>
+        <p>看不清事情怎么运转。跟聪明不聪明没关系，读到博士也一样有。</p>
+      </article>
+      <article class="gloss-item rv">
+        <h3>贪嗔痴<i>lobha · dosa · moha</i></h3>
+        <p>想要、讨厌、看不清。合称三毒，是渴爱和无明在日常里的样子。</p>
+      </article>
+      <article class="gloss-item rv">
+        <h3>业<i>kamma</i></h3>
+        <p>行为，以及行为留下的后续影响。做过的事会改变你下一次的倾向。</p>
+      </article>
+      <article class="gloss-item rv">
+        <h3>无常<i>anicca</i></h3>
+        <p>一切都在变，包括此刻正在读这句话的你。</p>
+      </article>
+      <article class="gloss-item rv">
+        <h3>涅槃<i>nibbāna</i></h3>
+        <p>字面意思是火灭了。贪嗔痴烧尽以后的状态，活着就能到。</p>
+      </article>
+      <article class="gloss-item rv">
+        <h3>中道<i>majjhimā paṭipadā</i></h3>
+        <p>既不放纵享乐也不折磨自己的那条路。佛陀两头都试过，都没走通。</p>
+      </article>
+      <article class="gloss-item rv">
+        <h3>五蕴<i>pañca-khandhā</i></h3>
+        <p>构成一个人的五个零件，色受想行识。也叫五阴，八苦里的第八苦说的就是它们烧起来的样子。</p>
+      </article>
     </div>
   </div>
 </section>
