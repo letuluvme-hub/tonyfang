@@ -322,6 +322,13 @@ svg#wheel g.spokegrp .hit:focus-visible~.node{stroke:var(--jingbai)}
   font-family:var(--display);font-size:1.35rem;
 }
 footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghui);opacity:.6}
+footer .sep{margin:0 8px;opacity:.5}
+footer a{
+  color:inherit;text-decoration:none;
+  border-bottom:1px solid var(--rule);padding-bottom:1px;
+  transition:color .3s ease,border-color .3s ease;
+}
+footer a:hover{color:var(--nijin);border-color:var(--nijin)}
 
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
@@ -658,7 +665,7 @@ footer{padding:26px 0 46px;text-align:center;font-size:.78rem;color:var(--jinghu
     <p style="margin-top:14px">禅宗有句话：指月之指。所有这些分类都是那根手指，别盯着手指看。</p>
     <span class="seal">禅</span>
   </div>
-  <footer>本页为通俗介绍，对应《转法轮经》与《中阿含经》所载四圣谛基本框架。</footer>
+  <footer>本页为通俗介绍，对应《转法轮经》与《中阿含经》所载四圣谛基本框架。<span class="sep">·</span><a href="https://fangtuo.top/">方拓工作室</a></footer>
 </section>
 
 <script>
