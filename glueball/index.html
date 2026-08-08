@@ -56,6 +56,13 @@ body{
 .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:70px 26px 90px}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse 60% 45% at 50% 38%,rgba(76,127,232,.10),transparent 70%)}
+/* 回主站的链接。absolute 而不是 fixed，跟着首屏一起滚走，往下读的时候不占地方；
+   底部页脚还有一个，两头各一个，中间不打扰。 */
+.home{position:absolute;top:22px;left:26px;z-index:3;white-space:nowrap;
+  font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;
+  color:var(--dimmer);text-decoration:none;opacity:.75;
+  transition:color .3s ease,opacity .3s ease}
+.home:hover{color:var(--b);opacity:1}
 .eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;color:var(--dimmer);text-transform:uppercase;margin-bottom:38px;position:relative;z-index:2}
 /* 中文没有词边界，眉标一旦换行会从「大会」中间断开。三段各自 nowrap，
    真要断也只断在「·」上；窄屏再收一点字号和字距，390px 以上能排成一行。 */
@@ -153,6 +160,7 @@ footer a:hover{color:var(--b);border-color:var(--b)}
 @media(max-width:560px){
   body{font-size:16px;line-height:1.9}
   .eyebrow{font-size:10px;letter-spacing:.1em}
+  .home{top:16px;left:20px;font-size:9.5px;letter-spacing:.12em}
   .duo{grid-template-columns:1fr}
   .venn{flex-direction:column;align-items:flex-start;gap:14px}
   .blk{padding-top:62px}
@@ -167,6 +175,7 @@ footer a:hover{color:var(--b);border-color:var(--b)}
 <body>
 
 <header class="hero">
+  <a class="home" href="/">← 方拓工作室</a>
   <div class="eyebrow"><span>2026.08.06</span> · <span>北京谱仪 III</span> · <span>国际高能物理大会</span></div>
   <div class="coilwrap"><svg id="coil" viewBox="0 0 320 320" aria-label="三股胶子彼此缠绕，中心合成无色的胶球"></svg></div>
   <h1>力，自己<br>变成了物质</h1>
