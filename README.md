@@ -32,6 +32,7 @@
 | `404.html` | 品牌化 404 页（Cloudflare Pages 自动启用） |
 | `ku/index.html` | 苦集灭道科普页，独立子域名 https://ku.fangtuo.top/ ，与工作室业务无关，不进导航也不进 sitemap |
 | `glueball/index.html` | 胶球科普页 https://fangtuo.top/glueball/ ，讲 BESIII 确认的 X(2370)。同样与工作室业务无关，不进导航也不进 sitemap，只作为可以转发的单页 |
+| `cycle/index.html` | 利率 · 泡沫 · 黄金科普页 https://fangtuo.top/cycle/ ，讲加息杀泡沫的两条管道、黄金跟随的实际利率、四个阶段各自的赢家。同上，不进导航也不进 sitemap |
 
 ## 博客：注册表 + 生成脚本
 
@@ -106,20 +107,28 @@ python3 scripts/gen_blog.py       # 改完注册表跑这一条，它会顺带�
 `path_includes` 限定成 `ku/*`，`collect-stats.yml` 每小时写回 `data/stats.json` 时不会白白触发一次构建。
 
 副作用是同一份内容在 fangtuo.top/ku/ 也能访问。页面里的 canonical 指向 ku.fangtuo.top，
-搜索引擎会归到子域名那一份，主站这份不做入口、不放链接。
+搜索引擎会归到子域名那一份，主站这份不做入口——**站内任何指向苦集灭道的链接都写
+`https://ku.fangtuo.top/`，别写 `/ku/`**，否则等于自己给重复内容递了个入口。
 
 子域名的 DNS 是一条 CNAME：`ku` → `ku-fangtuo.pages.dev`，走 Cloudflare 代理（橙云）。
 换项目名或删项目之前记得先处理这条记录，否则子域名会指向一个不存在的 Pages 项目。
 
 ### 科普页放哪儿
 
-`ku/` 和 `glueball/` 都是和工作室业务无关的单页科普，两页走的路不一样：苦集灭道占一个子域名，
-胶球直接挂在主站的 `/glueball/`。差别只在要不要动 Cloudflare —— 新开子域名得手动建 Pages 项目
-再加一条 CNAME，挂主站路径推上去就有了。以后再加这类页面，不想碰面板就照 `glueball/` 的样子来。
+`ku/`、`glueball/`、`cycle/` 都是和工作室业务无关的单页科普，走的路不完全一样：苦集灭道占一个
+子域名，胶球和利率黄金直接挂在主站的 `/glueball/`、`/cycle/`。差别只在要不要动 Cloudflare ——
+新开子域名得手动建 Pages 项目再加一条 CNAME，挂主站路径推上去就有了。以后再加这类页面，
+不想碰面板就照 `glueball/` 的样子来。
 
 共同的约定是这些页都不进导航、不进 `sitemap.xml`、不挂 `analytics.js` 和悬浮咨询条，
 靠转发链接传播，不占业务站的关键词位置。哪天想让某一页进搜索，把它加进 `scripts/gen_sitemap.py`
 的 `PAGES` 再跑一次脚本就行。
+
+页面自己往回连：首屏一个、页脚一个，两头各一个，中间不打扰读者。
+反过来首页也留了一处入口——页脚版权行下面的「业务之外写的」一行（`index.html` 里的 `.aside-link`），
+字号 11.5px、颜色比版权行还淡，hover 才显出来。**放在这儿是刻意的**：这几页跟买主服务的人无关，
+不该出现在导航或首屏跟四项服务抢注意力；但站内没有任何入口时，它们只能靠转发活着，
+连自己回访都找不到路。新增科普页时把这一行补上，别去动导航。
 
 ## SEO / AI 搜索
 

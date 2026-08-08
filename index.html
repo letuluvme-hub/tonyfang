@@ -29,6 +29,9 @@ html{scroll-behavior:smooth;}
 body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 a{color:#26251F;text-decoration:none;}
 a:hover{color:#B5442E;}
+/* 页脚「业务之外写的」那行：安静地待着，hover 才亮起来 */
+.aside-link{transition:color .25s ease,border-color .25s ease;}
+.aside-link:hover{color:#A8763E !important;border-bottom-color:#A8763E !important;}
 @keyframes pulse-cta{0%,100%{transform:scale(1);}50%{transform:scale(1.02);}}
 @media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
 </style>
@@ -244,6 +247,16 @@ a:hover{color:#B5442E;}
       <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
     </div>
     <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+    <!-- 业务之外写的几页科普。跟业务无关，所以放在版权行下面、比导航再轻一档：
+         字号 11.5px、颜色比 © 那行还淡，hover 才显出来。想找的人找得到，不抢首页的主线。 -->
+    <div style="margin-top:12px;font-size:11.5px;color:#BEB8AA;line-height:2;">
+      业务之外写的：
+      <a class="aside-link" href="https://ku.fangtuo.top/" style="color:#ACA598;text-decoration:none;border-bottom:1px solid #DAD5C8;">苦集灭道</a>
+      <span style="opacity:.5;margin:0 6px;">·</span>
+      <a class="aside-link" href="/glueball/" style="color:#ACA598;text-decoration:none;border-bottom:1px solid #DAD5C8;">胶球</a>
+      <span style="opacity:.5;margin:0 6px;">·</span>
+      <a class="aside-link" href="/cycle/" style="color:#ACA598;text-decoration:none;border-bottom:1px solid #DAD5C8;">利率与黄金</a>
+    </div>
   </div>
 </div>
 
