@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>力，自己变成了物质 — 胶球是什么</title>
+<meta name="description" content="X(2370) 是一种以胶球成分为主的粒子，里面不含夸克。胶球完全由力的传递者构成，这一页讲它是什么、北京谱仪怎么抓到的，以及为什么质子 99% 的质量不来自夸克。">
+<meta name="keywords" content="胶球,X(2370),北京谱仪,BESIII,胶子,色荷,强相互作用,质子质量,量子色动力学,粒子物理科普">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://fangtuo.top/glueball/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="力，自己变成了物质 — 胶球是什么">
+<meta property="og:description" content="中国科学家花十五年确认的 X(2370)，里面不含任何我们通常认为的「东西」。">
+<meta property="og:url" content="https://fangtuo.top/glueball/">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#080B14">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --ink:#080B14;
+  --ink-2:#0E1421;
+  --ink-3:#151D2E;
+  --line:#222D44;
+  --chalk:#EDEFF5;
+  --dim:#7C88A3;
+  --dimmer:#4E5872;
+  --r:#E0454E;
+  --g:#35B57C;
+  --b:#4C7FE8;
+  --white:#FFFFFF;
+  --f-display:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--chalk);
+  font-family:var(--f-body);font-weight:300;
+  font-size:17px;line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:.015em;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 26px}
+
+/* ── hero ───────────────────────────────── */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;padding:70px 26px 90px}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 45% at 50% 38%,rgba(76,127,232,.10),transparent 70%)}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.22em;color:var(--dimmer);text-transform:uppercase;margin-bottom:38px;position:relative;z-index:2}
+/* 中文没有词边界，眉标一旦换行会从「大会」中间断开。三段各自 nowrap，
+   真要断也只断在「·」上；窄屏再收一点字号和字距，390px 以上能排成一行。 */
+.eyebrow span{white-space:nowrap}
+.coilwrap{width:min(320px,74vw);aspect-ratio:1;position:relative;z-index:2;margin-bottom:8px}
+.hero h1{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(2.5rem,9.5vw,4.6rem);line-height:1.18;
+  letter-spacing:.03em;margin:26px 0 0;position:relative;z-index:2;
+}
+.hero .lede{max-width:26em;margin:22px auto 0;color:var(--dim);font-size:16px;line-height:2.05;position:relative;z-index:2}
+.cue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);font-family:var(--f-mono);font-size:10px;letter-spacing:.3em;color:var(--dimmer);z-index:2}
+.cue span{display:block;margin:8px auto 0;width:1px;height:26px;background:linear-gradient(var(--dimmer),transparent);animation:drop 2.6s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ── sections ───────────────────────────── */
+.blk{padding:78px 0 0}
+.blk:last-of-type{padding-bottom:40px}
+.tag{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;color:var(--dim);display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.tag i{width:3px;height:13px;border-radius:2px;background:var(--dim);display:inline-block;font-style:normal}
+.tag.r i{background:var(--r)} .tag.g i{background:var(--g)} .tag.b i{background:var(--b)}
+h2{font-family:var(--f-display);font-weight:600;font-size:clamp(1.55rem,5.2vw,2.15rem);line-height:1.45;letter-spacing:.02em;margin:0 0 24px}
+p{margin:0 0 20px}
+.muted{color:var(--dim)}
+b{font-weight:500;color:var(--white)}
+.rule{height:1px;background:var(--line);margin:74px 0 0;border:0}
+
+/* ── pull quote ─────────────────────────── */
+.pull{font-family:var(--f-display);font-weight:600;font-size:clamp(1.3rem,4.4vw,1.75rem);
+  line-height:1.72;letter-spacing:.02em;color:var(--white);
+  border-left:2px solid var(--line);padding:4px 0 4px 24px;margin:38px 0}
+
+/* ── figures ────────────────────────────── */
+.fig{margin:36px 0 34px}
+.fig svg{width:100%;height:auto;display:block}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cell{background:var(--ink-2);border:1px solid var(--line);border-radius:3px;padding:18px 14px 12px}
+.cell h3{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.16em;color:var(--dim);margin:0 0 12px;text-align:center}
+.cap{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;color:var(--dimmer);text-align:center;margin-top:10px;line-height:1.7}
+
+/* ── mass bars ──────────────────────────── */
+.bars{margin:34px 0 30px}
+.bar-row{margin-bottom:26px}
+.bar-lab{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;color:var(--dim);margin-bottom:9px}
+.bar-lab b{color:var(--white);font-weight:500}
+.bar{display:flex;height:32px;border-radius:2px;overflow:hidden;background:var(--ink-3)}
+.seg{display:flex;align-items:center;justify-content:center;font-family:var(--f-mono);font-size:10px;letter-spacing:.06em;white-space:nowrap;overflow:hidden;
+  transition:width 1.3s cubic-bezier(.22,1,.36,1);width:0}
+.seg.quark{background:var(--ink-3);color:var(--dim);box-shadow:inset -1px 0 0 var(--line)}
+.seg.field{background:linear-gradient(100deg,rgba(76,127,232,.34),rgba(53,181,124,.30));color:var(--white)}
+.seg.all{background:linear-gradient(100deg,rgba(224,69,78,.30),rgba(76,127,232,.34) 55%,rgba(53,181,124,.30));color:var(--white)}
+
+/* ── timeline ───────────────────────────── */
+.tl{margin:34px 0 10px;border-left:1px solid var(--line);padding-left:26px}
+.tl-item{position:relative;padding-bottom:32px}
+.tl-item:last-child{padding-bottom:4px}
+.tl-item::before{content:"";position:absolute;left:-31px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--ink);border:1.5px solid var(--dimmer)}
+.tl-item.on::before{border-color:var(--b);background:var(--b);box-shadow:0 0 0 4px rgba(76,127,232,.16)}
+.tl-y{font-family:var(--f-mono);font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--b);margin-bottom:5px}
+.tl-t{font-weight:400;color:var(--white);margin-bottom:3px}
+.tl-d{color:var(--dim);font-size:15px;line-height:1.85}
+
+/* ── evidence ───────────────────────────── */
+.ev{display:grid;gap:12px;margin:34px 0 26px}
+.ev-card{background:var(--ink-2);border:1px solid var(--line);border-top-width:2px;border-radius:3px;padding:18px 20px}
+.ev-card:nth-child(1){border-top-color:var(--r)}
+.ev-card:nth-child(2){border-top-color:var(--g)}
+.ev-card:nth-child(3){border-top-color:var(--b)}
+.ev-k{font-family:var(--f-mono);font-size:11px;letter-spacing:.18em;color:var(--dim);margin-bottom:7px}
+.ev-v{font-size:15.5px;line-height:1.82;color:var(--chalk)}
+.venn{display:flex;align-items:center;gap:20px;background:var(--ink-2);border:1px solid var(--line);border-radius:3px;padding:20px 22px;margin-top:4px}
+.venn svg{flex:0 0 78px;width:78px}
+.venn p{margin:0;font-size:15px;line-height:1.85;color:var(--dim)}
+
+/* ── caveat ─────────────────────────────── */
+.caveat{background:var(--ink-2);border:1px solid var(--line);border-radius:3px;padding:26px 26px 8px;margin-top:6px}
+
+/* ── coda ───────────────────────────────── */
+.coda{border-top:1px solid var(--line);margin-top:80px;padding-top:70px;padding-bottom:20px}
+.coda h2{color:var(--dim);font-size:clamp(1.3rem,4.2vw,1.7rem)}
+.coda p{color:var(--dim);font-size:16px}
+.coda .last{font-family:var(--f-display);font-weight:600;font-size:clamp(1.15rem,4vw,1.5rem);line-height:1.8;color:var(--white);letter-spacing:.02em;margin-top:38px}
+
+footer{padding:56px 0 70px;font-family:var(--f-mono);font-size:10.5px;line-height:2.1;letter-spacing:.06em;color:var(--dimmer)}
+
+/* ── reveal ─────────────────────────────── */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:560px){
+  body{font-size:16px;line-height:1.9}
+  .eyebrow{font-size:10px;letter-spacing:.1em}
+  .duo{grid-template-columns:1fr}
+  .venn{flex-direction:column;align-items:flex-start;gap:14px}
+  .blk{padding-top:62px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="eyebrow"><span>2026.08.06</span> · <span>北京谱仪 III</span> · <span>国际高能物理大会</span></div>
+  <div class="coilwrap"><svg id="coil" viewBox="0 0 320 320" aria-label="三股胶子彼此缠绕，中心合成无色的胶球"></svg></div>
+  <h1>力，自己<br>变成了物质</h1>
+  <p class="lede">中国科学家花了十五年，确认了一种粒子。<br>它里面不含任何我们通常认为的"东西"。</p>
+  <div class="cue">向下<span></span></div>
+</header>
+
+<main class="wrap">
+
+  <section class="blk rv">
+    <div class="tag"><i></i>先问个笨问题</div>
+    <h2>"东西"到底是用什么做的？</h2>
+    <p>一层层拆下去：桌子拆成分子，分子拆成原子，原子拆成原子核，原子核拆成质子和中子，质子和中子拆成夸克。</p>
+    <p>教科书通常在这里停下，好像夸克就是最后的"料"。</p>
+    <p>但夸克之间还有别的东西——把它们死死粘住的那股力。传递这股力的粒子，叫<b>胶子</b>。</p>
+    <p class="muted">于是有了一个五十年没答案的问题：胶子只是"胶水"，还是它自己也能算"东西"？</p>
+  </section>
+
+  <hr class="rule">
+
+  <section class="blk rv">
+    <div class="tag r"><i></i>关键差别</div>
+    <h2>光子不理光子，<br>胶子却会抱住胶子</h2>
+    <p>两束手电筒的光交叉而过，什么也不会发生。因为光子负责传递电磁力，但它自己不带电荷——它对同类完全没兴趣。</p>
+    <p>胶子不一样。它传递强力，<b>同时自己也带"色荷"</b>。也就是说，它对自己有兴趣。</p>
+
+    <div class="fig">
+      <div class="duo">
+        <div class="cell">
+          <h3>PHOTON &nbsp;光子</h3>
+          <svg id="ph" viewBox="0 0 240 130"></svg>
+          <div class="cap">穿过彼此 · 互不理睬</div>
+        </div>
+        <div class="cell">
+          <h3>GLUON &nbsp;胶子</h3>
+          <svg id="gl" viewBox="0 0 240 130"></svg>
+          <div class="cap">互相吸引 · 缠成一团</div>
+        </div>
+      </div>
+    </div>
+
+    <p class="pull">把胶水倒进桶里，它们会自己粘成一坨。<br>这坨东西，就叫胶球。</p>
+    <p class="muted">它是自然界唯一一种完全由"力的传递者"构成的粒子。理论上五十年前就该有，实验上一直找不到。</p>
+  </section>
+
+  <hr class="rule">
+
+  <section class="blk rv">
+    <div class="tag g"><i></i>最反直觉的一点</div>
+    <h2>你的体重，<br>99% 不是"料"的重量</h2>
+    <p>直觉上，质子的重量应该来自里面那几个夸克。但实际上，<b>夸克本身只占质子质量的百分之一左右</b>。</p>
+    <p>剩下的 99%，是夸克被强力绷住时那股"劲儿"的重量。E=mc² 反过来用一次：能量本身就是有重量的。</p>
+
+    <div class="fig bars">
+      <div class="bar-row">
+        <div class="bar-lab"><span><b>质子</b> · 你身体里的普通物质</span><span>938 MeV</span></div>
+        <div class="bar" data-bar>
+          <div class="seg quark" data-w="1.5"></div>
+          <div class="seg field" data-w="98.5">99% 是绷紧的能量</div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-lab"><span><b>胶球</b> X(2370)</span><span>2370 MeV</span></div>
+        <div class="bar" data-bar>
+          <div class="seg all" data-w="100">100% 是绷紧的能量</div>
+        </div>
+      </div>
+      <div class="cap" style="text-align:left">深色段＝夸克自身质量　彩色段＝强相互作用的束缚能</div>
+    </div>
+
+    <p>所以"物质是一堆料堆出来的"这个直觉，本来就是错的。宇宙里绝大部分重量，从来不是料的重量。</p>
+    <p>胶球只是把这件事推到了极端：<b>料一点不剩，只剩那股劲儿</b>。而它居然还能自己立住，还有 2.37 GeV 的实打实的重量。</p>
+  </section>
+
+  <hr class="rule">
+
+  <section class="blk rv">
+    <div class="tag b"><i></i>怎么抓到的</div>
+    <h2>在一百亿次衰变里，<br>认出同一张脸</h2>
+    <p>北京正负电子对撞机能大量产生 J/ψ 粒子（丁肇中发现的那个）。它衰变的时候，特别容易吐出胶球——这是几十年来公认的最佳猎场。</p>
+    <p>难点在于：胶球混在一大堆长得差不多的粒子里，而且每次只是概率性地出现一下。要确认它，得从海量数据里反复比对同一组特征。</p>
+
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-y">2011</div>
+        <div class="tl-t">发现一个可疑的东西</div>
+        <div class="tl-d">在 J/ψ 的衰变产物里冒出一个新粒子，记作 X(2370)。当时只知道它存在，不知道它是什么。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-y">2024</div>
+        <div class="tl-t">量出了身份证的第一栏</div>
+        <div class="tl-d">用 100 亿个 J/ψ 样本，首次测定它的自旋宇称量子数为 0⁻⁺。质量和量子数，都和理论预言的胶球完全对得上。</div>
+      </div>
+      <div class="tl-item on">
+        <div class="tl-y">2026</div>
+        <div class="tl-t">补上最后一栏，证据链闭合</div>
+        <div class="tl-d">发现多个新的衰变通道，并首次测出它是"味单态"。8 月 6 日在巴西的国际高能物理大会上，以特别大会报告宣布结果。</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="blk rv">
+    <div class="tag"><i></i>三条证据</div>
+    <h2>为什么这次能下结论</h2>
+    <p>单独任何一条都不够，三条对上才叫证据链。</p>
+
+    <div class="ev">
+      <div class="ev-card">
+        <div class="ev-k">01 &nbsp; 质量</div>
+        <div class="ev-v">2.37 GeV，落在格点量子色动力学算出的胶球质量区间里。</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-k">02 &nbsp; 量子数</div>
+        <div class="ev-v">自旋宇称 0⁻⁺，与理论预言的赝标量胶球完全吻合。</div>
+      </div>
+      <div class="ev-card">
+        <div class="ev-k">03 &nbsp; 味单态</div>
+        <div class="ev-v">最关键的一条。普通粒子含有不同"口味"的夸克（上、下、奇异），而它不带任何口味信息——这正是"里面没有夸克"的指纹。</div>
+      </div>
+    </div>
+
+    <div class="venn">
+      <svg viewBox="0 0 100 88" aria-hidden="true">
+        <g style="mix-blend-mode:screen">
+          <circle cx="50" cy="30" r="26" fill="#E0454E"/>
+          <circle cx="32" cy="58" r="26" fill="#35B57C"/>
+          <circle cx="68" cy="58" r="26" fill="#4C7FE8"/>
+        </g>
+      </svg>
+      <p>强相互作用里的三种"色荷"，合起来正好抵消成无色。胶球就是这种<b style="color:#fff">彻底中性</b>的状态——没有颜色，也没有味道。</p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section class="blk rv">
+    <div class="tag"><i></i>但别把话说满</div>
+    <h2>论文其实比新闻标题谨慎</h2>
+    <div class="caveat">
+      <p>严谨的表述是：X(2370) 是一个<b>以胶球成分为主的混合态</b>，不是 100% 的纯胶球。</p>
+      <p>要确定里面到底混了多少夸克成分，还需要更多衰变通道的分支比和分波分析。目前也不能说所有替代解释都已被彻底排除。</p>
+      <p class="muted">这不是泼冷水。科学之所以可信，恰恰因为它肯把话说到这个分寸上。</p>
+    </div>
+  </section>
+
+  <section class="coda rv">
+    <h2>一点题外话</h2>
+    <p>两千年前，佛教内部认真吵过一个问题：物质有没有一个不可再分、自己就能成立的最小实体？说一切有部说有，叫"极微"；中观一路破斥，说找不到这种东西，一切法都"无自性"，只是因缘凑出来的关系。</p>
+    <p>物理学是被实验一步步逼到类似位置的：追到最底层，找到的不是一个"最小的东西"，而是一种关系的模式。</p>
+    <p>但这不等于"物理证明了佛学"。物理讲的是可测量、可证伪的现象规律，下一代实验随时可以修正它；佛学讲的"空"是认知层面的——别执着于"有一个自足的实体"，目的在离苦，不在描述宇宙。两者形状相似，不是同一件事。真正共同的只有那个姿势：<b style="color:#fff">想找一个终极的、自己就能站住的实在，这个冲动可能从一开头就问错了方向。</b></p>
+    <p class="last">宇宙里 99% 的重量，<br>是虚空自己把自己绷紧的结果。</p>
+  </section>
+
+  <footer>
+    资料来源：中国科学院高能物理研究所 · 新华社，2026 年 8 月 6 日<br>
+    BESIII 国际合作组于国际高能物理大会（巴西）特别大会报告<br>
+    研究团队：南京大学 金山 · 高能物理研究所 黄燕萍
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 沿圆环盘绕的胶子线圈（延长摆线绕成环） */
+  function coilRing(R,d,n,cx,cy){
+    var steps=n*36, p=[];
+    for(var i=0;i<=steps;i++){
+      var t=i/steps*Math.PI*2;
+      var phi=t-(d/R)*Math.sin(n*t);
+      var rho=R-d*Math.cos(n*t);
+      p.push((cx+rho*Math.cos(phi)).toFixed(2)+','+(cy+rho*Math.sin(phi)).toFixed(2));
+    }
+    return 'M'+p.join('L')+'Z';
+  }
+  /* 沿直线盘绕的线圈 */
+  function coilLine(x0,y0,x1,y1,d,n){
+    var dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);
+    var ux=dx/L,uy=dy/L,nx=-uy,ny=ux,steps=n*30,p=[];
+    for(var i=0;i<=steps;i++){
+      var s=i/steps,t=s*n*Math.PI*2;
+      var a=s*L-d*Math.sin(t), b=-d*Math.cos(t);
+      p.push((x0+ux*a+nx*b).toFixed(2)+','+(y0+uy*a+ny*b).toFixed(2));
+    }
+    return 'M'+p.join('L');
+  }
+  /* 正弦波（光子） */
+  function wave(x0,y0,x1,y1,d,n){
+    var dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy);
+    var ux=dx/L,uy=dy/L,nx=-uy,ny=ux,steps=n*26,p=[];
+    for(var i=0;i<=steps;i++){
+      var s=i/steps,b=d*Math.sin(s*n*Math.PI*2);
+      p.push((x0+ux*s*L+nx*b).toFixed(2)+','+(y0+uy*s*L+ny*b).toFixed(2));
+    }
+    return 'M'+p.join('L');
+  }
+  function el(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t);
+    for(var k in a)e.setAttribute(k,a[k]);return e;}
+
+  /* ── 主视觉：三股色荷缠绕，中心合成无色 ── */
+  var svg=document.getElementById('coil');
+  var defs=el('defs');
+  defs.innerHTML='<filter id="gw" x="-60%" y="-60%" width="220%" height="220%">'+
+    '<feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/>'+
+    '<feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+    '<radialGradient id="core"><stop offset="0%" stop-color="#fff" stop-opacity="1"/>'+
+    '<stop offset="55%" stop-color="#dfe8ff" stop-opacity=".55"/>'+
+    '<stop offset="100%" stop-color="#8fb0ff" stop-opacity="0"/></radialGradient>';
+  svg.appendChild(defs);
+
+  var rings=[[126,15,28,'#E0454E',52],[96,13,22,'#35B57C',68],[66,11,16,'#4C7FE8',86]];
+  rings.forEach(function(cfg,i){
+    var g=el('g',{});
+    g.appendChild(el('path',{d:coilRing(cfg[0],cfg[1],cfg[2],160,160),
+      fill:'none',stroke:cfg[3],'stroke-width':1.5,'stroke-linejoin':'round',opacity:.82}));
+    if(!reduce){
+      g.style.transformOrigin='160px 160px';
+      g.style.animation='sp'+i+' '+cfg[4]+'s linear infinite';
+    }
+    svg.appendChild(g);
+  });
+  svg.appendChild(el('circle',{cx:160,cy:160,r:30,fill:'url(#core)'}));
+  var core=el('circle',{cx:160,cy:160,r:7,fill:'#fff',filter:'url(#gw)'});
+  if(!reduce) core.style.animation='pulse 4.5s ease-in-out infinite';
+  svg.appendChild(core);
+
+  var st=document.createElement('style');
+  st.textContent='@keyframes sp0{to{transform:rotate(360deg)}}'+
+    '@keyframes sp1{to{transform:rotate(-360deg)}}'+
+    '@keyframes sp2{to{transform:rotate(360deg)}}'+
+    '@keyframes pulse{0%,100%{opacity:.7;r:7}50%{opacity:1;r:9}}';
+  document.head.appendChild(st);
+
+  /* ── 光子：交叉而过 ── */
+  var ph=document.getElementById('ph');
+  [[20,34,220,34],[20,96,220,96]].forEach(function(c,i){
+    ph.appendChild(el('path',{d:wave(c[0],c[1]+(i?-24:24),c[2],c[3]+(i?24:-24),9,5),
+      fill:'none',stroke:'#7C88A3','stroke-width':1.4,opacity:.85}));
+  });
+  [[214,58],[214,72]].forEach(function(p){
+    ph.appendChild(el('circle',{cx:p[0],cy:p[1],r:1.8,fill:'#7C88A3',opacity:.5}));
+  });
+
+  /* ── 胶子：缠成一团 ── */
+  var gl=document.getElementById('gl');
+  gl.appendChild(el('path',{d:coilLine(18,26,104,58,7,7),fill:'none',stroke:'#E0454E','stroke-width':1.4,opacity:.85}));
+  gl.appendChild(el('path',{d:coilLine(18,104,104,72,7,7),fill:'none',stroke:'#4C7FE8','stroke-width':1.4,opacity:.85}));
+  gl.appendChild(el('path',{d:coilRing(30,7,10,158,65),fill:'none',stroke:'#35B57C','stroke-width':1.4,opacity:.85}));
+  gl.appendChild(el('circle',{cx:158,cy:65,r:16,fill:'#fff',opacity:.07}));
+  gl.appendChild(el('circle',{cx:158,cy:65,r:3,fill:'#fff',opacity:.85}));
+
+  /* ── 滚动揭示 ── */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+
+  /* ── 质量条 ── */
+  var bo=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      e.target.querySelectorAll('.seg').forEach(function(s,i){
+        setTimeout(function(){ s.style.width=s.dataset.w+'%'; }, i*140);
+      });
+      bo.unobserve(e.target);
+    });
+  },{threshold:.4});
+  document.querySelectorAll('[data-bar]').forEach(function(n){bo.observe(n)});
+})();
+</script>
+</body>
+</html>

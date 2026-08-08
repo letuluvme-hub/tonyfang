@@ -31,6 +31,7 @@
 | `blog/index.html` | 边做边写 · 博客列表（35 篇：中考 20、论文 7、建站 4、数据 4；顶部按分类筛选，成组的文章收成一张系列卡）。列表内容由脚本生成，见下节 |
 | `404.html` | 品牌化 404 页（Cloudflare Pages 自动启用） |
 | `ku/index.html` | 苦集灭道科普页，独立子域名 https://ku.fangtuo.top/ ，与工作室业务无关，不进导航也不进 sitemap |
+| `glueball/index.html` | 胶球科普页 https://fangtuo.top/glueball/ ，讲 BESIII 确认的 X(2370)。同样与工作室业务无关，不进导航也不进 sitemap，只作为可以转发的单页 |
 
 ## 博客：注册表 + 生成脚本
 
@@ -109,6 +110,16 @@ python3 scripts/gen_blog.py       # 改完注册表跑这一条，它会顺带�
 
 子域名的 DNS 是一条 CNAME：`ku` → `ku-fangtuo.pages.dev`，走 Cloudflare 代理（橙云）。
 换项目名或删项目之前记得先处理这条记录，否则子域名会指向一个不存在的 Pages 项目。
+
+### 科普页放哪儿
+
+`ku/` 和 `glueball/` 都是和工作室业务无关的单页科普，两页走的路不一样：苦集灭道占一个子域名，
+胶球直接挂在主站的 `/glueball/`。差别只在要不要动 Cloudflare —— 新开子域名得手动建 Pages 项目
+再加一条 CNAME，挂主站路径推上去就有了。以后再加这类页面，不想碰面板就照 `glueball/` 的样子来。
+
+共同的约定是这些页都不进导航、不进 `sitemap.xml`、不挂 `analytics.js` 和悬浮咨询条，
+靠转发链接传播，不占业务站的关键词位置。哪天想让某一页进搜索，把它加进 `scripts/gen_sitemap.py`
+的 `PAGES` 再跑一次脚本就行。
 
 ## SEO / AI 搜索
 
