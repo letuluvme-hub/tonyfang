@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23C4A35A%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%230A0E1A%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>利率 · 泡沫 · 黄金 — 一台机器的四个季节</title>
+<meta name="description" content="加息和降息是同一台机器的开关：它决定泡沫什么时候吹起、什么时候破掉，也决定黄金、股票、债券各自的季节。这一页讲清加息杀泡沫的两条管道、黄金真正跟随的实际利率，以及四个阶段各自的赢家。">
+<meta name="keywords" content="加息,降息,实际利率,泡沫破裂,黄金,美元,长期国债,黄金股,流动性周期,资产配置,美联储">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://fangtuo.top/cycle/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="利率 · 泡沫 · 黄金 — 一台机器的四个季节">
+<meta property="og:description" content="看懂顺序，比预测点位有用得多。四个季节里，只有一格需要勇气，其余三格只需要纪律。">
+<meta property="og:url" content="https://fangtuo.top/cycle/">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#0A0E1A">
+<meta name="format-detection" content="telephone=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --bg:#0A0E1A;
+  --card:#111827;
+  --card2:#0D1322;
+  --border:#1E2D4A;
+  --gold:#C4A35A;
+  --blue:#6B8EC4;
+  --text:#E5E9F2;
+  --muted:#8A94AB;
+  --dim:#5A6478;
+  /* 四季色 —— 全文统一语义 */
+  --s1:#3DA576;  /* 繁荣期 */
+  --s2:#4A7AB8;  /* 紧缩期 */
+  --s3:#E05252;  /* 破裂期 */
+  --s4:#D9A441;  /* 复苏期 */
+  --serif:'Noto Serif SC',serif;
+  --sans:'Noto Sans SC',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.78;font-size:15px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{padding:64px 0 36px}
+/* 回主站的链接。跟在正文列里而不是浮在屏幕角上，宽屏才不会飘到内容以外；
+   往下滚就跟着首屏一起走，页脚还有一个，两头各一个、中间不打扰。 */
+.home{display:inline-block;margin-bottom:26px;font-family:var(--mono);font-size:10px;
+  letter-spacing:.16em;color:var(--dim);text-decoration:none;opacity:.75;
+  transition:color .3s ease,opacity .3s ease}
+.home:hover{color:var(--gold);opacity:1}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.25em;color:var(--gold);margin-bottom:18px}
+h1{font-family:var(--serif);font-weight:900;font-size:clamp(28px,5vw,42px);line-height:1.3}
+h1 em{font-style:normal;color:var(--gold)}
+.subtitle{margin-top:16px;color:var(--muted);font-size:15px;max-width:640px}
+
+/* ── 周期时钟 signature ── */
+.clock-sec{padding:20px 0 56px;border-bottom:1px solid var(--border)}
+.clock-box{display:grid;grid-template-columns:400px 1fr;gap:36px;align-items:center}
+.clock-svg{width:100%;max-width:400px;height:auto}
+.phase-list{display:flex;flex-direction:column;gap:10px}
+.ph{background:var(--card);border:1px solid var(--border);border-left-width:3px;border-radius:0 8px 8px 0;padding:12px 16px}
+.ph.p1{border-left-color:var(--s1)}
+.ph.p2{border-left-color:var(--s2)}
+.ph.p3{border-left-color:var(--s3)}
+.ph.p4{border-left-color:var(--s4)}
+.ph .h{font-family:var(--mono);font-size:11px;letter-spacing:.1em;margin-bottom:3px}
+.ph.p1 .h{color:var(--s1)}
+.ph.p2 .h{color:var(--s2)}
+.ph.p3 .h{color:var(--s3)}
+.ph.p4 .h{color:var(--s4)}
+.ph .b{font-size:13px;color:var(--muted);line-height:1.65}
+.ph .b b{color:var(--text);font-weight:500}
+.ph.here{background:linear-gradient(90deg,rgba(74,122,184,.12),var(--card))}
+.ph.here .h::after{content:' ← 当前';color:var(--text)}
+
+/* sections */
+section{padding:48px 0;border-bottom:1px solid var(--border)}
+.tag-sec{font-family:var(--mono);font-size:12px;color:var(--gold);letter-spacing:.2em;margin-bottom:10px}
+h2{font-family:var(--serif);font-weight:700;font-size:25px;margin-bottom:18px}
+h3{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--gold);margin:26px 0 10px}
+.lead{font-size:15px;color:var(--muted);max-width:700px;margin-bottom:22px}
+
+/* 传导链 */
+.chain{display:flex;flex-direction:column;gap:0;margin:22px 0}
+.node{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px}
+.node .nt{font-size:14px;font-weight:500;color:var(--text);margin-bottom:2px}
+.node .nd{font-size:12.5px;color:var(--muted);line-height:1.6}
+.arw{text-align:center;font-family:var(--mono);color:var(--dim);font-size:14px;line-height:1;padding:7px 0}
+.node.start{border-color:var(--s2)}
+.node.end{border-color:var(--s3)}
+.node.start .nt{color:var(--s2)}
+.node.end .nt{color:var(--s3)}
+.branch{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* 黄金双引擎 */
+.engine{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.eng{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.eng h4{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--gold);margin-bottom:10px}
+.eng .f{font-family:var(--mono);font-size:13px;color:var(--text);background:var(--card2);padding:8px 12px;border-radius:6px;margin-bottom:10px;text-align:center}
+.eng p{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* 表格 */
+.scroll-hint{display:none;font-family:var(--mono);font-size:11px;color:var(--dim);margin:-6px 0 8px;text-align:right}
+.tbl-wrap{overflow-x:auto;margin:20px 0;border:1px solid var(--border);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:600px}
+th{background:var(--card2);font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;color:var(--dim);text-align:left;padding:11px 13px;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:11px 13px;border-bottom:1px solid var(--border);vertical-align:top;color:var(--text)}
+tr:last-child td{border-bottom:none}
+.tbl-wrap th:first-child,.tbl-wrap td:first-child{position:sticky;left:0;background:var(--card2);z-index:2;font-family:var(--mono);font-size:11.5px}
+.tbl-wrap td:first-child{background:var(--bg)}
+.c1{color:var(--s1)}.c2{color:var(--s2)}.c3{color:var(--s3)}.c4{color:var(--s4)}
+.win{background:rgba(196,163,90,.08)}
+.mono{font-family:var(--mono)}
+
+/* 误区卡 */
+.myth{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin:12px 0}
+.myth .wrong{font-size:14px;color:var(--muted);margin-bottom:8px;padding-left:24px;position:relative}
+.myth .wrong::before{content:'✗';position:absolute;left:0;color:var(--s3);font-family:var(--mono);font-weight:700}
+.myth .wrong s{color:var(--dim)}
+.myth .right{font-size:13.5px;color:var(--text);padding-left:24px;position:relative;line-height:1.72}
+.myth .right::before{content:'✓';position:absolute;left:0;color:var(--s1);font-family:var(--mono);font-weight:700}
+.myth .right b{color:var(--gold);font-weight:500}
+
+/* 结语 */
+.closing{margin:34px 0 0;padding:28px 26px;background:linear-gradient(135deg,var(--card) 0%,var(--card2) 100%);border:1px solid var(--gold);border-radius:12px;text-align:center}
+.closing .cl{font-family:var(--mono);font-size:11px;letter-spacing:.3em;color:var(--gold);margin-bottom:12px}
+.closing p{font-family:var(--serif);font-size:17.5px;line-height:1.95;max-width:640px;margin:0 auto}
+.closing p em{font-style:normal;color:var(--gold)}
+
+footer{padding:36px 0 52px;font-family:var(--mono);font-size:11px;color:var(--dim);line-height:2}
+footer .sep{margin:0 8px;opacity:.5}
+footer .nb{white-space:nowrap}   /* 末尾的站名，窄屏别从中间断开 */
+footer a{color:inherit;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:1px;
+  transition:color .3s ease,border-color .3s ease}
+footer a:hover{color:var(--gold);border-color:var(--gold)}
+
+/* mobile */
+@media(max-width:760px){
+  .clock-box{grid-template-columns:1fr;gap:24px;justify-items:center}
+  .phase-list{width:100%}
+}
+@media(max-width:600px){
+  body{font-size:14px;line-height:1.72}
+  .wrap{padding:0 16px}
+  header{padding:44px 0 24px}
+  .home{font-size:9.5px;letter-spacing:.12em;margin-bottom:20px}
+  h1{font-size:25px;line-height:1.36}
+  .subtitle{font-size:13.5px}
+  .clock-sec{padding:12px 0 40px}
+  section{padding:36px 0}
+  h2{font-size:20px}
+  .lead{font-size:13.5px}
+  .engine{grid-template-columns:1fr}
+  .branch{grid-template-columns:1fr}
+  .scroll-hint{display:block}
+  table{font-size:12px;min-width:560px}
+  th{padding:9px 10px;font-size:10px}
+  td{padding:9px 10px}
+  .myth{padding:15px 16px}
+  .myth .wrong{font-size:13px}
+  .myth .right{font-size:12.5px}
+  .closing{padding:20px 16px}
+  .closing p{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="home" href="/">← 方拓工作室</a>
+    <div class="eyebrow">MACRO MECHANICS · 宏观机制说明</div>
+    <h1>利率、泡沫、黄金：<br><em>同一台机器的四个季节</em></h1>
+    <p class="subtitle">加息和降息不是孤立的新闻事件，而是一台机器的开关。这台机器决定了泡沫什么时候吹起、什么时候破掉，也决定了黄金、股票、债券各自的季节。看懂顺序，比预测点位有用得多。</p>
+  </div>
+</header>
+
+<div class="clock-sec">
+  <div class="wrap">
+    <div class="clock-box">
+      <svg class="clock-svg" viewBox="0 0 400 400" role="img" aria-label="流动性周期时钟：繁荣、紧缩、破裂、复苏四个阶段，当前位于紧缩期后段">
+        <g transform="rotate(-90 200 200)">
+          <circle cx="200" cy="200" r="130" fill="none" stroke="#3DA576" stroke-width="46" stroke-dasharray="204.2 612.6" stroke-dashoffset="0" opacity=".85"/>
+          <circle cx="200" cy="200" r="130" fill="none" stroke="#4A7AB8" stroke-width="46" stroke-dasharray="204.2 612.6" stroke-dashoffset="-204.2" opacity=".85"/>
+          <circle cx="200" cy="200" r="130" fill="none" stroke="#E05252" stroke-width="46" stroke-dasharray="204.2 612.6" stroke-dashoffset="-408.4" opacity=".85"/>
+          <circle cx="200" cy="200" r="130" fill="none" stroke="#D9A441" stroke-width="46" stroke-dasharray="204.2 612.6" stroke-dashoffset="-612.8" opacity=".85"/>
+        </g>
+        <!-- 象限标签。字色与页面底色同为 #0A0E1A，落在环外就直接看不见了，
+             所以位置得压在环带内（半径 107–153）。下面两格的副标是 5 个字，
+             最宽，原来贴在 y=306 时两端会甩出环外——「流」和「值」整个消失。
+             两组一起上移 6px，副标字号收到 9，五个字才完整待在色带里。 -->
+        <text x="292" y="104" fill="#0A0E1A" font-family="'Noto Serif SC',serif" font-size="17" font-weight="700" text-anchor="middle">繁荣</text>
+        <text x="292" y="122" fill="#0A0E1A" font-family="'JetBrains Mono',monospace" font-size="9" text-anchor="middle">泡沫积累</text>
+        <text x="292" y="284" fill="#0A0E1A" font-family="'Noto Serif SC',serif" font-size="17" font-weight="700" text-anchor="middle">紧缩</text>
+        <text x="292" y="300" fill="#0A0E1A" font-family="'JetBrains Mono',monospace" font-size="9" text-anchor="middle">加息杀估值</text>
+        <text x="108" y="284" fill="#0A0E1A" font-family="'Noto Serif SC',serif" font-size="17" font-weight="700" text-anchor="middle">破裂</text>
+        <text x="108" y="300" fill="#0A0E1A" font-family="'JetBrains Mono',monospace" font-size="9" text-anchor="middle">流动性挤兑</text>
+        <text x="108" y="104" fill="#0A0E1A" font-family="'Noto Serif SC',serif" font-size="17" font-weight="700" text-anchor="middle">复苏</text>
+        <text x="108" y="122" fill="#0A0E1A" font-family="'JetBrains Mono',monospace" font-size="9" text-anchor="middle">降息放水</text>
+        <!-- 指针：紧缩期后段 约150° -->
+        <line x1="200" y1="200" x2="279" y2="337" stroke="#C4A35A" stroke-width="2.5" stroke-linecap="round"/>
+        <circle cx="279" cy="337" r="6" fill="#C4A35A"/>
+        <circle cx="200" cy="200" r="76" fill="#0A0E1A" stroke="#1E2D4A"/>
+        <text x="200" y="188" fill="#5A6478" font-family="'JetBrains Mono',monospace" font-size="10" letter-spacing="2" text-anchor="middle">2026.08</text>
+        <text x="200" y="212" fill="#E5E9F2" font-family="'Noto Serif SC',serif" font-size="17" font-weight="700" text-anchor="middle">紧缩期后段</text>
+        <text x="200" y="232" fill="#8A94AB" font-family="'Noto Sans SC',sans-serif" font-size="11" text-anchor="middle">加息压力未解</text>
+      </svg>
+
+      <div class="phase-list">
+        <div class="ph p1">
+          <div class="h">01 · 繁荣期 / 泡沫积累</div>
+          <div class="b">利率低、钱便宜。<b>成长股、房产、加密货币</b>领涨，估值不断抬高，杠杆悄悄堆积。此时"这次不一样"的叙事最动听。</div>
+        </div>
+        <div class="ph p2 here">
+          <div class="h">02 · 紧缩期 / 加息杀估值</div>
+          <div class="b">通胀逼出加息。折现率上行先杀高估值资产，融资成本上行绞紧杠杆链。<b>现金、短债</b>开始有吸引力，长债和黄金反而承压。</div>
+        </div>
+        <div class="ph p3">
+          <div class="h">03 · 破裂期 / 流动性挤兑</div>
+          <div class="b">杠杆断裂，全世界抢美元还债。<b>美元暴涨</b>，几乎所有资产同跌——包括黄金。这是唯一"无处可躲"的阶段，现金是王。</div>
+        </div>
+        <div class="ph p4">
+          <div class="h">04 · 复苏期 / 降息放水</div>
+          <div class="b">Fed被迫大幅降息。<b>长债、黄金、黄金股</b>依次爆发，随后是被错杀的优质权益。抄底窗口在这里打开。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="tag-sec">MECHANISM 01</div>
+    <h2>加息是怎么杀死泡沫的</h2>
+    <p class="lead">加息本身不直接击穿泡沫，它通过两条并行的管道慢慢收紧绳索：一条杀估值，一条杀杠杆。四次泡沫无一例外死于这两条管道的合力。</p>
+
+    <div class="chain">
+      <div class="node start">
+        <div class="nt">美联储加息</div>
+        <div class="nd">政策利率上行，无风险收益率随之抬升</div>
+      </div>
+      <div class="arw">↓</div>
+      <div class="branch">
+        <div class="node">
+          <div class="nt">管道 A · 杀估值</div>
+          <div class="nd">无风险利率 = 折现率的地板。折现率上行 → 未来现金流的现值下降 → <b style="color:var(--text)">越是"利润在远方"的资产跌得越狠</b>。这就是为什么加息周期里高PE成长股先崩、盈利稳定的红利股抗跌。</div>
+        </div>
+        <div class="node">
+          <div class="nt">管道 B · 杀杠杆</div>
+          <div class="nd">融资成本上行 → 靠借新还旧维持的项目现金流断裂 → 信用利差走阔 → 融资窗口关闭。<b style="color:var(--text)">杠杆最高的环节最先出事</b>，然后传染给它的债主。</div>
+        </div>
+      </div>
+      <div class="arw">↓ &nbsp;两条管道汇合 &nbsp;↓</div>
+      <div class="node end">
+        <div class="nt">泡沫破裂</div>
+        <div class="nd">估值下杀 + 杠杆断裂互相强化：价格下跌触发追加保证金 → 被迫卖出 → 价格进一步下跌。这个正反馈一旦启动，基本面好坏已经不重要了。</div>
+      </div>
+    </div>
+
+    <h3>但有一个巨大的时滞</h3>
+    <p style="font-size:14px;color:var(--muted)">加息到泡沫破裂通常隔 <span class="mono" style="color:var(--text)">12–24 个月</span>：Fed 2004年6月开始加息，房地产2007年10月见顶；Fed 1999年6月开始加息，Nasdaq 2000年3月见顶。<b style="color:var(--gold)">这个时滞是绝大多数人踏错节奏的原因</b>——听到加息就清仓的人会踏空一整年，等到崩了才反应的人已经来不及。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tag-sec">MECHANISM 02</div>
+    <h2>黄金到底跟什么走</h2>
+    <p class="lead">"避险资产"这个标签害了很多人。黄金的定价核心其实是<b style="color:var(--text)">实际利率</b>，避险只是叠加在上面的第二引擎——而且这两个引擎经常方向相反。</p>
+
+    <div class="engine">
+      <div class="eng">
+        <h4>引擎一 · 实际利率（主导）</h4>
+        <div class="f">实际利率 = 名义利率 − 通胀率</div>
+        <p>黄金不生息。持有黄金的机会成本，就是本可以拿到的实际利率。<b style="color:var(--text)">实际利率上行 → 持金成本上升 → 金价承压；实际利率下行或转负 → 现金在贬值 → 金价上涨。</b><br><br>所以真正决定金价的不是"有没有危机"，而是"Fed在加息还是降息、通胀在上还是下"。</p>
+      </div>
+      <div class="eng">
+        <h4>引擎二 · 避险与去美元化（叠加）</h4>
+        <div class="f">地缘冲突 · 央行购金 · 信用担忧</div>
+        <p>战争、债务危机、对美元体系的不信任，会给金价加一层溢价。央行购金是其中最持久的一股力量，属于慢变量。<br><br>但要注意：<b style="color:var(--text)">避险溢价通常是脉冲式的</b>，事件过去就回落；而实际利率是趋势性的。短期看新闻，长期看利率。</p>
+      </div>
+    </div>
+
+    <h3>黄金的四季表现</h3>
+    <div class="scroll-hint">← 左右滑动查看 →</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>阶段</th><th>实际利率</th><th>避险需求</th><th>金价表现</th><th>为什么</th></tr>
+        <tr><td class="c1">繁荣期</td><td>低但稳定</td><td>低</td><td>温和上涨</td><td>两个引擎都不强，跟着通胀慢慢走</td></tr>
+        <tr><td class="c2">紧缩期</td><td class="mono">↑↑ 上行</td><td>中</td><td>承压震荡</td><td>主引擎逆风。避险买盘只能抵消一部分</td></tr>
+        <tr><td class="c3">破裂期</td><td>混乱</td><td class="mono">↑↑ 飙升</td><td><b>短暂暴跌</b>后企稳</td><td>流动性挤兑期，机构卖出一切能卖的换美元——包括黄金。2008年3–10月金价跌约30%</td></tr>
+        <tr class="win"><td class="c4">复苏期</td><td class="mono">↓↓ 转负</td><td>高</td><td><b>主升浪</b></td><td>降息+放水=实际利率转负，两个引擎同向。2008年10月起金价三年翻倍</td></tr>
+      </table>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:6px">读表要点：黄金真正的大行情<b style="color:var(--gold)">不在危机爆发时，而在央行开始放水后</b>。把黄金当成"危机当天的保险"会失望，把它当成"放水周期的门票"才对。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tag-sec">SEASONS</div>
+    <h2>四个季节，各有各的赢家</h2>
+    <p class="lead">同一个资产在不同季节的表现可以完全相反。所谓资产配置，本质是判断现在是哪个季节、以及为下个季节提前准备。</p>
+    <div class="scroll-hint">← 左右滑动查看 →</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>资产</th><th class="c1">繁荣期</th><th class="c2">紧缩期</th><th class="c3">破裂期</th><th class="c4">复苏期</th></tr>
+        <tr><td>成长股 / 科技</td><td class="win">领涨</td><td>杀估值</td><td>暴跌</td><td>后期反弹</td></tr>
+        <tr><td>红利股 / 公用事业</td><td>跑输</td><td>相对抗跌</td><td>浅跌</td><td>稳健</td></tr>
+        <tr><td>现金 / 短债</td><td>踏空</td><td class="win">收益率高、零波动</td><td class="win">王者（可抄底）</td><td>让位</td></tr>
+        <tr><td>长期国债</td><td>平淡</td><td>下跌（利率上行）</td><td>先跌后涨</td><td class="win">大涨</td></tr>
+        <tr><td>黄金（实物/ETF）</td><td>温和</td><td>承压</td><td>短暂跟跌</td><td class="win">主升浪</td></tr>
+        <tr><td>黄金股</td><td>跟随</td><td><b>跌幅放大2–3倍</b></td><td>与股市同跌</td><td class="win">弹性最大（2–3倍于金价）</td></tr>
+        <tr><td>美元</td><td>偏弱</td><td>走强</td><td class="win">暴涨（挤兑）</td><td>转弱</td></tr>
+      </table>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:6px">注意<b style="color:var(--text)">黄金股那一行</b>——它是全表波动最大的资产：紧缩期最惨、复苏期最猛。买对了季节它是印钞机，买错了季节它是绞肉机。同理，长债也不是"避险资产"，它只在复苏期才是。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tag-sec">COMMON ERRORS</div>
+    <h2>五个反直觉的地方</h2>
+    <p class="lead">下面五条是最容易让人在正确的方向上做错动作的误解。每一条都有历史数据支撑。</p>
+
+    <div class="myth">
+      <div class="wrong"><s>泡沫破裂 → 美元贬值</s></div>
+      <div class="right">恰恰相反。<b>危机初期美元暴涨</b>——全世界的美元债务需要偿还，机构抛售一切资产换美元。2008年DXY三个月涨约15%，2020年3月一周涨8%。<b>美元走弱要等Fed开闸放水之后</b>。顺序是：先涨（危机模式）→ 后跌（放水模式）。</div>
+    </div>
+
+    <div class="myth">
+      <div class="wrong"><s>危机来了，黄金立刻涨</s></div>
+      <div class="right">流动性挤兑阶段<b>黄金也会被抛售</b>——因为它流动性好、容易变现，机构会先卖它去补保证金。2008年3月至10月金价跌了约30%，然后才在放水中三年翻倍。<b>黄金是放水的受益者，不是恐慌当天的保险</b>。</div>
+    </div>
+
+    <div class="myth">
+      <div class="wrong"><s>要崩盘了，赶紧买长债避险</s></div>
+      <div class="right">加息周期里长债先跌——利率上行，久期越长跌得越多。<b>长债的机会在Fed确认转向之后</b>，不在之前。正确顺序：现在持短债吃票息 → 等Fed转鸽 → 换长债吃久期。2008年TLT大涨发生在9月雷曼倒闭之后，不是之前。</div>
+    </div>
+
+    <div class="myth">
+      <div class="wrong"><s>大家都说是泡沫了，所以快崩了</s></div>
+      <div class="right">历史上"泡沫论"出现后市场平均<b>还涨2–4年</b>：Greenspan 1996年底警告"非理性繁荣"，Nasdaq 2000年3月才见顶，中间又涨了一倍多。<b>泡沫从不因为人人喊泡沫而破裂</b>，它死于加息和盈利证伪，不死于舆论。</div>
+    </div>
+
+    <div class="myth">
+      <div class="wrong"><s>Fed降息了，可以进场抄底了</s></div>
+      <div class="right">这条最贵。<b>首次降息往往是衰退确认信号，不是买入信号</b>——Fed 2001年1月开始降息，Nasdaq又跌了近两年到2002年10月才见底；Fed 2007年9月开始降息，标普次月见顶、随后跌了57%。<b>降息初期该做的是继续持币，等资产价格跌到位、经济数据止跌，再分批进场</b>。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="tag-sec">HISTORY</div>
+    <h2>四次验证</h2>
+    <div class="scroll-hint">← 左右滑动查看 →</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>周期</th><th>加息触发</th><th>见顶</th><th>时滞</th><th>崩溃幅度</th><th>转向后黄金</th></tr>
+        <tr><td>日本 1989</td><td>BOJ 1989.5起连续加息</td><td>1989.12</td><td class="mono">~7个月</td><td class="mono">Nikkei −63%</td><td>—</td></tr>
+        <tr><td>互联网 2000</td><td>Fed 1999.6起加至6.5%</td><td>2000.03</td><td class="mono">~9个月</td><td class="mono">Nasdaq −78%</td><td>2001年起十年牛市</td></tr>
+        <tr><td>房地产 2007</td><td>Fed 2004.6起加至5.25%</td><td>2007.10</td><td class="mono">~40个月</td><td class="mono">S&P −57%</td><td>2008.10起三年翻倍</td></tr>
+        <tr class="win"><td>AI 2026 ?</td><td>高利率持续 + 加息预期反复</td><td class="mono">?</td><td class="mono">?</td><td class="mono">?</td><td class="mono">?</td></tr>
+      </table>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:6px">共同点：<b style="color:var(--text)">都是加息在前、见顶在后</b>，时滞从7个月到40个月不等——所以"Fed开始收紧"是提高警惕的信号，不是清仓的信号。真正的见顶信号是<b style="color:var(--gold)">龙头公司盈利证伪</b>：财报超预期但股价下跌，连续发生两三次。</p>
+  </div>
+</section>
+
+<section style="border-bottom:none">
+  <div class="wrap">
+    <div class="tag-sec">NOW</div>
+    <h2>所以现在在哪一格</h2>
+    <p class="lead">当前（2026年8月）位于<b style="color:var(--s2)">紧缩期后段</b>：政策利率3.5–3.75%高位停留，通胀仍在3.5%以上，Fed内部出现要求加息的分歧票，尚未出现任何转鸽迹象。同时泡沫侧的裂缝已经出现——龙头自由现金流转负、循环融资争议、信用违约保险成本创新高。</p>
+
+    <div class="myth" style="border-color:var(--gold)">
+      <div class="right" style="padding-left:0">
+        <b>这个位置意味着三件事：</b><br>
+        一、<b>还没到破裂期</b>，所以不必清仓、更不该做空——加息到见顶的时滞历史上从7个月到40个月不等。<br>
+        二、<b>已经过了繁荣期</b>，所以最容易赚钱的阶段结束了，重点从"赚更多"转为"别在下一格被消灭"。<br>
+        三、<b>下一格是破裂期，再下一格是复苏期</b>——现在该做的准备是：持有生息现金作为弹药、降低高估值资产集中度、黄金分批建仓打底、长债和黄金股留到Fed转向后再上。
+      </div>
+    </div>
+
+    <div class="closing">
+      <div class="cl">TAKEAWAY</div>
+      <p>预测不了拐点，但可以准备好每一格。<br>四个季节里，<em>只有一格需要勇气，其余三格只需要纪律</em>。<br>大多数人的亏损，来自在紧缩期用繁荣期的仓位，<br>以及在复苏期已经没有子弹。</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    历史数据参考：日本资产泡沫（1985–1992）、互联网泡沫（1995–2002）、美国房地产泡沫（2003–2009）各周期公开市场数据；黄金与实际利率关系为宏观研究通识框架。<br>
+    本页为个人研究整理，用于建立分析框架，不构成投资建议。任何具体操作请结合自身情况判断。<span class="nb"><span class="sep">·</span><a href="/">方拓工作室</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
