@@ -140,6 +140,11 @@ b{font-weight:500;color:var(--white)}
 .coda .last{font-family:var(--f-display);font-weight:600;font-size:clamp(1.15rem,4vw,1.5rem);line-height:1.8;color:var(--white);letter-spacing:.02em;margin-top:38px}
 
 footer{padding:56px 0 70px;font-family:var(--f-mono);font-size:10.5px;line-height:2.1;letter-spacing:.06em;color:var(--dimmer)}
+footer .sep{margin:0 8px;opacity:.5}
+footer .nb{white-space:nowrap}   /* 日期和末尾的站名，窄屏别从中间断开 */
+footer a{color:inherit;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;
+  transition:color .3s ease,border-color .3s ease}
+footer a:hover{color:var(--b);border-color:var(--b)}
 
 /* ── reveal ─────────────────────────────── */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
@@ -318,9 +323,9 @@ footer{padding:56px 0 70px;font-family:var(--f-mono);font-size:10.5px;line-heigh
   </section>
 
   <footer>
-    资料来源：中国科学院高能物理研究所 · 新华社，2026 年 8 月 6 日<br>
+    资料来源：中国科学院高能物理研究所 · 新华社，<span class="nb">2026 年 8 月 6 日</span><br>
     BESIII 国际合作组于国际高能物理大会（巴西）特别大会报告<br>
-    研究团队：南京大学 金山 · 高能物理研究所 黄燕萍
+    研究团队：南京大学 金山 · 高能物理研究所 黄燕萍<span class="nb"><span class="sep">·</span><a href="/">方拓工作室</a></span>
   </footer>
 
 </main>
