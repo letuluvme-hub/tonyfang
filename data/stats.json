@@ -66,15 +66,21 @@
    "scroll_90": 5,
    "service_click": 1,
    "wechat_view": 5
+  },
+  "2026-08-08": {
+   "blog_click": 2,
+   "pv": 7,
+   "scroll_50": 2,
+   "service_click": 1
   }
  },
  "devices": {
-  "d": 11,
-  "m": 39
+  "d": 13,
+  "m": 44
  },
- "lastPoll": 1786111214,
+ "lastPoll": 1786155734,
  "pages": {
-  "/": 133,
+  "/": 136,
   "/blog/": 10,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
@@ -83,7 +89,7 @@
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 1,
   "/blog/shanghai-sixiao-overview": 4,
-  "/blog/shanghai-zhongkao-2026-zhenti": 2,
+  "/blog/shanghai-zhongkao-2026-zhenti": 3,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 2,
   "/blog/thesis-blind-review-checklist": 1,
   "/blog/thesis-literature-review": 1,
@@ -92,48 +98,48 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chinese-review": 1,
   "/blog/zhongkao-2026-crosssubject-questions": 3,
-  "/blog/zhongkao-2026-math-questions": 3,
+  "/blog/zhongkao-2026-math-questions": 4,
   "/blog/zhongkao-2026-math-review": 5,
-  "/blog/zhongkao-2026-physics-questions": 1,
+  "/blog/zhongkao-2026-physics-questions": 2,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
   "/research": 1,
   "/thesis": 10,
-  "/tutoring": 7,
+  "/tutoring": 8,
   "/website": 5
  },
  "referrers": {
   "bing.com": 2,
-  "fangtuo.top": 68,
+  "fangtuo.top": 72,
   "weixin110.qq.com": 3,
   "www.google.com": 1
  },
  "seenIds": [
-  "orYM4pZ0z1ph"
+  "Ys0BFPxOP5UY"
  ],
  "sources": {
-  "direct": 129,
-  "internal": 68,
+  "direct": 132,
+  "internal": 72,
   "search:Bing": 2,
   "search:Google": 1,
   "social:微信": 3
  },
  "totals": {
   "article_read": 20,
-  "blog_click": 38,
+  "blog_click": 40,
   "cta_click": 4,
-  "pv": 203,
-  "scroll_50": 34,
+  "pv": 210,
+  "scroll_50": 36,
   "scroll_90": 13,
-  "service_click": 8,
+  "service_click": 9,
   "share_click": 1,
   "wechat_copy": 1,
   "wechat_view": 49
  },
- "updatedAt": "2026-08-08 03:18",
+ "updatedAt": "2026-08-08 10:23",
  "visits": {
-  "new": 11,
-  "ret": 39,
-  "total": 50
+  "new": 13,
+  "ret": 44,
+  "total": 57
  }
 }
