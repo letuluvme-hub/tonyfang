@@ -11,3 +11,27 @@
 # 跟 HTML 一样每次 revalidate。旧哈希的文件由 gen_fonts.py 自动删除。
 /assets/fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# 仓库文件不是网站内容。robots.txt 已经禁止抓取，这里再加一层 noindex ——
+# robots.txt 只管「别来抓」，从别处发现了 URL 照样可能被收录；X-Robots-Tag 才是
+# 「别收录」。两条一起才挡得住。
+/README.md
+  X-Robots-Tag: noindex, nofollow
+
+/design.md
+  X-Robots-Tag: noindex, nofollow
+
+/skills-lock.json
+  X-Robots-Tag: noindex, nofollow
+
+/scripts/*
+  X-Robots-Tag: noindex, nofollow
+
+/.agents/*
+  X-Robots-Tag: noindex, nofollow
+
+/.claude/*
+  X-Robots-Tag: noindex, nofollow
+
+/.github/*
+  X-Robots-Tag: noindex, nofollow

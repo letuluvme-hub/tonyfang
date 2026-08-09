@@ -133,6 +133,7 @@ python3 scripts/gen_blog.py       # 改完注册表跑这一条，它会顺带�
 
 ## SEO / AI 搜索
 
+- **⚠️ 仓库文件是公开的**：Cloudflare Pages 把整个仓库根目录发出去了，`README.md`、`scripts/`、`.github/`、`design.md`、`.claude/skills/` 都能直接 `curl` 到（`https://fangtuo.top/README.md` 返回 200）。里面没有敏感信息，问题是**这些中文 markdown 会被搜索引擎收录，跟真正的页面抢排名**。已在 `robots.txt` 加 `Disallow`、在 `_headers` 加 `X-Robots-Tag: noindex` 两层挡住。**以后往仓库里加大段文档或第三方资源时记得同步加规则**——它们默认就是公开的
 - `robots.txt`：**线上生效的是 Cloudflare 托管规则 + 本文件**，托管部分被插在最前面。Cloudflare 面板（AI Crawl Control）当前策略为「可搜索、不可训练」：`Content-Signal: search=yes,ai-train=no`，并对 GPTBot、ClaudeBot、Google-Extended、Bytespider、CCBot、Amazonbot、Applebot-Extended、meta-externalagent 这些**训练类**爬虫 `Disallow: /`。检索类爬虫（OAI-SearchBot、ChatGPT-User、PerplexityBot、Claude-SearchBot、Googlebot、Bingbot、Baiduspider）不受限制——「被 AI 搜索引用」这条路是通的，被切断的只是「进训练集」。**要调整放行范围请改 Cloudflare 面板，不要在仓库文件里加显式 UA 分组**（同名 User-agent 出现多组时各家爬虫的合并行为不一致，会产生歧义）。仓库这份只负责禁止抓取 `/stats` 与 `/data/`
 - `sitemap.xml`：由 `scripts/gen_sitemap.py` 按 git 提交时间生成（博客部分读 `data/posts.json`），**改完内容跑一次**，避免 lastmod 长期不更新导致爬虫认为无需回访。动过博客就直接跑 `scripts/gen_blog.py`，它会连着把 sitemap 一起生成
 - `llms.txt` / `llms-full.txt`：AI 友好的站点摘要，含「服务事实速查」（周期、形式、交付物、保密条款）—— AI 回答里最常被引用的就是这类具体事实
