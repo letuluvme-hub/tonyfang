@@ -18,63 +18,228 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"导师总不回消息？大概率是你的消息没法回","description":"「老师您看我写得怎么样」这种消息神仙也没法回。把开放题变成选择题、一次只问一个问题、附上你的倾向——三个改法，让导师回你的成本降到十秒。","datePublished":"2026-07-16","dateModified":"2026-07-16","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/advisor-communication","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
 
+  <main>
   <article style="padding:26px 22px 8px;">
-    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
-    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#3D5A80;letter-spacing:2px;border:1px solid #C3CFDD;padding:3px 10px;border-radius:999px;background:#FAF9F6;">论文</span></div>
+    <a href="/blog/" style="font-size:12.5px;color:var(--color-muted-2);">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:var(--color-thesis);letter-spacing:2px;border:1px solid var(--color-thesis-border);padding:3px 10px;border-radius:999px;background:var(--color-paper);">论文</span></div>
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">导师总不回消息？大概率是你的消息没法回</h1>
-    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 7 月 16 日</div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">学生跟我抱怨最多的不是论文本身，是导师：「消息发过去三天没回」「回了个『再想想』，我想什么啊？」听完他们发的消息原文，我通常会说一句不太中听的话：换我是导师，我也不知道怎么回。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">导师不回消息，当然有单纯忙的因素，但更常见的原因是：<b>你的消息回复成本太高。</b>「老师您看我写得怎么样」——回答这句话需要打开你的文档、通读、组织一段评价，半小时起步。而导师的微信里躺着十几个这样的学生。谁的消息能十秒回完，谁就先得到回复。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">改法一：把开放题变成选择题</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">最重要的一条。不要问「我的研究方法这样行不行」，改成：「研究方法我在 A（问卷，样本好收但深度有限）和 B（访谈，深度够但只能做 15 人左右）之间犹豫，我倾向 B，因为我的研究问题更需要『为什么』而不是『有多少』。您觉得可以吗？」</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">看出差别了吗：前者要导师<b>替你思考</b>，后者只要导师<b>做个判断</b>。回复成本从半小时降到十秒——「可以，就 B」。而且导师从你的选项和理由里能看出你思考过，印象分完全不同。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">改法二：一次只问一个问题，带足上下文</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">一条消息塞五个问题，导师往往只回最好回的那个，剩下四个石沉大海。一次一个问题，并且假设导师完全不记得你的进度——因为他真的不记得。开头一句话补上下文：「老师，我是做××选题的×××，目前开题框架已按您上次的意见改完。」</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">改法三：把「要什么」说明白</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">每条消息的结尾，明确说你需要导师给什么：是拍板（「两个方案选哪个」）、是把关（「这个框架有没有大方向问题」）、还是签字时间（「您本周哪天方便，我把材料送过去」）。没有明确请求的消息，就是没法行动的消息。</p><div style="background:#E8EDF3;border:1px solid #C3CFDD;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#3D5A80;letter-spacing:2px;margin-bottom:10px;">一条能被秒回的消息 · 结构</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">1</span><span style="font-size:13.5px;color:#4A473F;">一句上下文：我是谁、进度到哪了</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">2</span><span style="font-size:13.5px;color:#4A473F;">一个问题：本次只问这一个</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">3</span><span style="font-size:13.5px;color:#4A473F;">两个选项：各自的利弊一句话</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">4</span><span style="font-size:13.5px;color:#4A473F;">我的倾向和理由</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">5</span><span style="font-size:13.5px;color:#4A473F;">需要您：拍板 / 把关 / 一个时间</span></div></div><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">两个加分习惯</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>发文档前先自我说明。</b>发论文稿别裸发，配一段话：这一版改了什么、哪几页是新写的、希望重点看哪部分。导师的时间花在刀刃上，你得到的意见质量也高得多。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>被回复后 24 小时内有下文。</b>导师给了意见，一天内回复你的执行计划（哪怕只是「收到，我按这个方向改，下周五给您新版」）。有来有回几轮之后你会发现：导师回你的速度，悄悄变快了——因为回你的消息「有用」，这是人之常情。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">说到底，和导师沟通不是玄学，是把「让对方好回复」当成自己的责任。这个能力论文答辩用得上，工作以后更用得上。</p>
-<div style="background:#E8EDF3;border:1px solid #C3CFDD;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">卡在导师这一环，不知道下一步怎么走？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">把你和导师的沟通卡点发给我，首次 30 分钟咨询免费——很多时候不是导师难搞，是问法要换。</div><a href="/thesis" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看论文指导怎么做</a></div>
-<div style="margin:30px 0 2px;border-top:1px solid #ECE8DF;padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:#3D5A80;letter-spacing:2px;">同类文章 · 论文</span><a href="/blog/?cat=thesis" style="font-size:12.5px;color:#8B8578;">这个板块全部 →</a></div><a href="/blog/thesis-proposal-summer-prep" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #ECE8DF;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">秋季要开题的人，暑假先做这三件事</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">08-02</span></a><a href="/blog/thesis-topic-mistakes" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">毕业论文选题的三个常见误区</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">07-02</span></a></div>
+    <div style="font-size:12px;color:var(--color-muted-3);margin-bottom:22px;">方拓 · 2026 年 7 月 16 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">学生跟我抱怨最多的不是论文本身，是导师：「消息发过去三天没回」「回了个『再想想』，我想什么啊？」听完他们发的消息原文，我通常会说一句不太中听的话：换我是导师，我也不知道怎么回。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">导师不回消息，当然有单纯忙的因素，但更常见的原因是：<b>你的消息回复成本太高。</b>「老师您看我写得怎么样」——回答这句话需要打开你的文档、通读、组织一段评价，半小时起步。而导师的微信里躺着十几个这样的学生。谁的消息能十秒回完，谁就先得到回复。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">改法一：把开放题变成选择题</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">最重要的一条。不要问「我的研究方法这样行不行」，改成：「研究方法我在 A（问卷，样本好收但深度有限）和 B（访谈，深度够但只能做 15 人左右）之间犹豫，我倾向 B，因为我的研究问题更需要『为什么』而不是『有多少』。您觉得可以吗？」</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">看出差别了吗：前者要导师<b>替你思考</b>，后者只要导师<b>做个判断</b>。回复成本从半小时降到十秒——「可以，就 B」。而且导师从你的选项和理由里能看出你思考过，印象分完全不同。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">改法二：一次只问一个问题，带足上下文</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">一条消息塞五个问题，导师往往只回最好回的那个，剩下四个石沉大海。一次一个问题，并且假设导师完全不记得你的进度——因为他真的不记得。开头一句话补上下文：「老师，我是做××选题的×××，目前开题框架已按您上次的意见改完。」</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">改法三：把「要什么」说明白</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">每条消息的结尾，明确说你需要导师给什么：是拍板（「两个方案选哪个」）、是把关（「这个框架有没有大方向问题」）、还是签字时间（「您本周哪天方便，我把材料送过去」）。没有明确请求的消息，就是没法行动的消息。</p><div style="background:var(--color-thesis-tint);border:1px solid var(--color-thesis-border);border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:var(--color-thesis);letter-spacing:2px;margin-bottom:10px;">一条能被秒回的消息 · 结构</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">1</span><span style="font-size:13.5px;color:var(--color-ink-3);">一句上下文：我是谁、进度到哪了</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">2</span><span style="font-size:13.5px;color:var(--color-ink-3);">一个问题：本次只问这一个</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">3</span><span style="font-size:13.5px;color:var(--color-ink-3);">两个选项：各自的利弊一句话</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">4</span><span style="font-size:13.5px;color:var(--color-ink-3);">我的倾向和理由</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">5</span><span style="font-size:13.5px;color:var(--color-ink-3);">需要您：拍板 / 把关 / 一个时间</span></div></div><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">两个加分习惯</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>发文档前先自我说明。</b>发论文稿别裸发，配一段话：这一版改了什么、哪几页是新写的、希望重点看哪部分。导师的时间花在刀刃上，你得到的意见质量也高得多。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>被回复后 24 小时内有下文。</b>导师给了意见，一天内回复你的执行计划（哪怕只是「收到，我按这个方向改，下周五给您新版」）。有来有回几轮之后你会发现：导师回你的速度，悄悄变快了——因为回你的消息「有用」，这是人之常情。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">说到底，和导师沟通不是玄学，是把「让对方好回复」当成自己的责任。这个能力论文答辩用得上，工作以后更用得上。</p>
+<div style="background:var(--color-thesis-tint);border:1px solid var(--color-thesis-border);border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">卡在导师这一环，不知道下一步怎么走？</div><div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">把你和导师的沟通卡点发给我，首次 30 分钟咨询免费——很多时候不是导师难搞，是问法要换。</div><a href="/thesis" style="display:block;text-align:center;padding:12px 0;background:var(--color-brand);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看论文指导怎么做</a></div>
+<div style="margin:30px 0 2px;border-top:1px solid var(--color-rule);padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:var(--color-thesis);letter-spacing:2px;">同类文章 · 论文</span><a href="/blog/?cat=thesis" style="font-size:12.5px;color:var(--color-muted-2);">这个板块全部 →</a></div><a href="/blog/thesis-proposal-summer-prep" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--color-rule);"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">秋季要开题的人，暑假先做这三件事</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-02</span></a><a href="/blog/thesis-topic-mistakes" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">毕业论文选题的三个常见误区</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">07-02</span></a></div>
   </article>
 
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/website" style="color:#6E6A62;">网站开发</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/tutoring" style="color:var(--color-muted);">初中辅导</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/website" style="color:var(--color-muted);">网站开发</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>

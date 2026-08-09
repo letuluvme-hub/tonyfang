@@ -72,13 +72,13 @@ def group_card(g, members, cats, color):
     out.append('      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px;">')
     out.append('        <span style="font-family:monospace;font-size:10.5px;color:%s;letter-spacing:1px;">%s · 系列</span>'
                % (c, name))
-    out.append('        <span style="font-family:monospace;font-size:11px;color:#B0A99B;">%d 篇</span>' % len(members))
+    out.append('        <span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);">%d 篇</span>' % len(members))
     out.append("      </div>")
     open_t = ('<a href="/blog/%s" style="display:block;">' % lead["slug"]) if has_overview else "<div>"
     out.append("      " + open_t)
     out.append("        <div style=\"font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;"
                'font-weight:700;line-height:1.5;margin-bottom:4px;">%s</div>' % g["name"])
-    out.append('        <div style="font-size:13px;color:#8B8578;">%s</div>' % g["blurb"])
+    out.append('        <div style="font-size:13px;color:var(--color-muted-2);">%s</div>' % g["blurb"])
     out.append("      " + ("</a>" if has_overview else "</div>"))
 
     sections = g.get("sectionOrder") or []
@@ -90,15 +90,15 @@ def group_card(g, members, cats, color):
     for label, items in buckets:
         if not items:
             continue
-        out.append('      <div style="border-top:1px solid #F0EDE4;margin-top:10px;padding-top:8px;">')
+        out.append('      <div style="border-top:1px solid var(--color-paper-3);margin-top:10px;padding-top:8px;">')
         if label:
-            out.append('        <div style="font-family:monospace;font-size:10px;color:#A9A296;'
+            out.append('        <div style="font-family:monospace;font-size:10px;color:var(--color-muted-3);'
                        'letter-spacing:1px;margin-bottom:2px;">%s</div>' % label)
         for m in items:
             out.append('        <a href="/blog/%s" style="display:flex;gap:8px;align-items:baseline;padding:5px 0;">'
                        '<span style="color:%s;flex-shrink:0;font-size:11px;">◦</span>'
-                       '<span style="flex:1;font-size:13.5px;color:#4A473F;">%s</span>'
-                       '<span style="flex-shrink:0;font-family:monospace;font-size:10.5px;color:#C4BFB3;">%s</span></a>'
+                       '<span style="flex:1;font-size:13.5px;color:var(--color-ink-3);">%s</span>'
+                       '<span style="flex-shrink:0;font-family:monospace;font-size:10.5px;color:var(--color-border-7);">%s</span></a>'
                        % (m["slug"], c, m.get("navTitle") or m["title"], m["mmdd"]))
         out.append("      </div>")
     out.append("    </div>")
@@ -122,9 +122,9 @@ def build_block(cats, posts, groups):
     out.append('  <div style="padding:30px 22px 4px;">')
     out.append("    <h1 style=\"margin:0 0 6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;"
                'font-size:28px;font-weight:900;letter-spacing:2px;">实操笔记</h1>')
-    out.append('    <p style="margin:0 0 16px;font-size:14px;color:#8B8578;">边做事，边把有用的方法写下来。'
+    out.append('    <p style="margin:0 0 16px;font-size:14px;color:var(--color-muted-2);">边做事，边把有用的方法写下来。'
                '四个板块，<span id="post-count">%d</span> 篇，标 <span style="font-family:monospace;'
-               'font-size:12px;color:#6E6A62;border:1px solid #DDD8CC;border-radius:4px;padding:0 4px;">图</span>'
+               'font-size:12px;color:var(--color-muted);border:1px solid var(--color-border-3);border-radius:4px;padding:0 4px;">图</span>'
                " 的配了图解。</p>" % len(posts))
     out.append("  </div>")
     out.append("")
@@ -160,11 +160,11 @@ def build_block(cats, posts, groups):
         out.append('      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">')
         out.append('        <span style="font-family:monospace;font-size:10.5px;color:%s;letter-spacing:1px;">%s</span>'
                    % (color[p["cat"]], label_of(p, cats)))
-        out.append('        <span style="font-family:monospace;font-size:11px;color:#B0A99B;">%s</span>' % p["mmdd"])
+        out.append('        <span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);">%s</span>' % p["mmdd"])
         out.append("      </div>")
         out.append("      <div style=\"font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;"
                    'font-weight:700;line-height:1.5;margin-bottom:4px;">%s</div>' % p["title"])
-        out.append('      <div style="font-size:13px;color:#8B8578;">%s</div>' % p["excerpt"])
+        out.append('      <div style="font-size:13px;color:var(--color-muted-2);">%s</div>' % p["excerpt"])
         out.append("    </a>")
     out.append("  </div>")
     out.append(END)
@@ -203,24 +203,24 @@ def splice(text, start, end, new):
 def series_nav(members, current, color):
     """正文末尾的系列导航：整个系列列出来，当前篇标出，其余可点。"""
     out = [SER_START,
-           '<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px 18px;margin:26px 0 4px;">',
+           '<div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:16px 18px;margin:26px 0 4px;">',
            '<div style="font-family:monospace;font-size:11px;color:%s;letter-spacing:2px;margin-bottom:10px;">%s · 共 %d 篇</div>'
            % (color, current["series"], len(members))]
     for k, p in enumerate(members):
-        top = "border-top:1px solid #F0EDE4;" if k else ""
+        top = "border-top:1px solid var(--color-paper-3);" if k else ""
         cur = p is current
         num = ('<span style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;'
                'border-radius:50%%;background:%s;color:%s;font-family:monospace;font-size:11px;">%d</span>'
-               % (color if cur else "#F5EDE2", "#FAF9F6" if cur else color, p["seriesIndex"]))
+               % (color if cur else "var(--color-tutoring-tint)", "var(--color-paper)" if cur else color, p["seriesIndex"]))
         title = p.get("navTitle") or p["title"]
         if cur:
             out.append('<div style="display:flex;gap:10px;align-items:baseline;padding:8px 0;%s">%s'
-                       '<span style="flex:1;font-size:14px;font-weight:700;color:#26251F;">%s</span>'
-                       '<span style="flex-shrink:0;font-size:11.5px;color:#A9A296;">当前</span></div>' % (top, num, title))
+                       '<span style="flex:1;font-size:14px;font-weight:700;color:var(--color-ink);">%s</span>'
+                       '<span style="flex-shrink:0;font-size:11.5px;color:var(--color-muted-3);">当前</span></div>' % (top, num, title))
         else:
             out.append('<a href="/blog/%s" style="display:flex;gap:10px;align-items:baseline;padding:8px 0;%s">%s'
-                       '<span style="flex:1;font-size:14px;color:#4A473F;">%s</span>'
-                       '<span style="flex-shrink:0;color:#B0A99B;font-size:13px;">→</span></a>'
+                       '<span style="flex:1;font-size:14px;color:var(--color-ink-3);">%s</span>'
+                       '<span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>'
                        % (p["slug"], top, num, title))
     out += ["</div>", SER_END]
     return "\n".join(out)
@@ -245,7 +245,7 @@ def write_series(cats, posts):
                 s = splice(s, SER_START, SER_END, nav)
             else:
                 # 首次：替换掉已有的静态系列导航块
-                m = re.search(r'<div style="background:#FFFFFF;[^"]*">\n'
+                m = re.search(r'<div style="background:var(--color-white);[^"]*">\n'
                               r'<div style="font-family:monospace;[^"]*">[^<]*· 共 \d+ 篇</div>.*?\n</div>\n',
                               s, re.S)
                 if not m:

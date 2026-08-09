@@ -6,29 +6,196 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
 <title>页面不存在 — 方拓个人工作室</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{text-decoration:none;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;min-height:100vh;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px;box-sizing:border-box;">
-  <div style="width:56px;height:56px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:22px;">拓</div>
+<div class="shell" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 22px;box-sizing:border-box;">
+  <main>
+  <div style="width:56px;height:56px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:32px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:22px;">拓</div>
   <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:28px;font-weight:900;">这条路还没拓出来</h1>
-  <p style="margin:0 0 26px;font-size:14px;color:#8B8578;">你访问的页面不存在或已被移动（404）。</p>
-  <a href="/" style="display:block;width:100%;max-width:260px;padding:14px 0;background:#B5442E;color:#FAF9F6;font-size:15.5px;font-weight:700;letter-spacing:2px;border-radius:10px;">回到首页</a>
+  <p style="margin:0 0 26px;font-size:14px;color:var(--color-muted-2);">你访问的页面不存在或已被移动（404）。</p>
+  <a href="/" style="display:block;width:100%;max-width:260px;padding:14px 0;background:var(--color-brand);color:var(--color-paper);font-size:15.5px;font-weight:700;letter-spacing:2px;border-radius:10px;">回到首页</a>
   <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px;">
-    <a href="/thesis" style="font-size:12.5px;color:#3D5A80;background:#E8EDF3;border:1px solid #C9D7E6;border-radius:999px;padding:5px 13px;">论文指导</a>
-    <a href="/tutoring" style="font-size:12.5px;color:#A8763E;background:#F5EDE2;border:1px solid #E6DCC8;border-radius:999px;padding:5px 13px;">初中辅导</a>
-    <a href="/website" style="font-size:12.5px;color:#4A7A6B;background:#E7F0EC;border:1px solid #CDE0D8;border-radius:999px;padding:5px 13px;">网站开发</a>
-    <a href="/research" style="font-size:12.5px;color:#7A5C8A;background:#EFEAF3;border:1px solid #DCD2E4;border-radius:999px;padding:5px 13px;">数据调研</a>
-    <a href="/blog/" style="font-size:12.5px;color:#6E6A62;background:#F3F1EA;border:1px solid #E6E2D8;border-radius:999px;padding:5px 13px;">实操笔记</a>
+    <a href="/thesis" style="font-size:12.5px;color:var(--color-thesis);background:var(--color-thesis-tint);border:1px solid var(--color-thesis-border-2);border-radius:999px;padding:5px 13px;">论文指导</a>
+    <a href="/tutoring" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:5px 13px;">初中辅导</a>
+    <a href="/website" style="font-size:12.5px;color:var(--color-website);background:var(--color-website-tint);border:1px solid #CDE0D8;border-radius:999px;padding:5px 13px;">网站开发</a>
+    <a href="/research" style="font-size:12.5px;color:var(--color-research);background:var(--color-research-tint);border:1px solid #DCD2E4;border-radius:999px;padding:5px 13px;">数据调研</a>
+    <a href="/blog/" style="font-size:12.5px;color:var(--color-muted);background:var(--color-paper-2);border:1px solid var(--color-border);border-radius:999px;padding:5px 13px;">实操笔记</a>
   </div>
+  </main>
 </div>
 </body>
 </html>

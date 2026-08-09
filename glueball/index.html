@@ -25,6 +25,80 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@300;400;500&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <style>
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* css:end */
 :root{
   --ink:#080B14;
   --ink-2:#0E1421;
@@ -36,7 +110,7 @@
   --r:#E0454E;
   --g:#35B57C;
   --b:#4C7FE8;
-  --white:#FFFFFF;
+  --white:var(--color-white);
   --f-display:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
   --f-body:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
@@ -307,7 +381,7 @@ footer a:hover{color:var(--b);border-color:var(--b)}
           <circle cx="68" cy="58" r="26" fill="#4C7FE8"/>
         </g>
       </svg>
-      <p>强相互作用里的三种"色荷"，合起来正好抵消成无色。胶球就是这种<b style="color:#fff">彻底中性</b>的状态——没有颜色，也没有味道。</p>
+      <p>强相互作用里的三种"色荷"，合起来正好抵消成无色。胶球就是这种<b style="color:var(--color-white)">彻底中性</b>的状态——没有颜色，也没有味道。</p>
     </div>
   </section>
 
@@ -327,7 +401,7 @@ footer a:hover{color:var(--b);border-color:var(--b)}
     <h2>一点题外话</h2>
     <p>两千年前，佛教内部认真吵过一个问题：物质有没有一个不可再分、自己就能成立的最小实体？说一切有部说有，叫"极微"；中观一路破斥，说找不到这种东西，一切法都"无自性"，只是因缘凑出来的关系。</p>
     <p>物理学是被实验一步步逼到类似位置的：追到最底层，找到的不是一个"最小的东西"，而是一种关系的模式。</p>
-    <p>但这不等于"物理证明了佛学"。物理讲的是可测量、可证伪的现象规律，下一代实验随时可以修正它；佛学讲的"空"是认知层面的——别执着于"有一个自足的实体"，目的在离苦，不在描述宇宙。两者形状相似，不是同一件事。真正共同的只有那个姿势：<b style="color:#fff">想找一个终极的、自己就能站住的实在，这个冲动可能从一开头就问错了方向。</b></p>
+    <p>但这不等于"物理证明了佛学"。物理讲的是可测量、可证伪的现象规律，下一代实验随时可以修正它；佛学讲的"空"是认知层面的——别执着于"有一个自足的实体"，目的在离苦，不在描述宇宙。两者形状相似，不是同一件事。真正共同的只有那个姿势：<b style="color:var(--color-white)">想找一个终极的、自己就能站住的实在，这个冲动可能从一开头就问错了方向。</b></p>
     <p class="last">宇宙里 99% 的重量，<br>是虚空自己把自己绷紧的结果。</p>
   </section>
 
@@ -384,7 +458,7 @@ footer a:hover{color:var(--b);border-color:var(--b)}
   defs.innerHTML='<filter id="gw" x="-60%" y="-60%" width="220%" height="220%">'+
     '<feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/>'+
     '<feMergeNode in="SourceGraphic"/></feMerge></filter>'+
-    '<radialGradient id="core"><stop offset="0%" stop-color="#fff" stop-opacity="1"/>'+
+    '<radialGradient id="core"><stop offset="0%" stop-color="var(--color-white)" stop-opacity="1"/>'+
     '<stop offset="55%" stop-color="#dfe8ff" stop-opacity=".55"/>'+
     '<stop offset="100%" stop-color="#8fb0ff" stop-opacity="0"/></radialGradient>';
   svg.appendChild(defs);
@@ -401,7 +475,7 @@ footer a:hover{color:var(--b);border-color:var(--b)}
     svg.appendChild(g);
   });
   svg.appendChild(el('circle',{cx:160,cy:160,r:30,fill:'url(#core)'}));
-  var core=el('circle',{cx:160,cy:160,r:7,fill:'#fff',filter:'url(#gw)'});
+  var core=el('circle',{cx:160,cy:160,r:7,fill:'var(--color-white)',filter:'url(#gw)'});
   if(!reduce) core.style.animation='pulse 4.5s ease-in-out infinite';
   svg.appendChild(core);
 
@@ -427,8 +501,8 @@ footer a:hover{color:var(--b);border-color:var(--b)}
   gl.appendChild(el('path',{d:coilLine(18,26,104,58,7,7),fill:'none',stroke:'#E0454E','stroke-width':1.4,opacity:.85}));
   gl.appendChild(el('path',{d:coilLine(18,104,104,72,7,7),fill:'none',stroke:'#4C7FE8','stroke-width':1.4,opacity:.85}));
   gl.appendChild(el('path',{d:coilRing(30,7,10,158,65),fill:'none',stroke:'#35B57C','stroke-width':1.4,opacity:.85}));
-  gl.appendChild(el('circle',{cx:158,cy:65,r:16,fill:'#fff',opacity:.07}));
-  gl.appendChild(el('circle',{cx:158,cy:65,r:3,fill:'#fff',opacity:.85}));
+  gl.appendChild(el('circle',{cx:158,cy:65,r:16,fill:'var(--color-white)',opacity:.07}));
+  gl.appendChild(el('circle',{cx:158,cy:65,r:3,fill:'var(--color-white)',opacity:.85}));
 
   /* ── 滚动揭示 ── */
   var io=new IntersectionObserver(function(es){

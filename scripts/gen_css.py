@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""把共享样式内联进每个页面的 <style> 块。
+
+真源是两份文件，改完跑这一条：
+
+    python3 scripts/gen_css.py
+
+  assets/tokens.css   设计 token（:root 变量）。全部 46 个页面都要。
+  assets/base.css     基础样式 + .shell 版心 + 断点。只给用 .shell 外壳的页面。
+
+写入位置在页面 <style> 块里的 css:start / css:end 之间，这段勿手改。标记之外的
+规则是各页专属的（首页的 pulse-cta、博客的 .chip/.post-card 等），脚本不碰。
+
+为什么内联而不是外链：全站用内联 style 属性，颜色写成 var(--color-*)。token 走
+外链的话，请求一旦失败所有颜色同时失效，整页变白底黑字。内联没有这个失败模式。
+详见 assets/tokens.css 顶部。
+
+/cycle/、/glueball/、/ku/ 三个科普页有自己的深色 :root 和 class 体系，只注入
+token 不注入 base —— 它们的版心不是 .shell。
+"""
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+START = "/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */"
+END = "/* css:end */"
+
+# 迁移到 base.css 之前，这些规则散在各页 <style> 里。留着会和共享块重复，
+# 每次跑都清一遍（已经清干净的页面是空操作）。
+LEGACY = [
+    "html{scroll-behavior:smooth;}",
+    "body{margin:0;background:var(--color-canvas);-webkit-font-smoothing:antialiased;"
+    "-webkit-text-size-adjust:100%;text-size-adjust:100%;}",
+    "a{color:var(--color-ink);text-decoration:none;}",
+    "a{text-decoration:none;}",
+    "a:hover{color:var(--color-brand);}",
+    "@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;"
+    "box-shadow:0 12px 48px rgba(38,37,31,0.14);}}",
+    "@media(min-width:480px){body{padding:0;}body>div:first-of-type{"
+    "box-shadow:0 12px 48px rgba(38,37,31,0.14);}}",
+]
+
+# 原来外链的桌面样式表，规则已并入 base.css
+LEGACY_LINK = '<link rel="stylesheet" href="/assets/desktop.css">\n'
+
+
+def strip_header(css):
+    """去掉源文件顶部给维护者看的大段注释，不必发 43 份。"""
+    return re.sub(r"\A\s*/\*.*?\*/\s*", "", css, count=1, flags=re.DOTALL).strip()
+
+
+def build_block(tokens, base, with_base):
+    parts = [START, tokens]
+    if with_base:
+        parts.append(base)
+    parts.append(END)
+    return "\n".join(parts)
+
+
+def main():
+    tokens = strip_header((ROOT / "assets" / "tokens.css").read_text(encoding="utf-8"))
+    base = strip_header((ROOT / "assets" / "base.css").read_text(encoding="utf-8"))
+
+    files = sorted(
+        p
+        for p in ROOT.rglob("*.html")
+        if ".agents" not in p.parts and ".claude" not in p.parts
+    )
+
+    written = skipped = 0
+    problems = []
+    for path in files:
+        text = original = path.read_text(encoding="utf-8")
+        rel = path.relative_to(ROOT)
+
+        if "<style>" not in text:
+            problems.append(f"{rel}：没有 <style> 块，跳过")
+            continue
+
+        # .shell 外壳的页面才需要 base（版心与断点）
+        with_base = 'class="shell"' in text
+        block = build_block(tokens, base, with_base)
+
+        if START in text:
+            # 已有标记：整段换掉
+            text = re.sub(
+                re.escape(START) + r".*?" + re.escape(END),
+                lambda _: block,
+                text,
+                count=1,
+                flags=re.DOTALL,
+            )
+        else:
+            # 首次注入：放在 <style> 开头，页面专属规则留在后面
+            text = text.replace("<style>", "<style>\n" + block, 1)
+            for rule in LEGACY:
+                text = text.replace(rule + "\n", "").replace(rule, "")
+            text = text.replace(LEGACY_LINK, "")
+
+        # 清理连续空行
+        text = re.sub(r"\n{3,}", "\n\n", text)
+
+        if text != original:
+            path.write_text(text, encoding="utf-8")
+            written += 1
+            print(f"  {str(rel):50} {'tokens+base' if with_base else 'tokens'}")
+        else:
+            skipped += 1
+
+    print(f"\n写入 {written} 个页面，{skipped} 个无变化")
+
+    # 自查
+    stale = [
+        str(p.relative_to(ROOT))
+        for p in files
+        if "var(--color-" in p.read_text(encoding="utf-8")
+        and START not in p.read_text(encoding="utf-8")
+    ]
+    if stale:
+        problems.append("这些页面用了 var(--color-*) 但没有 token 块：" + ", ".join(stale))
+
+    if (ROOT / "assets" / "desktop.css").exists():
+        problems.append("assets/desktop.css 还在，规则已并入 base.css，可以删了")
+
+    if problems:
+        print("\n有问题：")
+        for p in problems:
+            print("  ·", p)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

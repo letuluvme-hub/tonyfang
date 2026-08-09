@@ -141,6 +141,7 @@ python3 scripts/gen_blog.py       # 改完注册表跑这一条，它会顺带�
 
 ```bash
 python3 scripts/gen_blog.py      # 改完博客：重生成列表/JSON-LD/系列导航/llms.txt/sitemap 并自查
+python3 scripts/gen_css.py       # 改完 assets/tokens.css 或 assets/base.css：把共享样式写进各页
 python3 scripts/gen_sitemap.py   # 只改了固定页面时，单独重新生成 sitemap.xml
 python3 scripts/indexnow.py      # 需要时手动推一次 IndexNow
 ```
@@ -197,7 +198,7 @@ python3 -m http.server 8000
 # 浏览器打开 http://localhost:8000
 ```
 
-无构建步骤、无外部 JS 依赖，页面自包含（内联样式 + 页尾少量原生 JS）。
+无构建步骤、无外部 JS 依赖，页面自包含（内联样式 + 内联 token/基础样式 + 页尾少量原生 JS）。改样式或博客要跑生成脚本，见上面「样式」与「博客」两节。
 
 ## 访问统计与转化漏斗（免注册，已启用）
 
@@ -269,15 +270,46 @@ python3 -m http.server 8000
 - **价格口径**：论文文案跟随「免费领书面开题诊断」的统一说法（已列入上面价格表的改价联动表，第 6 行）；其余页面不提具体价格，只说「免费 / 先聊」
 - **窄屏约束**：两行都是 `nowrap` + `ellipsis`，320px 下第一行控制在 12 个汉字内才不会被截断
 
-### 桌面端体验增强（2026-08-06 上线）
+### 样式：token + 共享基础样式（2026-08-09 重做）
 
-`assets/desktop.css`：全站 19 个页面（含 404 / stats）都在 `</head>` 前引用，只在 **≥900px 视口**生效，移动端零影响。背景：全站是移动优先单列布局，正文容器内联样式写死 `max-width:375px`，桌面浏览器里是灰底上一条窄条。
+在这之前，全站没有任何 CSS 文件，颜色是 71 个 hex 散在每页 150–190 个内联 `style` 属性里；桌面适配靠外链的 `assets/desktop.css` 用 `!important` 硬压内联样式，且有 6 个页面（`/ku/`、`/glueball/`、`/cycle/` 与三篇择校博客）压根没引它，桌面上还是 375px 窄条。现在收成两份真源 + 一个生成脚本。
 
-- **正文列**：375px → 640px（中文约 33 字/行，仍是舒适阅读宽度），加边框线与更深投影做出"纸面"感
-- **区块留白**：左右内边距 22px → 48px，选择器 `[style*="padding"][style*="22px"]` 只命中标准区块，不误伤 404 logo（`margin-bottom:22px`）、首页数据行（30px）等
-- **悬浮条**：`cta-bar.js` 里给内层加了 `id="ft-cta-bar-inner"`，桌面下跟随 640px 列宽并做圆角上沿
-- **二维码**：`#wechat` 里 132px 的码放大到 160px（桌面场景是隔屏拿手机扫，大一档更好扫）
-- **注意**：内联样式优先级高于外部表，所以这份文件里全部用 `!important`；新加页面记得引用它，新区块沿用 22px 左右内边距即可自动适配
+```bash
+python3 scripts/gen_css.py     # 改完 tokens.css 或 base.css 跑这一条
+```
+
+| 文件 | 内容 |
+|---|---|
+| `assets/tokens.css` | 49 个 token：paper / ink / rule 三组中性色、品牌铁锈红、四项服务各自的主色与两档配色、字体栈、版心宽度 |
+| `assets/base.css` | 基础样式（html/body/a/语义标签）、`.shell` 版心、三档断点、悬浮条与二维码的桌面适配 |
+| `scripts/gen_css.py` | 把上面两份写进每个页面 `<style>` 块的 `css:start` / `css:end` 之间 |
+
+标记之外的规则是各页专属的（首页的 `pulse-cta`、博客的 `.chip`/`.post-card`），脚本不碰。
+
+**为什么内联而不是外链**：全站用内联 `style` 属性，颜色写成 `var(--color-*)`。token 若走外链，请求一旦失败所有颜色同时失效，整页退化成白底黑字的无样式文档——对国内访问是真实风险。内联进 `<style>` 没有这个失败模式，代价是每页多约 2.5 KB。布局与断点内联在同一块里顺带解决了「6 个页面漏引」的问题。
+
+**断点**（`.shell` 版心宽度）：
+
+| 视口 | 正文列 | 左右内边距 |
+|---|---|---|
+| < 480px | 375px | 22px |
+| ≥ 480px | 375px + 投影 | 22px |
+| **≥ 768px** | **560px** | **34px** |
+| ≥ 900px | 640px（中文约 33 字/行）+ 边框线 | 48px |
+
+768 这一档是这次新加的。原来 375px 一路顶到 900px，iPad 竖屏和多数分屏窗口都落在这个区间里。
+
+**颜色改法**：改 `assets/tokens.css` 里的 token 值，跑 `gen_css.py`，全站生效。**不要**再往页面里写 hex。四个博客分类色在 `data/posts.json` 的 `cats[].color` 字段，也写成 `var(--color-*)`——`gen_blog.py` 把它插值进生成区，写 hex 会在下次跑生成脚本时把 token 冲掉。三个 JS（`analytics.js` / `contact.js` / `cta-bar.js`）运行时注入的 DOM 同样用 token。
+
+**还剩的 `!important`**（`base.css` 里 6 处）：区块左右内边距和二维码尺寸仍要压内联值，因为那些值写在各区块的 `style` 属性上。等下一轮把内联样式收成 class，这几条也能去掉。版心宽度这条已经不需要了——`.shell` 是 class，内联里不再写 `max-width`。
+
+**近似色未合并**：`muted-3`/`muted-4`、`border-2`/`border-3` 这几组肉眼几乎分不出。这次是 1:1 换名的机械迁移，不做合并——合并会改变渲染结果，那样就分不清是迁移出了 bug 还是本来就该这样。`tokens.css` 里标了「可并」的是候选。
+
+### 语义标签（2026-08-09）
+
+在这之前全站 `<header>` `<nav>` `<main>` `<section>` `<footer>` 各 0 次，整站由 `div` 堆成——JSON-LD 和 `llms.txt` 上花了很大力气，但 DOM 本身没有可解析的结构。现在 46 个页面全部有 `<main>`，45 个有 `<header>`（404 页是居中错误页，没有头部），44 个有 `<footer>`。
+
+`<nav>` 只有首页一处，这是对的：其余 45 页的头部只有 logo + 「免费咨询」按钮，站内导航菜单只在首页有。**这本身是个信息架构问题**——读者在博客文章里除了点 logo 回首页，没有别的路径去服务页。这次没动，留作后续。
 
 ### 来源识别（怎么看有没有 AI 搜索导流）
 

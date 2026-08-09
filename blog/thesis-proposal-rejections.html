@@ -18,63 +18,228 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"开题报告被打回，多半是这四个地方","description":"研究问题和题目对不上、综述只罗列不收口、方法写成教科书、技术路线画成空流程图。开题报告被打回的原因高度集中，四个位置逐个给出判别方法和改法。","datePublished":"2026-08-05","dateModified":"2026-08-05","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/thesis-proposal-rejections","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:12.5px;background:#26251F;color:#FAF9F6;padding:7px 12px;border-radius:999px;white-space:nowrap;">免费领书面开题诊断</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:12.5px;background:var(--color-ink);color:var(--color-paper);padding:7px 12px;border-radius:999px;white-space:nowrap;">免费领书面开题诊断</a>
+  </header>
 
+  <main>
   <article style="padding:26px 22px 8px;">
-    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
-    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#3D5A80;letter-spacing:2px;border:1px solid #C3CFDD;padding:3px 10px;border-radius:999px;background:#FAF9F6;">论文指导</span></div>
+    <a href="/blog/" style="font-size:12.5px;color:var(--color-muted-2);">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:var(--color-thesis);letter-spacing:2px;border:1px solid var(--color-thesis-border);padding:3px 10px;border-radius:999px;background:var(--color-paper);">论文指导</span></div>
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">开题报告被打回，多半是这四个地方</h1>
-    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 8 月 5 日</div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">做书面诊断收到最多的就是开题报告。看多了发现一件事：被打回的理由其实高度集中，归根结底是四个固定位置出了固定的问题。逐个说判别方法和改法。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">一、研究问题和题目对不上</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">题目写的是「直播电商主播话术对下单转化的影响」，研究问题一栏却在问「直播电商的发展现状与对策」。题目说 A，问题绕到 B，导师第一眼就能看出来你自己还没想清楚要研究什么。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">判别方法：把题目和研究问题并排放，题目里的每个关键名词（主播话术、下单转化）能不能在研究问题里找到对应。<b>对不上的那个词，就是你要么改题目、要么改问题的地方。</b></p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">二、综述只有「谁说了什么」，没有「所以还缺什么」</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">开题里的文献综述可以短，但不能没有收口。罗列完张三李四之后，最后必须落到一句话：<b>现有研究做到了哪一步、恰好没回答什么、所以本文来回答它。</b>没有这句话，综述就只是证明你读过书，证明不了你的题目值得做。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">怎么写综述本身，我单独写了一篇：<a href="/blog/thesis-literature-review" style="color:#3D5A80;font-weight:600;">《文献综述不是文献罗列》</a>。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">三、研究方法写成了教科书</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">「问卷调查法是指通过设计问卷收集数据的方法……」这类定义式段落，导师一天要看几十遍，没有任何信息量。方法部分要说清楚几件事。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">问卷发给谁，抽样理由是什么；发多少份，样本量怎么定的；通过什么渠道发，回收率不够怎么办。量表用现成的还是自编的，信效度怎么处理。这几个问题都有着落，方法才算写了。访谈、实验、二手数据同理。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">四、技术路线图是流程图，不是路线图</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">「提出问题 → 分析问题 → 解决问题」画成三个框，加几个箭头——这张图放进任何一篇论文都成立，所以它等于没画。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">检验标准：路线图里的每个框，能不能回答「这一步的<b>产出物</b>是什么」。「文献研究」不行，「梳理出直播话术的三类操作化维度」可以；「问卷调查」不行，「回收 300 份有效问卷、形成变量数据表」可以。把产出物写进框里，这张图才和你的论文绑定。</p><div style="background:#E8EDF3;border:1px solid #C3CFDD;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#3D5A80;letter-spacing:2px;margin-bottom:10px;">送审前自查 · 四条全过再交</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">题目关键词与研究问题一一对应</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">综述最后一段收口到「还缺什么」</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">方法部分写清发给谁、发多少、怎么发、用什么量表</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#3D5A80;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">技术路线每个框都写了产出物</span></div></div><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">被打回了还可以改，整篇推倒重写那才是真折腾。多数开题只需要把这四处修掉，框架本身是能留的——先诊断，再动手。</p>
-<div style="background:#E8EDF3;border:1px solid #C3CFDD;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">开题被打回了？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">把你的开题报告（或者刚起的题目）发给我，48 小时内回你一页纸书面诊断：问题出在哪、框架能不能留、下一步先改哪儿。免费，每人一次。</div><a href="/thesis" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1.5px;border-radius:10px;">免费领书面开题诊断</a></div>
-<div style="margin:30px 0 2px;border-top:1px solid #ECE8DF;padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:#3D5A80;letter-spacing:2px;">同类文章 · 论文</span><a href="/blog/?cat=thesis" style="font-size:12.5px;color:#8B8578;">这个板块全部 →</a></div><a href="/blog/thesis-literature-review" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #ECE8DF;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">文献综述不是文献罗列：三步搭出「综述感」</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">08-05</span></a><a href="/blog/thesis-blind-review-checklist" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">盲审前自查：评审老师最先看的五个地方</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">08-05</span></a></div>
+    <div style="font-size:12px;color:var(--color-muted-3);margin-bottom:22px;">方拓 · 2026 年 8 月 5 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">做书面诊断收到最多的就是开题报告。看多了发现一件事：被打回的理由其实高度集中，归根结底是四个固定位置出了固定的问题。逐个说判别方法和改法。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">一、研究问题和题目对不上</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">题目写的是「直播电商主播话术对下单转化的影响」，研究问题一栏却在问「直播电商的发展现状与对策」。题目说 A，问题绕到 B，导师第一眼就能看出来你自己还没想清楚要研究什么。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">判别方法：把题目和研究问题并排放，题目里的每个关键名词（主播话术、下单转化）能不能在研究问题里找到对应。<b>对不上的那个词，就是你要么改题目、要么改问题的地方。</b></p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">二、综述只有「谁说了什么」，没有「所以还缺什么」</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">开题里的文献综述可以短，但不能没有收口。罗列完张三李四之后，最后必须落到一句话：<b>现有研究做到了哪一步、恰好没回答什么、所以本文来回答它。</b>没有这句话，综述就只是证明你读过书，证明不了你的题目值得做。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">怎么写综述本身，我单独写了一篇：<a href="/blog/thesis-literature-review" style="color:var(--color-thesis);font-weight:600;">《文献综述不是文献罗列》</a>。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">三、研究方法写成了教科书</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">「问卷调查法是指通过设计问卷收集数据的方法……」这类定义式段落，导师一天要看几十遍，没有任何信息量。方法部分要说清楚几件事。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">问卷发给谁，抽样理由是什么；发多少份，样本量怎么定的；通过什么渠道发，回收率不够怎么办。量表用现成的还是自编的，信效度怎么处理。这几个问题都有着落，方法才算写了。访谈、实验、二手数据同理。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">四、技术路线图是流程图，不是路线图</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">「提出问题 → 分析问题 → 解决问题」画成三个框，加几个箭头——这张图放进任何一篇论文都成立，所以它等于没画。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">检验标准：路线图里的每个框，能不能回答「这一步的<b>产出物</b>是什么」。「文献研究」不行，「梳理出直播话术的三类操作化维度」可以；「问卷调查」不行，「回收 300 份有效问卷、形成变量数据表」可以。把产出物写进框里，这张图才和你的论文绑定。</p><div style="background:var(--color-thesis-tint);border:1px solid var(--color-thesis-border);border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:var(--color-thesis);letter-spacing:2px;margin-bottom:10px;">送审前自查 · 四条全过再交</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">题目关键词与研究问题一一对应</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">综述最后一段收口到「还缺什么」</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">方法部分写清发给谁、发多少、怎么发、用什么量表</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-thesis);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">技术路线每个框都写了产出物</span></div></div><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">被打回了还可以改，整篇推倒重写那才是真折腾。多数开题只需要把这四处修掉，框架本身是能留的——先诊断，再动手。</p>
+<div style="background:var(--color-thesis-tint);border:1px solid var(--color-thesis-border);border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">开题被打回了？</div><div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">把你的开题报告（或者刚起的题目）发给我，48 小时内回你一页纸书面诊断：问题出在哪、框架能不能留、下一步先改哪儿。免费，每人一次。</div><a href="/thesis" style="display:block;text-align:center;padding:12px 0;background:var(--color-brand);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:1.5px;border-radius:10px;">免费领书面开题诊断</a></div>
+<div style="margin:30px 0 2px;border-top:1px solid var(--color-rule);padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:var(--color-thesis);letter-spacing:2px;">同类文章 · 论文</span><a href="/blog/?cat=thesis" style="font-size:12.5px;color:var(--color-muted-2);">这个板块全部 →</a></div><a href="/blog/thesis-literature-review" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--color-rule);"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">文献综述不是文献罗列：三步搭出「综述感」</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-05</span></a><a href="/blog/thesis-blind-review-checklist" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">盲审前自查：评审老师最先看的五个地方</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-05</span></a></div>
   </article>
 
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/website" style="color:#6E6A62;">网站开发</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/tutoring" style="color:var(--color-muted);">初中辅导</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/website" style="color:var(--color-muted);">网站开发</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>

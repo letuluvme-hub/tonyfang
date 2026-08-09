@@ -18,63 +18,228 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"落地页和官网不是一回事：花钱之前先分清","description":"十个说「要做官网」的客户，一半真正需要的是落地页。官网给查你的人看、求稳求全；落地页给广告带来的人看、一页只干一件事。三个问题帮你判断先做哪个。","datePublished":"2026-08-05","dateModified":"2026-08-05","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/website-landing-page-difference","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
 
+  <main>
   <article style="padding:26px 22px 8px;">
-    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
-    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#4A7A6B;letter-spacing:2px;border:1px solid #C5D6CE;padding:3px 10px;border-radius:999px;background:#FAF9F6;">网站开发</span></div>
+    <a href="/blog/" style="font-size:12.5px;color:var(--color-muted-2);">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:var(--color-website);letter-spacing:2px;border:1px solid var(--color-website-border-2);padding:3px 10px;border-radius:999px;background:var(--color-paper);">网站开发</span></div>
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">落地页和官网不是一回事：花钱之前先分清</h1>
-    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 8 月 5 日</div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">来找我的客户，十个里有八个开口就是「做个官网」。聊完需求，一半人真正需要的其实是落地页。两样东西价格不同、做法不同、能解决的问题也不同——花钱之前分清楚，能省不少冤枉钱。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">官网：给「查你的人」看</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">官网的读者是已经知道你的人——谈到一半的客户、想核实你的合作方、面试前搜你的候选人。他们带着一个问题来：<b>这家靠不靠谱？</b></p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">所以官网求稳求全：你是谁、做过什么、案例、资质、联系方式，信息经得起查就赢了。它的作用是让已经走到门口的客户放心，而不是拉新。判断你要不要官网就一条：你的客户在成交前会不会上网搜你？客单价越高，搜的概率越大。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">落地页：给「广告带来的人」看</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">落地页的读者完全相反：从一条广告、一篇笔记、一个朋友圈链接点进来的陌生人。他们没有耐心，三秒内看不到「你是谁、给我什么好处、下一步干嘛」就关掉了。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">所以落地页只干一件事：一个页面、一个卖点、一个动作（留电话、加微信、下单，三选一）。菜单都不该有——给人越多出口，走到目标动作的人越少。<b>投了广告却没有落地页，等于把广告费引到一个到处是岔路的院子里。</b></p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">区别最后都落在钱上</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">官网做一次用几年，改版频率低，贵一点但摊下来便宜。落地页是消耗品：这周测这个卖点、下周换个头图，改得快才有意义——所以它要做得轻，改一版不心疼。落地页做得太重就浪费了；官网做得太糙，查你的人一眼看穿。轻重要对。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">都想要，先做哪个？</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">在投广告的话先做落地页。没有落地页，广告费天天在漏，官网可以晚一步。不投广告、客户靠转介绍和搜索的，先做官网。你的成交卡在「被查」这一环，落地页暂时用不上。</p><div style="background:#E7F0EC;border:1px solid #C5D6CE;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#4A7A6B;letter-spacing:2px;margin-bottom:10px;">花钱前三问</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#4A7A6B;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">客户成交前会搜你吗？会 → 需要官网</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#4A7A6B;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">在投或准备投广告吗？是 → 先做落地页</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#4A7A6B;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">页面想让访客做的「下一步动作」是一个还是一堆？一堆 → 先砍到一个</span></div></div><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">要不要做网站这个更前置的问题，我在<a href="/blog/why-small-business-website" style="color:#4A7A6B;font-weight:600;">《小生意到底要不要做个网站》</a>里写过——我是做网站的，但我常劝人别做。</p>
-<div style="background:#E7F0EC;border:1px solid #C5D6CE;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">拿不准自己该做哪种？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">把你的生意和获客方式发我，免费帮你判断先做官网还是落地页；要做的话 24 小时内给报价和工期，不合适我会直说不用做。</div><a href="/website" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1.5px;border-radius:10px;">看看网站开发怎么做</a></div>
-<div style="margin:30px 0 2px;border-top:1px solid #ECE8DF;padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:#4A7A6B;letter-spacing:2px;">同类文章 · 建站</span><a href="/blog/?cat=web" style="font-size:12.5px;color:#8B8578;">这个板块全部 →</a></div><a href="/blog/website-cost-breakdown" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #ECE8DF;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">第一次做网站，钱到底花在哪：一笔一笔算给你看</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">07-07</span></a><a href="/blog/landing-page-five-checks" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">落地页没转化？先查这五个地方</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">06-12</span></a></div>
+    <div style="font-size:12px;color:var(--color-muted-3);margin-bottom:22px;">方拓 · 2026 年 8 月 5 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">来找我的客户，十个里有八个开口就是「做个官网」。聊完需求，一半人真正需要的其实是落地页。两样东西价格不同、做法不同、能解决的问题也不同——花钱之前分清楚，能省不少冤枉钱。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">官网：给「查你的人」看</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">官网的读者是已经知道你的人——谈到一半的客户、想核实你的合作方、面试前搜你的候选人。他们带着一个问题来：<b>这家靠不靠谱？</b></p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">所以官网求稳求全：你是谁、做过什么、案例、资质、联系方式，信息经得起查就赢了。它的作用是让已经走到门口的客户放心，而不是拉新。判断你要不要官网就一条：你的客户在成交前会不会上网搜你？客单价越高，搜的概率越大。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">落地页：给「广告带来的人」看</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">落地页的读者完全相反：从一条广告、一篇笔记、一个朋友圈链接点进来的陌生人。他们没有耐心，三秒内看不到「你是谁、给我什么好处、下一步干嘛」就关掉了。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">所以落地页只干一件事：一个页面、一个卖点、一个动作（留电话、加微信、下单，三选一）。菜单都不该有——给人越多出口，走到目标动作的人越少。<b>投了广告却没有落地页，等于把广告费引到一个到处是岔路的院子里。</b></p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">区别最后都落在钱上</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">官网做一次用几年，改版频率低，贵一点但摊下来便宜。落地页是消耗品：这周测这个卖点、下周换个头图，改得快才有意义——所以它要做得轻，改一版不心疼。落地页做得太重就浪费了；官网做得太糙，查你的人一眼看穿。轻重要对。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">都想要，先做哪个？</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">在投广告的话先做落地页。没有落地页，广告费天天在漏，官网可以晚一步。不投广告、客户靠转介绍和搜索的，先做官网。你的成交卡在「被查」这一环，落地页暂时用不上。</p><div style="background:var(--color-website-tint);border:1px solid var(--color-website-border-2);border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:var(--color-website);letter-spacing:2px;margin-bottom:10px;">花钱前三问</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-website);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">客户成交前会搜你吗？会 → 需要官网</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-website);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">在投或准备投广告吗？是 → 先做落地页</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-website);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">页面想让访客做的「下一步动作」是一个还是一堆？一堆 → 先砍到一个</span></div></div><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">要不要做网站这个更前置的问题，我在<a href="/blog/why-small-business-website" style="color:var(--color-website);font-weight:600;">《小生意到底要不要做个网站》</a>里写过——我是做网站的，但我常劝人别做。</p>
+<div style="background:var(--color-website-tint);border:1px solid var(--color-website-border-2);border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">拿不准自己该做哪种？</div><div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">把你的生意和获客方式发我，免费帮你判断先做官网还是落地页；要做的话 24 小时内给报价和工期，不合适我会直说不用做。</div><a href="/website" style="display:block;text-align:center;padding:12px 0;background:var(--color-brand);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:1.5px;border-radius:10px;">看看网站开发怎么做</a></div>
+<div style="margin:30px 0 2px;border-top:1px solid var(--color-rule);padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:var(--color-website);letter-spacing:2px;">同类文章 · 建站</span><a href="/blog/?cat=web" style="font-size:12.5px;color:var(--color-muted-2);">这个板块全部 →</a></div><a href="/blog/website-cost-breakdown" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--color-rule);"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">第一次做网站，钱到底花在哪：一笔一笔算给你看</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">07-07</span></a><a href="/blog/landing-page-five-checks" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">落地页没转化？先查这五个地方</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">06-12</span></a></div>
   </article>
 
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/website" style="color:#6E6A62;">网站开发</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/tutoring" style="color:var(--color-muted);">初中辅导</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/website" style="color:var(--color-muted);">网站开发</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>

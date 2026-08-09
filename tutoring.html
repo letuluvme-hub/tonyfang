@@ -18,67 +18,231 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"初中全科辅导","provider":{"@type":"Person","name":"方拓","alumniOf":[{"@type":"CollegeOrUniversity","name":"东华大学","sameAs":"https://www.dhu.edu.cn"},{"@type":"CollegeOrUniversity","name":"复旦大学","sameAs":"https://www.fudan.edu.cn"},{"@type":"CollegeOrUniversity","name":"University of California, Berkeley","alternateName":"加州大学伯克利分校","sameAs":"https://www.berkeley.edu"}],"url":"https://fangtuo.top/"},"description":"上海中考方向的初中全科一对一：学情诊断、查漏补缺、学习方法、升学规划（名额分配/自招/志愿填报）","areaServed":"上海市","url":"https://fangtuo.top/tutoring"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"是一对一还是小班？","acceptedAnswer":{"@type":"Answer","text":"以一对一为主，线上线下都可以。基础相近的两个孩子可以拼一组，分摊下来每人便宜不少。"}},{"@type":"Question","name":"全科都能辅导吗？语文呢？","acceptedAnswer":{"@type":"Answer","text":"数理化英是强项科目。语文我擅长作文，通过应试写作指导提高写作能力，写作上去了阅读理解也会跟着提高；语文其他部分靠积累，文言文和古诗我会帮孩子排进度，每周背哪几篇、什么时候抽查。"}},{"@type":"Question","name":"多久能看到效果？","acceptedAnswer":{"@type":"Answer","text":"一般 4-6 周能看到明显变化。第一次课前会做学情诊断，哪一块丢分最多就先补哪一块。"}},{"@type":"Question","name":"家长怎么了解进度？","acceptedAnswer":{"@type":"Answer","text":"每个阶段（约 4 次课）给家长一份书面反馈：学了什么、掌握程度、下一步计划。"}},{"@type":"Question","name":"线上上课效果会打折吗？","acceptedAnswer":{"@type":"Answer","text":"用带手写批注的在线白板，讲题过程和线下一致；录屏可以回看，复习反而更方便。"}},{"@type":"Question","name":"第一次摸底要准备什么？","acceptedAnswer":{"@type":"Answer","text":"让孩子带上近期的错题本或试卷。我边讲题边聊，半小时就能摸清基础、习惯和薄弱点，当场给出学业规划建议。"}},{"@type":"Question","name":"上海中考的名额分配、自招也能咨询吗？","acceptedAnswer":{"@type":"Answer","text":"能，这正是升学规划的一部分。2026 年上海约 13.8 万人中考，市重点录取率两成出头；名额分配批次按中考成绩加综合评价共 800 分、平行志愿投档，「名额到校」还要求在籍满 3 年。孩子走名额分配、自招还是裸考更划算，第一次免费诊断时就能帮你捋清楚。"}}]}</script>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
 
   <!-- Hero：作业纸 + 成绩单 -->
+  <main>
   <div style="padding:34px 22px 36px;background:repeating-linear-gradient(180deg,#FDFCF8,#FDFCF8 27px,#EFEBDF 27px,#EFEBDF 28px);">
-    <div style="display:inline-block;font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;border:1px solid #DCC9AE;padding:3px 10px;border-radius:999px;background:#FAF9F6;margin-bottom:14px;">上海中考 · 初中全科 · 一对一</div>
+    <div style="display:inline-block;font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;background:var(--color-paper);margin-bottom:14px;">上海中考 · 初中全科 · 一对一</div>
     <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:34px;line-height:1.35;font-weight:900;">上海初中全科辅导</h1>
-    <p style="margin:0 0 10px;font-size:15px;color:#6E6A62;">全科查漏补缺 + 学习方法 + 升学规划，让孩子一步步把成绩提上来。</p>
-    <div style="font-size:12.5px;color:#8B8578;margin-bottom:16px;">课都是我自己上。我当年中考数理化满分，教解题思路，一道题讲通了，同类题都会做。</div>
-    <div style="background:#FFFFFF;border:1px solid #E6DCC8;border-radius:12px;padding:14px 14px 12px;margin-bottom:20px;box-shadow:0 2px 10px rgba(168,118,62,0.08);">
-      <div style="font-family:monospace;font-size:10.5px;color:#A8763E;letter-spacing:1px;margin-bottom:10px;">提分三步 · 怎么把分提上来</div>
+    <p style="margin:0 0 10px;font-size:15px;color:var(--color-muted);">全科查漏补缺 + 学习方法 + 升学规划，让孩子一步步把成绩提上来。</p>
+    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:16px;">课都是我自己上。我当年中考数理化满分，教解题思路，一道题讲通了，同类题都会做。</div>
+    <div style="background:var(--color-white);border:1px solid var(--color-tutoring-chip);border-radius:12px;padding:14px 14px 12px;margin-bottom:20px;box-shadow:0 2px 10px rgba(168,118,62,0.08);">
+      <div style="font-family:monospace;font-size:10.5px;color:var(--color-tutoring);letter-spacing:1px;margin-bottom:10px;">提分三步 · 怎么把分提上来</div>
       <div style="display:flex;align-items:stretch;gap:6px;">
-        <div style="flex:1;text-align:center;background:#F5EDE2;border-radius:8px;padding:10px 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;color:#A8763E;line-height:1;margin-bottom:5px;">1</div><div style="font-size:11.5px;color:#6E6A62;line-height:1.4;">找准<br>丢分点</div></div>
+        <div style="flex:1;text-align:center;background:var(--color-tutoring-tint);border-radius:8px;padding:10px 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;color:var(--color-tutoring);line-height:1;margin-bottom:5px;">1</div><div style="font-size:11.5px;color:var(--color-muted);line-height:1.4;">找准<br>丢分点</div></div>
         <div style="display:flex;align-items:center;color:#C9B79A;font-weight:900;">→</div>
-        <div style="flex:1;text-align:center;background:#F5EDE2;border-radius:8px;padding:10px 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;color:#A8763E;line-height:1;margin-bottom:5px;">2</div><div style="font-size:11.5px;color:#6E6A62;line-height:1.4;">先补最<br>影响得分的</div></div>
+        <div style="flex:1;text-align:center;background:var(--color-tutoring-tint);border-radius:8px;padding:10px 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;color:var(--color-tutoring);line-height:1;margin-bottom:5px;">2</div><div style="font-size:11.5px;color:var(--color-muted);line-height:1.4;">先补最<br>影响得分的</div></div>
         <div style="display:flex;align-items:center;color:#C9B79A;font-weight:900;">→</div>
-        <div style="flex:1;text-align:center;background:#F5EDE2;border-radius:8px;padding:10px 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;color:#A8763E;line-height:1;margin-bottom:5px;">3</div><div style="font-size:11.5px;color:#6E6A62;line-height:1.4;">教会孩子<br>自己学</div></div>
+        <div style="flex:1;text-align:center;background:var(--color-tutoring-tint);border-radius:8px;padding:10px 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;color:var(--color-tutoring);line-height:1;margin-bottom:5px;">3</div><div style="font-size:11.5px;color:var(--color-muted);line-height:1.4;">教会孩子<br>自己学</div></div>
       </div>
     </div>
-    <a href="#wechat" data-cta="hero" style="display:block;text-align:center;padding:15px 0;background:#B5442E;color:#FAF9F6;font-size:16.5px;font-weight:700;letter-spacing:2px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.3);">免费咨询 · 加微信聊</a>
+    <a href="#wechat" data-cta="hero" style="display:block;text-align:center;padding:15px 0;background:var(--color-brand);color:var(--color-paper);font-size:16.5px;font-weight:700;letter-spacing:2px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.3);">免费咨询 · 加微信聊</a>
   </div>
 
   <!-- 适合谁 -->
   <div style="padding:32px 22px 8px;">
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0 0 14px;">如果孩子是这样，找我聊聊</h2>
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;gap:10px;align-items:flex-start;background:#F3F1EA;border-radius:10px;padding:12px 14px;">
-        <span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:#4A473F;">上课听得懂，一考试就掉链子</span>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;">
+        <span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:var(--color-ink-3);">上课听得懂，一考试就掉链子</span>
       </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;background:#F3F1EA;border-radius:10px;padding:12px 14px;">
-        <span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:#4A473F;">偏科，一科拖垮总分</span>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;">
+        <span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:var(--color-ink-3);">偏科，一科拖垮总分</span>
       </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;background:#F3F1EA;border-radius:10px;padding:12px 14px;">
-        <span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:#4A473F;">不会复习，全靠家长盯</span>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;">
+        <span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:var(--color-ink-3);">不会复习，全靠家长盯</span>
       </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;background:#F3F1EA;border-radius:10px;padding:12px 14px;">
-        <span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:#4A473F;">马上初三，心里没底</span>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;">
+        <span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:var(--color-ink-3);">马上初三，心里没底</span>
       </div>
     </div>
   </div>
@@ -87,29 +251,29 @@ a:hover{color:#B5442E;}
   <div style="padding:32px 22px 8px;">
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0 0 14px;">我会做这几件事</h2>
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#A8763E;flex-shrink:0;">壹</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">学情诊断</div><div style="font-size:13px;color:#6E6A62;">带错题来，丢分点当场找到</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);flex-shrink:0;">壹</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">学情诊断</div><div style="font-size:13px;color:var(--color-muted);">带错题来，丢分点当场找到</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#A8763E;flex-shrink:0;">贰</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">查漏补缺</div><div style="font-size:13px;color:#6E6A62;">先补最影响得分的</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);flex-shrink:0;">贰</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">查漏补缺</div><div style="font-size:13px;color:var(--color-muted);">先补最影响得分的</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#A8763E;flex-shrink:0;">叁</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">作文提分</div><div style="font-size:13px;color:#6E6A62;">写作上去，阅读跟着涨</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);flex-shrink:0;">叁</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">作文提分</div><div style="font-size:13px;color:var(--color-muted);">写作上去，阅读跟着涨</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#A8763E;flex-shrink:0;">肆</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">学习方法</div><div style="font-size:13px;color:#6E6A62;">教孩子自己会学</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);flex-shrink:0;">肆</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">学习方法</div><div style="font-size:13px;color:var(--color-muted);">教孩子自己会学</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#A8763E;flex-shrink:0;">伍</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">升学规划</div><div style="font-size:13px;color:#6E6A62;">名额分配 / 自招 / 志愿填报，目标校怎么定</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);flex-shrink:0;">伍</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">升学规划</div><div style="font-size:13px;color:var(--color-muted);">名额分配 / 自招 / 志愿填报，目标校怎么定</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#A8763E;flex-shrink:0;">陆</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">家长反馈</div><div style="font-size:13px;color:#6E6A62;">家长不用猜进度，每阶段有书面报告</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);flex-shrink:0;">陆</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">家长反馈</div><div style="font-size:13px;color:var(--color-muted);">家长不用猜进度，每阶段有书面报告</div></div>
       </div>
     </div>
   </div>
@@ -120,20 +284,20 @@ a:hover{color:#B5442E;}
     <div style="position:relative;">
       <div style="position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:#EBE3D5;"></div>
       <div style="display:flex;gap:14px;margin-bottom:14px;position:relative;">
-        <div style="width:32px;height:32px;border-radius:50%;background:#A8763E;color:#FAF9F6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px #FAF9F6;">1</div>
-        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">免费摸底</span><span style="font-size:13px;color:#8B8578;"> — 孩子带近期错题/试卷来，边讲题边看底子，顺便把接下来怎么学讲给你听</span></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-tutoring);color:var(--color-paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--color-paper);">1</div>
+        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">免费摸底</span><span style="font-size:13px;color:var(--color-muted-2);"> — 孩子带近期错题/试卷来，边讲题边看底子，顺便把接下来怎么学讲给你听</span></div>
       </div>
       <div style="display:flex;gap:14px;margin-bottom:14px;position:relative;">
-        <div style="width:32px;height:32px;border-radius:50%;background:#A8763E;color:#FAF9F6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px #FAF9F6;">2</div>
-        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">确定方案</span><span style="font-size:13px;color:#8B8578;"> — 诊断后出补漏计划和课时安排</span></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-tutoring);color:var(--color-paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--color-paper);">2</div>
+        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">确定方案</span><span style="font-size:13px;color:var(--color-muted-2);"> — 诊断后出补漏计划和课时安排</span></div>
       </div>
       <div style="display:flex;gap:14px;margin-bottom:14px;position:relative;">
-        <div style="width:32px;height:32px;border-radius:50%;background:#A8763E;color:#FAF9F6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px #FAF9F6;">3</div>
-        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">开始辅导</span><span style="font-size:13px;color:#8B8578;"> — 按计划上课，随时答疑</span></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-tutoring);color:var(--color-paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--color-paper);">3</div>
+        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">开始辅导</span><span style="font-size:13px;color:var(--color-muted-2);"> — 按计划上课，随时答疑</span></div>
       </div>
       <div style="display:flex;gap:14px;margin-bottom:14px;position:relative;">
-        <div style="width:32px;height:32px;border-radius:50%;background:#A8763E;color:#FAF9F6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px #FAF9F6;">4</div>
-        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">课后随时问</span><span style="font-size:13px;color:#8B8578;"> — 作业、考卷不懂的，微信上直接发我；每阶段给你一份书面反馈</span></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-tutoring);color:var(--color-paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--color-paper);">4</div>
+        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">课后随时问</span><span style="font-size:13px;color:var(--color-muted-2);"> — 作业、考卷不懂的，微信上直接发我；每阶段给你一份书面反馈</span></div>
       </div>
     </div>
   </div>
@@ -141,33 +305,33 @@ a:hover{color:#B5442E;}
   <div style="padding:32px 22px 8px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;">
       <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0;">中考实操笔记</h2>
-      <a href="/blog/?cat=tutor" style="font-size:13px;color:#8B8578;">全部 20 篇 →</a>
+      <a href="/blog/?cat=tutor" style="font-size:13px;color:var(--color-muted-2);">全部 20 篇 →</a>
     </div>
-    <div style="font-size:12.5px;color:#8B8578;margin-bottom:6px;">不着急联系也行，先看看我怎么讲中考</div>
-    <a href="/blog/shanghai-sixiao-overview" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ECE8DF;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#A8763E;background:#F5EDE2;border-radius:4px;padding:1px 6px;">择校</span>
+    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:6px;">不着急联系也行，先看看我怎么讲中考</div>
+    <a href="/blog/shanghai-sixiao-overview" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--color-rule);font-size:14px;">
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:1px 6px;">择校</span>
       <span style="flex:1;font-weight:600;">四校 / 八大金刚 / 分校五虎怎么选</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
-    <a href="/blog/shanghai-zhongkao-2026-zhenti" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ECE8DF;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#A8763E;background:#F5EDE2;border-radius:4px;padding:1px 6px;">真题</span>
+    <a href="/blog/shanghai-zhongkao-2026-zhenti" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--color-rule);font-size:14px;">
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:1px 6px;">真题</span>
       <span style="flex:1;font-weight:600;">2026 中考真题与各科解析总览</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
-    <a href="/blog/shanghai-zhongkao-minge-fenpei" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ECE8DF;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#A8763E;background:#F5EDE2;border-radius:4px;padding:1px 6px;">政策</span>
+    <a href="/blog/shanghai-zhongkao-minge-fenpei" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--color-rule);font-size:14px;">
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:1px 6px;">政策</span>
       <span style="flex:1;font-weight:600;">名额分配到校/到区是什么？谁能报</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
-    <a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ECE8DF;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#A8763E;background:#F5EDE2;border-radius:4px;padding:1px 6px;">规划</span>
+    <a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--color-rule);font-size:14px;">
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:1px 6px;">规划</span>
       <span style="flex:1;font-weight:600;">想进复旦附中怎么规划：松江三条路</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
     <a href="/blog/math-careless-mistakes" style="display:flex;align-items:center;gap:8px;padding:12px 0;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#A8763E;background:#F5EDE2;border-radius:4px;padding:1px 6px;">方法</span>
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:1px 6px;">方法</span>
       <span style="flex:1;font-weight:600;">数学总丢冤枉分？三周抠掉计算失误</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
   </div>
 
@@ -175,91 +339,92 @@ a:hover{color:#B5442E;}
   <div style="padding:32px 22px 8px;">
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0 0 14px;">家长常问</h2>
     <div id="faq" style="display:flex;flex-direction:column;">
-      <div class="faq-item" data-open="1" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="1" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">是一对一还是小班？</span>
-          <span class="faq-icon" style="color:#A8763E;font-size:18px;flex-shrink:0;transform:rotate(45deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-tutoring);font-size:18px;flex-shrink:0;transform:rotate(45deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:block;padding:0 2px 16px;font-size:14px;color:#6E6A62;">以一对一为主，线上线下都可以。基础相近的两个孩子可以拼一组，分摊下来每人便宜不少。</div>
+        <div class="faq-a" style="display:block;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">以一对一为主，线上线下都可以。基础相近的两个孩子可以拼一组，分摊下来每人便宜不少。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">全科都能辅导吗？语文呢？</span>
-          <span class="faq-icon" style="color:#A8763E;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-tutoring);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">数理化英是强项科目。语文我擅长作文，通过应试写作指导提高写作能力，写作上去了阅读理解也会跟着提高；语文其他部分靠积累，文言文和古诗我会帮孩子排进度，每周背哪几篇、什么时候抽查。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">数理化英是强项科目。语文我擅长作文，通过应试写作指导提高写作能力，写作上去了阅读理解也会跟着提高；语文其他部分靠积累，文言文和古诗我会帮孩子排进度，每周背哪几篇、什么时候抽查。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">多久能看到效果？</span>
-          <span class="faq-icon" style="color:#A8763E;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-tutoring);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">一般 4-6 周能看到明显变化。第一次课前会做学情诊断，哪一块丢分最多就先补哪一块。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">一般 4-6 周能看到明显变化。第一次课前会做学情诊断，哪一块丢分最多就先补哪一块。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">家长怎么了解进度？</span>
-          <span class="faq-icon" style="color:#A8763E;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-tutoring);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">每个阶段（约 4 次课）给家长一份书面反馈：学了什么、掌握程度、下一步计划。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">每个阶段（约 4 次课）给家长一份书面反馈：学了什么、掌握程度、下一步计划。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">线上上课效果会打折吗？</span>
-          <span class="faq-icon" style="color:#A8763E;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-tutoring);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">用带手写批注的在线白板，讲题过程和线下一致；录屏可以回看，复习反而更方便。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">用带手写批注的在线白板，讲题过程和线下一致；录屏可以回看，复习反而更方便。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">第一次摸底要准备什么？</span>
-          <span class="faq-icon" style="color:#A8763E;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-tutoring);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">让孩子带上近期的错题本或试卷。我边讲题边聊，半小时就能摸清基础、习惯和薄弱点，当场给出学业规划建议。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">让孩子带上近期的错题本或试卷。我边讲题边聊，半小时就能摸清基础、习惯和薄弱点，当场给出学业规划建议。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">上海中考的名额分配、自招也能咨询吗？</span>
-          <span class="faq-icon" style="color:#A8763E;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-tutoring);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">能，这正是升学规划的一部分。2026 年上海约 13.8 万人中考，市重点录取率两成出头；名额分配批次按中考成绩加综合评价共 800 分、平行志愿投档，「名额到校」还要求在籍满 3 年。孩子走名额分配、自招还是裸考更划算，第一次免费诊断时就能帮你捋清楚。可以先读博客里的<a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="color:#A8763E;font-weight:600;">《上海中考想进复旦附中怎么规划》</a>。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">能，这正是升学规划的一部分。2026 年上海约 13.8 万人中考，市重点录取率两成出头；名额分配批次按中考成绩加综合评价共 800 分、平行志愿投档，「名额到校」还要求在籍满 3 年。孩子走名额分配、自招还是裸考更划算，第一次免费诊断时就能帮你捋清楚。可以先读博客里的<a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="color:var(--color-tutoring);font-weight:600;">《上海中考想进复旦附中怎么规划》</a>。</div>
       </div>
     </div>
   </div>
 
   <!-- 定价 -->
   <div style="padding:32px 22px 6px;">
-    <div style="background:#F5EDE2;border:1px solid #E6DCC8;border-radius:14px;padding:26px 22px;text-align:center;">
-      <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">定价</div>
+    <div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:14px;padding:26px 22px;text-align:center;">
+      <div style="font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:8px;">定价</div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:24px;font-weight:900;margin-bottom:6px;">按需报价 · 咨询免费</div>
-      <div style="font-size:13px;color:#87745C;margin-bottom:18px;">第一次免费：孩子带上近期错题或试卷，<br>边讲边摸底，当场给学业规划建议。</div>
-      <a href="#wechat" data-cta="price" style="display:block;padding:14px 0;background:#B5442E;color:#FAF9F6;font-size:16px;font-weight:700;letter-spacing:2px;border-radius:10px;">先做免费学情诊断</a>
+      <div style="font-size:13px;color:var(--color-tutoring-deep);margin-bottom:18px;">第一次免费：孩子带上近期错题或试卷，<br>边讲边摸底，当场给学业规划建议。</div>
+      <a href="#wechat" data-cta="price" style="display:block;padding:14px 0;background:var(--color-brand);color:var(--color-paper);font-size:16px;font-weight:700;letter-spacing:2px;border-radius:10px;">先做免费学情诊断</a>
     </div>
-    <div style="text-align:center;font-size:11.5px;color:#B0A99B;padding:14px 10px 8px;">辅导以孩子自身努力为前提，不承诺具体分数；效果与投入时间相关。</div>
+    <div style="text-align:center;font-size:11.5px;color:var(--color-muted-5);padding:14px 10px 8px;">辅导以孩子自身努力为前提，不承诺具体分数；效果与投入时间相关。</div>
   </div>
 
   <!-- 底部CTA -->
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
     <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:170px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">孩子的情况，聊 30 分钟就有数。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注「辅导」</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;width:126px;height:126px;background:repeating-linear-gradient(45deg,#FAF9F6,#FAF9F6 6px,#E0DCD1 6px,#E0DCD1 12px);border-radius:8px;align-items:center;justify-content:center;"><span style="font-family:monospace;font-size:11px;color:#8B8578;">微信二维码</span></div></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">孩子的情况，聊 30 分钟就有数。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注「辅导」</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;width:126px;height:126px;background:repeating-linear-gradient(45deg,var(--color-paper),var(--color-paper) 6px,var(--color-border-2) 6px,var(--color-border-2) 12px);border-radius:8px;align-items:center;justify-content:center;"><span style="font-family:monospace;font-size:11px;color:var(--color-muted-2);">微信二维码</span></div></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/website" style="color:#6E6A62;">网站开发</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/website" style="color:var(--color-muted);">网站开发</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>

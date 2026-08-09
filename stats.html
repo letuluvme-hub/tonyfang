@@ -6,49 +6,215 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
 <title>访问数据 — 方拓个人工作室</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <style>
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 table{width:100%;border-collapse:collapse;font-size:12.5px;}
-th,td{padding:7px 6px;text-align:right;border-bottom:1px solid #ECE8DF;}
+th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--color-rule);}
 th:first-child,td:first-child{text-align:left;}
-th{color:#8B8578;font-weight:600;font-size:11.5px;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+th{color:var(--color-muted-2);font-weight:600;font-size:11.5px;}
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;min-height:100vh;box-sizing:border-box;">
+<div class="shell" style="min-height:100vh;box-sizing:border-box;">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">访问数据</span>
     </a>
-    <span id="updated" style="font-family:monospace;font-size:10.5px;color:#A9A296;"></span>
-  </div>
+    <span id="updated" style="font-family:monospace;font-size:10.5px;color:var(--color-muted-3);"></span>
+  </header>
 
+  <main>
   <div style="padding:22px;">
     <!-- 全站累计（不蒜子） -->
     <div style="display:flex;gap:10px;margin-bottom:14px;">
-      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px;text-align:center;">
+      <div style="flex:1;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px;text-align:center;">
         <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:24px;font-weight:900;"><span id="busuanzi_value_site_uv">·</span></div>
-        <div style="font-size:11px;color:#A9A296;">累计访客（不蒜子）</div>
+        <div style="font-size:11px;color:var(--color-muted-3);">累计访客（不蒜子）</div>
       </div>
-      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px;text-align:center;">
+      <div style="flex:1;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px;text-align:center;">
         <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:24px;font-weight:900;"><span id="busuanzi_value_site_pv">·</span></div>
-        <div style="font-size:11px;color:#A9A296;">累计浏览（不蒜子）</div>
+        <div style="font-size:11px;color:var(--color-muted-3);">累计浏览（不蒜子）</div>
       </div>
     </div>
 
     <!-- AI 搜索导流 -->
-    <div id="ai-card" style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px;margin-bottom:14px;">
+    <div id="ai-card" style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px;margin-bottom:14px;">
       <div style="display:flex;align-items:baseline;justify-content:space-between;">
-        <span style="font-size:12.5px;color:#8B8578;">AI 搜索导流（累计）</span>
+        <span style="font-size:12.5px;color:var(--color-muted-2);">AI 搜索导流（累计）</span>
         <span id="ai-total" style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;">·</span>
       </div>
-      <div id="ai-detail" style="font-size:11.5px;color:#A9A296;margin-top:4px;"></div>
+      <div id="ai-detail" style="font-size:11.5px;color:var(--color-muted-3);margin-top:4px;"></div>
     </div>
 
     <!-- 解读门槛：防止再拿个位数据推 UX 结论（2026-08-05 加，见 README） -->
@@ -64,53 +230,54 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
 
     <!-- 近 14 天 -->
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">近 14 天</h2>
-    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;overflow-x:auto;">
+    <div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:6px 12px;overflow-x:auto;">
       <table id="days"><thead><tr><th>日期</th><th>访问</th><th>过半</th><th>点CTA</th><th>见码</th><th>复制</th></tr></thead><tbody></tbody></table>
     </div>
 
     <!-- 页面排行 -->
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">页面访问排行</h2>
-    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
+    <div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:6px 12px;">
       <table id="pages"><thead><tr><th>页面</th><th>PV</th></tr></thead><tbody></tbody></table>
     </div>
 
     <!-- 来源构成 -->
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">来源构成</h2>
-    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
+    <div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:6px 12px;">
       <table id="sources"><thead><tr><th>来源</th><th>PV</th></tr></thead><tbody></tbody></table>
     </div>
 
     <!-- 访客构成（按会话，2026-08 起有数据） -->
     <div id="visitor-box" style="display:none;gap:10px;margin-top:14px;">
-      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:12px;text-align:center;">
+      <div style="flex:1;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:12px;text-align:center;">
         <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;" id="v-total">·</div>
-        <div style="font-size:11px;color:#A9A296;">会话数</div>
+        <div style="font-size:11px;color:var(--color-muted-3);">会话数</div>
       </div>
-      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:12px;text-align:center;">
+      <div style="flex:1;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:12px;text-align:center;">
         <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;" id="v-new">·</div>
-        <div style="font-size:11px;color:#A9A296;">新访客</div>
+        <div style="font-size:11px;color:var(--color-muted-3);">新访客</div>
       </div>
-      <div style="flex:1;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:12px;text-align:center;">
+      <div style="flex:1;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:12px;text-align:center;">
         <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;" id="v-mobile">·</div>
-        <div style="font-size:11px;color:#A9A296;">手机端</div>
+        <div style="font-size:11px;color:var(--color-muted-3);">手机端</div>
       </div>
     </div>
 
     <!-- 来源域名 -->
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">来源域名</h2>
-    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
+    <div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:6px 12px;">
       <table id="refs"><thead><tr><th>来源</th><th>次数</th></tr></thead><tbody></tbody></table>
     </div>
 
     <!-- 近 12 小时实时（直连事件通道，不依赖 6 小时聚合） -->
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;margin:26px 0 10px;">近 12 小时（实时）</h2>
-    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:6px 12px;">
-      <table id="live"><thead><tr><th>来源</th><th>PV</th></tr></thead><tbody><tr><td colspan="2" style="color:#A9A296;">读取中…</td></tr></tbody></table>
+    <div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:6px 12px;">
+      <table id="live"><thead><tr><th>来源</th><th>PV</th></tr></thead><tbody><tr><td colspan="2" style="color:var(--color-muted-3);">读取中…</td></tr></tbody></table>
     </div>
-    <div id="live-note" style="font-size:11px;color:#B0A99B;margin-top:6px;"></div>
+    <div id="live-note" style="font-size:11px;color:var(--color-muted-5);margin-top:6px;"></div>
 
-    <p style="font-size:11.5px;color:#B0A99B;margin-top:22px;">上方累计数据由 GitHub Actions 每 6 小时聚合（仓库 Actions 页可手动 Run「Collect stats」立即更新）；「近 12 小时」直接读事件通道，不受聚合间隔影响。漏斗事件为匿名统计，不含任何个人信息。本页未收录进搜索引擎。自己的访问不计入：本地预览自动排除，自己的手机/电脑各打开一次 <code style="font-size:11px;">fangtuo.top/?notrack=1</code> 即可永久排除（<code style="font-size:11px;">?notrack=0</code> 恢复）。</p>
+    <p style="font-size:11.5px;color:var(--color-muted-5);margin-top:22px;">上方累计数据由 GitHub Actions 每 6 小时聚合（仓库 Actions 页可手动 Run「Collect stats」立即更新）；「近 12 小时」直接读事件通道，不受聚合间隔影响。漏斗事件为匿名统计，不含任何个人信息。本页未收录进搜索引擎。自己的访问不计入：本地预览自动排除，自己的手机/电脑各打开一次 <code style="font-size:11px;">fangtuo.top/?notrack=1</code> 即可永久排除（<code style="font-size:11px;">?notrack=0</code> 恢复）。</p>
   </div>
+  </main>
 </div>
 
 <script>
@@ -122,11 +289,11 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
   document.head.appendChild(bz);
 
   var FUNNEL = [
-    ['pv', '页面访问', '#26251F'],
-    ['scroll_50', '看到页面一半', '#8B8578'],
-    ['cta_click', '点击咨询按钮', '#A8763E'],
-    ['wechat_view', '看到二维码区', '#3D5A80'],
-    ['wechat_copy', '复制微信号（有效线索）', '#B5442E']
+    ['pv', '页面访问', 'var(--color-ink)'],
+    ['scroll_50', '看到页面一半', 'var(--color-muted-2)'],
+    ['cta_click', '点击咨询按钮', 'var(--color-tutoring)'],
+    ['wechat_view', '看到二维码区', 'var(--color-thesis)'],
+    ['wechat_copy', '复制微信号（有效线索）', 'var(--color-brand)']
   ];
 
   // 漏斗之外的补充动作：都是「想联系」的信号，用来判断卡在哪一环
@@ -171,13 +338,13 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
       var mark = function (o) { return o ? '✓' : '✗'; };
       var g = document.getElementById('gate');
       g.style.background = pass ? '#EDF4EF' : '#FAF4EC';
-      g.style.border = '1px solid ' + (pass ? '#C3DDCB' : '#E6DCC8');
-      g.style.color = pass ? '#3B6B4E' : '#87745C';
+      g.style.border = '1px solid ' + (pass ? '#C3DDCB' : 'var(--color-tutoring-chip)');
+      g.style.color = pass ? '#3B6B4E' : 'var(--color-tutoring-deep)';
       g.innerHTML = '<b style="font-size:12.5px;">' +
         (pass ? '数据量够了，可以解读漏斗' : '数据量不够，先别解读漏斗') + '</b><br>' +
         mark(okPv) + ' 近 7 天 PV <b>' + wk + '</b> / 需 ≥ 100 &nbsp;&nbsp;' +
         mark(okSrc) + ' 非直接来源 <b>' + pct + '%</b> / 需 ≥ 30%' +
-        (pass ? '' : '<br><span style="color:#A9A296;">在此之前只看「渠道有没有跑通」，' +
+        (pass ? '' : '<br><span style="color:var(--color-muted-3);">在此之前只看「渠道有没有跑通」，' +
           '不要拿个位数的点击推 UX 结论。自己的设备记得各开一次 ?notrack=1。</span>');
     })();
     var wrap = document.getElementById('funnel');
@@ -188,8 +355,8 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
       var row = document.createElement('div');
       row.innerHTML =
         '<div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:3px;">' +
-        '<span>' + f[1] + '</span><span style="color:#8B8578;">' + n + (f[0] === 'pv' ? '' : ' · ' + pct + '%') + '</span></div>' +
-        '<div style="background:#F3F1EA;border-radius:5px;height:10px;"><div style="width:' + width + '%;height:10px;border-radius:5px;background:' + f[2] + ';"></div></div>';
+        '<span>' + f[1] + '</span><span style="color:var(--color-muted-2);">' + n + (f[0] === 'pv' ? '' : ' · ' + pct + '%') + '</span></div>' +
+        '<div style="background:var(--color-paper-2);border-radius:5px;height:10px;"><div style="width:' + width + '%;height:10px;border-radius:5px;background:' + f[2] + ';"></div></div>';
       wrap.appendChild(row);
     });
 
@@ -197,17 +364,17 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
     var ex = document.getElementById('extra');
     EXTRA.forEach(function (f) {
       var cell = document.createElement('div');
-      cell.style.cssText = 'flex:0 0 calc(33.333% - 7px);background:#FFFFFF;border:1px solid #ECE8DF;' +
+      cell.style.cssText = 'flex:0 0 calc(33.333% - 7px);background:var(--color-white);border:1px solid var(--color-rule);' +
         'border-radius:10px;padding:10px 6px;text-align:center;box-sizing:border-box;';
       cell.innerHTML = '<div style="font-family:\'Noto Serif SC\',serif;font-size:19px;font-weight:900;">' +
-        (t[f[0]] || 0) + '</div><div style="font-size:10.5px;color:#A9A296;line-height:1.4;">' + f[1] + '</div>';
+        (t[f[0]] || 0) + '</div><div style="font-size:10.5px;color:var(--color-muted-3);line-height:1.4;">' + f[1] + '</div>';
       ex.appendChild(cell);
     });
 
     // 近 14 天
     var days = Object.keys(st.days || {}).sort().slice(-14).reverse();
     var tb = document.querySelector('#days tbody');
-    if (!days.length) { tb.innerHTML = '<tr><td colspan="6" style="color:#A9A296;">暂无数据（等待第一次聚合）</td></tr>'; }
+    if (!days.length) { tb.innerHTML = '<tr><td colspan="6" style="color:var(--color-muted-3);">暂无数据（等待第一次聚合）</td></tr>'; }
     days.forEach(function (d) {
       var v = st.days[d];
       tb.insertAdjacentHTML('beforeend', '<tr><td>' + d.slice(5) + '</td><td>' + (v.pv || 0) + '</td><td>' + (v.scroll_50 || 0) + '</td><td>' + (v.cta_click || 0) +
@@ -218,7 +385,7 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
     function fill(id, obj, limit) {
       var tbody = document.querySelector(id + ' tbody');
       var keys = Object.keys(obj || {}).sort(function (a, b) { return obj[b] - obj[a]; }).slice(0, limit);
-      if (!keys.length) { tbody.innerHTML = '<tr><td colspan="2" style="color:#A9A296;">暂无数据</td></tr>'; return; }
+      if (!keys.length) { tbody.innerHTML = '<tr><td colspan="2" style="color:var(--color-muted-3);">暂无数据</td></tr>'; return; }
       keys.forEach(function (k) {
         var label = k.replace('/tonyfang/', '/').replace(/^\/$/, '/（首页）');
         tbody.insertAdjacentHTML('beforeend', '<tr><td style="word-break:break-all;">' + label + '</td><td>' + obj[k] + '</td></tr>');
@@ -293,13 +460,13 @@ th{color:#8B8578;font-weight:600;font-size:11.5px;}
       var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
       tb.innerHTML = keys.length
         ? keys.map(function (k) { return '<tr><td style="word-break:break-all;">' + k + '</td><td>' + counts[k] + '</td></tr>'; }).join('')
-        : '<tr><td colspan="2" style="color:#A9A296;">近 12 小时无访问</td></tr>';
+        : '<tr><td colspan="2" style="color:var(--color-muted-3);">近 12 小时无访问</td></tr>';
       document.getElementById('live-note').textContent =
         '共 ' + evs + ' 条事件 / ' + pv + ' 次访问（事件通道仅保留 12 小时）';
     })
     .catch(function () {
       document.querySelector('#live tbody').innerHTML =
-        '<tr><td colspan="2" style="color:#A9A296;">事件通道读取失败</td></tr>';
+        '<tr><td colspan="2" style="color:var(--color-muted-3);">事件通道读取失败</td></tr>';
     });
 })();
 </script>

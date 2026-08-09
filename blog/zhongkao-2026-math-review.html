@@ -18,64 +18,229 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2026 上海中考复盘 · 数学：普遍喊难的一年，难在哪、下一届怎么办","description":"2026 上海中考数学 6 月 21 日下午开考，考生普遍反映比去年难。第 23 题新定义、第 24 题圆的压轴第三问是分水岭。难在哪、分丢在哪、下一届该怎么练，逐条拆解。","datePublished":"2026-06-25","dateModified":"2026-06-25","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/zhongkao-2026-math-review","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
 
+  <main>
   <article style="padding:26px 22px 8px;">
-    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
-    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;border:1px solid #DCC9AE;padding:3px 10px;border-radius:999px;background:#FAF9F6;">中考</span></div>
+    <a href="/blog/" style="font-size:12.5px;color:var(--color-muted-2);">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;background:var(--color-paper);">中考</span></div>
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">2026 上海中考复盘 · 数学：普遍喊难的一年，难在哪、下一届怎么办</h1>
-    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 6 月 25 日</div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">6 月 21 日下午数学考完，走出考场的孩子表情就说明了问题：今年数学，普遍反映<b>比 2025 年难</b>。但「难」是个笼统的字，对下一届有用的是拆开看：难在哪几题、什么能力上，以及——难年里分数是怎么拉开的。</p>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">想逐题对答案的，配套写了一篇<a href="/blog/zhongkao-2026-math-questions" style="color:#A8763E;font-weight:600;">《2026 数学逐题精讲》</a>：全卷 24 题逐题列考点和参考答案，第 18–24 题逐题讲思路。这一篇讲宏观，那一篇做题。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">卷子结构没变，变的是后三题的成色</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">从考试院的评析看，试卷仍然依据课标、紧扣教材，覆盖「数与运算」「方程与代数」「图形与几何」「函数与分析」「数据整理与概率统计」五个领域，重视情境和实际应用——大框架是稳的，前面的基础题依旧是熟面孔。真正拉开差距的是后面三道：</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>第 22 题</b>考菱形的证明，难度不高，属于「练过就该稳拿」的常规分。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>第 23 题</b>是新定义加二次函数图像与性质。新定义题考的第一能力不是数学，是<b>读题翻译</b>：把一段没见过的定义翻译成自己会算的式子。平时没练过这个动作的孩子，光是「看懂题目在说什么」就耗掉了心态和时间。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>第 24 题</b>考圆的性质，第三问被评析认为是<b>全卷区分度最大的一题</b>——可以用三角形重心、直径所对圆周角、四点共圆等多种方法解。多解法意味着：它考的不是「你背没背过这个模型」，而是你手里有几件工具、能不能自己选一件用上。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">难年里，分数是这样拉开的</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">很多家长以为难年拼的是压轴题，其实相反：<b>题越难，基础分越值钱</b>。压轴第三问大部分人都拿不全，真正的分水岭是——前 100 分你是不是一分没漏。会而不对、对而不全的丢分（计算失误、跳步、格式不全），在难年被成倍放大，因为你没有多余的分去补。这也是我反复写<a href="/blog/math-careless-mistakes" style="color:#B5442E;text-decoration:underline;">计算失误专项训练</a>的原因。</p><div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:10px;">给下一届的四条练法</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">1</span><span style="font-size:13.5px;color:#4A473F;">基础分治理：每天 10 道基本功限时计算，错了写「错在哪一步」</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">2</span><span style="font-size:13.5px;color:#4A473F;">新定义专练：每周一道，先不动笔，用自己的话把定义讲一遍、代两个具体数试一试</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">3</span><span style="font-size:13.5px;color:#4A473F;">压轴策略：第一二问必拿，第三问按步骤抢分，写出能写的辅助线和结论</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">4</span><span style="font-size:13.5px;color:#4A473F;">几何多工具：同一道题逼自己找第二种解法——24 题这种多解题，练的就是这个</span></div></div><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">最后说句宽心的话：难是全市一起难，分数线会跟着走。真正吃亏的不是「不会做压轴」的孩子，是「会做的没做对」的孩子——后者才是训练能解决的。</p>
-<div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">数学卡在 130 上不去？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">第一次学情诊断免费：带上近期卷子做丢分归类，看清楚你丢的是基础分、中档分还是压轴分——三种丢法，三种练法。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
-<div style="margin:30px 0 2px;border-top:1px solid #ECE8DF;padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;">同类文章 · 中考</span><a href="/blog/?cat=tutor" style="font-size:12.5px;color:#8B8578;">这个板块全部 →</a></div><a href="/blog/zhongkao-2026-english-review" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #ECE8DF;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">2026 上海中考复盘 · 英语：卷子越来越「活」，死背单词的收益在下降</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">06-27</span></a><a href="/blog/math-careless-mistakes" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">数学总丢「冤枉分」？别再怪粗心了，三周抠掉计算失误</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">06-24</span></a></div>
+    <div style="font-size:12px;color:var(--color-muted-3);margin-bottom:22px;">方拓 · 2026 年 6 月 25 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">6 月 21 日下午数学考完，走出考场的孩子表情就说明了问题：今年数学，普遍反映<b>比 2025 年难</b>。但「难」是个笼统的字，对下一届有用的是拆开看：难在哪几题、什么能力上，以及——难年里分数是怎么拉开的。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">想逐题对答案的，配套写了一篇<a href="/blog/zhongkao-2026-math-questions" style="color:var(--color-tutoring);font-weight:600;">《2026 数学逐题精讲》</a>：全卷 24 题逐题列考点和参考答案，第 18–24 题逐题讲思路。这一篇讲宏观，那一篇做题。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">卷子结构没变，变的是后三题的成色</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">从考试院的评析看，试卷仍然依据课标、紧扣教材，覆盖「数与运算」「方程与代数」「图形与几何」「函数与分析」「数据整理与概率统计」五个领域，重视情境和实际应用——大框架是稳的，前面的基础题依旧是熟面孔。真正拉开差距的是后面三道：</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>第 22 题</b>考菱形的证明，难度不高，属于「练过就该稳拿」的常规分。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>第 23 题</b>是新定义加二次函数图像与性质。新定义题考的第一能力不是数学，是<b>读题翻译</b>：把一段没见过的定义翻译成自己会算的式子。平时没练过这个动作的孩子，光是「看懂题目在说什么」就耗掉了心态和时间。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>第 24 题</b>考圆的性质，第三问被评析认为是<b>全卷区分度最大的一题</b>——可以用三角形重心、直径所对圆周角、四点共圆等多种方法解。多解法意味着：它考的不是「你背没背过这个模型」，而是你手里有几件工具、能不能自己选一件用上。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">难年里，分数是这样拉开的</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">很多家长以为难年拼的是压轴题，其实相反：<b>题越难，基础分越值钱</b>。压轴第三问大部分人都拿不全，真正的分水岭是——前 100 分你是不是一分没漏。会而不对、对而不全的丢分（计算失误、跳步、格式不全），在难年被成倍放大，因为你没有多余的分去补。这也是我反复写<a href="/blog/math-careless-mistakes" style="color:var(--color-brand);text-decoration:underline;">计算失误专项训练</a>的原因。</p><div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-border);border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:10px;">给下一届的四条练法</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">1</span><span style="font-size:13.5px;color:var(--color-ink-3);">基础分治理：每天 10 道基本功限时计算，错了写「错在哪一步」</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">2</span><span style="font-size:13.5px;color:var(--color-ink-3);">新定义专练：每周一道，先不动笔，用自己的话把定义讲一遍、代两个具体数试一试</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">3</span><span style="font-size:13.5px;color:var(--color-ink-3);">压轴策略：第一二问必拿，第三问按步骤抢分，写出能写的辅助线和结论</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">4</span><span style="font-size:13.5px;color:var(--color-ink-3);">几何多工具：同一道题逼自己找第二种解法——24 题这种多解题，练的就是这个</span></div></div><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">最后说句宽心的话：难是全市一起难，分数线会跟着走。真正吃亏的不是「不会做压轴」的孩子，是「会做的没做对」的孩子——后者才是训练能解决的。</p>
+<div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-border);border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">数学卡在 130 上不去？</div><div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">第一次学情诊断免费：带上近期卷子做丢分归类，看清楚你丢的是基础分、中档分还是压轴分——三种丢法，三种练法。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:var(--color-brand);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
+<div style="margin:30px 0 2px;border-top:1px solid var(--color-rule);padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">同类文章 · 中考</span><a href="/blog/?cat=tutor" style="font-size:12.5px;color:var(--color-muted-2);">这个板块全部 →</a></div><a href="/blog/zhongkao-2026-english-review" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--color-rule);"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">2026 上海中考复盘 · 英语：卷子越来越「活」，死背单词的收益在下降</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">06-27</span></a><a href="/blog/math-careless-mistakes" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">数学总丢「冤枉分」？别再怪粗心了，三周抠掉计算失误</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">06-24</span></a></div>
   </article>
 
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/website" style="color:#6E6A62;">网站开发</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/tutoring" style="color:var(--color-muted);">初中辅导</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/website" style="color:var(--color-muted);">网站开发</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>

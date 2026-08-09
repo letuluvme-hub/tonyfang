@@ -18,72 +18,237 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"单词背了就忘，不是记性差，是复习排班错了","description":"初中生背单词最大的误区是「今天背完今天了事」。用 1、2、4、7、15 天的复习排班，把「背单词」改成「和单词见面」，每天多花五分钟，忘的速度肉眼可见地慢下来。","datePublished":"2026-07-26","dateModified":"2026-07-26","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/english-vocab-forgetting","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
 
+  <main>
   <article style="padding:26px 22px 8px;">
-    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
-    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;border:1px solid #DCC9AE;padding:3px 10px;border-radius:999px;background:#FAF9F6;">中考</span></div>
+    <a href="/blog/" style="font-size:12.5px;color:var(--color-muted-2);">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;background:var(--color-paper);">中考</span></div>
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">单词背了就忘，不是记性差，是复习排班错了</h1>
-    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 7 月 26 日</div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">「昨天刚背的 30 个单词，今天默写只对 11 个」——家长的第一反应往往是孩子不用心，孩子的感受则是「我真的背了」。两边都没错：单子拉出来看，问题不在背的那一个小时，在背完之后的安排。人脑就是这样工作的：新记的东西，第一天就会忘掉一大半，这不是记性差，是所有人的出厂设置。</p><figure style="margin:20px 0 22px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 12px 8px;"><svg viewBox="0 0 330 150" style="display:block;width:100%;height:auto;" role="img" aria-label="遗忘曲线示意：不复习记忆快速下滑，按1、2、4、7、15天复习则每次都被拉回高位">
+    <div style="font-size:12px;color:var(--color-muted-3);margin-bottom:22px;">方拓 · 2026 年 7 月 26 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">「昨天刚背的 30 个单词，今天默写只对 11 个」——家长的第一反应往往是孩子不用心，孩子的感受则是「我真的背了」。两边都没错：单子拉出来看，问题不在背的那一个小时，在背完之后的安排。人脑就是这样工作的：新记的东西，第一天就会忘掉一大半，这不是记性差，是所有人的出厂设置。</p><figure style="margin:20px 0 22px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px 12px 8px;"><svg viewBox="0 0 330 150" style="display:block;width:100%;height:auto;" role="img" aria-label="遗忘曲线示意：不复习记忆快速下滑，按1、2、4、7、15天复习则每次都被拉回高位">
 <g font-family="-apple-system,'PingFang SC',sans-serif" font-size="10">
-<line x1="30" y1="10" x2="30" y2="120" stroke="#ECE8DF"/><line x1="30" y1="120" x2="320" y2="120" stroke="#ECE8DF"/>
-<text x="8" y="16" fill="#B0A99B">记得</text><text x="8" y="118" fill="#B0A99B">忘光</text>
-<path d="M30 15 C60 70, 90 95, 150 108 S 280 116, 318 117" fill="none" stroke="#B0A99B" stroke-width="1.5" stroke-dasharray="4 3"/>
-<path d="M30 15 C42 45, 50 58, 58 66 L58 20 C74 42, 84 50, 94 56 L94 22 C118 40, 132 46, 148 51 L148 24 C186 38, 206 42, 226 45 L226 26 C260 34, 286 37, 318 39" fill="none" stroke="#A8763E" stroke-width="2"/>
-<g fill="#A8763E"><circle cx="58" cy="66" r="3"/><circle cx="94" cy="56" r="3"/><circle cx="148" cy="51" r="3"/><circle cx="226" cy="45" r="3"/><circle cx="318" cy="39" r="3"/></g>
-<text x="54" y="136" fill="#3F3D36">1天</text><text x="88" y="136" fill="#3F3D36">2天</text><text x="142" y="136" fill="#3F3D36">4天</text><text x="220" y="136" fill="#3F3D36">7天</text><text x="300" y="136" fill="#3F3D36">15天</text>
-<text x="196" y="106" fill="#B0A99B">只背一遍</text><text x="240" y="30" fill="#A8763E" font-weight="700">按排班见面</text>
-</g></svg><figcaption style="font-size:12px;color:#A9A296;text-align:center;padding:8px 6px 4px;">图：只背一遍，记忆一路下滑（虚线）；按 1、2、4、7、15 天复习，每次几分钟就被拉回高位（实线）</figcaption></figure><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">把「背单词」改成「和单词见面」</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">对抗遗忘的办法不是背得更狠，是<b>在快忘的时候再见一面</b>。每次见面只需要几分钟，但时机要卡准：第 1 天、第 2 天、第 4 天、第 7 天、第 15 天。图上那条实线就是这么来的——五次简短的见面，效果远超一次两小时的死磕。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">具体怎么排班</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">每天的新词编成一个 List（比如周一背的叫 List 1，30 个词以内）。之后每天的任务就是两块：<b>背今天的新 List + 复习今天「到期」的旧 List</b>。复习哪些，按 1、2、4、7、15 的间隔倒推就行，写在计划表上照着走，不用心算。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">复习的方式必须是<b>自测</b>，不是重读：盖住中文说意思，说不出的打个勾。打勾的词才是重点——它们进入你的「重点关照名单」，下一轮多见一面。重读单词表会产生「我都认识」的错觉，自测才暴露真相。</p><div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:10px;">每天的单词任务 · 15 分钟版</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">1</span><span style="font-size:13.5px;color:#4A473F;">新词一个 List：30 个以内，读音先过一遍</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">2</span><span style="font-size:13.5px;color:#4A473F;">复习到期的旧 List：盖住中文自测，只花几分钟</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">3</span><span style="font-size:13.5px;color:#4A473F;">说不出的词打勾，进重点名单</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">4</span><span style="font-size:13.5px;color:#4A473F;">周末把本周所有打勾词单独滚一遍</span></div></div><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">三个让效率翻倍的细节</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>读音先行。</b>不会读的单词就是一串乱码，怎么背都费劲。背之前先跟着读两遍，拼写跟着读音走（初中词汇大部分是规则拼写），死记字母的负担立刻小一半。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>例句比释义有用。</b>「考试考的是单词在句子里的样子」——尤其是动词和短语，背 look after 不如背 I look after my little brother。中考完形和阅读里，词是带着上下文出现的。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>工具不重要，排班才重要。</b>纸卡片、单词 App、打印的表格都行。App 的好处是自动帮你排 1-2-4-7-15，纸卡片的好处是没有屏幕干扰。选孩子能坚持的那个——坚持三周，默写正确率的变化会自己说话。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">最后提醒一句：单词量不是英语的全部，但它是阅读和完形的地基。地基这件事，靠的从来不是狠劲，是排班。</p>
-<div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">英语拖了总分后腿？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">第一次学情诊断免费：看看孩子的丢分到底在单词、语法还是阅读习惯，先补最影响得分的那一块。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
-<div style="margin:30px 0 2px;border-top:1px solid #ECE8DF;padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;">同类文章 · 中考</span><a href="/blog/?cat=tutor" style="font-size:12.5px;color:#8B8578;">这个板块全部 →</a></div><a href="/blog/shanghai-zhongkao-minge-fenpei" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #ECE8DF;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">上海中考名额分配到校/到区是什么？800 分怎么算、谁能报</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">08-03</span></a><a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">上海中考想进复旦附中怎么规划：松江考生的三条路径</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">07-20</span></a></div>
+<line x1="30" y1="10" x2="30" y2="120" stroke="var(--color-rule)"/><line x1="30" y1="120" x2="320" y2="120" stroke="var(--color-rule)"/>
+<text x="8" y="16" fill="var(--color-muted-5)">记得</text><text x="8" y="118" fill="var(--color-muted-5)">忘光</text>
+<path d="M30 15 C60 70, 90 95, 150 108 S 280 116, 318 117" fill="none" stroke="var(--color-muted-5)" stroke-width="1.5" stroke-dasharray="4 3"/>
+<path d="M30 15 C42 45, 50 58, 58 66 L58 20 C74 42, 84 50, 94 56 L94 22 C118 40, 132 46, 148 51 L148 24 C186 38, 206 42, 226 45 L226 26 C260 34, 286 37, 318 39" fill="none" stroke="var(--color-tutoring)" stroke-width="2"/>
+<g fill="var(--color-tutoring)"><circle cx="58" cy="66" r="3"/><circle cx="94" cy="56" r="3"/><circle cx="148" cy="51" r="3"/><circle cx="226" cy="45" r="3"/><circle cx="318" cy="39" r="3"/></g>
+<text x="54" y="136" fill="var(--color-ink-2)">1天</text><text x="88" y="136" fill="var(--color-ink-2)">2天</text><text x="142" y="136" fill="var(--color-ink-2)">4天</text><text x="220" y="136" fill="var(--color-ink-2)">7天</text><text x="300" y="136" fill="var(--color-ink-2)">15天</text>
+<text x="196" y="106" fill="var(--color-muted-5)">只背一遍</text><text x="240" y="30" fill="var(--color-tutoring)" font-weight="700">按排班见面</text>
+</g></svg><figcaption style="font-size:12px;color:var(--color-muted-3);text-align:center;padding:8px 6px 4px;">图：只背一遍，记忆一路下滑（虚线）；按 1、2、4、7、15 天复习，每次几分钟就被拉回高位（实线）</figcaption></figure><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">把「背单词」改成「和单词见面」</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">对抗遗忘的办法不是背得更狠，是<b>在快忘的时候再见一面</b>。每次见面只需要几分钟，但时机要卡准：第 1 天、第 2 天、第 4 天、第 7 天、第 15 天。图上那条实线就是这么来的——五次简短的见面，效果远超一次两小时的死磕。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">具体怎么排班</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">每天的新词编成一个 List（比如周一背的叫 List 1，30 个词以内）。之后每天的任务就是两块：<b>背今天的新 List + 复习今天「到期」的旧 List</b>。复习哪些，按 1、2、4、7、15 的间隔倒推就行，写在计划表上照着走，不用心算。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">复习的方式必须是<b>自测</b>，不是重读：盖住中文说意思，说不出的打个勾。打勾的词才是重点——它们进入你的「重点关照名单」，下一轮多见一面。重读单词表会产生「我都认识」的错觉，自测才暴露真相。</p><div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-border);border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:10px;">每天的单词任务 · 15 分钟版</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">1</span><span style="font-size:13.5px;color:var(--color-ink-3);">新词一个 List：30 个以内，读音先过一遍</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">2</span><span style="font-size:13.5px;color:var(--color-ink-3);">复习到期的旧 List：盖住中文自测，只花几分钟</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">3</span><span style="font-size:13.5px;color:var(--color-ink-3);">说不出的词打勾，进重点名单</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">4</span><span style="font-size:13.5px;color:var(--color-ink-3);">周末把本周所有打勾词单独滚一遍</span></div></div><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">三个让效率翻倍的细节</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>读音先行。</b>不会读的单词就是一串乱码，怎么背都费劲。背之前先跟着读两遍，拼写跟着读音走（初中词汇大部分是规则拼写），死记字母的负担立刻小一半。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>例句比释义有用。</b>「考试考的是单词在句子里的样子」——尤其是动词和短语，背 look after 不如背 I look after my little brother。中考完形和阅读里，词是带着上下文出现的。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>工具不重要，排班才重要。</b>纸卡片、单词 App、打印的表格都行。App 的好处是自动帮你排 1-2-4-7-15，纸卡片的好处是没有屏幕干扰。选孩子能坚持的那个——坚持三周，默写正确率的变化会自己说话。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">最后提醒一句：单词量不是英语的全部，但它是阅读和完形的地基。地基这件事，靠的从来不是狠劲，是排班。</p>
+<div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-border);border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">英语拖了总分后腿？</div><div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">第一次学情诊断免费：看看孩子的丢分到底在单词、语法还是阅读习惯，先补最影响得分的那一块。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:var(--color-brand);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
+<div style="margin:30px 0 2px;border-top:1px solid var(--color-rule);padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">同类文章 · 中考</span><a href="/blog/?cat=tutor" style="font-size:12.5px;color:var(--color-muted-2);">这个板块全部 →</a></div><a href="/blog/shanghai-zhongkao-minge-fenpei" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--color-rule);"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">上海中考名额分配到校/到区是什么？800 分怎么算、谁能报</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-03</span></a><a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">上海中考想进复旦附中怎么规划：松江考生的三条路径</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">07-20</span></a></div>
   </article>
 
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/website" style="color:#6E6A62;">网站开发</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/tutoring" style="color:var(--color-muted);">初中辅导</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/website" style="color:var(--color-muted);">网站开发</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>

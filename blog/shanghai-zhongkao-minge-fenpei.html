@@ -18,107 +18,272 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"上海中考名额分配到校/到区是什么？800 分怎么算、谁能报","description":"名额分配吃掉了上海市重点一半以上的招生计划，却是家长最容易弄错的一块。一篇讲清：到校和到区的区别、800 分怎么算、「在籍满 3 年」卡掉谁、2026 年到校可填 2 个平行志愿，以及不同学校的孩子各怎么用。","datePublished":"2026-08-03","dateModified":"2026-08-03","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/shanghai-zhongkao-minge-fenpei","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
 
+  <main>
   <article style="padding:26px 22px 8px;">
-    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
-    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;border:1px solid #DCC9AE;padding:3px 10px;border-radius:999px;background:#FAF9F6;">初中辅导</span></div>
+    <a href="/blog/" style="font-size:12.5px;color:var(--color-muted-2);">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;background:var(--color-paper);">初中辅导</span></div>
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">上海中考名额分配到校/到区是什么？800 分怎么算、谁能报</h1>
-    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 8 月 3 日</div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">上海市重点高中一半以上的招生名额走的是「名额分配」，裸考反而是小头。多数家长没意识到这一点。2026 年约 13.8 万人中考、市重点录取率只有两成出头。在这样的竞争里，弄懂名额分配比多刷十套卷更能改变结果。</p>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">但它也是政策里最容易弄错的一块：到校和到区是两回事，资格线不一样，志愿数不一样，比较的对手也完全不一样。这篇一次说清。</p>
+    <div style="font-size:12px;color:var(--color-muted-3);margin-bottom:22px;">方拓 · 2026 年 8 月 3 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">上海市重点高中一半以上的招生名额走的是「名额分配」，裸考反而是小头。多数家长没意识到这一点。2026 年约 13.8 万人中考、市重点录取率只有两成出头。在这样的竞争里，弄懂名额分配比多刷十套卷更能改变结果。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">但它也是政策里最容易弄错的一块：到校和到区是两回事，资格线不一样，志愿数不一样，比较的对手也完全不一样。这篇一次说清。</p>
 
 <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">名额分配在录取里的位置</h2>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">上海中考按批次录取：<b>自主招生 → 名额分配综合评价 → 统一招生</b>。被前一批录取，就不再参加后面的批次。名额分配夹在中间，是市重点招生计划的大头：</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">上海中考按批次录取：<b>自主招生 → 名额分配综合评价 → 统一招生</b>。被前一批录取，就不再参加后面的批次。名额分配夹在中间，是市重点招生计划的大头：</p>
 <div style="overflow-x:auto;margin:0 0 15px;">
-<table style="width:100%;border-collapse:collapse;font-size:13px;color:#3F3D36;">
-  <tr style="background:#F5EDE2;"><th style="text-align:left;padding:8px 10px;border:1px solid #ECE8DF;">学校类型</th><th style="text-align:left;padding:8px 10px;border:1px solid #ECE8DF;">名额分配占招生计划</th><th style="text-align:left;padding:8px 10px;border:1px solid #ECE8DF;">怎么分</th></tr>
-  <tr><td style="padding:8px 10px;border:1px solid #ECE8DF;">委属四校<br>（上中/华二/复附/交附）</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">65%</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">全部「到区」，按各区考生数比例分到 16 个区</td></tr>
-  <tr><td style="padding:8px 10px;border:1px solid #ECE8DF;">区属市重点</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">50%–65%</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">约七成的名额直接分到各所初中（「到校」），三成分到区里（「到区」）</td></tr>
+<table style="width:100%;border-collapse:collapse;font-size:13px;color:var(--color-ink-2);">
+  <tr style="background:var(--color-tutoring-tint);"><th style="text-align:left;padding:8px 10px;border:1px solid var(--color-rule);">学校类型</th><th style="text-align:left;padding:8px 10px;border:1px solid var(--color-rule);">名额分配占招生计划</th><th style="text-align:left;padding:8px 10px;border:1px solid var(--color-rule);">怎么分</th></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--color-rule);">委属四校<br>（上中/华二/复附/交附）</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">65%</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">全部「到区」，按各区考生数比例分到 16 个区</td></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--color-rule);">区属市重点</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">50%–65%</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">约七成的名额直接分到各所初中（「到校」），三成分到区里（「到区」）</td></tr>
 </table>
 </div>
 
 <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">到区 vs 到校：一张表看懂</h2>
 <div style="overflow-x:auto;margin:0 0 15px;">
-<table style="width:100%;border-collapse:collapse;font-size:13px;color:#3F3D36;">
-  <tr style="background:#F5EDE2;"><th style="text-align:left;padding:8px 10px;border:1px solid #ECE8DF;"></th><th style="text-align:left;padding:8px 10px;border:1px solid #ECE8DF;">名额分配到区</th><th style="text-align:left;padding:8px 10px;border:1px solid #ECE8DF;">名额分配到校</th></tr>
-  <tr><td style="padding:8px 10px;border:1px solid #ECE8DF;">跟谁竞争</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">同区所有报了这个志愿的考生</td><td style="padding:8px 10px;border:1px solid #ECE8DF;"><b>只和本校同学比</b></td></tr>
-  <tr><td style="padding:8px 10px;border:1px solid #ECE8DF;">谁能报</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">完成报名的考生基本都能报</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">仅限<b>不挑选生源的初中</b>里<b>在籍在读满 3 年</b>的应届生</td></tr>
-  <tr><td style="padding:8px 10px;border:1px solid #ECE8DF;">志愿数</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">1 个</td><td style="padding:8px 10px;border:1px solid #ECE8DF;"><b>2 个平行志愿</b>（2026 年起，此前 1 个）</td></tr>
-  <tr><td style="padding:8px 10px;border:1px solid #ECE8DF;">分数线</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">接近该校统招线的水平</td><td style="padding:8px 10px;border:1px solid #ECE8DF;">通常明显更友好——校内排位说了算</td></tr>
+<table style="width:100%;border-collapse:collapse;font-size:13px;color:var(--color-ink-2);">
+  <tr style="background:var(--color-tutoring-tint);"><th style="text-align:left;padding:8px 10px;border:1px solid var(--color-rule);"></th><th style="text-align:left;padding:8px 10px;border:1px solid var(--color-rule);">名额分配到区</th><th style="text-align:left;padding:8px 10px;border:1px solid var(--color-rule);">名额分配到校</th></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--color-rule);">跟谁竞争</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">同区所有报了这个志愿的考生</td><td style="padding:8px 10px;border:1px solid var(--color-rule);"><b>只和本校同学比</b></td></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--color-rule);">谁能报</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">完成报名的考生基本都能报</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">仅限<b>不挑选生源的初中</b>里<b>在籍在读满 3 年</b>的应届生</td></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--color-rule);">志愿数</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">1 个</td><td style="padding:8px 10px;border:1px solid var(--color-rule);"><b>2 个平行志愿</b>（2026 年起，此前 1 个）</td></tr>
+  <tr><td style="padding:8px 10px;border:1px solid var(--color-rule);">分数线</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">接近该校统招线的水平</td><td style="padding:8px 10px;border:1px solid var(--color-rule);">通常明显更友好——校内排位说了算</td></tr>
 </table>
 </div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">两类志愿在同一批次里<b>可以同时填</b>：先投「到区」再投「到校」，任何一个录取，后面的批次就不再参加。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">两类志愿在同一批次里<b>可以同时填</b>：先投「到区」再投「到校」，任何一个录取，后面的批次就不再参加。</p>
 
 <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">800 分怎么算</h2>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">名额分配批次的投档总分是 <b>800 分 = 中考计分科目 750 分 + 综合考查 50 分</b>。综合考查由招生高中组织（含现场综合评价），实际操作中被录取的孩子基本都拿到接近满分——所以别被 800 迷惑，<b>真正拉开差距的还是那 750 分</b>。想看 750 分具体考哪几门、真要考到多少分才够（松江考生冲复旦附中，2025 年到区线 763/800），读这篇案例：<a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="color:#A8763E;font-weight:600;">《上海中考想进复旦附中怎么规划》</a>。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">名额分配批次的投档总分是 <b>800 分 = 中考计分科目 750 分 + 综合考查 50 分</b>。综合考查由招生高中组织（含现场综合评价），实际操作中被录取的孩子基本都拿到接近满分——所以别被 800 迷惑，<b>真正拉开差距的还是那 750 分</b>。想看 750 分具体考哪几门、真要考到多少分才够（松江考生冲复旦附中，2025 年到区线 763/800），读这篇案例：<a href="/blog/shanghai-zhongkao-fudan-fuzhong" style="color:var(--color-tutoring);font-weight:600;">《上海中考想进复旦附中怎么规划》</a>。</p>
 
 <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">「到校」的门道，也是最多人踩的坑</h2>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>坑一：不是每所初中都有到校资格。</b>只有「不挑选生源」的初中（主要是公办初中）才分得到名额；民办初中和择生源的学校没有。选初中的时候这就该算进账里。</p>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>坑二：在籍满 3 年才有资格。</b>初二、初三转学的孩子，即使转进了有名额的学校，也报不了到校志愿。转学前先想清楚这一条。</p>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>它的另一面是机会：</b>到校只看校内排名，跟全区无关。普通公办初中的年级头部，是整个政策设计里<b>最受益的一群人</b>。在牛校排中游可能够不到的机会，在普通初中排进前几名反而能拿到。这也是「牛校中游」和「普校头部」两种处境需要完全不同策略的原因。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>坑一：不是每所初中都有到校资格。</b>只有「不挑选生源」的初中（主要是公办初中）才分得到名额；民办初中和择生源的学校没有。选初中的时候这就该算进账里。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>坑二：在籍满 3 年才有资格。</b>初二、初三转学的孩子，即使转进了有名额的学校，也报不了到校志愿。转学前先想清楚这一条。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>它的另一面是机会：</b>到校只看校内排名，跟全区无关。普通公办初中的年级头部，是整个政策设计里<b>最受益的一群人</b>。在牛校排中游可能够不到的机会，在普通初中排进前几名反而能拿到。这也是「牛校中游」和「普校头部」两种处境需要完全不同策略的原因。</p>
 
 <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">三类孩子各怎么用</h2>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>民办 / 择生源学校的孩子</b>：没有到校资格，路径是「到区 + 统招」，目标分直接对齐目标校的到区线和统招线来定。</p>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>公办初中、排名靠前的孩子</b>：到校是主通道。盯两件事——本校历年分到哪些高中的名额、自己在年级的稳定排位；2026 年起能填 2 个平行志愿，冲稳搭配的空间比以前大。</p>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>公办初中、排名中游的孩子</b>：先把校内排名做上去，比空想目标校实际得多。名额就在你们学校内部，先别想高中，先定一个看得见的短期目标，比如这学期从年级 80 名进到 50 名。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>民办 / 择生源学校的孩子</b>：没有到校资格，路径是「到区 + 统招」，目标分直接对齐目标校的到区线和统招线来定。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>公办初中、排名靠前的孩子</b>：到校是主通道。盯两件事——本校历年分到哪些高中的名额、自己在年级的稳定排位；2026 年起能填 2 个平行志愿，冲稳搭配的空间比以前大。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>公办初中、排名中游的孩子</b>：先把校内排名做上去，比空想目标校实际得多。名额就在你们学校内部，先别想高中，先定一个看得见的短期目标，比如这学期从年级 80 名进到 50 名。</p>
 
 <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">时间点</h2>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">名额分配志愿和统招志愿在同一张志愿表上，<b>考前 5 月填报</b>；每年 3 月市教委发布当年中招文件，比例和细则可能微调——填志愿前以当年文件为准。</p>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">名额分配志愿和统招志愿在同一张志愿表上，<b>考前 5 月填报</b>；每年 3 月市教委发布当年中招文件，比例和细则可能微调——填志愿前以当年文件为准。</p>
 
-<div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:10px;">名额分配 · 自查四问</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">孩子的初中有没有「到校」资格？在籍满 3 年吗？</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">本校历年名额都给了哪些高中、大约要排年级第几？</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">到区志愿只有 1 个：冲一档还是求稳？</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">每年 3 月盯市教委当年中招文件，别用旧规则做决定</span></div></div>
+<div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-border);border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:10px;">名额分配 · 自查四问</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">孩子的初中有没有「到校」资格？在籍满 3 年吗？</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">本校历年名额都给了哪些高中、大约要排年级第几？</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">到区志愿只有 1 个：冲一档还是求稳？</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:var(--color-tutoring);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:var(--color-ink-3);">每年 3 月盯市教委当年中招文件，别用旧规则做决定</span></div></div>
 
-<p style="margin:0 0 15px;font-size:13px;color:#8B8578;">注：批次顺序、名额分配比例（委属 65% 到区；区属 50%–65%，其中约七成到校）、800 分构成、在籍满 3 年与 2026 年到校 2 个平行志愿等，均依据上海市教委中招政策及 2026 年实施细则的公开信息整理；每年细则以市教委当年 3 月文件为准。</p>
+<p style="margin:0 0 15px;font-size:13px;color:var(--color-muted-2);">注：批次顺序、名额分配比例（委属 65% 到区；区属 50%–65%，其中约七成到校）、800 分构成、在籍满 3 年与 2026 年到校 2 个平行志愿等，均依据上海市教委中招政策及 2026 年实施细则的公开信息整理；每年细则以市教委当年 3 月文件为准。</p>
 
-<div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">想知道孩子走哪条路最划算？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">带上成绩单和学校情况来聊 30 分钟：有没有到校资格、目标定在哪、差距在哪几科，当场给你捋清楚——第一次学情诊断免费。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
-<div style="margin:30px 0 2px;border-top:1px solid #ECE8DF;padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;">同类文章 · 中考</span><a href="/blog/?cat=tutor" style="font-size:12.5px;color:#8B8578;">这个板块全部 →</a></div><a href="/blog/grade9-chemistry-prep" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #ECE8DF;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">初三才开化学，一年就中考：暑假该抢跑什么、不该抢什么</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">08-04</span></a><a href="/blog/english-vocab-forgetting" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">单词背了就忘，不是记性差，是复习排班错了</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">07-26</span></a></div>
+<div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-border);border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">想知道孩子走哪条路最划算？</div><div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">带上成绩单和学校情况来聊 30 分钟：有没有到校资格、目标定在哪、差距在哪几科，当场给你捋清楚——第一次学情诊断免费。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:var(--color-brand);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
+<div style="margin:30px 0 2px;border-top:1px solid var(--color-rule);padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">同类文章 · 中考</span><a href="/blog/?cat=tutor" style="font-size:12.5px;color:var(--color-muted-2);">这个板块全部 →</a></div><a href="/blog/grade9-chemistry-prep" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--color-rule);"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">初三才开化学，一年就中考：暑假该抢跑什么、不该抢什么</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-04</span></a><a href="/blog/english-vocab-forgetting" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">单词背了就忘，不是记性差，是复习排班错了</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">07-26</span></a></div>
   </article>
 
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/website" style="color:#6E6A62;">网站开发</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/tutoring" style="color:var(--color-muted);">初中辅导</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/website" style="color:var(--color-muted);">网站开发</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>

@@ -18,69 +18,234 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"2026 上海中考复盘 · 综合测试：物理化学都在考「你真做过实验吗」","description":"2026 上海中考综合测试评析拆解：物理以实验为载体考科学思维——测电阻要选器材判故障，研究浮力要选图像给推理；化学主题式真实情境。实验，是下一届最该改变的备考重心。","datePublished":"2026-06-30","dateModified":"2026-06-30","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/zhongkao-2026-science-review","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 </style>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
 
+  <main>
   <article style="padding:26px 22px 8px;">
-    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
-    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;border:1px solid #DCC9AE;padding:3px 10px;border-radius:999px;background:#FAF9F6;">中考</span></div>
+    <a href="/blog/" style="font-size:12.5px;color:var(--color-muted-2);">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;background:var(--color-paper);">中考</span></div>
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">2026 上海中考复盘 · 综合测试：物理化学都在考「你真做过实验吗」</h1>
-    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 6 月 30 日</div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">综合测试是「新中考」结构里最容易被家长看错重心的一张卷：它不是「物理卷+化学卷」的简单拼接，而是一张 150 分的组合卷。先看构成：</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">想逐题对着做的，配套写了<a href="/blog/zhongkao-2026-science-questions" style="color:#A8763E;font-weight:600;">《2026 物理化学真题精讲》</a>：物理六道真题、化学四大情境题、跨学科「果洛诱虫」案例，逐题讲考点和答法。这一篇讲趋势，那一篇做题。</p><figure style="margin:20px 0 22px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 12px 8px;"><svg viewBox="0 0 330 130" style="display:block;width:100%;height:auto;" role="img" aria-label="综合测试150分的构成：物理70分、化学50分、实验操作15分、跨学科案例分析15分">
+    <div style="font-size:12px;color:var(--color-muted-3);margin-bottom:22px;">方拓 · 2026 年 6 月 30 日</div>
+<p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">综合测试是「新中考」结构里最容易被家长看错重心的一张卷：它不是「物理卷+化学卷」的简单拼接，而是一张 150 分的组合卷。先看构成：</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">想逐题对着做的，配套写了<a href="/blog/zhongkao-2026-science-questions" style="color:var(--color-tutoring);font-weight:600;">《2026 物理化学真题精讲》</a>：物理六道真题、化学四大情境题、跨学科「果洛诱虫」案例，逐题讲考点和答法。这一篇讲趋势，那一篇做题。</p><figure style="margin:20px 0 22px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px 12px 8px;"><svg viewBox="0 0 330 130" style="display:block;width:100%;height:auto;" role="img" aria-label="综合测试150分的构成：物理70分、化学50分、实验操作15分、跨学科案例分析15分">
 <g font-family="-apple-system,'PingFang SC',sans-serif" font-size="11">
-<text x="4" y="24" fill="#3F3D36">物理</text><rect x="52" y="12" width="196" height="18" rx="4" fill="#A8763E"/><text x="254" y="26" fill="#A8763E" font-weight="700">70 分</text>
-<text x="4" y="56" fill="#3F3D36">化学</text><rect x="52" y="44" width="140" height="18" rx="4" fill="#C89A64"/><text x="198" y="58" fill="#8B8578">50 分</text>
-<text x="4" y="88" fill="#3F3D36">实验操作</text><rect x="52" y="76" width="42" height="18" rx="4" fill="#DCC9AE"/><text x="100" y="90" fill="#8B8578">15 分</text>
-<text x="4" y="120" fill="#3F3D36">跨学科</text><rect x="52" y="108" width="42" height="18" rx="4" fill="#DCC9AE"/><text x="100" y="122" fill="#8B8578">15 分</text>
-</g></svg><figcaption style="font-size:12px;color:#A9A296;text-align:center;padding:8px 6px 4px;">图：综合测试 150 分的构成——物理是大头，实验操作和跨学科的 30 分是过程与能力分</figcaption></figure><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">物理：题目长在实验上</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">今年考试院评析里最值得注意的一句话是：试卷<b>以实验为载体</b>，考查科学推理、科学论证能力。落到具体题目：「测量电阻」主题要求根据实验数据<b>合理选择器材</b>、根据实验现象<b>推断电路故障</b>；「研究浮力」主题要求分析数据、根据浮力产生的原因<b>选择正确图像</b>，并写出分析推理过程。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">注意这些动词：选择、推断、分析、论证。<b>背结论是答不了这种题的</b>——你可以背下「阿基米德原理」，但选不出哪张图像对，因为那需要你真的理解这个实验在干什么。平时实验课「看老师做、抄结论」的孩子，在这种卷子面前会很吃力。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">化学：难度恰当，意味着细节定胜负</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">化学部分依据 2022 年版课标，主题式真实情境，评析给的判断是「结构合理、问题设置巧妙、总体难度恰当」。翻译一下：化学不打算用难题筛人，那么筛人的就是<b>规范和细节</b>——化学用语写错一个下标、方程式没配平、现象描述不完整，分就没了。化学是理科里最像文科的那部分，靠的是准确记忆加规范表达。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">给下一届：备考重心的三个调整</h2><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>一、实验课当正课上。</b>每个课内实验过三个问题：这个实验为什么这么设计？换一件器材行不行？数据画成图像应该长什么样？这三问正是今年考题的出题角度。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>二、图像题专练。</b>物理的图像（v-t、F-x、浮力-深度、电流-电压）是「数据→规律」的翻译题，和数学的函数图像互相借力，专门练一个月见效很快。物理刚起步的初二学生，先把<a href="/blog/junior-physics-habits" style="color:#B5442E;text-decoration:underline;">两个底层习惯</a>换过来。</p><p style="margin:0 0 15px;font-size:15px;color:#3F3D36;"><b>三、别忽视那 30 分。</b>实验操作 15 分是练熟就能拿满的确定性分数；跨学科案例分析 15 分考的是阅读材料+建模，本质是「理科阅读理解」，平时读点科普、练两套真题样例就不吃亏。</p>
-<div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">物理化学想在初三上学期就定住基本盘？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">第一次学情诊断免费：理化的丢分点比语数英更集中，一次诊断基本能看清主要矛盾在概念、实验还是计算。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
-<div style="margin:30px 0 2px;border-top:1px solid #ECE8DF;padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;">同类文章 · 中考</span><a href="/blog/?cat=tutor" style="font-size:12.5px;color:#8B8578;">这个板块全部 →</a></div><a href="/blog/junior-physics-habits" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid #ECE8DF;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">初二物理开局就掉队？多半是这两个习惯没换过来</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">07-13</span></a><a href="/blog/zhongkao-2026-english-review" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">2026 上海中考复盘 · 英语：卷子越来越「活」，死背单词的收益在下降</span><span style="font-family:monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">06-27</span></a></div>
+<text x="4" y="24" fill="var(--color-ink-2)">物理</text><rect x="52" y="12" width="196" height="18" rx="4" fill="var(--color-tutoring)"/><text x="254" y="26" fill="var(--color-tutoring)" font-weight="700">70 分</text>
+<text x="4" y="56" fill="var(--color-ink-2)">化学</text><rect x="52" y="44" width="140" height="18" rx="4" fill="#C89A64"/><text x="198" y="58" fill="var(--color-muted-2)">50 分</text>
+<text x="4" y="88" fill="var(--color-ink-2)">实验操作</text><rect x="52" y="76" width="42" height="18" rx="4" fill="var(--color-tutoring-border)"/><text x="100" y="90" fill="var(--color-muted-2)">15 分</text>
+<text x="4" y="120" fill="var(--color-ink-2)">跨学科</text><rect x="52" y="108" width="42" height="18" rx="4" fill="var(--color-tutoring-border)"/><text x="100" y="122" fill="var(--color-muted-2)">15 分</text>
+</g></svg><figcaption style="font-size:12px;color:var(--color-muted-3);text-align:center;padding:8px 6px 4px;">图：综合测试 150 分的构成——物理是大头，实验操作和跨学科的 30 分是过程与能力分</figcaption></figure><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">物理：题目长在实验上</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">今年考试院评析里最值得注意的一句话是：试卷<b>以实验为载体</b>，考查科学推理、科学论证能力。落到具体题目：「测量电阻」主题要求根据实验数据<b>合理选择器材</b>、根据实验现象<b>推断电路故障</b>；「研究浮力」主题要求分析数据、根据浮力产生的原因<b>选择正确图像</b>，并写出分析推理过程。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">注意这些动词：选择、推断、分析、论证。<b>背结论是答不了这种题的</b>——你可以背下「阿基米德原理」，但选不出哪张图像对，因为那需要你真的理解这个实验在干什么。平时实验课「看老师做、抄结论」的孩子，在这种卷子面前会很吃力。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">化学：难度恰当，意味着细节定胜负</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);">化学部分依据 2022 年版课标，主题式真实情境，评析给的判断是「结构合理、问题设置巧妙、总体难度恰当」。翻译一下：化学不打算用难题筛人，那么筛人的就是<b>规范和细节</b>——化学用语写错一个下标、方程式没配平、现象描述不完整，分就没了。化学是理科里最像文科的那部分，靠的是准确记忆加规范表达。</p><h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">给下一届：备考重心的三个调整</h2><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>一、实验课当正课上。</b>每个课内实验过三个问题：这个实验为什么这么设计？换一件器材行不行？数据画成图像应该长什么样？这三问正是今年考题的出题角度。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>二、图像题专练。</b>物理的图像（v-t、F-x、浮力-深度、电流-电压）是「数据→规律」的翻译题，和数学的函数图像互相借力，专门练一个月见效很快。物理刚起步的初二学生，先把<a href="/blog/junior-physics-habits" style="color:var(--color-brand);text-decoration:underline;">两个底层习惯</a>换过来。</p><p style="margin:0 0 15px;font-size:15px;color:var(--color-ink-2);"><b>三、别忽视那 30 分。</b>实验操作 15 分是练熟就能拿满的确定性分数；跨学科案例分析 15 分考的是阅读材料+建模，本质是「理科阅读理解」，平时读点科普、练两套真题样例就不吃亏。</p>
+<div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-border);border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">物理化学想在初三上学期就定住基本盘？</div><div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">第一次学情诊断免费：理化的丢分点比语数英更集中，一次诊断基本能看清主要矛盾在概念、实验还是计算。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:var(--color-brand);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
+<div style="margin:30px 0 2px;border-top:1px solid var(--color-rule);padding-top:16px;"><div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;"><span style="font-family:monospace;font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">同类文章 · 中考</span><a href="/blog/?cat=tutor" style="font-size:12.5px;color:var(--color-muted-2);">这个板块全部 →</a></div><a href="/blog/junior-physics-habits" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--color-rule);"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">初二物理开局就掉队？多半是这两个习惯没换过来</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">07-13</span></a><a href="/blog/zhongkao-2026-english-review" style="display:flex;align-items:baseline;gap:10px;padding:11px 0;"><span style="flex:1;font-size:14px;font-weight:600;line-height:1.5;">2026 上海中考复盘 · 英语：卷子越来越「活」，死背单词的收益在下降</span><span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">06-27</span></a></div>
   </article>
 
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/website" style="color:#6E6A62;">网站开发</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/tutoring" style="color:var(--color-muted);">初中辅导</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/website" style="color:var(--color-muted);">网站开发</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>

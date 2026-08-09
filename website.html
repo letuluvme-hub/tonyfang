@@ -18,73 +18,237 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="#FAF9F6">
+<meta name="theme-color" content="var(--color-paper)">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"网站全栈开发","provider":{"@type":"Person","name":"方拓","alumniOf":[{"@type":"CollegeOrUniversity","name":"东华大学","sameAs":"https://www.dhu.edu.cn"},{"@type":"CollegeOrUniversity","name":"复旦大学","sameAs":"https://www.fudan.edu.cn"},{"@type":"CollegeOrUniversity","name":"University of California, Berkeley","alternateName":"加州大学伯克利分校","sameAs":"https://www.berkeley.edu"}],"url":"https://fangtuo.top/"},"description":"官网、落地页、个人简历网站、小工具，从设计到上线一个人搞定","areaServed":"CN","url":"https://fangtuo.top/website"}</script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
 <style>
-html{scroll-behavior:smooth;}
-body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
-a{color:#26251F;text-decoration:none;}
-a:hover{color:#B5442E;}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* css:end */
 @keyframes blink{0%,49%{opacity:1;}50%,100%{opacity:0;}}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"我完全不懂网站，能做吗？","acceptedAnswer":{"@type":"Answer","text":"完全可以，我的客户大多不懂技术。你只要说清楚给谁看、想让人看完做什么（打电话？加微信？下单？），剩下的翻译成技术方案是我的事。"}},{"@type":"Question","name":"网站跟公众号、小程序有啥区别？","acceptedAnswer":{"@type":"Answer","text":"公众号和小程序只能在微信里用；网站是一个链接，微信、短信、百度、名片上都能放，谁点都能开，也更容易被搜索引擎和 AI 找到。"}},{"@type":"Question","name":"两周真的能上线吗？","acceptedAnswer":{"@type":"Answer","text":"做网站这部分可以，前提是文字、图片、店招这些你能及时给我。要提醒的是：如果网址是新买的，还要等国家的备案审批（一般 1–2 周），这段时间要另算。复杂功能那部分我们单独排时间。"}},{"@type":"Question","name":"上线后出问题找谁？","acceptedAnswer":{"@type":"Answer","text":"找我本人。报价含首年基础维护，网站坏了、打不开、显示乱了，免费修；内容小改动一般当天处理。"}},{"@type":"Question","name":"域名备案这些你管吗？","acceptedAnswer":{"@type":"Answer","text":"全包。买网址、走国家要求的网站审批（叫「备案」，跟开店办执照差不多）、租服务器，都我来跑；你只要提供营业执照和身份证配合拍个照。这几笔钱是交给运营商的，多少我原样转给你，不赚差价。要注意：新网址的备案审批一般要 1–2 周，这段时间不算在我做网站的 14 天里；如果你的网址已经备过案，两周内就能开。"}}]}</script>
-<link rel="stylesheet" href="/assets/desktop.css">
 </head>
 <body>
-<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+<div class="shell">
 
-  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
     <a href="/" style="display:flex;align-items:center;gap:8px;">
-      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
     </a>
-    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
-  </div>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
 
   <!-- Hero：终端 -->
+  <main>
   <div style="padding:34px 22px 36px;background:#232823;">
     <div style="display:inline-block;font-family:monospace;font-size:11px;color:#7FAE9C;letter-spacing:2px;border:1px solid #3C4A42;padding:3px 10px;border-radius:999px;margin-bottom:14px;">开店的 / 做工作室的 · 做网站 · 一个人全包</div>
-    <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:34px;line-height:1.4;font-weight:900;color:#FAF9F6;">做一个<br>你自己的网站</h1>
+    <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:34px;line-height:1.4;font-weight:900;color:var(--color-paper);">做一个<br>你自己的网站</h1>
     <p style="margin:0 0 20px;font-size:15px;color:#9DB8AC;">给你一个专属链接，发到微信里，<br>别人一点就能看到你的店、你的服务。像这样👇</p>
     <div style="background:#EDEDED;border-radius:12px;padding:16px 14px;margin-bottom:14px;">
       <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <div style="width:30px;height:30px;border-radius:6px;background:#C9C4B8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:#8B8578;">客户</div>
-        <div style="background:#FFFFFF;border-radius:4px 12px 12px 12px;padding:8px 12px;font-size:13.5px;color:#26251F;max-width:200px;">你们家有网站吗？想先看看你们做过的东西</div>
+        <div style="width:30px;height:30px;border-radius:6px;background:#C9C4B8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--color-muted-2);">客户</div>
+        <div style="background:var(--color-white);border-radius:4px 12px 12px 12px;padding:8px 12px;font-size:13.5px;color:var(--color-ink);max-width:200px;">你们家有网站吗？想先看看你们做过的东西</div>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px;">
-        <div style="background:#95EC69;border-radius:12px 4px 12px 12px;padding:8px 12px;font-size:13.5px;color:#26251F;">有，点这个就能打开👇</div>
-        <div style="width:30px;height:30px;border-radius:6px;background:#B5442E;color:#FAF9F6;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13px;">拓</div>
+        <div style="background:#95EC69;border-radius:12px 4px 12px 12px;padding:8px 12px;font-size:13.5px;color:var(--color-ink);">有，点这个就能打开👇</div>
+        <div style="width:30px;height:30px;border-radius:6px;background:var(--color-brand);color:var(--color-paper);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13px;">拓</div>
       </div>
       <div style="display:flex;justify-content:flex-end;">
-        <div style="background:#FFFFFF;border-radius:12px 4px 12px 12px;padding:10px 12px;display:flex;gap:10px;align-items:center;max-width:220px;margin-right:38px;">
-          <div style="width:34px;height:34px;background:#4A7A6B;border-radius:6px;color:#FAF9F6;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;flex-shrink:0;">方</div>
-          <div><div style="font-size:13px;font-weight:700;color:#26251F;">方拓工作室 · 官网</div><div style="font-family:monospace;font-size:11px;color:#8B8578;">fangtuo.top</div></div>
+        <div style="background:var(--color-white);border-radius:12px 4px 12px 12px;padding:10px 12px;display:flex;gap:10px;align-items:center;max-width:220px;margin-right:38px;">
+          <div style="width:34px;height:34px;background:var(--color-website);border-radius:6px;color:var(--color-paper);display:flex;align-items:center;justify-content:center;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;flex-shrink:0;">方</div>
+          <div><div style="font-size:13px;font-weight:700;color:var(--color-ink);">方拓工作室 · 官网</div><div style="font-family:monospace;font-size:11px;color:var(--color-muted-2);">fangtuo.top</div></div>
         </div>
       </div>
     </div>
     <div style="font-size:12.5px;color:#7FAE9C;margin-bottom:20px;">一个链接，就是你的门面。从聊需求到上线，一般 14 天。<span style="animation:blink 1.1s step-end infinite;">▌</span></div>
-    <a href="#wechat" data-cta="hero" style="display:block;text-align:center;padding:15px 0;background:#B5442E;color:#FAF9F6;font-size:16.5px;font-weight:700;letter-spacing:2px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.35);">免费评估需求 · 加微信聊</a>
+    <a href="#wechat" data-cta="hero" style="display:block;text-align:center;padding:15px 0;background:var(--color-brand);color:var(--color-paper);font-size:16.5px;font-weight:700;letter-spacing:2px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.35);">免费评估需求 · 加微信聊</a>
   </div>
 
   <div style="padding:32px 22px 8px;">
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0 0 14px;">这些情况，你就需要一个网站</h2>
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;gap:10px;align-items:flex-start;background:#F3F1EA;border-radius:10px;padding:12px 14px;">
-        <span style="color:#4A7A6B;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:#4A473F;">客户要看官网，你只能发截图</span>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;">
+        <span style="color:var(--color-website);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:var(--color-ink-3);">客户要看官网，你只能发截图</span>
       </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;background:#F3F1EA;border-radius:10px;padding:12px 14px;">
-        <span style="color:#4A7A6B;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:#4A473F;">想让人在网上搜得到你</span>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;">
+        <span style="color:var(--color-website);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:var(--color-ink-3);">想让人在网上搜得到你</span>
       </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;background:#F3F1EA;border-radius:10px;padding:12px 14px;">
-        <span style="color:#4A7A6B;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:#4A473F;">广告在投，客户没来</span>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;">
+        <span style="color:var(--color-website);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:var(--color-ink-3);">广告在投，客户没来</span>
       </div>
-      <div style="display:flex;gap:10px;align-items:flex-start;background:#F3F1EA;border-radius:10px;padding:12px 14px;">
-        <span style="color:#4A7A6B;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:#4A473F;">外包太贵，改个字等一周</span>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;">
+        <span style="color:var(--color-website);font-weight:900;flex-shrink:0;">✓</span><span style="font-size:14.5px;color:var(--color-ink-3);">外包太贵，改个字等一周</span>
       </div>
     </div>
   </div>
@@ -92,29 +256,29 @@ a:hover{color:#B5442E;}
   <div style="padding:32px 22px 8px;">
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0 0 14px;">具体能做什么</h2>
     <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#4A7A6B;flex-shrink:0;">壹</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">店铺官网</div><div style="font-size:13px;color:#6E6A62;">你是谁、做什么、怎么联系</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-website);flex-shrink:0;">壹</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">店铺官网</div><div style="font-size:13px;color:var(--color-muted);">你是谁、做什么、怎么联系</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#4A7A6B;flex-shrink:0;">贰</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">广告落地页</div><div style="font-size:13px;color:#6E6A62;">看完就想加你微信</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-website);flex-shrink:0;">贰</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">广告落地页</div><div style="font-size:13px;color:var(--color-muted);">看完就想加你微信</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#4A7A6B;flex-shrink:0;">叁</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">简历网站</div><div style="font-size:13px;color:#6E6A62;">求职接单，发一个链接就够</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-website);flex-shrink:0;">叁</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">简历网站</div><div style="font-size:13px;color:var(--color-muted);">求职接单，发一个链接就够</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#4A7A6B;flex-shrink:0;">肆</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">小工具</div><div style="font-size:13px;color:#6E6A62;">预约、报名、查询</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-website);flex-shrink:0;">肆</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">小工具</div><div style="font-size:13px;color:var(--color-muted);">预约、报名、查询</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#4A7A6B;flex-shrink:0;">伍</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">全包上线</div><div style="font-size:13px;color:#6E6A62;">买网址、走审批，你不用操心</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-website);flex-shrink:0;">伍</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">全包上线</div><div style="font-size:13px;color:var(--color-muted);">买网址、走审批，你不用操心</div></div>
       </div>
-      <div style="display:flex;gap:14px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:14px 16px;">
-        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:#4A7A6B;flex-shrink:0;">陆</div>
-        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">管到底</div><div style="font-size:13px;color:#6E6A62;">首年维护免费，随叫随到</div></div>
+      <div style="display:flex;gap:14px;background:var(--color-white);border:1px solid var(--color-rule);border-radius:10px;padding:14px 16px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-website);flex-shrink:0;">陆</div>
+        <div><div style="font-size:15px;font-weight:700;margin-bottom:1px;">管到底</div><div style="font-size:13px;color:var(--color-muted);">首年维护免费，随叫随到</div></div>
       </div>
     </div>
   </div>
@@ -122,36 +286,36 @@ a:hover{color:#B5442E;}
   <!-- 个人简历网站 -->
   <div style="padding:32px 22px 8px;">
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0 0 6px;">一份会说话的简历</h2>
-    <div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">把简历做成专属域名的个人网站。投简历、谈客户时发一个链接，比 PDF 体面得多，还能放作品、数据和访客统计。</div>
+    <div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">把简历做成专属域名的个人网站。投简历、谈客户时发一个链接，比 PDF 体面得多，还能放作品、数据和访客统计。</div>
     <div style="background:#232823;border-radius:12px;padding:16px 18px;font-family:monospace;font-size:13.5px;line-height:2.2;color:#9DB8AC;margin-bottom:12px;">
       <div style="font-size:10.5px;color:#5F7A70;letter-spacing:1px;margin-bottom:4px;">网址可以长这样</div>
-      <div><span style="color:#FAF9F6;">fangtuo</span>.top</div>
-      <div><span style="color:#FAF9F6;">liwei</span>.com</div>
-      <div><span style="color:#FAF9F6;">zhangyi</span>.cn</div>
-      <div>cv.<span style="color:#FAF9F6;">wanglin</span>.cn</div>
+      <div><span style="color:var(--color-paper);">fangtuo</span>.top</div>
+      <div><span style="color:var(--color-paper);">liwei</span>.com</div>
+      <div><span style="color:var(--color-paper);">zhangyi</span>.cn</div>
+      <div>cv.<span style="color:var(--color-paper);">wanglin</span>.cn</div>
     </div>
-    <div style="font-size:12.5px;color:#8B8578;">域名注册几十元一年，选网址、把网站架起来这些事我来弄；网站内容你自己随时能改。</div>
+    <div style="font-size:12.5px;color:var(--color-muted-2);">域名注册几十元一年，选网址、把网站架起来这些事我来弄；网站内容你自己随时能改。</div>
   </div>
 
   <div style="padding:32px 22px 8px;">
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0 0 14px;">怎么合作</h2>
     <div style="position:relative;">
-      <div style="position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:#DCE8E2;"></div>
+      <div style="position:absolute;left:15px;top:14px;bottom:14px;width:2px;background:var(--color-website-border);"></div>
       <div style="display:flex;gap:14px;margin-bottom:14px;position:relative;">
-        <div style="width:32px;height:32px;border-radius:50%;background:#4A7A6B;color:#FAF9F6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px #FAF9F6;">1</div>
-        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">免费咨询</span><span style="font-size:13px;color:#8B8578;"> — 聊清楚目标和预算，评估可行性</span></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-website);color:var(--color-paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--color-paper);">1</div>
+        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">免费咨询</span><span style="font-size:13px;color:var(--color-muted-2);"> — 聊清楚目标和预算，评估可行性</span></div>
       </div>
       <div style="display:flex;gap:14px;margin-bottom:14px;position:relative;">
-        <div style="width:32px;height:32px;border-radius:50%;background:#4A7A6B;color:#FAF9F6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px #FAF9F6;">2</div>
-        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">确定方案</span><span style="font-size:13px;color:#8B8578;"> — 先给你一张草图：从上到下每屏放什么，再加报价和时间表</span></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-website);color:var(--color-paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--color-paper);">2</div>
+        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">确定方案</span><span style="font-size:13px;color:var(--color-muted-2);"> — 先给你一张草图：从上到下每屏放什么，再加报价和时间表</span></div>
       </div>
       <div style="display:flex;gap:14px;margin-bottom:14px;position:relative;">
-        <div style="width:32px;height:32px;border-radius:50%;background:#4A7A6B;color:#FAF9F6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px #FAF9F6;">3</div>
-        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">开发交付</span><span style="font-size:13px;color:#8B8578;"> — 设计确认后开发，每周同步进度</span></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-website);color:var(--color-paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--color-paper);">3</div>
+        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">开发交付</span><span style="font-size:13px;color:var(--color-muted-2);"> — 设计确认后开发，每周同步进度</span></div>
       </div>
       <div style="display:flex;gap:14px;margin-bottom:14px;position:relative;">
-        <div style="width:32px;height:32px;border-radius:50%;background:#4A7A6B;color:#FAF9F6;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px #FAF9F6;">4</div>
-        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">上线之后</span><span style="font-size:13px;color:#8B8578;"> — 网站坏了免费修，内容小改动一般当天处理</span></div>
+        <div style="width:32px;height:32px;border-radius:50%;background:var(--color-website);color:var(--color-paper);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 0 4px var(--color-paper);">4</div>
+        <div style="padding-top:3px;"><span style="font-size:15px;font-weight:700;">上线之后</span><span style="font-size:13px;color:var(--color-muted-2);"> — 网站坏了免费修，内容小改动一般当天处理</span></div>
       </div>
     </div>
   </div>
@@ -159,103 +323,104 @@ a:hover{color:#B5442E;}
   <div style="padding:32px 22px 8px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;">
       <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0;">建站实操笔记</h2>
-      <a href="/blog/?cat=web" style="font-size:13px;color:#8B8578;">全部 4 篇 →</a>
+      <a href="/blog/?cat=web" style="font-size:13px;color:var(--color-muted-2);">全部 4 篇 →</a>
     </div>
-    <div style="font-size:12.5px;color:#8B8578;margin-bottom:6px;">花钱之前，先把这两个问题想清楚</div>
-    <a href="/blog/why-small-business-website" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ECE8DF;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#4A7A6B;background:#E7F0EC;border-radius:4px;padding:1px 6px;">建站</span>
+    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:6px;">花钱之前，先把这两个问题想清楚</div>
+    <a href="/blog/why-small-business-website" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--color-rule);font-size:14px;">
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-website);background:var(--color-website-tint);border-radius:4px;padding:1px 6px;">建站</span>
       <span style="flex:1;font-weight:600;">小生意到底要不要做个网站</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
-    <a href="/blog/website-landing-page-difference" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ECE8DF;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#4A7A6B;background:#E7F0EC;border-radius:4px;padding:1px 6px;">建站</span>
+    <a href="/blog/website-landing-page-difference" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--color-rule);font-size:14px;">
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-website);background:var(--color-website-tint);border-radius:4px;padding:1px 6px;">建站</span>
       <span style="flex:1;font-weight:600;">落地页和官网不是一回事：花钱之前先分清</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
-    <a href="/blog/website-cost-breakdown" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #ECE8DF;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#4A7A6B;background:#E7F0EC;border-radius:4px;padding:1px 6px;">建站</span>
+    <a href="/blog/website-cost-breakdown" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--color-rule);font-size:14px;">
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-website);background:var(--color-website-tint);border-radius:4px;padding:1px 6px;">建站</span>
       <span style="flex:1;font-weight:600;">第一次做网站，钱到底花在哪</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
     <a href="/blog/landing-page-five-checks" style="display:flex;align-items:center;gap:8px;padding:12px 0;font-size:14px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:#4A7A6B;background:#E7F0EC;border-radius:4px;padding:1px 6px;">建站</span>
+      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-website);background:var(--color-website-tint);border-radius:4px;padding:1px 6px;">建站</span>
       <span style="flex:1;font-weight:600;">落地页没转化？先查这五个地方</span>
-      <span style="color:#B0A99B;font-size:13px;flex-shrink:0;">→</span>
+      <span style="color:var(--color-muted-5);font-size:13px;flex-shrink:0;">→</span>
     </a>
   </div>
 
   <div style="padding:32px 22px 8px;">
     <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin:0 0 14px;">常见问题</h2>
     <div id="faq" style="display:flex;flex-direction:column;">
-      <div class="faq-item" data-open="1" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="1" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">我完全不懂网站，能做吗？</span>
-          <span class="faq-icon" style="color:#4A7A6B;font-size:18px;flex-shrink:0;transform:rotate(45deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-website);font-size:18px;flex-shrink:0;transform:rotate(45deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:block;padding:0 2px 16px;font-size:14px;color:#6E6A62;">完全可以，我的客户大多不懂技术。你只要说清楚给谁看、想让人看完做什么（打电话？加微信？下单？），剩下的翻译成技术方案是我的事。</div>
+        <div class="faq-a" style="display:block;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">完全可以，我的客户大多不懂技术。你只要说清楚给谁看、想让人看完做什么（打电话？加微信？下单？），剩下的翻译成技术方案是我的事。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">网站跟公众号、小程序有啥区别？</span>
-          <span class="faq-icon" style="color:#4A7A6B;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-website);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">公众号和小程序只能在微信里用；网站是一个链接，微信、短信、百度、名片上都能放，谁点都能开，也更容易被搜索引擎和 AI 找到。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">公众号和小程序只能在微信里用；网站是一个链接，微信、短信、百度、名片上都能放，谁点都能开，也更容易被搜索引擎和 AI 找到。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">两周真的能上线吗？</span>
-          <span class="faq-icon" style="color:#4A7A6B;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-website);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">做网站这部分可以，前提是文字、图片、店招这些你能及时给我。要提醒的是：如果网址是新买的，还要等国家的备案审批（一般 1–2 周），这段时间要另算。复杂功能那部分我们单独排时间。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">做网站这部分可以，前提是文字、图片、店招这些你能及时给我。要提醒的是：如果网址是新买的，还要等国家的备案审批（一般 1–2 周），这段时间要另算。复杂功能那部分我们单独排时间。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">上线后出问题找谁？</span>
-          <span class="faq-icon" style="color:#4A7A6B;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-website);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">找我本人。报价含首年基础维护，网站坏了、打不开、显示乱了，免费修；内容小改动一般当天处理。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">找我本人。报价含首年基础维护，网站坏了、打不开、显示乱了，免费修；内容小改动一般当天处理。</div>
       </div>
-      <div class="faq-item" data-open="0" style="border-bottom:1px solid #ECE8DF;">
+      <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">
           <span style="font-size:15px;font-weight:600;">域名备案这些你管吗？</span>
-          <span class="faq-icon" style="color:#4A7A6B;font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
+          <span class="faq-icon" style="color:var(--color-website);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:#6E6A62;">全包。买网址、走国家要求的网站审批（叫「备案」，跟开店办执照差不多）、租服务器，都我来跑；你只要提供营业执照和身份证配合拍个照。这几笔钱是交给运营商的，多少我原样转给你，不赚差价。要注意：新网址的备案审批一般要 1–2 周，这段时间不算在我做网站的 14 天里；如果你的网址已经备过案，两周内就能开。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">全包。买网址、走国家要求的网站审批（叫「备案」，跟开店办执照差不多）、租服务器，都我来跑；你只要提供营业执照和身份证配合拍个照。这几笔钱是交给运营商的，多少我原样转给你，不赚差价。要注意：新网址的备案审批一般要 1–2 周，这段时间不算在我做网站的 14 天里；如果你的网址已经备过案，两周内就能开。</div>
       </div>
     </div>
   </div>
 
   <div style="padding:32px 22px 6px;">
-    <div style="background:#E7F0EC;border:1px solid #DCE8E2;border-radius:14px;padding:26px 22px;text-align:center;">
-      <div style="font-family:monospace;font-size:11px;color:#4A7A6B;letter-spacing:2px;margin-bottom:8px;">定价</div>
+    <div style="background:var(--color-website-tint);border:1px solid var(--color-website-border);border-radius:14px;padding:26px 22px;text-align:center;">
+      <div style="font-family:monospace;font-size:11px;color:var(--color-website);letter-spacing:2px;margin-bottom:8px;">定价</div>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:24px;font-weight:900;margin-bottom:6px;">按需报价 · 咨询免费</div>
       <div style="font-size:13px;color:#5F7A70;margin-bottom:18px;">落地页 / 官网 / 定制工具价格差别大，<br>把需求发我，24 小时内给报价和工期。</div>
-      <a href="#wechat" data-cta="price" style="display:block;padding:14px 0;background:#B5442E;color:#FAF9F6;font-size:16px;font-weight:700;letter-spacing:2px;border-radius:10px;">聊聊你的需求</a>
+      <a href="#wechat" data-cta="price" style="display:block;padding:14px 0;background:var(--color-brand);color:var(--color-paper);font-size:16px;font-weight:700;letter-spacing:2px;border-radius:10px;">聊聊你的需求</a>
     </div>
-    <div style="text-align:center;font-size:11.5px;color:#B0A99B;padding:14px 10px 8px;">报价含首年基础维护；域名、服务器等第三方费用实报实销。</div>
+    <div style="text-align:center;font-size:11.5px;color:var(--color-muted-5);padding:14px 10px 8px;">报价含首年基础维护；域名、服务器等第三方费用实报实销。</div>
   </div>
 
-  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
     <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:170px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">两周后，你的网站在线上。</div>
-      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注「建站」</div>
-      <div style="width:126px;margin:0 auto 12px;"><img src="assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;width:126px;height:126px;background:repeating-linear-gradient(45deg,#FAF9F6,#FAF9F6 6px,#E0DCD1 6px,#E0DCD1 12px);border-radius:8px;align-items:center;justify-content:center;"><span style="font-family:monospace;font-size:11px;color:#8B8578;">微信二维码</span></div></div>
-      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
-      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">两周后，你的网站在线上。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注「建站」</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;width:126px;height:126px;background:repeating-linear-gradient(45deg,var(--color-paper),var(--color-paper) 6px,var(--color-border-2) 6px,var(--color-border-2) 12px);border-radius:8px;align-items:center;justify-content:center;"><span style="font-family:monospace;font-size:11px;color:var(--color-muted-2);">微信二维码</span></div></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
     </div>
   </div>
+  </main>
 
-  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
-      <a href="/" style="color:#6E6A62;">首页</a>
-      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
-      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
-      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
-      <a href="/research" style="color:#6E6A62;">数据调研</a>
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+      <a href="/tutoring" style="color:var(--color-muted);">初中辅导</a>
+      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
+      <a href="/research" style="color:var(--color-muted);">数据调研</a>
     </div>
-    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
-  </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
 </div>
 
 <script>
