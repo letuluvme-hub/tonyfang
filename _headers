@@ -5,3 +5,9 @@
 # 后者兜住"页面已打开、期间又发布了新版本"的情况。
 /*
   Cache-Control: public, max-age=0, must-revalidate
+
+# 字体子集的文件名带内容哈希（gen_fonts.py 生成），内容一变文件名就变，所以可以
+# 放心给一年缓存 + immutable，不必每次访问都回源校验 —— 几百 KB 的中文字库不该
+# 跟 HTML 一样每次 revalidate。旧哈希的文件由 gen_fonts.py 自动删除。
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

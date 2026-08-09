@@ -142,6 +142,7 @@ python3 scripts/gen_blog.py       # 改完注册表跑这一条，它会顺带�
 ```bash
 python3 scripts/gen_blog.py      # 改完博客：重生成列表/JSON-LD/系列导航/llms.txt/sitemap 并自查
 python3 scripts/gen_css.py       # 改完 assets/tokens.css 或 assets/base.css：把共享样式写进各页
+python3 scripts/gen_fonts.py     # 新增内容后重新子集化标题字体（然后再跑一次 gen_css.py）
 python3 scripts/gen_sitemap.py   # 只改了固定页面时，单独重新生成 sitemap.xml
 python3 scripts/indexnow.py      # 需要时手动推一次 IndexNow
 ```
@@ -351,6 +352,24 @@ WCAG 2.2.2 要求：自动播放超过 5 秒的内容必须给读者一个停下
 `aria-live` 跟着状态走：自动翻页时是 `off`（否则每 4.5 秒打断一次读屏），暂停后转 `polite`（这时切换由读者主导，值得播报）。
 
 **已知的小妥协**：加了暂停键之后，**320px** 下最长的两条署名会换成两行（间距已收紧到 8px/6px，360px 及以上都是一行）。换行是平顺的——不重叠、不溢出、文字不截断，指示点底对齐贴着最后一行。
+
+### 标题字体自托管（2026-08-09）
+
+```bash
+python3 scripts/gen_fonts.py     # 改完内容重新子集化
+python3 scripts/gen_css.py       # 再把 @font-face 内联进各页
+```
+
+原来标题字体是从 `fonts.googleapis.com` 外链的。**访客几乎全在国内，而那个域名在国内基本不通**——等于每个页面都发一次注定失败的请求，多数人一直看的是系统宋体兜底。自托管之后所有人都能看到本来设计的字。
+
+- **可变字体**，一个文件覆盖 `wght 200–900`。原先外链只请求 600/700/900 三个静态字重，而 `/ku/` 的正文声明的是 300/400，一直在拿最近的字重顶替
+- **按 unicode-range 拆两段**：`core` 745 字 / 224 KB 是主站标题用字，`ext` 614 字 / 207 KB 只有三个科普页才用到。浏览器只下载本页真正需要的那段——首页和博客只拿 core，`/ku/` 才会两段都拿
+- **文件名带内容哈希**，配合 `_headers` 里 `/assets/fonts/*` 的一年缓存 + `immutable`。名字不带哈希的话，重新子集化后已缓存的访客一年内拿不到新字形。旧哈希文件由脚本自动删
+- **源字体 24 MB 不进仓库**（`.gitignore` 里排掉了 `assets/fonts/src/`）。要重新子集化先按 `gen_fonts.py` 顶部的 `SOURCE` 下载；本地没有源文件时脚本只统计不动 woff2
+
+**⚠️ 新增内容之后要重跑 `gen_fonts.py`**。新文章标题里若有子集里没有的字，那个字会掉回宋体，一行标题里两种字体很显眼。脚本会报告字符数变化。日常改文案有 `CHARS_EXTRA` 那份余量兜着（常用标点、数字、量词）。
+
+字符集怎么收的：主站 43 页是内联 style，逐标签跟踪 `font-family` 的继承就能精确提取；`/ku/`、`/cycle/`、`/glueball/` 三页是 class 驱动的，字体规则在 `<style>` 里，而且 `/ku/` 还有 JS 运行时生成的 SVG 标注，静态解析跟不到——对这三页直接整页（连脚本）收字。**这个分法是拿浏览器实测校准过的**：先用 Playwright 遍历全站、记下所有真正跑在这个字体里的字，再回头验证静态提取一个没漏。
 
 ### 具名缓动（2026-08-09）
 

@@ -6,6 +6,7 @@
     python3 scripts/gen_css.py
 
   assets/tokens.css   设计 token（:root 变量）。全部 46 个页面都要。
+  assets/fonts.css    自托管标题字体的 @font-face（由 gen_fonts.py 生成）。全部页面都要。
   assets/base.css     基础样式 + .shell 版心 + 断点。只给用 .shell 外壳的页面。
 
 写入位置在页面 <style> 块里的 css:start / css:end 之间，这段勿手改。标记之外的
@@ -44,14 +45,20 @@ LEGACY = [
 # 原来外链的桌面样式表，规则已并入 base.css
 LEGACY_LINK = '<link rel="stylesheet" href="/assets/desktop.css">\n'
 
+# 原来外链的 Google Fonts。国内基本不通，字体已改自托管（见 gen_fonts.py）。
+LEGACY_FONT = re.compile(
+    r'[ \t]*<(?:link|noscript)[^>]*fonts\.(?:googleapis|gstatic)\.com.*?(?:</noscript>|>)\n?',
+    re.S,
+)
+
 
 def strip_header(css):
     """去掉源文件顶部给维护者看的大段注释，不必发 43 份。"""
     return re.sub(r"\A\s*/\*.*?\*/\s*", "", css, count=1, flags=re.DOTALL).strip()
 
 
-def build_block(tokens, base, with_base):
-    parts = [START, tokens]
+def build_block(tokens, fonts, base, with_base):
+    parts = [START, tokens, fonts]
     if with_base:
         parts.append(base)
     parts.append(END)
@@ -61,6 +68,8 @@ def build_block(tokens, base, with_base):
 def main():
     tokens = strip_header((ROOT / "assets" / "tokens.css").read_text(encoding="utf-8"))
     base = strip_header((ROOT / "assets" / "base.css").read_text(encoding="utf-8"))
+    fonts_path = ROOT / "assets" / "fonts.css"
+    fonts = strip_header(fonts_path.read_text(encoding="utf-8")) if fonts_path.exists() else ""
 
     files = sorted(
         p
@@ -80,7 +89,7 @@ def main():
 
         # .shell 外壳的页面才需要 base（版心与断点）
         with_base = 'class="shell"' in text
-        block = build_block(tokens, base, with_base)
+        block = build_block(tokens, fonts, base, with_base)
 
         if START in text:
             # 已有标记：整段换掉
@@ -94,9 +103,13 @@ def main():
         else:
             # 首次注入：放在 <style> 开头，页面专属规则留在后面
             text = text.replace("<style>", "<style>\n" + block, 1)
-            for rule in LEGACY:
-                text = text.replace(rule + "\n", "").replace(rule, "")
-            text = text.replace(LEGACY_LINK, "")
+
+        # 历史遗留清理。放在分支外面每次都跑 —— 只在首次注入时清的话，页面已经有
+        # 标记之后再新增的清理项（比如后来才改自托管的字体外链）就永远轮不到执行。
+        for rule in LEGACY:
+            text = text.replace(rule + "\n", "").replace(rule, "")
+        text = text.replace(LEGACY_LINK, "")
+        text = LEGACY_FONT.sub("", text)
 
         # 清理连续空行
         text = re.sub(r"\n{3,}", "\n\n", text)
