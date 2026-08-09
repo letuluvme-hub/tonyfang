@@ -29,7 +29,9 @@
   var m;
   var path = location.pathname;
   // 线上是无后缀的 clean URL（/tutoring），本地预览可能带 .html，两种都认
-  var key = (path.match(/(?:^|\/)(tutoring|thesis|website|research)(?:\.html)?$/) || [])[1];
+  var key = (path.match(/(?:^|\/)(tutoring|thesis|website|research|zhongkao)(?:\.html)?$/) || [])[1];
+  // 中考干货合集页（海报扫码承接页）用辅导的文案
+  if (key === 'zhongkao') { key = 'tutoring'; }
   if (key) { m = msgs[key]; }
   else if (path.indexOf('/blog/') !== -1) {
     // 博客按文章分类兜底到对应服务的文案

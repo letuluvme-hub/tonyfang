@@ -25,6 +25,8 @@
 |---|---|
 | `index.html` | 首页（**主推中考辅导**，2026-08-09 起，此前一周主推论文；论文访客走首屏分流条进 `thesis`）。板块顺序是**价值在前、服务在后**：Hero（主 CTA「先拿五科复习方法」锚点到 `#methods`，「免费约学情诊断」降为描边次按钮但保留 `data-cta="hero"` 让漏斗口径连续）→ 分流条 → **五科方法目录**（语数英物化五行 + 总纲 + 节奏表，人工维护，和 `tutoring` 的同名板块内容一致）→ 主打服务卡「方法练不动的地方，我来带」→ 实操笔记（择校/真题/政策）→ 其他三项服务 → 数字 → 为什么找我 → 评价 → 转发钩子 → 联系区。顺序的依据见下面「页面顺序为什么是价值在前」 |
 | `tutoring.html` | 拓基 · 初中全科辅导。同一套价值在前的顺序：Hero（CTA 下有「五科复习方法全部公开 ↓」锚点）→ **先自己学：五科方法** → 适合谁（「方法有了还是卡？」）→ 我会做这几件事 → **什么情况下才值得找我**（三条劝退式判断）→ 怎么开始 → 实操笔记 → FAQ → 定价 |
+| `zhongkao.html` | 上海中考学习干货合集。**分享海报的扫码承接页**：32 篇中考文章按四组编排（五科自学方法 / 2026 真题与复盘 / 择校三部曲 / 政策与规划），目录在前，辅导宣传卡和联系区在后。海报流量带 `?s=poster`，stats 里记 `ref:poster` |
+| `zhongkao-poster.html` | 分享海报的截图源页面（375×667 画布），noindex、不进 sitemap、不挂统计脚本。产出物是 `assets/zhongkao-poster.png`，重新生成见「海报再生成」一节 |
 | `thesis.html` | 拓题 · 论文写作指导 |
 | `website.html` | 拓站 · 网站全栈开发 |
 | `research.html` | 拓市 · 数据调研 |
@@ -173,6 +175,22 @@ python3 scripts/indexnow.py      # 需要时手动推一次 IndexNow
 | `research` | 小红书数据分析、竞品监测、赛道调研报告 | 小红书选题怎么找 |
 
 渠道现实：主机在 Cloudflare Pages（海外、无备案），百度收录慢且少；实际能来的自然流量是 Bing/Edge、Google、夸克/神马 和 AI 搜索（IndexNow 已在推 Bing/Yandex）。微信搜一搜基本只收公众号——博客值得同步发公众号；`research` 的客群主要在小红书站内搜，笔记比 SEO 有用。发出去的链接加 `?s=标记`（如 `?s=moments` 朋友圈、`?s=xhs` 小红书、`?s=qr` 线下码），stats 里就能分清渠道（记成 `ref:标记`）。
+
+### 海报再生成（中考干货分享海报）
+
+朋友转发用的海报图是 `assets/zhongkao-poster.png`（1125×2001），直链 `https://fangtuo.top/assets/zhongkao-poster.png`。它由 `zhongkao-poster.html` 截图而来，二维码指向 `https://fangtuo.top/zhongkao?s=poster`（海报来的访问在 stats 里记 `ref:poster`）。改了海报文案或落地页 URL 后重新生成：
+
+```bash
+# 1) 二维码变了才需要重跑（改 URL 时）
+pip3 install --user segno
+python3 -c "import segno; segno.make('https://fangtuo.top/zhongkao?s=poster', error='m').save('assets/zhongkao-qr.png', scale=16, border=2, dark='#26251F', light='#FFFFFF')"
+
+# 2) 截图出 PNG（要求本地起服务，字体走 /assets/ 绝对路径）
+python3 -m http.server 8000 &
+NODE_PATH="$(npm root -g)" node scripts/gen_poster.js
+```
+
+海报页字体只用自托管衬线和 monospace，任何机器截出来一致；新增标题用字后先跑 `scripts/gen_fonts.py` 再截。
 
 ### 价格表（改价必须七处一起改）
 

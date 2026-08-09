@@ -25,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
     ("index.html", "/", "weekly", "1.0"),
     ("tutoring.html", "/tutoring", "monthly", "0.9"),
+    ("zhongkao.html", "/zhongkao", "weekly", "0.8"),
     ("thesis.html", "/thesis", "monthly", "0.9"),
     ("website.html", "/website", "monthly", "0.9"),
     ("research.html", "/research", "monthly", "0.9"),
