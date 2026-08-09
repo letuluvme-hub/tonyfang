@@ -282,8 +282,12 @@ python3 scripts/gen_css.py     # 改完 tokens.css 或 base.css 跑这一条
 | 文件 | 内容 |
 |---|---|
 | `assets/tokens.css` | 49 个 token：paper / ink / rule 三组中性色、品牌铁锈红、四项服务各自的主色与两档配色、字体栈、版心宽度 |
-| `assets/base.css` | 基础样式（html/body/a/语义标签）、`.shell` 版心、三档断点、悬浮条与二维码的桌面适配 |
-| `scripts/gen_css.py` | 把上面两份写进每个页面 `<style>` 块的 `css:start` / `css:end` 之间 |
+| `assets/base.css` | 基础样式、语义标签、焦点环、动效偏好、数字对齐。**全部 46 个页面都要** |
+| `assets/shell.css` | `.shell` 版心与三档断点、悬浮条与二维码的桌面适配。只给用 `.shell` 外壳的 43 个页面 |
+| `assets/fonts.css` | 自托管标题字体的 `@font-face`（由 `gen_fonts.py` 生成） |
+| `scripts/gen_css.py` | 把上面几份写进每个页面 `<style>` 块的 `css:start` / `css:end` 之间 |
+
+`base.css` 和 `shell.css` 原本是一个文件，只发给 `.shell` 页面——结果 `/cycle/`、`/glueball/`、`/ku/` 三个科普页既没有焦点环也没有动效偏好。**无障碍规则跟版心无关，拆开之后人人有份。**
 
 标记之外的规则是各页专属的（首页的 `pulse-cta`、博客的 `.chip`/`.post-card`），脚本不碰。
 
