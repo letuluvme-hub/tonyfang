@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="var(--color-paper)">
+<meta name="theme-color" content="#FAF9F6">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"上海中考想进复旦附中怎么规划：松江考生的三条路径","description":"一个真实咨询案例：松江区考生目标复旦附中。用 2025 年真实分数线拆解自主招生、名额分配、统一招生三条路径，给出目标分数和分年级规划。","datePublished":"2026-07-20","dateModified":"2026-07-20","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/shanghai-zhongkao-fudan-fuzhong","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
@@ -114,6 +114,44 @@ header, nav, main, section, article, aside, footer { display: block; }
 
 a { color: var(--color-ink); text-decoration: none; }
 a:hover { color: var(--color-brand); }
+
+/* ── 焦点可见 ─────────────────────────────────────── */
+/* 在这之前全站没有任何 :focus 规则。键盘用户只能靠浏览器默认焦点环，而默认环
+   在铁锈红 CTA（--color-brand）上对比度不足，等于看不出焦点落在哪。
+   全站 650 个 <a> 和 50 个 <button> 都吃这条。
+   用 :focus-visible 而不是 :focus —— 鼠标点击不出环，只有键盘 Tab 才出。
+   不给焦点环加过渡：环若淡入，键盘用户在淡入的那段时间是没有指示的。 */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 深色底上的元素改用纸色环。实测对比度：墨色 #26251F 压在铁锈红 #B5442E 上
+   只有 2.80:1，不过 WCAG 非文本对比度 3:1 那条；换成纸色 #FAF9F6 是 5.21:1。
+   墨色区（--color-ink）上更极端 —— 同色，1.00:1，完全看不见。 */
+[style*="background:var(--color-brand)"]:focus-visible,
+[style*="background:var(--color-ink)"]:focus-visible,
+[style*="background:var(--color-ink)"] a:focus-visible,
+[style*="background:var(--color-ink)"] button:focus-visible,
+#ft-cta-bar-inner a:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* ── 动效偏好 ─────────────────────────────────────── */
+/* 系统开了「减弱动态效果」就把动画停掉。全站原来只有 /ku/ 和 /glueball/ 两个
+   页面写了这条，其余 44 页没有 —— 首页那个 2.6 秒无限脉动的 CTA 和建站页无限
+   闪烁的光标，前庭敏感的读者关不掉。
+   animation-iteration-count 必须一起设 1：只把 duration 压到 0.01ms 的话，
+   infinite 动画会以每秒十万次的频率空转，比不改还糟。 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ── 版心 ─────────────────────────────────────────── */
 /* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */

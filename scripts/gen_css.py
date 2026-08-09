@@ -123,6 +123,16 @@ def main():
     if (ROOT / "assets" / "desktop.css").exists():
         problems.append("assets/desktop.css 还在，规则已并入 base.css，可以删了")
 
+    # <meta> 的 content 不是 CSS，var() 在那里不求值，会被浏览器当无效值丢掉。
+    # theme-color 写成 var(--color-paper) 的话手机地址栏就没有主题色了 ——
+    # 全站色值迁移时正是这么误伤过一次，留个自查免得再犯。
+    for path in files:
+        for m in re.finditer(r"<meta[^>]*content=\"[^\"]*var\(--[^\"]*\"", path.read_text(encoding="utf-8")):
+            problems.append(
+                f"{path.relative_to(ROOT)}：<meta> 里出现 var()，meta 不解析 CSS，"
+                f"要写成具体色值 —— {m.group(0)[:70]}"
+            )
+
     if problems:
         print("\n有问题：")
         for p in problems:

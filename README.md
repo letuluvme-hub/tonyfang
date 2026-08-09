@@ -311,6 +311,30 @@ python3 scripts/gen_css.py     # 改完 tokens.css 或 base.css 跑这一条
 
 `<nav>` 只有首页一处，这是对的：其余 45 页的头部只有 logo + 「免费咨询」按钮，站内导航菜单只在首页有。**这本身是个信息架构问题**——读者在博客文章里除了点 logo 回首页，没有别的路径去服务页。这次没动，留作后续。
 
+### 无障碍：焦点可见与动效偏好（2026-08-09）
+
+两条都写在 `assets/base.css` 里，全站生效。
+
+**焦点环**。在这之前全站零 `:focus` 规则，键盘用户只能靠浏览器默认环——而默认环在铁锈红 CTA 上看不清。现在用 `:focus-visible`（鼠标点击不出环，只有键盘 Tab 才出），按背景分两档：
+
+| 元素所在背景 | 环色 | 实测对比度 |
+|---|---|---|
+| 纸面 | 墨色 `--color-ink` | 14.59:1 |
+| 品牌红 `--color-brand` | 纸色 `--color-paper` | 5.21:1 |
+| 墨色区 `--color-ink` | 纸色 `--color-paper` | 14.59:1 |
+
+用墨色环压铁锈红只有 **2.80:1**，不过 WCAG 非文本对比度 3:1 那条，所以深色底必须换纸色。焦点环不加过渡——环若淡入，键盘用户在淡入那段时间是没有指示的。
+
+**汉堡菜单改成了真按钮**。原来是 `<div id="menu-toggle">`，键盘完全聚焦不到——而它是全站唯一的导航菜单，等于键盘用户在首页没法导航。现在是 `<button>`，带 `aria-expanded` / `aria-controls`，Esc 收起并把焦点送回按钮。
+
+**动效偏好**。`prefers-reduced-motion: reduce` 时停掉动画。原先只有 `/ku/` 和 `/glueball/` 写了这条，其余 44 页没有，首页 2.6 秒无限脉动的 CTA 和建站页无限闪烁的光标关不掉。
+
+`animation-iteration-count: 1` 必须和 `animation-duration: 0.01ms` 一起设：只压 duration 的话，`infinite` 动画会以每秒十万次空转，比不改还糟。
+
+评价轮播是 JS 驱动的，CSS 媒体查询管不到，所以 `index.html` 里单独读了一次 `matchMedia('(prefers-reduced-motion: reduce)')`，开了就不自动翻页。**注意这不等于第 5 条**——WCAG 2.2.2 要求的暂停控件（hover/focus 暂停、可键盘操作的指示点）还没做，指示点现在仍是 `<div>`。
+
+**⚠️ 别把 token 写进 `<meta>`**。`<meta name="theme-color" content="...">` 的 `content` 不是 CSS，`var()` 在那里不求值，会被浏览器当无效值丢掉，手机地址栏就没有主题色了。全站色值迁移时正是这么误伤过 43 个页面。`gen_css.py` 现在有一条自查专门拦这个。（SVG 的 `fill` / `stroke` 这类呈现属性反而是可以用 `var()` 的，按 CSS 解析，已实测。）
+
 ### 来源识别（怎么看有没有 AI 搜索导流）
 
 每条 pv 事件带三个来源字段：`r` = referrer 域名，`q` = 落地页的 `utm_source`/`from`/`ref` 参数，`s` = 归一化后的来源分类。

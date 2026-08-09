@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="author" content="方拓">
-<meta name="theme-color" content="var(--color-paper)">
+<meta name="theme-color" content="#FAF9F6">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"方拓","jobTitle":"独立顾问 / 全栈开发者","description":"上海个人工作室：毕业论文一对一指导、初中全科辅导（中考方向）、网站全栈开发、社媒公开数据调研","email":"mailto:115900858511@163.com","knowsAbout":["毕业论文指导","开题报告","上海中考","初中全科辅导","网站全栈开发","小红书数据分析"],"@id":"https://fangtuo.top/#person","alternateName":"Tony","url":"https://fangtuo.top/","image":"https://fangtuo.top/assets/og-cover.png","address":{"@type":"PostalAddress","addressLocality":"上海市","addressCountry":"CN"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"东华大学","sameAs":"https://www.dhu.edu.cn"},{"@type":"CollegeOrUniversity","name":"复旦大学","sameAs":"https://www.fudan.edu.cn"},{"@type":"CollegeOrUniversity","name":"University of California, Berkeley","alternateName":"加州大学伯克利分校","sameAs":"https://www.berkeley.edu"}],"worksFor":{"@id":"https://fangtuo.top/#studio"}},{"@type":"WebSite","name":"方拓个人工作室","url":"https://fangtuo.top/","inLanguage":"zh-CN","publisher":{"@id":"https://fangtuo.top/#studio"},"about":{"@id":"https://fangtuo.top/#studio"}},{"@type":"ProfessionalService","@id":"https://fangtuo.top/#studio","name":"方拓个人工作室","description":"上海一人工作室，提供论文写作指导、初中全科辅导、网站全栈开发、社媒公开数据调研四项服务，同一个人全程对接。","url":"https://fangtuo.top/","image":"https://fangtuo.top/assets/og-cover.png","founder":{"@id":"https://fangtuo.top/#person"},"employee":{"@id":"https://fangtuo.top/#person"},"address":{"@type":"PostalAddress","addressLocality":"上海市","addressCountry":"CN"},"areaServed":[{"@type":"City","name":"上海市"},{"@type":"Country","name":"中国"}],"availableLanguage":"zh-CN","knowsLanguage":"zh-CN","hasOfferCatalog":{"@type":"OfferCatalog","name":"服务目录","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"论文写作指导","url":"https://fangtuo.top/thesis"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"初中全科辅导","url":"https://fangtuo.top/tutoring"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"网站全栈开发","url":"https://fangtuo.top/website"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"数据调研","url":"https://fangtuo.top/research"}}]}}]}</script>
@@ -115,6 +115,44 @@ header, nav, main, section, article, aside, footer { display: block; }
 a { color: var(--color-ink); text-decoration: none; }
 a:hover { color: var(--color-brand); }
 
+/* ── 焦点可见 ─────────────────────────────────────── */
+/* 在这之前全站没有任何 :focus 规则。键盘用户只能靠浏览器默认焦点环，而默认环
+   在铁锈红 CTA（--color-brand）上对比度不足，等于看不出焦点落在哪。
+   全站 650 个 <a> 和 50 个 <button> 都吃这条。
+   用 :focus-visible 而不是 :focus —— 鼠标点击不出环，只有键盘 Tab 才出。
+   不给焦点环加过渡：环若淡入，键盘用户在淡入的那段时间是没有指示的。 */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 深色底上的元素改用纸色环。实测对比度：墨色 #26251F 压在铁锈红 #B5442E 上
+   只有 2.80:1，不过 WCAG 非文本对比度 3:1 那条；换成纸色 #FAF9F6 是 5.21:1。
+   墨色区（--color-ink）上更极端 —— 同色，1.00:1，完全看不见。 */
+[style*="background:var(--color-brand)"]:focus-visible,
+[style*="background:var(--color-ink)"]:focus-visible,
+[style*="background:var(--color-ink)"] a:focus-visible,
+[style*="background:var(--color-ink)"] button:focus-visible,
+#ft-cta-bar-inner a:focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* ── 动效偏好 ─────────────────────────────────────── */
+/* 系统开了「减弱动态效果」就把动画停掉。全站原来只有 /ku/ 和 /glueball/ 两个
+   页面写了这条，其余 44 页没有 —— 首页那个 2.6 秒无限脉动的 CTA 和建站页无限
+   闪烁的光标，前庭敏感的读者关不掉。
+   animation-iteration-count 必须一起设 1：只把 duration 压到 0.01ms 的话，
+   infinite 动画会以每秒十万次的频率空转，比不改还糟。 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ── 版心 ─────────────────────────────────────────── */
 /* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
 .shell {
@@ -210,10 +248,10 @@ a:hover { color: var(--color-brand); }
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
       <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
-      <div id="menu-toggle" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;cursor:pointer;padding:8px 0 8px 4px;">
+      <button type="button" id="menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="menu-panel" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;cursor:pointer;padding:8px 0 8px 4px;background:none;border:0;">
         <div style="width:20px;height:1.5px;background:var(--color-ink);"></div>
         <div style="width:13px;height:1.5px;background:var(--color-ink);"></div>
-      </div>
+      </button>
     </div>
     <nav id="menu-panel" style="display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--color-paper);border-bottom:1px solid var(--color-border);padding:6px 22px 14px;box-shadow:0 12px 24px rgba(38,37,31,0.10);">
     <a href="/" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);color:var(--color-brand);">首页</a>
@@ -429,12 +467,25 @@ a:hover { color: var(--color-brand); }
 (function () {
   var toggle = document.getElementById('menu-toggle');
   var panel = document.getElementById('menu-panel');
+  // 菜单是全站唯一的导航入口，开合状态要报给读屏器（aria-expanded）
+  function setMenu(open) {
+    panel.style.display = open ? 'flex' : 'none';
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open ? '收起菜单' : '展开菜单');
+  }
   toggle.addEventListener('click', function () {
-    panel.style.display = panel.style.display === 'flex' ? 'none' : 'flex';
+    setMenu(panel.style.display !== 'flex');
   });
   document.addEventListener('click', function (e) {
     if (panel.style.display === 'flex' && !panel.contains(e.target) && !toggle.contains(e.target)) {
-      panel.style.display = 'none';
+      setMenu(false);
+    }
+  });
+  // Esc 关掉菜单并把焦点送回按钮，键盘用户不会被困在展开的面板里
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && panel.style.display === 'flex') {
+      setMenu(false);
+      toggle.focus();
     }
   });
 
@@ -459,11 +510,16 @@ a:hover { color: var(--color-brand); }
     }
   }
   function next() { show((ri + 1) % reviews.length); }
-  var timer = setInterval(next, 4500);
+  // 自动轮播是 JS 驱动的，CSS 的 prefers-reduced-motion 管不到它。系统开了
+  // 「减弱动态效果」就不自动翻页，读者自己点指示点切换。
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var timer = still ? null : setInterval(next, 4500);
   for (var k = 0; k < dots.length; k++) {
     (function (i) {
       dots[i].addEventListener('click', function () {
-        show(i); clearInterval(timer); timer = setInterval(next, 4500);
+        show(i);
+        clearInterval(timer);
+        if (!still) { timer = setInterval(next, 4500); }   // 减弱动态效果下不重启自动翻页
       });
     })(k);
   }
