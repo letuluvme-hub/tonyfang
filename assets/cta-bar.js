@@ -38,7 +38,10 @@
     else if (/website/.test(path)) { m = msgs.website; }
     else if (/xiaohongshu|data/.test(path)) { m = msgs.research; }
     else { m = { t: '有类似的问题？', s: '聊 30 分钟，不花钱' }; }
-  } else { m = { t: '先聊清楚再谈钱', s: '咨询免费 · 不合适不接单' }; }
+  }
+  // 首页主推中考辅导，悬浮条跟着 hero 的口径走
+  else if (path === '/' || /(^|\/)index\.html$/.test(path)) { m = msgs.tutoring; }
+  else { m = { t: '先聊清楚再谈钱', s: '咨询免费 · 不合适不接单' }; }
 
   var bar = document.createElement('div');
   bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9990;transform:translateY(110%);transition:transform .3s ease;';
