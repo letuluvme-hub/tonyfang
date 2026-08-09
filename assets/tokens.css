@@ -1,15 +1,15 @@
 /* 方拓工作室 · 设计 token（唯一真源）
  *
  * 这份文件不直接外链，而是由 scripts/gen_css.py 内联进每个页面的 <style> 块，
- * 位置在 tokens:start / tokens:end 两个标记之间。改完这里跑一次脚本：
+ * 位置在 css:start / css:end 两个标记之间。改完这里跑一次脚本：
  *
  *   python3 scripts/gen_css.py
  *
  * 为什么内联而不是外链：全站页面用的是内联 style 属性，每个颜色都写成
  * var(--color-*)。token 若走外链，一旦请求被卡住（国内访问 Cloudflare 偶发），
  * 所有颜色变量同时失效，整页退化成白底黑字的无样式文档。内联进 <style> 就没有
- * 这个失败模式，代价只有每页约 1.4 KB。布局与断点则相反 —— 加载失败只是退回
- * 单列移动版，属于安全降级，所以放在外链的 assets/site.css 里。
+ * 这个失败模式，代价只有每页约 1.4 KB。布局与断点（assets/base.css）和字体
+ * @font-face（assets/fonts.css）同样由那个脚本内联进来，走的是同一套机制。
  *
  * 命名约定：语义在前，深浅在后。paper 系是纸面，ink 系是字，rule/border 是线，
  * 四项服务各有主色与两档配色。
@@ -63,6 +63,7 @@
   --color-thesis-tint:     #E8EDF3;
   --color-thesis-border:   #C3CFDD;
   --color-thesis-border-2: #C9D7E6;
+  --color-thesis-muted:    #5A6B7E;  /* 论文相关的次要说明文字 */
 
   /* ── 拓站 · 网站开发（绿）──────────────────────── */
   --color-website:         #4A7A6B;
