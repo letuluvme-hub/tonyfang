@@ -3,8 +3,9 @@
 这一份是全站锁定的设计系统。改版面之前先读这里；要突破系统，**先改这个文件**，
 不要在单页里就地覆盖。
 
-配套文件：`assets/tokens.css`（token 真源）、`assets/base.css`（基础样式与断点）、
-`assets/fonts.css`（自托管标题字体）。三份由 `scripts/gen_css.py` 内联进各页。
+配套文件：`assets/tokens.css`（token 真源）、`assets/base.css`（基础样式、语义标签、
+焦点环、动效偏好，46 页全发）、`assets/shell.css`（版心与断点，只给 43 个 `.shell`
+页面）、`assets/fonts.css`（自托管标题字体）。四份由 `scripts/gen_css.py` 内联进各页。
 
 ## Genre
 
