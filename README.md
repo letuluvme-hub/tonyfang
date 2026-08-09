@@ -331,7 +331,36 @@ python3 scripts/gen_css.py     # 改完 tokens.css 或 base.css 跑这一条
 
 `animation-iteration-count: 1` 必须和 `animation-duration: 0.01ms` 一起设：只压 duration 的话，`infinite` 动画会以每秒十万次空转，比不改还糟。
 
-评价轮播是 JS 驱动的，CSS 媒体查询管不到，所以 `index.html` 里单独读了一次 `matchMedia('(prefers-reduced-motion: reduce)')`，开了就不自动翻页。**注意这不等于第 5 条**——WCAG 2.2.2 要求的暂停控件（hover/focus 暂停、可键盘操作的指示点）还没做，指示点现在仍是 `<div>`。
+评价轮播是 JS 驱动的，CSS 媒体查询管不到，所以 `index.html` 里单独读了一次 `matchMedia('(prefers-reduced-motion: reduce)')`，开了就默认停着。
+
+### 首页评价轮播：暂停机制（2026-08-09）
+
+WCAG 2.2.2 要求：自动播放超过 5 秒的内容必须给读者一个停下来的办法。原来是 4.5 秒一翻、无任何暂停手段，指示点还是 `<div>`，键盘完全够不到。现在三层：
+
+1. **暂停键**——真正的开关，点了就一直停着，图标在暂停/播放之间切换（手绘 SVG，不用 emoji）
+2. **鼠标悬停暂停**
+3. **键盘焦点进卡片暂停**——不然 Tab 到指示点时内容还在自己翻
+
+指示点改成了 `<button>`，带 `aria-label="第 N 条，共 3 条"`，当前项用 `aria-current="true"` 标记（宽度和颜色由 CSS 的 `[aria-current]` 选择器给，JS 只管状态不写样式）。
+
+两个容易踩的点，都在代码注释里写了：
+
+- **暂停键本身不算「读者正在看内容」**。它在卡片内，点播放时焦点就落在它身上；若把它也算进焦点暂停，按钮会显示成播放态却一直不动。
+- **`focusout` 早于新目标的 `focusin`**，直接读 `activeElement` 会短暂读到 `body`，在卡片内部 Tab 时轮播会闪一下重启。放到下一个任务里再判就没这个问题。
+
+`aria-live` 跟着状态走：自动翻页时是 `off`（否则每 4.5 秒打断一次读屏），暂停后转 `polite`（这时切换由读者主导，值得播报）。
+
+**已知的小妥协**：加了暂停键之后，**320px** 下最长的两条署名会换成两行（间距已收紧到 8px/6px，360px 及以上都是一行）。换行是平顺的——不重叠、不溢出、文字不截断，指示点底对齐贴着最后一行。
+
+### 具名缓动（2026-08-09）
+
+`tokens.css` 加了 `--ease-out` / `--ease-in` / `--ease-in-out` 和 `--dur-short/base/long`。**别再直接写 `ease`**——浏览器默认的 `ease` 两头都慢，UI 状态变化用指数型 `ease-out` 更跟手；overshoot / bounce 一律不用。
+
+同时清掉了首页仅剩的 3 处 `transition: all`（就在轮播指示点上）。`all` 有个实际危害：会把焦点环一起 animate，而焦点环必须瞬时出现。现在写明属性 `transition: width …, background-color …`。
+
+这里动的是 `width` 不是 `transform`，是有意的：选中的点要从 6px 圆点抻成 18px 长条，`scaleX` 会把 3px 圆角一起拉成椭圆，形状就变了。三个 6px 元素的重排可以忽略。
+
+`/ku/` 和 `/glueball/` 里还有几处裸 `ease`，那两页有自己的设计体系，这次没动。
 
 **⚠️ 别把 token 写进 `<meta>`**。`<meta name="theme-color" content="...">` 的 `content` 不是 CSS，`var()` 在那里不求值，会被浏览器当无效值丢掉，手机地址栏就没有主题色了。全站色值迁移时正是这么误伤过 43 个页面。`gen_css.py` 现在有一条自查专门拦这个。（SVG 的 `fill` / `stroke` 这类呈现属性反而是可以用 `var()` 的，按 CSS 解析，已实测。）
 

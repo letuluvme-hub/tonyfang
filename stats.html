@@ -74,7 +74,17 @@
   --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* ── 版心宽度（见 assets/site.css 的断点）──────── */
+  /* ── 动效 ─────────────────────────────────────── */
+  /* 具名缓动，别再直接写 ease —— 浏览器默认的 ease 两头都慢，UI 状态变化用
+     指数型 ease-out 更跟手。overshoot / bounce 一律不用。 */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 150ms;
+  --dur-base:  250ms;
+  --dur-long:  400ms;
+
+  /* ── 版心宽度（见 assets/base.css 的断点）──────── */
   --shell-w-mobile:  375px;
   --shell-w-tablet:  560px;
   --shell-w-desktop: 640px;
