@@ -15,5 +15,17 @@ User-agent: *
 Allow: /
 Disallow: /stats
 Disallow: /data/
+# 以下是仓库文件，不是网站内容。Cloudflare Pages 把整个仓库根目录都发出去了
+# （README.md、scripts/、.github/ 一直可以直接访问），这些中文 markdown 被索引
+# 会跟真正的页面抢排名。robots.txt 只挡抓取；从别处发现了 URL 照样可能被收录，
+# 所以 _headers 里另有一层 X-Robots-Tag: noindex 兜着。
+Disallow: /.agents/
+Disallow: /.claude/
+Disallow: /.github/
+Disallow: /scripts/
+Disallow: /README.md
+Disallow: /design.md
+Disallow: /skills-lock.json
+Disallow: /.gitignore
 
 Sitemap: https://fangtuo.top/sitemap.xml
