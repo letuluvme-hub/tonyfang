@@ -576,11 +576,11 @@ table,
   <div style="padding:8px 22px 30px;">
     <section id="reviews" aria-roledescription="轮播" aria-label="客户评价" style="background:var(--color-paper-2);border-radius:12px;padding:20px 20px 16px;position:relative;">
       <div aria-hidden="true" style="position:absolute;right:14px;top:14px;width:24px;height:24px;border:1px solid #D9BFB6;color:var(--color-brand);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:11px;display:flex;align-items:center;justify-content:center;">印</div>
-      <p id="review-text" style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16.5px;color:#3A3831;line-height:1.7;padding-right:30px;">孩子数学从70分提到92分，还学会了自己安排复习。</p>
+      <p id="review-text" style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16.5px;color:#3A3831;line-height:1.7;padding-right:30px;">孩子数学从 70 分提到 92 分，还学会了自己安排复习。</p>
       <!-- 加了暂停键之后这一行在 320px 下会顶到署名换行，所以间距收紧并改成底对齐：
            万一署名真换了两行，指示点和暂停键仍贴着最后一行，不会飘在中间。 -->
       <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;">
-        <div id="review-who" style="font-size:12.5px;color:var(--color-muted-3);min-width:0;"><span id="review-tag" style="display:inline-block;font-size:10.5px;color:var(--color-tutoring);background:#EDE4D6;border-radius:4px;padding:1px 6px;margin-right:6px;">初中辅导</span>—— 初二学生家长</div>
+        <div id="review-who" style="font-size:12.5px;color:var(--color-muted-3);min-width:0;"><span id="review-tag" style="display:inline-block;font-size:10.5px;color:var(--color-tutoring);background:#EDE4D6;border-radius:4px;padding:1px 6px;margin-right:6px;">数学</span>—— 初二学生家长</div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;padding-bottom:2px;">
           <div id="review-dots" style="display:flex;gap:6px;">
             <button type="button" class="review-dot" aria-current="true" aria-label="第 1 条，共 3 条"></button>
@@ -668,12 +668,13 @@ table,
     }
   });
 
-  // 三条评价来自三项不同的服务。首页主推中考辅导，辅导那条放第一位；
-  // 轮播到论文/建站时如果没有标签，读者会以为是自己看错了；标出服务名，才知道这是别的客户说的。
+  // 首页整页只讲中考，三条评价也都收在中考里，论文和建站那两条挪走了。
+  // 标签换成这条评价说的是哪件事（科目 / 择校），家长扫一眼就知道跟自己家的情况对不对得上。
+  // 标签留两个字：320px 下三个字的标签会把署名挤到第二行，卡片高度跟着跳。
   var reviews = [
-    { tag: '初中辅导', text: '孩子数学从70分提到92分，还学会了自己安排复习。', who: '初二学生家长' },
-    { tag: '论文指导', text: '开题卡了一个月，重新把研究问题缩小以后，两周就过了。', who: '某985高校硕士生' },
-    { tag: '网站开发', text: '官网两周上线，小改动随叫随改，比外包省心太多。', who: '某电商店主' }
+    { tag: '数学', text: '孩子数学从 70 分提到 92 分，还学会了自己安排复习。', who: '初二学生家长' },
+    { tag: '作文', text: '作文一直卡在 40 分上下，改了三次结构，一模考出 48。', who: '初三学生家长' },
+    { tag: '择校', text: '名额分配该报哪几所，他拿孩子的排名一条条算了一遍。', who: '初三学生家长' }
   ];
   var ri = 0;
   var box = document.getElementById('reviews');
