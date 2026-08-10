@@ -208,6 +208,11 @@
 
 .pbtn:hover { color: var(--color-tutoring); border-color: var(--color-tutoring-border); }
 
+/* 跟 .solution[hidden] 一个道理，而且这里更要紧：按钮上写着 display:block 的内联
+   样式，内联样式压过 [hidden] 的 UA 规则，关掉 JS 时按钮照样显示。读者点它没有
+   任何反应（展开是 JS 做的），而这时解答本来就是摊开的，那个按钮纯属误导。 */
+.pbtn[hidden] { display: none !important; }
+
 .pbtn.primary {
   background: var(--color-tutoring-tint);
   color: var(--color-tutoring);

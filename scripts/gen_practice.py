@@ -437,6 +437,157 @@ def render_reading(it):
 
 # ── 数理例题 ──────────────────────────────────────────────────────────
 
+# ── 现代文阅读 ────────────────────────────────────────────────────────
+# 第三种形态。阅读题的分很少丢在读不懂，丢在答案没按题型组织、写了却没写在
+# 得分点上。所以这一类页面的重点不是「答案是什么」，是「四分的题拆成哪几个
+# 点、每个点的依据在原文哪一句」。原文段落编号，就是为了让依据能指到某一段。
+
+def render_yuedu(it):
+    out = []
+    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">现代文阅读 · %s</span></div>' % esc(it["topic"]))
+    out.append('    <h1 style="margin:0 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
+    out.append('    <div style="font-size:14px;color:var(--color-muted);margin-bottom:12px;">%s</div>' % esc(it["titleCn"]))
+
+    total = sum(q["points"] for q in it["questions"])
+    out += meta_row([
+        ("字数", "%d 字" % it["words_count"]),
+        ("题量", "%d 题 / %d 分" % (len(it["questions"]), total)),
+        ("适合", it["grade"]),
+    ])
+    out.append('    <p style="font-size:15px;line-height:1.85;color:var(--color-ink-2);margin:0 0 20px;">%s</p>' % it["intro"])
+
+    out += howto([
+        "先限时读完原文，别急着看题。读的时候只标四样，时间地点的转换处、议论抒情的句子、反复出现的东西、人物的动作神态。",
+        "每道题先自己在纸上写完整答案，写完再点开对。心里想个大概就去看答案，等于没做。",
+        "对答案不是看对错，是逐条比得分点。哪个点没写到，回原文找那一句，问自己当时为什么没往这个角度想。",
+    ], "怎么用这一页")
+    out.append(method_card(it))
+
+    out.append('    <div style="border-top:2px solid var(--color-ink);padding-top:14px;margin-top:8px;">')
+    out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:12px;">原文 · 段号是给你回文找依据用的</div>')
+    for i, para in enumerate(it["passage"], 1):
+        out.append('      <div style="display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;">')
+        out.append('        <span style="flex-shrink:0;width:20px;font-family:var(--font-mono);font-size:11px;color:var(--color-muted-3);padding-top:5px;">%d</span>' % i)
+        out.append('        <p style="flex:1;min-width:0;margin:0;font-size:15.5px;line-height:1.9;color:var(--color-ink-2);">%s</p>' % para["text"])
+        out.append("      </div>")
+    if it.get("passageNote"):
+        out.append('      <div style="font-size:12.5px;color:var(--color-muted-3);padding-left:30px;">%s</div>' % esc(it["passageNote"]))
+    out.append("    </div>")
+
+    for qi, q in enumerate(it["questions"], 1):
+        sid = "sol%d" % qi
+        out.append('    <div style="border-top:1px solid var(--color-rule);padding-top:14px;margin-top:24px;">')
+        out.append('      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">')
+        out.append('        <span style="font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:18px;font-weight:900;">第 %d 题</span>' % qi)
+        out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">%s · %d 分</span>' % (esc(q["type"]), q["points"]))
+        out.append("      </div>")
+        out.append('      <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">%s</div>' % q["q"])
+        out.append('      <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先在纸上写完整。%s</div>' % q["hint"])
+        out.append('      <button type="button" class="pbtn" data-sol="%s" hidden style="display:block;width:100%%;margin-bottom:12px;padding:10px 0;">我写完了，看得分点</button>' % sid)
+
+        out.append('      <div class="solution" id="%s">' % sid)
+        out.append('        <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:8px;">这 %d 分拆成 %d 个点</div>' % (q["points"], len(q["keys"])))
+        for ki, k in enumerate(q["keys"], 1):
+            # tag 走一枚独立的小标签，不写成「本义：……」。答题模板里那种标签式冒号，
+            # 排下来一屏全是冒号，读起来像填空题；拆成标签之后，得分点本身是一句整话。
+            tag = ('<span style="display:inline-block;font-family:var(--font-mono);font-size:10.5px;'
+                   'color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;'
+                   'padding:1px 6px;margin-right:6px;vertical-align:1px;">%s</span>' % esc(k["tag"])
+                   ) if k.get("tag") else ""
+            out.append('        <div class="step"><span class="step-n">%d</span><div style="flex:1;min-width:0;">'
+                       '<div class="step-do">%s%s</div><div class="step-why">依据 · %s</div></div></div>'
+                       % (ki, tag, k["p"], k["from"]))
+        out.append('        <div style="background:var(--color-tutoring-tint);border-radius:8px;padding:11px 13px;margin:12px 0 0;">'
+                   '<span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">连起来就是一份满分答案</span>'
+                   '<div style="font-size:14.5px;color:var(--color-ink);margin-top:4px;line-height:1.8;">%s</div></div>' % q["sample"])
+        out.append('        <div style="border:1px solid var(--color-border);border-radius:8px;padding:11px 13px;margin-top:10px;">'
+                   '<span style="font-family:var(--font-mono);font-size:11px;color:var(--color-brand);letter-spacing:2px;">最常丢的那个点</span>'
+                   '<div style="font-size:13.5px;color:var(--color-ink-3);margin-top:4px;">%s</div></div>' % q["pitfall"])
+        out.append("      </div>")
+        out.append("    </div>")
+
+    return "\n".join(out) + "\n"
+
+
+# ── 作文 ──────────────────────────────────────────────────────────────
+# 第四种形态。作文给不出标准答案，能给的是三样：题目怎么拆、素材怎么调出来、
+# 一篇范文每段在干什么。范文默认收起，跟例题一个道理 —— 先看范文再写，写出来
+# 的是范文的影子；先写完再看，才知道自己差在哪一层。
+
+def render_zuowen(it):
+    out = []
+    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">作文 · %s</span></div>' % esc(it["topic"]))
+    out.append('    <h1 style="margin:0 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
+    out.append('    <div style="font-size:14px;color:var(--color-muted);margin-bottom:12px;">%s</div>' % esc(it["titleCn"]))
+
+    out += meta_row([
+        ("题目", it["promptNote"]),
+        ("字数", "%d 字以上" % it["words_count"]),
+        ("适合", it["grade"]),
+    ])
+    out.append('    <p style="font-size:15px;line-height:1.85;color:var(--color-ink-2);margin:0 0 20px;">%s</p>' % it["intro"])
+
+    out += howto([
+        "先看题目和下面的审题三层，自己定一个立意，写在草稿纸最上面一行。",
+        "翻素材卡，挑一件自己身上真发生过的事往里套。挑不出来就换一件，别硬编。",
+        "限时写完整篇再点开范文。范文的旁批写的是每段在干什么，对着看自己那一段在干什么。",
+        "最后按改稿清单过一遍，隔一天再看一次。",
+    ], "怎么用这一页")
+    out.append(method_card(it))
+
+    out.append('    <div style="border:2px solid var(--color-ink);border-radius:12px;padding:16px 18px;margin:0 0 22px;">')
+    out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:8px;">题目</div>')
+    out.append('      <div style="font-size:16px;line-height:1.85;color:var(--color-ink);">%s</div>' % it["prompt"])
+    out.append("    </div>")
+
+    out.append('    <div style="border-top:2px solid var(--color-ink);padding-top:14px;margin-top:8px;">')
+    out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:4px;">审题 · 同一件事能写出三个高度</div>')
+    out.append('      <div style="font-size:13px;color:var(--color-muted);margin-bottom:14px;">多数人停在第一层，分数就停在四十分上下。往上爬一层的问法是「这件事让我后来在别的地方也不一样了吗」。</div>')
+    for li, l in enumerate(it["layers"], 1):
+        out.append('      <div style="display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--color-rule);">')
+        out.append('        <span class="step-n">%d</span>' % li)
+        out.append('        <div style="flex:1;min-width:0;">')
+        out.append('          <div style="font-size:14px;font-weight:700;color:var(--color-ink);margin-bottom:3px;">%s<span style="font-weight:400;color:var(--color-muted-2);font-size:12.5px;margin-left:8px;">%s</span></div>' % (esc(l["name"]), esc(l["grade"])))
+        out.append('          <div style="font-size:14px;color:var(--color-ink-2);margin-bottom:3px;">%s</div>' % l["text"])
+        out.append('          <div style="font-size:13px;color:var(--color-muted);">%s</div>' % l["why"])
+        out.append("        </div></div>")
+    out.append("    </div>")
+
+    out.append('    <div style="background:var(--color-paper-2);border-radius:12px;padding:15px 17px;margin:22px 0;">')
+    out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:4px;">素材卡 · 这道题能调出来的几件事</div>')
+    out.append('      <div style="font-size:13px;color:var(--color-muted);margin-bottom:10px;">%s</div>' % esc(it["material"]["note"]))
+    for m in it["material"]["items"]:
+        out.append('      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;">'
+                   '<span style="color:var(--color-tutoring);flex-shrink:0;">·</span>'
+                   '<span style="font-size:13.5px;color:var(--color-ink-3);">%s</span></div>' % m)
+    out.append("    </div>")
+
+    out.append('    <div style="border-top:2px solid var(--color-ink);padding-top:14px;margin-top:24px;">')
+    out.append('      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px;">')
+    out.append('        <span style="font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:18px;font-weight:900;">范文与旁批</span>')
+    out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">%s</span>' % esc(it["essayNote"]))
+    out.append("      </div>")
+    out.append('      <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先把自己那篇写完。看过范文再动笔，写出来的多半是范文的影子。</div>')
+    out.append('      <button type="button" class="pbtn" data-sol="essay" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我写完了，看范文</button>')
+    out.append('      <div class="solution" id="essay">')
+    for para in it["essay"]:
+        out.append('        <p style="margin:0 0 6px;font-size:15.5px;line-height:1.9;color:var(--color-ink-2);">%s</p>' % para["text"])
+        out.append('        <div style="border-left:2px solid var(--color-tutoring-border);padding:2px 0 2px 10px;margin:0 0 16px;font-size:13px;color:var(--color-muted);">%s</div>' % para["note"])
+    out.append("      </div>")
+    out.append("    </div>")
+
+    out.append('    <div style="border:1px solid var(--color-border);border-radius:12px;padding:15px 17px;margin:22px 0 0;">')
+    out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-brand);letter-spacing:2px;margin-bottom:4px;">改稿清单 · 隔一天再拿出来过一遍</div>')
+    out.append('      <div style="font-size:13px;color:var(--color-muted);margin-bottom:10px;">写完当场改，看到的都是自己想写的；隔一天再看，看到的才是纸上真有的。</div>')
+    for ci, c in enumerate(it["checklist"], 1):
+        out.append('      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;">'
+                   '<span style="flex-shrink:0;font-family:var(--font-mono);font-size:11.5px;color:var(--color-brand);padding-top:2px;">%d</span>'
+                   '<span style="font-size:13.5px;color:var(--color-ink-3);">%s</span></div>' % (ci, c))
+    out.append("    </div>")
+
+    return "\n".join(out) + "\n"
+
+
 SUBJ_CN = {"math": "数学", "physics": "物理", "chem": "化学"}
 
 
@@ -522,6 +673,21 @@ def build_ld(it):
     elif it["subject"] == "wenyan":
         ld["learningResourceType"] = "阅读材料"
         ld["teaches"] = "中考文言文实词与课外阅读"
+    elif it["subject"] == "yuedu":
+        ld["learningResourceType"] = "阅读材料与解析"
+        ld["teaches"] = "中考现代文阅读答题结构"
+        ld["hasPart"] = [
+            {
+                "@type": "Question",
+                "name": "第 %d 题（%s · %d 分）" % (i, q["type"], q["points"]),
+                "text": re.sub(r"<[^>]+>", "", q["q"]),
+                "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", q["sample"])},
+            }
+            for i, q in enumerate(it["questions"], 1)
+        ]
+    elif it["subject"] == "zuowen":
+        ld["learningResourceType"] = "写作指导与范文"
+        ld["teaches"] = "中考作文审题、选材与立意分层"
     else:
         ld["learningResourceType"] = "例题与解答"
         ld["teaches"] = it["point"]
@@ -551,6 +717,14 @@ def render(it, subjects, items):
         body = render_reading(it)
         kw = "中考文言文,课外文言文,文言文实词,%s,初中文言文阅读,上海中考语文" % it["topic"]
         cta = ("课外文言总读不懂？", "断在课内到课外的哪一层，拿一篇没见过的文章测一测就知道。文言文我按周排进度、定期抽背。")
+    elif it["subject"] == "yuedu":
+        body = render_yuedu(it)
+        kw = "中考现代文阅读,记叙文阅读答题模板,%s,阅读理解得分点,上海中考语文,初中阅读训练" % it["topic"]
+        cta = ("答案总差那么两分？", "带上近期语文卷，我按题型把丢分归一遍，指出是没读到原文那句，还是读到了没往那个角度想。")
+    elif it["subject"] == "zuowen":
+        body = render_zuowen(it)
+        kw = "中考作文,%s,作文立意,中考作文范文,上海中考语文,初中作文指导" % it["topic"]
+        cta = ("作文卡在四十分上下？", "把最近三篇作文发我，我看的是立意停在哪一层、素材是不是每次都那一件事。")
     else:
         body = render_stem(it)
         kw = "%s,%s例题,中考%s,%s解题方法,上海中考" % (
@@ -624,7 +798,8 @@ def build_brief(subjects, items):
            '      <div style="font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;'
            'font-size:21px;font-weight:900;margin-bottom:6px;">边读边练 · %d 份材料</div>' % len(items),
            '      <div style="font-size:13.5px;color:var(--color-tutoring-deep);margin-bottom:14px;">%s。'
-           '文言文和英语点词看注释，数理化例题先自己做再看分步解答。</div>' % "、".join(parts),
+           '文言文和英语点词看注释，阅读题按分值拆得分点，作文给审题分层和带旁批的范文，'
+           '数理化例题先自己做再看分步解答。</div>' % "、".join(parts),
            '      <span style="display:block;text-align:center;padding:12px 0;background:var(--color-tutoring);'
            'color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">'
            '去首页开始练 →</span>',
@@ -689,8 +864,10 @@ def write_blog_cards(items):
 def build_llms(subjects, items):
     lines = ["## 中考练习材料（可在站内直接练）", "",
              "英语和文言文点开正文里带下划线的词就有释义（文言文的注释还写明这个词在哪篇课文学过），"
-             "文末词表可以盖住释义自测；数理化例题的解答默认收起，先自己做完再展开，"
-             "每一步都写了「为什么这么做」。全部免费，不用注册。", ""]
+             "文末词表可以盖住释义自测；现代文阅读的参考答案按分值拆成得分点，每个点都注明依据在原文第几段；"
+             "作文给审题三层、素材卡和一篇逐段带旁批的范文；数理化例题的解答默认收起，先自己做完再展开，"
+             "每一步都写了「为什么这么做」。除了原文和题目，答案一律先收起，先动手再对答案。"
+             "全部免费，不用注册。", ""]
     for sub in subjects:
         mine = [i for i in items if i["subject"] == sub["slug"]]
         if not mine:
@@ -795,6 +972,46 @@ def main():
             for q in it.get("questions", []):
                 if not (0 <= q["answer"] < len(q["options"])):
                     warn.append("%s 有小题的 answer 下标越界" % who)
+        elif it["subject"] == "yuedu":
+            if len(it.get("passage", [])) < 3:
+                warn.append("%s 的原文不足 3 段（段号要能当依据指路）" % who)
+            for qi, q in enumerate(it.get("questions", []), 1):
+                for k in ("type", "q", "hint", "sample", "pitfall"):
+                    if not q.get(k):
+                        warn.append("%s 第 %d 题缺 %s" % (who, qi, k))
+                if not q.get("points"):
+                    warn.append("%s 第 %d 题没写分值（得分点要按分值拆）" % (who, qi))
+                keys = q.get("keys") or []
+                if not keys:
+                    warn.append("%s 第 %d 题没拆得分点" % (who, qi))
+                # 得分点比分值还多，说明分值写错了或者点拆得太碎，
+                # 学生照着自评会得出一个假的分数。
+                if q.get("points") and len(keys) > q["points"]:
+                    warn.append("%s 第 %d 题拆了 %d 个点，却只有 %d 分"
+                                % (who, qi, len(keys), q["points"]))
+                for ki, k in enumerate(keys, 1):
+                    if not k.get("p") or not k.get("from"):
+                        warn.append("%s 第 %d 题第 %d 个得分点缺 p 或 from（依据必须指到原文）"
+                                    % (who, qi, ki))
+        elif it["subject"] == "zuowen":
+            for k in ("prompt", "promptNote", "essayNote", "intro"):
+                if not it.get(k):
+                    warn.append("%s 缺 %s" % (who, k))
+            if len(it.get("layers", [])) != 3:
+                warn.append("%s 的审题不是三层（事件层 / 情感层 / 认识层）" % who)
+            for li, l in enumerate(it.get("layers", []), 1):
+                for k in ("name", "grade", "text", "why"):
+                    if not l.get(k):
+                        warn.append("%s 第 %d 层缺 %s" % (who, li, k))
+            if not (it.get("material") or {}).get("items"):
+                warn.append("%s 缺素材卡" % who)
+            if not it.get("essay"):
+                warn.append("%s 缺范文" % who)
+            for pi, para in enumerate(it.get("essay", []), 1):
+                if not para.get("text") or not para.get("note"):
+                    warn.append("%s 范文第 %d 段缺正文或旁批（旁批要写这段在干什么）" % (who, pi))
+            if len(it.get("checklist", [])) < 3:
+                warn.append("%s 的改稿清单不足 3 条" % who)
         else:
             if not it.get("recall"):
                 warn.append("%s 缺 recall（开做之前要能说出来的几条）" % who)

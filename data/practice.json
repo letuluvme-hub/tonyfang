@@ -2,16 +2,28 @@
   "_comment": "练习材料注册表：新增一份只改这里加对应的 data/practice/<slug>.json，然后跑 python3 scripts/gen_practice.py",
   "subjects": [
     {
-      "slug": "english",
-      "short": "英语",
-      "name": "英语晨读",
-      "desc": "用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。"
-    },
-    {
       "slug": "wenyan",
       "short": "文言",
       "name": "文言晨读",
       "desc": "课外文言短篇，点实词看释义和课内出处，题目照断句、实词、内容理解的考法出。"
+    },
+    {
+      "slug": "yuedu",
+      "short": "现代文",
+      "name": "现代文阅读",
+      "desc": "原创记叙文配四种常考题型，答案按分值拆成得分点，每个点写清依据在第几段。"
+    },
+    {
+      "slug": "zuowen",
+      "short": "作文",
+      "name": "作文",
+      "desc": "一道题拆出三层立意，给素材卡和一篇逐段带旁批的范文，先自己写完再看。"
+    },
+    {
+      "slug": "english",
+      "short": "英语",
+      "name": "英语晨读",
+      "desc": "用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。"
     },
     {
       "slug": "math",
@@ -34,40 +46,16 @@
   ],
   "items": [
     {
-      "slug": "en-esports-captain",
-      "subject": "english",
-      "title": "The Kid Who Picked the Team",
-      "navTitle": "电竞队长（16 词）",
-      "date": "2026-08-10",
-      "summary": "十三岁的 Leo 被教练指派挑出五个人打决赛，落选的两个好朋友不再跟他说话。他靠记比赛笔记找出全队在压力下的同一个毛病，用一个很小的改动把成绩拉了上来。16 个生词，其中 5 个是拓展词。",
-      "method": {"slug": "zhongkao-english-vocabulary", "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"}
-    },
-    {
-      "slug": "en-short-video",
-      "subject": "english",
-      "title": "Why One More Video Is Never One More",
-      "navTitle": "短视频为什么停不下来（17 词）",
-      "date": "2026-08-10",
-      "summary": "短视频 App 怎么用「下一条永远是未知的」把人留住，以及三个能真正管用的应对办法。读完既练了词，也知道自己刷不停不全是意志力的问题。17 个生词，其中 5 个是拓展词。",
-      "method": {"slug": "english-vocab-forgetting", "why": "背了就忘怎么办，间隔复习和词块的具体排法"}
-    },
-    {
-      "slug": "en-running-shoes",
-      "subject": "english",
-      "title": "Can Shoes Make You Faster?",
-      "navTitle": "跑鞋能让你更快吗（16 词）",
-      "date": "2026-08-10",
-      "summary": "一双碳板跑鞋被证明能省 4% 的力气，接着世界纪录就开始成片地被打破。这篇顺着实验怎么设计、结论怎么被检验讲下来，是一篇能练科学思维的阅读材料。16 个生词，其中 5 个是拓展词。",
-      "method": {"slug": "zhongkao-english-vocabulary", "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"}
-    },
-    {
       "slug": "wenyan-yangzhen",
       "subject": "wenyan",
       "title": "杨震暮夜却金：一篇最典型的课外人物短传",
       "navTitle": "杨震却金（11 词）",
       "date": "2026-08-10",
       "summary": "《后汉书》选段，约 90 字。杨震赴任途中，他举荐过的王密深夜怀金相赠，说没人知道，杨震答「天知，神知，我知，子知」。11 个标注实词里 7 个课内学过并写明出处，配断句、实词、内容理解三道题，都是上海课外文言文的考法。",
-      "method": {"slug": "zhongkao-chinese-wenyanwen", "why": "课外文言的三遍读法，以及实词卡怎么做"}
+      "method": {
+        "slug": "zhongkao-chinese-wenyanwen",
+        "why": "课外文言的三遍读法，以及实词卡怎么做"
+      }
     },
     {
       "slug": "wenyan-zhigan",
@@ -76,7 +64,70 @@
       "navTitle": "执竿入城（10 词）",
       "date": "2026-08-10",
       "summary": "《笑林》里的寓言，约 70 字。鲁人拿长竿进不了城门，竖着横着都不行，一位老人自称见多识广，教他把竿子锯断。10 个标注词里 6 个课内学过（但、遂、俄、执等），三道题练断句、实词和寓意归纳。",
-      "method": {"slug": "zhongkao-chinese-wenyanwen", "why": "课外文言的三遍读法，以及实词卡怎么做"}
+      "method": {
+        "slug": "zhongkao-chinese-wenyanwen",
+        "why": "课外文言的三遍读法，以及实词卡怎么做"
+      }
+    },
+    {
+      "slug": "yuedu-tiepihe",
+      "subject": "yuedu",
+      "title": "铁皮盒：一篇记叙文，四种常考题型的得分点全拆开",
+      "navTitle": "记叙文四题型 · 铁皮盒",
+      "date": "2026-08-10",
+      "summary": "原创记叙文约 1020 字，外婆用饼干盒改的铁皮盒里装着一家人几十年掉下来的纽扣。四道题分别考概括、词句含义、赏析和标题，共 16 分。答案不给整段，按分值拆成得分点，每个点标明依据在原文第几段，写完自己那份再逐条比。",
+      "method": {
+        "slug": "zhongkao-chinese-reading",
+        "why": "拆参考答案那一步，这里替你拆好了，照着比自己丢的是哪个点"
+      }
+    },
+    {
+      "slug": "zuowen-dierci",
+      "subject": "zuowen",
+      "title": "第二次：同一件事，写到四十二分和写到五十二分差在哪",
+      "navTitle": "全命题 · 第二次",
+      "date": "2026-08-10",
+      "summary": "以「第二次」为题的全命题作文。先把立意拆成事件层、情感层、认识层三档，各标出对应的分数段；再给五张能从自己身上调出来的素材卡；最后一篇约 640 字的范文，每段配一条旁批写清这一段在干什么。范文默认收起，先写完自己那篇再点开。",
+      "method": {
+        "slug": "zhongkao-chinese-writing",
+        "why": "立意分三层那套说法，这里配了一道题和一篇范文，逐段对着看"
+      }
+    },
+    {
+      "slug": "en-esports-captain",
+      "subject": "english",
+      "title": "The Kid Who Picked the Team",
+      "navTitle": "电竞队长（16 词）",
+      "date": "2026-08-10",
+      "summary": "十三岁的 Leo 被教练指派挑出五个人打决赛，落选的两个好朋友不再跟他说话。他靠记比赛笔记找出全队在压力下的同一个毛病，用一个很小的改动把成绩拉了上来。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-short-video",
+      "subject": "english",
+      "title": "Why One More Video Is Never One More",
+      "navTitle": "短视频为什么停不下来（17 词）",
+      "date": "2026-08-10",
+      "summary": "短视频 App 怎么用「下一条永远是未知的」把人留住，以及三个能真正管用的应对办法。读完既练了词，也知道自己刷不停不全是意志力的问题。17 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "english-vocab-forgetting",
+        "why": "背了就忘怎么办，间隔复习和词块的具体排法"
+      }
+    },
+    {
+      "slug": "en-running-shoes",
+      "subject": "english",
+      "title": "Can Shoes Make You Faster?",
+      "navTitle": "跑鞋能让你更快吗（16 词）",
+      "date": "2026-08-10",
+      "summary": "一双碳板跑鞋被证明能省 4% 的力气，接着世界纪录就开始成片地被打破。这篇顺着实验怎么设计、结论怎么被检验讲下来，是一篇能练科学思维的阅读材料。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
     },
     {
       "slug": "math-quadratic-max",
@@ -86,7 +137,10 @@
       "point": "二次函数",
       "date": "2026-08-10",
       "summary": "抛物线上的动点求线段最长、面积最大、周长最短，三种问法用的是同一套动作，先设点、再把要求的量写成含 x 的式子、配方、检验取值范围。三道题从基础排到压轴，每步都写了为什么。",
-      "method": {"slug": "zhongkao-math-hard-problems", "why": "压轴题的三级练法，函数几何结合走设点、表示线段、翻译成方程三步"}
+      "method": {
+        "slug": "zhongkao-math-hard-problems",
+        "why": "压轴题的三级练法，函数几何结合走设点、表示线段、翻译成方程三步"
+      }
     },
     {
       "slug": "math-similar-triangles",
@@ -96,7 +150,10 @@
       "point": "相似三角形",
       "date": "2026-08-10",
       "summary": "相似题找不到对应边，多半是没认出图里的基本模型。A 字型、X 字型、一线三等角三个模型逐个给识别特征和对应边写法，一线三等角还给了压轴题里最常见的那种用法。",
-      "method": {"slug": "zhongkao-math-hard-problems", "why": "压轴题的三级练法，五个几何模型里就有一线三等角"}
+      "method": {
+        "slug": "zhongkao-math-hard-problems",
+        "why": "压轴题的三级练法，五个几何模型里就有一线三等角"
+      }
     },
     {
       "slug": "phy-pressure-buoyancy",
@@ -106,7 +163,10 @@
       "point": "压强与浮力",
       "date": "2026-08-10",
       "summary": "冰化了液面升不升、物体从漂浮变悬浮容器底压强怎么变，这类题错的人多半是跳步。把「体积怎么变、深度怎么变、压强怎么变」这条链一环一环写出来，三道题从基础排到压轴。",
-      "method": {"slug": "zhongkao-physics-concepts", "why": "实验题给分给的是因果链，浮力那条链的完整写法"}
+      "method": {
+        "slug": "zhongkao-physics-concepts",
+        "why": "实验题给分给的是因果链，浮力那条链的完整写法"
+      }
     },
     {
       "slug": "phy-dynamic-circuit",
@@ -116,7 +176,10 @@
       "point": "欧姆定律与动态电路",
       "date": "2026-08-10",
       "summary": "滑片一移，电流表电压表跟着变，靠感觉猜的正确率一半都不到。串联并联先判清、再看总电阻、再看总电流、最后回到局部，四步顺序走下来每道题都一样。三道题含一道电表改接的压轴。",
-      "method": {"slug": "zhongkao-physics-concepts", "why": "电路分析三步，电压表当断路、电流表当导线先判串并"}
+      "method": {
+        "slug": "zhongkao-physics-concepts",
+        "why": "电路分析三步，电压表当断路、电流表当导线先判串并"
+      }
     },
     {
       "slug": "chem-mass-conservation",
@@ -126,7 +189,10 @@
       "point": "质量守恒与方程式计算",
       "date": "2026-08-10",
       "summary": "「参加反应的」五个字是整条定律的题眼，投入的不等于参加反应的。三道题从镁条燃烧的守恒计算，做到石灰石煅烧的方程式计算，再到密闭容器表格压轴（判断谁是反应物、谁可能是催化剂），每步写清依据。",
-      "method": {"slug": "zhongkao-chemistry-concepts", "why": "把五十分拆成记忆、计算、探究三堆，这里练的是计算堆"}
+      "method": {
+        "slug": "zhongkao-chemistry-concepts",
+        "why": "把五十分拆成记忆、计算、探究三堆，这里练的是计算堆"
+      }
     },
     {
       "slug": "chem-solution-concentration",
@@ -136,7 +202,10 @@
       "point": "溶液与浓度计算",
       "date": "2026-08-10",
       "summary": "三道题按上海卷的考法排，配制溶液算糖和水、稀释抓住溶质不变、压轴算盐酸和石灰石反应后的溶液质量分数。压轴那步「溶液质量 = 反应前总质量减跑掉的气体」是最容易漏的，单独写成一步。",
-      "method": {"slug": "zhongkao-chemistry-concepts", "why": "把五十分拆成记忆、计算、探究三堆，这里练的是计算堆"}
+      "method": {
+        "slug": "zhongkao-chemistry-concepts",
+        "why": "把五十分拆成记忆、计算、探究三堆，这里练的是计算堆"
+      }
     }
   ]
 }
