@@ -14,7 +14,8 @@
 脚本重写这几处，不要再手改：
 
   - lianxi/<slug>.html   整页
-  - zhongkao.html        「伍 · 边读边练」版块（practice:start/end 之间）
+  - index.html           首页的练习课程表（practice:start/end 之间）
+  - zhongkao.html        练习区的精简入口卡（practice-brief:start/end 之间）
   - llms.txt             「## 中考练习材料」整节
   - sitemap.xml          调 gen_sitemap.py
   - 各页的 css:start/end  调 gen_css.py（新页面要注入 token 与练习页样式）
@@ -36,12 +37,17 @@ BASE = "https://fangtuo.top"
 REG = os.path.join(ROOT, "data/practice.json")
 SRC_DIR = os.path.join(ROOT, "data/practice")
 OUT_DIR = os.path.join(ROOT, "lianxi")
+HOME = os.path.join(ROOT, "index.html")
 ZHONGKAO = os.path.join(ROOT, "zhongkao.html")
 LLMS = os.path.join(ROOT, "llms.txt")
 LLMS_FULL = os.path.join(ROOT, "llms-full.txt")
 
+# 完整课程表写进首页（2026-08-10 起，练习是站点主推）；
+# zhongkao 只留一张精简入口卡，专心做 32 篇文章的目录，两页内容不重复。
 START = "  <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->"
 END = "  <!-- practice:end -->"
+BRIEF_START = "  <!-- practice-brief:start 由 scripts/gen_practice.py 生成，勿手改 -->"
+BRIEF_END = "  <!-- practice-brief:end -->"
 
 # 正文里的生词标注：[序号|词形]。词形可以带词尾变化（[3|persuaded]），
 # 释义卡按序号取词，所以表里存的是原形，正文显示的是句子里的实际形式。
@@ -133,7 +139,7 @@ TAIL = """{nav}  </article>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin-bottom:6px;">{cta_h}</div>
       <div style="font-size:13px;color:var(--color-tutoring-deep);margin-bottom:16px;">{cta_p}</div>
       <a href="#wechat" data-cta="price" style="display:block;padding:13px 0;background:var(--color-brand);color:var(--color-paper);font-size:15.5px;font-weight:700;letter-spacing:2px;border-radius:10px;">先做免费学情诊断</a>
-      <div style="font-size:12.5px;color:var(--color-muted-2);margin-top:12px;">更多练习材料在<a href="/zhongkao#lianxi" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">中考干货合集</a></div>
+      <div style="font-size:12.5px;color:var(--color-muted-2);margin-top:12px;">更多练习材料在<a href="/#lianxi" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">首页的练习区</a></div>
     </div>
   </div>
 
@@ -210,9 +216,9 @@ def crumb(it, sub):
     tail = it.get("point") or it.get("topic", "")
     sep = '<span style="color:var(--color-border-6);margin:0 5px;">›</span>'
     return ('    <nav style="font-size:12.5px;color:var(--color-muted-2);line-height:1.9;">'
-            '<a href="/zhongkao" style="color:var(--color-muted-2);">中考干货</a>%s'
-            '<a href="/zhongkao#lianxi" style="color:var(--color-muted-2);">边读边练</a>%s'
-            '<a href="/zhongkao#lianxi-%s" style="color:var(--color-tutoring);">%s</a>%s'
+            '<a href="/" style="color:var(--color-muted-2);">首页</a>%s'
+            '<a href="/#lianxi" style="color:var(--color-muted-2);">边读边练</a>%s'
+            '<a href="/#lianxi-%s" style="color:var(--color-tutoring);">%s</a>%s'
             '<span style="color:var(--color-muted-3);">%s</span></nav>'
             % (sep, sep, sub["slug"], esc(sub["short"]), sep, esc(tail)))
 
@@ -285,9 +291,9 @@ def prev_next(it, mine):
 
     out = ['    <div id="pn-nav" style="display:flex;gap:10px;margin:0 0 6px;">']
     out.append(box("prev", "← 上一篇", prev["navTitle"], "/lianxi/" + prev["slug"]) if prev
-               else box("prev", "←", "回边读边练", "/zhongkao#lianxi"))
+               else box("prev", "←", "回边读边练", "/#lianxi"))
     out.append(box("next", "下一篇 →", nxt["navTitle"], "/lianxi/" + nxt["slug"]) if nxt
-               else box("next", "本科练完了", "换一科 →", "/zhongkao#lianxi"))
+               else box("next", "本科练完了", "换一科 →", "/#lianxi"))
     out.append("    </div>")
     return "\n".join(out)
 
@@ -602,6 +608,30 @@ def build_block(subjects, items):
     return "\n".join(out)
 
 
+def build_brief(subjects, items):
+    """zhongkao 上的精简入口卡。完整课程表在首页，这里只报科目和数量再指过去，
+    两页内容不重复，免得同一份清单在两个 URL 上自己跟自己抢排名。"""
+    parts = []
+    for sub in subjects:
+        n = len([i for i in items if i["subject"] == sub["slug"]])
+        if n:
+            parts.append("%s %d 篇" % (sub["short"], n))
+    out = [BRIEF_START,
+           '    <a href="/#lianxi" style="display:block;background:var(--color-tutoring-tint);'
+           'border:1px solid var(--color-tutoring-chip);border-radius:14px;padding:20px;">',
+           '      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);'
+           'letter-spacing:2px;margin-bottom:6px;">读完方法，接着练</div>',
+           '      <div style="font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;'
+           'font-size:21px;font-weight:900;margin-bottom:6px;">边读边练 · %d 份材料</div>' % len(items),
+           '      <div style="font-size:13.5px;color:var(--color-tutoring-deep);margin-bottom:14px;">%s。'
+           '文言文和英语点词看注释，数理化例题先自己做再看分步解答。</div>' % "、".join(parts),
+           '      <span style="display:block;text-align:center;padding:12px 0;background:var(--color-tutoring);'
+           'color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">'
+           '去首页开始练 →</span>',
+           "    </a>", BRIEF_END]
+    return "\n".join(out)
+
+
 # ── 博客文章末尾的「照着练」卡 ────────────────────────────────────────
 # 方法讲解和练习材料要双向可达。博客是搜索流量的主要落点，没有这个入口，
 # 读者读完方法根本到不了练习区。配对不单独维护，从 items 的 method 字段倒推。
@@ -691,17 +721,22 @@ def main():
     if touched:
         print("已刷新博客的「照着练」卡：%s" % "、".join(touched))
 
+    home = read(HOME)
+    if START not in home:
+        sys.exit("index.html 里找不到 practice:start 标记，先手工加一次版块外壳")
+    write(HOME, splice(home, START, END, build_block(subjects, items)))
+
     zk = read(ZHONGKAO)
-    if START not in zk:
-        sys.exit("zhongkao.html 里找不到 practice:start 标记，先手工加一次版块外壳")
-    write(ZHONGKAO, splice(zk, START, END, build_block(subjects, items)))
+    if BRIEF_START not in zk:
+        sys.exit("zhongkao.html 里找不到 practice-brief:start 标记，先手工加一次外壳")
+    write(ZHONGKAO, splice(zk, BRIEF_START, BRIEF_END, build_brief(subjects, items)))
 
     llms = read(LLMS)
     m = re.search(r"## 中考练习材料.*?(?=\n## |\Z)", llms, re.S)
     if not m:
         sys.exit("llms.txt 里找不到「## 中考练习材料」小节")
     write(LLMS, llms[: m.start()] + build_llms(subjects, items) + llms[m.end():])
-    print("已重写 zhongkao.html 的练习版块、llms.txt")
+    print("已重写首页课程表、zhongkao 入口卡、llms.txt")
 
     for script in ("scripts/gen_sitemap.py", "scripts/gen_css.py"):
         r = subprocess.run([sys.executable, os.path.join(ROOT, script)],
