@@ -34,3 +34,55 @@
 ## 代码与部署
 
 详见 README.md。改完页面记得跑 `python3 scripts/gen_sitemap.py` 更新 sitemap。
+
+## 改完就上线（站长长期授权，不用每次问）
+
+线上是 https://fangtuo.top/ ，Cloudflare Pages 从 `claude/tonyfang-top-deployment-j1ogbk`
+分支构建。改完一件事，不问、不等，按顺序走完这五步：
+
+1. 跑完该跑的生成脚本和检查（清单见下），有一条不过就停下来修，修不好再找站长
+2. 在功能分支上提交，`git push -u origin <功能分支>`
+3. 把生产分支快进到同一个提交，`git push origin <功能分支>:claude/tonyfang-top-deployment-j1ogbk`
+4. 等 Cloudflare 构建完，用 `curl` 确认线上真的更新了（新页面返回 200、改过的文案能在线上抓到）
+5. 回报时给出线上地址
+
+第 4 步不能省。「推送成功」不等于「上线成功」，构建失败时两者看起来一模一样。构建要一两
+分钟，第一次拿到旧内容就等一会儿再试；试几次还是旧的就如实说没上成，不要当成已上线。
+
+功能分支必须是从生产分支拉的。**不要把默认分支 `claude/design-project-import-yqglix`
+或它的派生分支合进生产分支**，那边的 `assets/analytics.js` 是旧版，合过来会覆盖掉线上的
+来源识别（README 的「分支拓扑」一节记了这件事）。要移植就逐项重新落。
+
+第 3 步用不带 force 的快进推送。推不动说明生产分支被别处改过、已经分叉，这时停下来说明
+情况，**不要 force push**。
+
+### 上线之前必须过的检查
+
+改到哪一类就跑哪几条，任何一条非 0 退出就不许上线：
+
+| 改了什么 | 跑什么 |
+|---|---|
+| 练习材料 `data/practice/` | `python3 scripts/gen_practice.py`（连带 sitemap 和 css） |
+| 博客 `data/posts.json` | `python3 scripts/gen_blog.py`（连带 sitemap） |
+| 只改固定页面 | `python3 scripts/gen_sitemap.py` |
+| 样式 `assets/*.css` | `python3 scripts/gen_css.py` |
+| 新增中文标题 | `python3 scripts/gen_fonts.py`，并核对标题字体子集没有缺字 |
+| 面向读者的中文 | `python3 .claude/skills/human-writing/scripts/check_prose.py` |
+| 版式或交互 | 起本地服务用 Playwright 过一遍，320 / 375px 逐元素无横向溢出，关掉 JS 内容仍可读，控制台无报错 |
+
+改价格还要走 README「价格表」那张七处联动表，七处对不齐就是没改完。
+
+### 三种情况仍然先问站长
+
+这三类发出去就收不回来，改回来也消不掉影响。做完先停下来给站长看，等他点头再上线：
+
+- **改价格、改服务承诺**。金额、退款、交付承诺、保密条款这类对外承诺的文案，客户会截图
+- **改联系方式、二维码**。微信号、手机号、邮箱、`assets/wechat-qr.png`，改错等于全站失联
+- **删页面、改已上线的 URL**。搜索引擎已经收了的地址一旦 404，排名要很久才回得来
+
+除这三类之外的一切改动，照上面五步直接上线。
+
+### 上线之后
+
+`.github/workflows/indexnow.yml` 在推送生产分支后自动把 sitemap 里的 URL 提交给
+Bing / Yandex，不用手动跑 `scripts/indexnow.py`。

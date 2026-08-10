@@ -527,6 +527,9 @@ python3 scripts/gen_css.py       # 再把 @font-face 内联进各页
 
 ### ⚠️ 分支拓扑（改动 workflow 前必读）
 
+上线流程（改完就发、发完要 curl 验、哪三类要先问）写在 `CLAUDE.md` 的「改完就上线」一节，
+这里只讲分支之间的关系，两处别各说一套。
+
 | 分支 | 作用 |
 |---|---|
 | `claude/tonyfang-top-deployment-j1ogbk` | **线上部署源**，Cloudflare Pages 从这里构建 fangtuo.top。代码与数据的唯一真实来源 |
