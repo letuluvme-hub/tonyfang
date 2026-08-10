@@ -141,15 +141,21 @@ python3 scripts/gen_practice.py    # 改完源文件跑这一条，它会连着�
 
 ### 源文件的两种形状
 
-英语晨读：`paragraphs` 里每段有 `en` 和 `cn`，正文用 `[序号|词形]` 标生词，
-词形可以带词尾变化（`[5|argued]`），词表里存原形。`words` 每条要有
-`id` / `w` / `ipa` / `pos` / `cn` / `eg` / `core`，`core` 区分中考核心词与拓展词。
+阅读型（英语晨读、文言晨读）：`paragraphs` 里每段有正文和 `cn` 对照（英语的正文字段叫
+`en`，文言文叫 `text`），正文用 `[序号|词形]` 标注生词，词形可以带词尾变化
+（`[5|argued]`），词表里存原形。`words` 每条要有 `id` / `w` / `pos` / `cn` / `eg` /
+`core`，另加一个科目专属字段：英语是 `ipa`（音标），文言文是 `source`（课内出处，如
+「《孙权劝学》『但当涉猎』」）。释义卡上 `source` 借用的是音标那个槽位（等宽小字），
+前端 practice.js 不区分科目。`core` 在英语里分核心词/拓展词，在文言文里分课内/补充。
 这一版核心词由写作者手标，脚本只检查字段在不在，不对考纲名单。以后要严格对表，
 再补一份 `data/vocab-syllabus.json` 让脚本自动打标。
 
-数理例题：`recall` 是开做之前要能直接说出来的几条，`problems` 每题要有
-`level` / `stem` / `hint` / `steps` / `answer` / `pitfall`，`steps` 每步的 `do` 和 `why`
-两栏都得写（缺一个脚本就报错）。
+例题型（数学、物理、化学）：`recall` 是开做之前要能直接说出来的几条，`problems` 每题
+要有 `level` / `stem` / `hint` / `steps` / `answer` / `pitfall`，`steps` 每步的 `do` 和
+`why` 两栏都得写（缺一个脚本就报错）。化学式的下标用 `<sub>`（H<sub>2</sub>O），
+条件和箭头直接写 Unicode（→ ↑ ↓），沿用数理的 `.m` / `.frac`，没有新 CSS。
+新加例题型科目只要在 `gen_practice.py` 的 `SUBJ_CN` 里补一个名字；新加阅读型科目
+在 `READING` 字典里补一份文案配置。
 
 **英文正文会被转义，数理的题干和解答不转义**——后者要写 `<sup>`、`<sub>`、`.m`、`.frac`
 这些排式子的标签。源文件是自己写的，不接受外部输入，所以这么分是安全的。

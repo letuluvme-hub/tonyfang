@@ -214,56 +214,91 @@ def howto(steps, title="怎么用这一篇"):
     return out
 
 
-# ── 英语晨读 ──────────────────────────────────────────────────────────
+# ── 阅读型科目（英语晨读 / 文言文）──────────────────────────────────
+# 两科同一形态：正文带可点注释、段落对照译文、文末词表、理解小题。
+# 差别集中在文案和词表字段：英语的词带音标（ipa），文言文的词带课内出处
+# （source，如「《孙权劝学》学过」）。前端 practice.js 一行不用改，释义卡里
+# 那个 if (d.ipa) 的槽位，文言文塞的就是出处。
 
-def render_english(it):
-    words = {int(w["id"]): w for w in it["words"]}
+READING = {
+    "english": {
+        "badge": "英语晨读",
+        "unit": "词数",
+        "words_label": "生词",
+        "core_label": "核心词",
+        "tags": ("核心", "拓展"),
+        "vocab_h": "生词表",
+        "quiz_note": "三道题只测有没有读懂，不测记不记得单词。",
+        "howto": [
+            "先整篇读一遍，一个词都别查。读不懂的地方跳过去，只求知道大概在讲什么。",
+            "第二遍点开带下划线的生词，读完释义再回到句子里，看它在这句话里是怎么用的。",
+            "最后拉到文末的生词表，按「盖住释义」自己回忆一遍，想不起来的点开那一行。",
+        ],
+        "extra_key": "ipa",
+    },
+    "wenyan": {
+        "badge": "文言晨读",
+        "unit": "字数",
+        "words_label": "注释",
+        "core_label": "课内词",
+        "tags": ("课内", "补充"),
+        "vocab_h": "实词表",
+        "quiz_note": "题目照课外文言文的考法出，断句、实词、内容理解都有。",
+        "howto": [
+            "先把全文通读一遍，别看注释，只弄清写了谁、他做了什么事。",
+            "第二遍点开带下划线的词读注释，出处那栏告诉你这个词在哪篇课文里学过，回想那一句。",
+            "最后拉到文末的实词表，盖住释义自己回忆，想不起来的词回到课文原句里再背一遍。",
+        ],
+        "extra_key": "source",
+    },
+}
+
+
+def render_reading(it):
+    cfg = READING[it["subject"]]
     out = []
 
-    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">英语晨读 · %s</span></div>' % esc(it["topic"]))
+    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">%s · %s</span></div>' % (cfg["badge"], esc(it["topic"])))
     out.append('    <h1 style="margin:0 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
     out.append('    <div style="font-size:14px;color:var(--color-muted);margin-bottom:12px;">%s</div>' % esc(it["titleCn"]))
 
     core = sum(1 for w in it["words"] if w.get("core"))
     out += meta_row([
-        ("词数", str(it["words_count"])),
-        ("生词", "%d 个" % len(it["words"])),
-        ("核心词", "%d 个" % core),
+        (cfg["unit"], str(it["words_count"])),
+        (cfg["words_label"], "%d 个" % len(it["words"])),
+        (cfg["core_label"], "%d 个" % core),
         ("适合", it["grade"]),
     ])
 
-    out += howto([
-        "先整篇读一遍，一个词都别查。读不懂的地方跳过去，只求知道大概在讲什么。",
-        "第二遍点开带下划线的生词，读完释义再回到句子里，看它在这句话里是怎么用的。",
-        "最后拉到文末的生词表，按「盖住释义」自己回忆一遍，想不起来的点开那一行。",
-    ])
+    out += howto(cfg["howto"])
 
     out.append('    <div style="background:var(--color-tutoring-tint);border-left:3px solid var(--color-tutoring);border-radius:0 8px 8px 0;padding:11px 14px;margin:0 0 22px;font-size:13.5px;color:var(--color-ink-3);">%s</div>' % esc(it["intro"]))
 
-    # 正文
+    # 正文。para["text"]（文言文用它放原文）优先，英语的老字段名是 en。
+    # 正文整段转义后再替标注：[3|persuade] 里没有 HTML 特殊字符，转义不会破坏
+    # 标记。数理那边的题干反过来，允许写 HTML（要用 sup/sub 和 .frac 排式子），
+    # 源文件是自己写的，不接受外部输入。
+    cn_label = "白话对照" if it["subject"] == "wenyan" else "中文对照"
     for i, para in enumerate(it["paragraphs"]):
-        # 英文正文整段转义后再替标注：[3|persuade] 里没有 HTML 特殊字符，
-        # 转义不会破坏标记。数理那边的题干反过来，允许写 HTML（要用 sup/sub 和
-        # .frac 排式子），源文件是自己写的，不接受外部输入。
         body = GLOSS.sub(
             lambda m: '<button type="button" class="w" data-w="%s">%s</button>' % (m.group(1), m.group(2)),
-            esc(para["en"]),
+            esc(para.get("text") or para["en"]),
         )
         out.append('    <p style="margin:0 0 6px;font-size:16px;line-height:1.85;color:var(--color-ink-2);">%s</p>' % body)
-        out.append('    <button type="button" class="pbtn" data-toggle="cn%d" data-on="收起中文" hidden style="font-size:11.5px;padding:3px 10px;margin:0 0 16px;">中文对照</button>' % i)
+        out.append('    <button type="button" class="pbtn" data-toggle="cn%d" data-on="收起%s" hidden style="font-size:11.5px;padding:3px 10px;margin:0 0 16px;">%s</button>' % (i, cn_label[:2], cn_label))
         out.append('    <div id="cn%d" style="font-size:13.5px;color:var(--color-muted);margin:0 0 16px;padding-left:10px;border-left:2px solid var(--color-border);">%s</div>' % (i, esc(para["cn"])))
 
-    # 生词表
+    # 词表
     out.append('    <div style="margin:30px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">')
-    out.append('      <h2 class="sec-h" style="margin:0;">生词表（%d 个）</h2>' % len(it["words"]))
+    out.append('      <h2 class="sec-h" style="margin:0;">%s（%d 个）</h2>' % (cfg["vocab_h"], len(it["words"])))
     out.append('      <button type="button" id="mask-btn" class="pbtn" style="font-size:12px;padding:5px 12px;">盖住释义，自己回忆</button>')
     out.append("    </div>")
     out.append('    <div class="vocab">')
     for w in it["words"]:
-        tag = ("core", "核心") if w.get("core") else ("ext", "拓展")
+        tag = ("core", cfg["tags"][0]) if w.get("core") else ("ext", cfg["tags"][1])
         out.append('      <div class="vocab-row">')
         out.append('        <div><span class="vocab-w">%s</span><span class="vocab-ipa">%s</span><span class="vocab-tag %s">%s</span></div>'
-                   % (esc(w["w"]), esc(w.get("ipa", "")), tag[0], tag[1]))
+                   % (esc(w["w"]), esc(w.get(cfg["extra_key"], "")), tag[0], tag[1]))
         out.append('        <div class="vocab-cn" style="font-size:14px;color:var(--color-ink-2);margin-top:3px;"><span><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--color-tutoring);margin-right:5px;">%s</span>%s</span></div>'
                    % (esc(w.get("pos", "")), esc(w["cn"])))
         if w.get("note"):
@@ -275,7 +310,7 @@ def render_english(it):
     # 理解小题
     if it.get("questions"):
         out.append('    <h2 class="sec-h" style="margin:28px 0 4px;">读懂了没有</h2>')
-        out.append('    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:12px;">三道题只测有没有读懂，不测记不记得单词。</div>')
+        out.append('    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:12px;">%s</div>' % cfg["quiz_note"])
         out.append('    <div id="quiz">')
         for qi, q in enumerate(it["questions"]):
             out.append('      <div data-q="%d" data-answer="%d" style="padding:12px 0;border-top:1px solid var(--color-rule);">' % (qi, q["answer"]))
@@ -289,8 +324,13 @@ def render_english(it):
 
     # 释义卡数据。放在页面里而不是另发一个请求：一篇文章的词表也就几 KB，
     # 多一次请求反而更慢，而且断网状态下点词就没反应了。
-    dic = {str(w["id"]): {k: w.get(k, "") for k in ("w", "ipa", "pos", "cn", "note", "eg", "egCn")}
-           for w in it["words"]}
+    # 文言文没有音标，把课内出处塞进 ipa 这个槽位 —— practice.js 的释义卡
+    # 只认 d.ipa 那一格（等宽小字灰色），出处正好用这个样式，前端不用改。
+    dic = {}
+    for w in it["words"]:
+        d = {k: w.get(k, "") for k in ("w", "pos", "cn", "note", "eg", "egCn")}
+        d["ipa"] = w.get(cfg["extra_key"], "")
+        dic[str(w["id"])] = d
     out.append('    <script type="application/json" id="gloss-data">%s</script>'
                % json.dumps(dic, ensure_ascii=False).replace("<", "\\u003c"))
 
@@ -299,7 +339,7 @@ def render_english(it):
 
 # ── 数理例题 ──────────────────────────────────────────────────────────
 
-SUBJ_CN = {"math": "数学", "physics": "物理"}
+SUBJ_CN = {"math": "数学", "physics": "物理", "chem": "化学"}
 
 
 def render_stem(it):
@@ -380,6 +420,9 @@ def build_ld(it):
     if it["subject"] == "english":
         ld["learningResourceType"] = "阅读材料"
         ld["teaches"] = "中考英语词汇与阅读"
+    elif it["subject"] == "wenyan":
+        ld["learningResourceType"] = "阅读材料"
+        ld["teaches"] = "中考文言文实词与课外阅读"
     else:
         ld["learningResourceType"] = "例题与解答"
         ld["teaches"] = it["point"]
@@ -399,9 +442,13 @@ def build_ld(it):
 
 def render(it):
     if it["subject"] == "english":
-        body = render_english(it)
+        body = render_reading(it)
         kw = "中考英语阅读,中考英语单词,%s,英语生词表,初中英语阅读理解" % it["topic"]
         cta = ("这篇读下来吃力？", "词汇量和阅读速度是两回事，学情诊断里我会分开测，告诉你该补哪一头。")
+    elif it["subject"] == "wenyan":
+        body = render_reading(it)
+        kw = "中考文言文,课外文言文,文言文实词,%s,初中文言文阅读,上海中考语文" % it["topic"]
+        cta = ("课外文言总读不懂？", "断在课内到课外的哪一层，拿一篇没见过的文章测一测就知道。文言文我按周排进度、定期抽背。")
     else:
         body = render_stem(it)
         kw = "%s,%s例题,中考%s,%s解题方法,上海中考" % (
@@ -441,8 +488,9 @@ def build_block(subjects, items):
 
 def build_llms(subjects, items):
     lines = ["## 中考练习材料（可在站内直接练）", "",
-             "英语晨读点开生词就有释义和例句，文末生词表可以盖住释义自测；数理例题的解答默认收起，"
-             "先自己做完再展开，每一步都写了「为什么这么做」。全部免费，不用注册。", ""]
+             "英语和文言文点开正文里带下划线的词就有释义（文言文的注释还写明这个词在哪篇课文学过），"
+             "文末词表可以盖住释义自测；数理化例题的解答默认收起，先自己做完再展开，"
+             "每一步都写了「为什么这么做」。全部免费，不用注册。", ""]
     for sub in subjects:
         mine = [i for i in items if i["subject"] == sub["slug"]]
         if not mine:
@@ -502,27 +550,31 @@ def main():
         if "/lianxi/%s" % it["slug"] not in full:
             warn.append("llms-full.txt 缺《%s》的摘要（需手写）" % it["title"])
 
-        if it["subject"] == "english":
+        if it["subject"] in READING:
+            # 英语和文言文共用词表校验，只有必带字段不同：
+            # 英语要音标（ipa），文言文要课内出处（source）
+            extra = READING[it["subject"]]["extra_key"]
             ids = {int(w["id"]) for w in it["words"]}
             if len(ids) != len(it["words"]):
                 warn.append("%s 的词表里 id 有重复" % who)
             used = set()
             for para in it["paragraphs"]:
-                for m in GLOSS.finditer(para["en"]):
+                for m in GLOSS.finditer(para.get("text") or para["en"]):
                     used.add(int(m.group(1)))
                 if not para.get("cn"):
-                    warn.append("%s 有段落缺中文对照" % who)
+                    warn.append("%s 有段落缺对照译文" % who)
             for i in sorted(used - ids):
                 warn.append("%s 正文标了 [%d|…] 但词表里没有第 %d 条" % (who, i, i))
             for i in sorted(ids - used):
                 w = next(x for x in it["words"] if int(x["id"]) == i)
                 warn.append("%s 词表有「%s」（id %d）但正文里没标注，读者点不到" % (who, w["w"], i))
             for w in it["words"]:
-                miss = [k for k in ("w", "ipa", "pos", "cn", "eg") if not w.get(k)]
+                miss = [k for k in ("w", extra, "pos", "cn", "eg") if not w.get(k)]
                 if miss:
                     warn.append("%s 的「%s」缺字段：%s" % (who, w.get("w", "?"), "、".join(miss)))
                 if "core" not in w:
-                    warn.append("%s 的「%s」没标 core（核心词还是拓展词）" % (who, w["w"]))
+                    warn.append("%s 的「%s」没标 core（%s还是%s）"
+                                % (who, w["w"], *READING[it["subject"]]["tags"]))
             for q in it.get("questions", []):
                 if not (0 <= q["answer"] < len(q["options"])):
                     warn.append("%s 有小题的 answer 下标越界" % who)
