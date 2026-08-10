@@ -80,22 +80,26 @@
    "pv": 4
   },
   "2026-08-10": {
+   "blog_click": 1,
    "cta_click": 1,
-   "pv": 20,
-   "scroll_50": 8,
+   "pv": 28,
+   "scroll_50": 9,
    "scroll_90": 6,
-   "service_click": 2,
-   "wechat_view": 5
+   "service_click": 3,
+   "wechat_view": 6
+  },
+  "2026-08-11": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 20,
-  "m": 54
+  "d": 21,
+  "m": 57
  },
- "lastPoll": 1786366942,
+ "lastPoll": 1786381138,
  "pages": {
-  "/": 148,
-  "/blog/": 10,
+  "/": 154,
+  "/blog/": 11,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
@@ -123,44 +127,44 @@
   "/lianxi/wenyan-yangzhen": 1,
   "/research": 1,
   "/thesis": 10,
-  "/tutoring": 11,
+  "/tutoring": 12,
   "/website": 5,
-  "/zhongkao": 2
+  "/zhongkao": 3
  },
  "referrers": {
   "bing.com": 2,
   "cn.bing.com": 6,
-  "fangtuo.top": 83,
+  "fangtuo.top": 87,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "0gNzK0Jf4HNr"
+  "pXbOy5Fz3d2H"
  ],
  "sources": {
-  "direct": 140,
-  "internal": 83,
+  "direct": 144,
+  "internal": 87,
   "search:Bing": 9,
   "search:Google": 1,
-  "social:微信": 6
+  "social:微信": 7
  },
  "totals": {
   "article_read": 23,
-  "blog_click": 40,
+  "blog_click": 41,
   "cta_click": 5,
-  "pv": 239,
-  "scroll_50": 48,
+  "pv": 248,
+  "scroll_50": 49,
   "scroll_90": 20,
-  "service_click": 11,
+  "service_click": 12,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 56
+  "wechat_view": 57
  },
- "updatedAt": "2026-08-10 21:47",
+ "updatedAt": "2026-08-11 03:19",
  "visits": {
-  "new": 23,
-  "ret": 51,
-  "total": 74
+  "new": 26,
+  "ret": 52,
+  "total": 78
  }
 }
