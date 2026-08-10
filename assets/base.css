@@ -65,6 +65,33 @@ table,
   font-feature-settings: "tnum" 1;
 }
 
+/* ── FAQ 展开图标 ─────────────────────────────────── */
+/* 四个服务页的 FAQ 共用这个加号，展开时转 45° 变成叉。
+   旋转必须落在 ::before 上，不能落在 .faq-icon 自己身上。元素一旦 rotate，
+   浏览器算的是整个盒子转过去的外接矩形：原来那版图标是个 11×31 的窄条
+   （31px 来自继承的 1.7 行高），转 45° 外接矩形有 30px 宽，比盒子本身宽出
+   7px，整行的 scrollWidth 跟着涨，逐元素查溢出时一直报这一处。加号本体只有
+   10px 见方，转起来外接 14px，放进 24px 的方框绰绰有余，一点不外溢。
+   开合状态直接从 .faq-item 的 data-open 读，各页 JS 不再写内联 transform，
+   关掉 JS 时首条默认展开的样子也对。 */
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.faq-icon::before {
+  content: "+";
+  display: block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.faq-item[data-open="1"] .faq-icon::before { transform: rotate(45deg); }
+
 /* ── 动效偏好 ─────────────────────────────────────── */
 /* 系统开了「减弱动态效果」就把动画停掉。全站原来只有 /ku/ 和 /glueball/ 两个
    页面写了这条，其余 44 页没有 —— 首页那个 2.6 秒无限脉动的 CTA 和建站页无限

@@ -136,7 +136,10 @@ def collect():
         # --font-display，会把所有页面都误判成 class 驱动，所以先把它剪掉。
         own = re.sub(r"/\* css:start.*?/\* css:end \*/", "", styles, flags=re.S)
         if re.search(r"noto\s+serif\s+sc", own, re.I):
-            ext |= every_char(src)
+            # 整页收字之前先把生成块剪掉。那一段是 gen_css.py 内联进来的共享样式，
+            # 里面给维护者写的中文注释一个字也不会显示在页面上，收进来白白撑大子集
+            # （给 FAQ 图标补一段注释，ext 就凭空多了「展 盒 矩 绰」四个字）。
+            ext |= every_char(re.sub(r"/\* css:start.*?/\* css:end \*/", "", src, flags=re.S))
             n_class += 1
         else:
             parser = DisplayText()
