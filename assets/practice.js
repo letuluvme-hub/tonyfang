@@ -1,10 +1,14 @@
-/* 练习页交互（/lianxi/ 下的页面）。原生 JS，无依赖，defer 引入。
+/* 练习页交互（/lianxi/ 下的页面，以及 /zhongkao 的边读边练版块）。
+ * 原生 JS，无依赖，defer 引入。
  *
- * 四件事：
+ * 五件事：
+ *   0. 学习进度（localStorage，只在本机，不上报）
  *   1. 点正文里的生词，底部抬起释义卡
  *   2. 生词表「盖住释义」自测，盖住状态下点单行可临时揭开
  *   3. 例题的解答默认收起，点了才展开
  *   4. 英语文章的段落中文对照按需展开
+ *
+ * zhongkao 页只有第 0 件事用得上，其余几个 init 在找不到对应元素时自己返回。
  *
  * 页面在没有 JS 的时候也要能读：正文、生词表、解答全部是静态 HTML，
  * 收起状态由本脚本在启动时施加（见 initSolutions）。反过来做的话，
@@ -31,6 +35,87 @@
   }
 
   var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+
+  /* ── 0. 学习进度 ─────────────────────────────────
+     只存在读者自己的浏览器里，不上报、不进 analytics。
+     判定标准是「动过手」而不是「打开过」：展开过解答、盖过词表自测才算练过，
+     光扫一眼标题不算，否则这个数字就没有意义了。
+     打勾一律由 JS 在运行时施加，静态 HTML 不含任何进度状态，关掉 JS 页面照样完整。 */
+
+  var KEY = 'ft_practice_done';
+
+  function doneList() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return Object.prototype.toString.call(v) === '[object Array]' ? v : [];
+    } catch (e) { return []; }
+  }
+
+  function markDone() {
+    if (!slug) { return; }
+    var l = doneList();
+    if (l.indexOf(slug) !== -1) { return; }
+    l.push(slug);
+    try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (e) {}
+    paintProgress();
+  }
+
+  function tick(el) {
+    /* 序号圆圈换成勾。宽高和行高都不动，打勾前后列表不跳行。 */
+    el.textContent = '✓';
+    el.style.background = 'var(--color-ok)';
+    el.style.color = 'var(--color-paper)';
+  }
+
+  function paintProgress() {
+    var done = doneList();
+
+    var badge = document.getElementById('done-badge');
+    if (badge) { badge.hidden = done.indexOf(slug) === -1; }
+
+    Array.prototype.forEach.call(document.querySelectorAll('.seq-n'), function (n) {
+      var s = n.getAttribute('data-slug');
+      /* 当前篇的圆圈本来就是实心的，不覆盖它，否则「当前」和「已练」看着一样 */
+      if (s && s !== slug && done.indexOf(s) !== -1) { tick(n); }
+      if (s && s === slug && done.indexOf(s) !== -1 && !document.getElementById('done-badge')) { tick(n); }
+    });
+
+    Array.prototype.forEach.call(document.querySelectorAll('.seq-row'), function (r) {
+      var on = done.indexOf(r.getAttribute('data-slug')) !== -1;
+      r.style.opacity = on ? '0.72' : '';
+    });
+
+    var txt = document.getElementById('lianxi-progress-text');
+    var reset = document.getElementById('lianxi-reset');
+    if (txt) {
+      var total = document.querySelectorAll('.seq-row').length;
+      var n = done.filter(function (s) {
+        return document.querySelector('.seq-row[data-slug="' + s + '"]');
+      }).length;
+      if (n) {
+        txt.textContent = '已练 ' + n + ' / ' + total + '，接着练没打勾的那些';
+        if (reset) { reset.hidden = false; }
+      } else {
+        txt.textContent = '共 ' + total + ' 份材料，按每科的顺序练';
+        if (reset) { reset.hidden = true; }
+      }
+    }
+  }
+
+  function initProgress() {
+    paintProgress();
+    var reset = document.getElementById('lianxi-reset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        if (!window.confirm('清空这台设备上的练习记录？记录只存在本机，清了就找不回来。')) { return; }
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        Array.prototype.forEach.call(document.querySelectorAll('.seq-n'), function (n) {
+          n.textContent = n.getAttribute('data-n') || n.textContent;
+        });
+        location.reload();
+      });
+    }
+  }
 
   /* ── 1. 生词释义卡 ───────────────────────────────── */
 
@@ -134,7 +219,7 @@
           c.classList.remove('peek');
         });
       }
-      if (on) { trackOnce('gloss_hide', slug); }
+      if (on) { trackOnce('gloss_hide', slug); markDone(); }
     });
 
     table.addEventListener('click', function (e) {
@@ -164,7 +249,7 @@
         btn.setAttribute('aria-expanded', show ? 'true' : 'false');
         btn.textContent = show ? '收起解答' : '我做完了，看解答';
         btn.classList.toggle('primary', !show);
-        if (show) { trackOnce('answer_reveal', slug); }
+        if (show) { trackOnce('answer_reveal', slug); markDone(); }
       });
     });
   }
@@ -225,6 +310,7 @@
   }
 
   function start() {
+    initProgress();
     initGloss();
     initMask();
     initSolutions();

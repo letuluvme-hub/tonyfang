@@ -123,10 +123,10 @@ HEAD = """<!DOCTYPE html>
 
   <main>
   <article style="padding:24px 22px 8px;">
-    <a href="/zhongkao#lianxi" style="font-size:12.5px;color:var(--color-muted-2);">← 边读边练</a>
+{crumb}
 """
 
-TAIL = """  </article>
+TAIL = """{nav}  </article>
 
   <div style="padding:24px 22px 6px;">
     <div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:14px;padding:22px 20px;text-align:center;">
@@ -189,16 +189,107 @@ TAIL = """  </article>
 
 
 def meta_row(pairs):
-    """标题下面那行元信息（词数 / 生词数 / 难度）"""
-    out = ['    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;">']
+    """标题下面那行元信息（词数 / 生词数 / 难度）。末尾那枚「已练」徽章由
+    practice.js 按本机进度显示，静态 HTML 里它是 hidden 的。"""
+    out = ['    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:18px;">']
     for k, v in pairs:
         out.append(
             '      <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);'
             'background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">%s %s</span>'
             % (esc(k), esc(v))
         )
+    out.append('      <span id="done-badge" hidden style="font-family:var(--font-mono);font-size:10.5px;'
+               'color:var(--color-paper);background:var(--color-ok);border-radius:4px;padding:2px 8px;">✓ 已练</span>')
     out.append("    </div>")
     return out
+
+
+def crumb(it, sub):
+    """面包屑。前两级可点，科目锚回 zhongkao 版块，末级是当前知识点。
+    原来这里只有一条「← 边读边练」，读者看不出自己在整站的哪个位置。"""
+    tail = it.get("point") or it.get("topic", "")
+    sep = '<span style="color:var(--color-border-6);margin:0 5px;">›</span>'
+    return ('    <nav style="font-size:12.5px;color:var(--color-muted-2);line-height:1.9;">'
+            '<a href="/zhongkao" style="color:var(--color-muted-2);">中考干货</a>%s'
+            '<a href="/zhongkao#lianxi" style="color:var(--color-muted-2);">边读边练</a>%s'
+            '<a href="/zhongkao#lianxi-%s" style="color:var(--color-tutoring);">%s</a>%s'
+            '<span style="color:var(--color-muted-3);">%s</span></nav>'
+            % (sep, sep, sub["slug"], esc(sub["short"]), sep, esc(tail)))
+
+
+def method_card(it):
+    """「这套动作出自哪篇」。练习页不是孤立的题库，每一份都对应站里一篇讲方法的
+    文章；反过来那几篇文章末尾也会列出该练哪几篇（见 build_blog_cards）。"""
+    m = it.get("method")
+    if not m:
+        return ""
+    return ('    <a href="/blog/%s" style="display:flex;gap:11px;align-items:flex-start;'
+            'background:var(--color-paper);border:1px solid var(--color-tutoring-border);'
+            'border-radius:12px;padding:13px 15px;margin:0 0 20px;">'
+            '<span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
+            'color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;'
+            'padding:2px 7px;margin-top:2px;">方法</span>'
+            '<span style="flex:1;min-width:0;">'
+            '<span style="display:block;font-size:13.5px;font-weight:700;color:var(--color-ink);margin-bottom:2px;">'
+            '这套动作出自哪篇 →</span>'
+            '<span style="display:block;font-size:12.5px;color:var(--color-muted);">%s</span></span></a>'
+            % (m["slug"], esc(m["why"])))
+
+
+def series_card(it, sub, mine):
+    """同科序列卡。形制沿用博客的 series_nav（圆序号、当前篇标出），
+    差别是这里还留了打勾的位置，由 practice.js 按本机进度填。"""
+    out = ['    <div style="background:var(--color-white);border:1px solid var(--color-rule);'
+           'border-radius:12px;padding:16px 18px;margin:28px 0 12px;">',
+           '      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);'
+           'letter-spacing:2px;margin-bottom:10px;">%s · 共 %d 篇</div>' % (esc(sub["name"]), len(mine))]
+    for k, p in enumerate(mine):
+        top = "border-top:1px solid var(--color-paper-3);" if k else ""
+        cur = p["slug"] == it["slug"]
+        num = ('<span class="seq-n" data-slug="%s" style="flex-shrink:0;width:19px;height:19px;line-height:19px;'
+               'text-align:center;border-radius:50%%;background:%s;color:%s;font-family:var(--font-mono);'
+               'font-size:11px;">%d</span>'
+               % (p["slug"],
+                  "var(--color-tutoring)" if cur else "var(--color-tutoring-tint)",
+                  "var(--color-paper)" if cur else "var(--color-tutoring)", k + 1))
+        if cur:
+            out.append('      <div style="display:flex;gap:10px;align-items:baseline;padding:8px 0;%s">%s'
+                       '<span style="flex:1;font-size:14px;font-weight:700;color:var(--color-ink);">%s</span>'
+                       '<span style="flex-shrink:0;font-size:11.5px;color:var(--color-muted-3);">当前</span></div>'
+                       % (top, num, esc(p["navTitle"])))
+        else:
+            out.append('      <a href="/lianxi/%s" style="display:flex;gap:10px;align-items:baseline;padding:8px 0;%s">%s'
+                       '<span style="flex:1;font-size:14px;color:var(--color-ink-3);">%s</span>'
+                       '<span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>'
+                       % (p["slug"], top, num, esc(p["navTitle"])))
+    out.append("    </div>")
+    return "\n".join(out)
+
+
+def prev_next(it, mine):
+    """上一篇 / 下一篇。本科头尾两端换成回版块和换科的提示，
+    不留死角 —— 走到哪一步都有下一步可点。"""
+    i = [p["slug"] for p in mine].index(it["slug"])
+    prev = mine[i - 1] if i else None
+    nxt = mine[i + 1] if i + 1 < len(mine) else None
+
+    def box(side, label, title, href):
+        align = "left" if side == "prev" else "right"
+        return ('      <a href="%s" style="flex:1;min-width:0;background:var(--color-paper-2);'
+                'border-radius:10px;padding:12px 14px;text-align:%s;">'
+                '<span style="display:block;font-family:var(--font-mono);font-size:10.5px;'
+                'color:var(--color-muted-3);margin-bottom:3px;">%s</span>'
+                '<span style="display:block;font-size:13.5px;font-weight:600;color:var(--color-ink-2);'
+                'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">%s</span></a>'
+                % (href, align, label, esc(title)))
+
+    out = ['    <div id="pn-nav" style="display:flex;gap:10px;margin:0 0 6px;">']
+    out.append(box("prev", "← 上一篇", prev["navTitle"], "/lianxi/" + prev["slug"]) if prev
+               else box("prev", "←", "回边读边练", "/zhongkao#lianxi"))
+    out.append(box("next", "下一篇 →", nxt["navTitle"], "/lianxi/" + nxt["slug"]) if nxt
+               else box("next", "本科练完了", "换一科 →", "/zhongkao#lianxi"))
+    out.append("    </div>")
+    return "\n".join(out)
 
 
 def howto(steps, title="怎么用这一篇"):
@@ -271,6 +362,7 @@ def render_reading(it):
     ])
 
     out += howto(cfg["howto"])
+    out.append(method_card(it))
 
     out.append('    <div style="background:var(--color-tutoring-tint);border-left:3px solid var(--color-tutoring);border-radius:0 8px 8px 0;padding:11px 14px;margin:0 0 22px;font-size:13.5px;color:var(--color-ink-3);">%s</div>' % esc(it["intro"]))
 
@@ -359,6 +451,7 @@ def render_stem(it):
         "每道题先自己动笔算，草稿纸上写完再点「看解答」。看着答案想「我也会」是最骗人的感觉。",
         "对完答案看「容易错在哪」，再做一遍下面的变式，能独立做出来才算过。",
     ], "怎么用这一页")
+    out.append(method_card(it))
 
     out.append('    <div style="background:var(--color-tutoring-tint);border-left:3px solid var(--color-tutoring);border-radius:0 8px 8px 0;padding:12px 14px;margin:0 0 24px;">')
     out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:8px;">开做之前，这几条要能直接说出来</div>')
@@ -440,7 +533,10 @@ def build_ld(it):
     return json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
 
 
-def render(it):
+def render(it, subjects, items):
+    sub = next(s for s in subjects if s["slug"] == it["subject"])
+    mine = [p for p in items if p["subject"] == it["subject"]]
+
     if it["subject"] == "english":
         body = render_reading(it)
         kw = "中考英语阅读,中考英语单词,%s,英语生词表,初中英语阅读理解" % it["topic"]
@@ -457,33 +553,107 @@ def render(it):
 
     head = HEAD.format(
         title=attr(it["title"]), desc=attr(it["summary"]), kw=attr(kw),
-        base=BASE, slug=it["slug"], ld=build_ld(it),
+        base=BASE, slug=it["slug"], ld=build_ld(it), crumb=crumb(it, sub),
     )
-    return head + body + TAIL.format(cta_h=esc(cta[0]), cta_p=esc(cta[1]))
+    nav = series_card(it, sub, mine) + "\n" + prev_next(it, mine) + "\n"
+    return head + body + TAIL.format(cta_h=esc(cta[0]), cta_p=esc(cta[1]), nav=nav)
 
 
 # ── zhongkao.html 的版块 ──────────────────────────────────────────────
 
 def build_block(subjects, items):
+    """zhongkao 页的「边读边练」版块。原来是一堆等重的药丸链接，读者看不出
+    先练哪个、练过哪个；现在按科分节、条目带序号，进度由 practice.js 填。"""
     out = [START]
+    # 进度条。数字和进度条宽度都由 JS 写，静态 HTML 里是「共 N 篇」的中性说法，
+    # 关掉 JS 读到的仍是一句通顺的话。
+    out.append('    <div id="lianxi-progress" style="display:flex;align-items:center;gap:10px;'
+               'background:var(--color-paper-2);border-radius:10px;padding:10px 13px;margin-bottom:14px;">')
+    out.append('      <span id="lianxi-progress-text" style="font-size:12.5px;color:var(--color-muted);">'
+               '共 %d 份材料，按每科的顺序练</span>' % len(items))
+    out.append('      <button type="button" id="lianxi-reset" hidden style="margin-left:auto;flex-shrink:0;'
+               'font-family:inherit;font-size:11.5px;background:transparent;border:0;color:var(--color-muted-3);'
+               'cursor:pointer;text-decoration:underline;padding:0;">清空记录</button>')
+    out.append("    </div>")
+
     for sub in subjects:
         mine = [i for i in items if i["subject"] == sub["slug"]]
         if not mine:
             continue
-        out.append('    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">')
-        out.append('      <span style="flex-shrink:0;width:32px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">%s</span>' % esc(sub["short"]))
-        out.append('      <div style="flex:1;min-width:0;">')
-        out.append('        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">%s</div>' % esc(sub["desc"]))
-        out.append('        <div style="display:flex;flex-wrap:wrap;gap:6px;">')
-        for i in mine:
-            out.append('          <a href="/lianxi/%s" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">%s</a>'
-                       % (i["slug"], esc(i["navTitle"])))
-        out.append("        </div>")
+        out.append('    <div id="lianxi-%s" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">' % sub["slug"])
+        out.append('      <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px;">')
+        out.append('        <span style="flex-shrink:0;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">%s</span>' % esc(sub["short"]))
+        out.append('        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-muted);">%s</span>' % esc(sub["desc"]))
+        out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">%d 篇</span>' % len(mine))
         out.append("      </div>")
+        for k, i in enumerate(mine, 1):
+            out.append('      <a href="/lianxi/%s" class="seq-row" data-slug="%s" style="display:flex;gap:9px;'
+                       'align-items:center;padding:7px 0 7px 34px;">' % (i["slug"], i["slug"]))
+            out.append('        <span class="seq-n" data-slug="%s" style="flex-shrink:0;width:19px;height:19px;'
+                       'line-height:19px;text-align:center;border-radius:50%%;background:var(--color-tutoring-tint);'
+                       'color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">%d</span>'
+                       % (i["slug"], k))
+            out.append('        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">%s</span>' % esc(i["navTitle"]))
+            out.append('        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>')
+            out.append("      </a>")
         out.append("    </div>")
     out.append('    <div style="font-size:12.5px;color:var(--color-muted-2);padding:12px 0 0;border-top:1px solid var(--color-rule);">材料还在往里加。想先练哪个知识点，微信上说一声，我按需求排。</div>')
     out.append(END)
     return "\n".join(out)
+
+
+# ── 博客文章末尾的「照着练」卡 ────────────────────────────────────────
+# 方法讲解和练习材料要双向可达。博客是搜索流量的主要落点，没有这个入口，
+# 读者读完方法根本到不了练习区。配对不单独维护，从 items 的 method 字段倒推。
+
+BLOG_START = "<!-- practice-link:start 由 scripts/gen_practice.py 生成，勿手改 -->"
+BLOG_END = "<!-- practice-link:end -->"
+
+
+def build_blog_card(mine):
+    out = [BLOG_START,
+           '<div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);'
+           'border-radius:12px;padding:16px 18px;margin:26px 0 4px;">',
+           '<div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);'
+           'letter-spacing:2px;margin-bottom:4px;">方法看完了，去练这几篇</div>',
+           '<div style="font-size:12.5px;color:var(--color-tutoring-deep);margin-bottom:10px;">'
+           '站内的练习材料，点开就能用，不用注册。</div>']
+    for k, p in enumerate(mine):
+        top = "border-top:1px solid var(--color-tutoring-chip);" if k else ""
+        out.append('<a href="/lianxi/%s" style="display:flex;gap:9px;align-items:baseline;padding:8px 0;%s">'
+                   '<span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
+                   'color:var(--color-tutoring);">练</span>'
+                   '<span style="flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--color-ink);">%s</span>'
+                   '<span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>'
+                   % (p["slug"], top, esc(p["navTitle"])))
+    out += ["</div>", BLOG_END]
+    return "\n".join(out)
+
+
+def write_blog_cards(items):
+    """把「照着练」卡写进相关博客正文。只动 practice-link 标记之间的内容，
+    博客其余部分归 gen_blog.py 管，两个脚本的标记互不重叠。"""
+    by_method = {}
+    for it in items:
+        m = it.get("method")
+        if m:
+            by_method.setdefault(m["slug"], []).append(it)
+
+    touched, missing = [], []
+    for slug, mine in sorted(by_method.items()):
+        f = os.path.join(ROOT, "blog/%s.html" % slug)
+        if not os.path.exists(f):
+            missing.append(slug)
+            continue
+        s = read(f)
+        if BLOG_START not in s:
+            missing.append(slug + "（正文里没有 practice-link 标记）")
+            continue
+        new = splice(s, BLOG_START, BLOG_END, build_blog_card(mine))
+        if new != s:
+            write(f, new)
+            touched.append(slug)
+    return touched, missing
 
 
 def build_llms(subjects, items):
@@ -514,8 +684,12 @@ def main():
         os.makedirs(OUT_DIR)
 
     for it in items:
-        write(os.path.join(OUT_DIR, it["slug"] + ".html"), render(it))
+        write(os.path.join(OUT_DIR, it["slug"] + ".html"), render(it, subjects, items))
     print("已生成 %d 个练习页" % len(items))
+
+    touched, missing_cards = write_blog_cards(items)
+    if touched:
+        print("已刷新博客的「照着练」卡：%s" % "、".join(touched))
 
     zk = read(ZHONGKAO)
     if START not in zk:
@@ -540,11 +714,19 @@ def main():
     warn = []
     full = read(LLMS_FULL)
     subj_slugs = {s["slug"] for s in subjects}
+    post_slugs = {p["slug"] for p in json.loads(read(os.path.join(ROOT, "data/posts.json")))["posts"]}
+    for s in missing_cards:
+        warn.append("博客 %s 收不到「照着练」卡" % s)
 
     for it in items:
         who = it["slug"]
         if it["subject"] not in subj_slugs:
             warn.append("%s 的 subject「%s」不在 subjects 里" % (who, it["subject"]))
+        m = it.get("method")
+        if not m:
+            warn.append("%s 缺 method（该配哪篇方法文章）" % who)
+        elif m["slug"] not in post_slugs:
+            warn.append("%s 的 method 指向不存在的文章 /blog/%s" % (who, m["slug"]))
         if not it.get("summary"):
             warn.append("%s 缺 summary（llms.txt 要用）" % who)
         if "/lianxi/%s" % it["slug"] not in full:

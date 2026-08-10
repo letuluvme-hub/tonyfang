@@ -308,56 +308,99 @@ table,
     <h2 class="sec-h">壹 · 边读边练</h2>
     <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:6px;">点开就能练，不用注册。每份材料怎么用，页面开头都写了三步。方法讲解在下一节。</div>
   <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">英语</span>
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/lianxi/en-esports-captain" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">电竞队长（16 词）</a>
-          <a href="/lianxi/en-short-video" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">短视频为什么停不下来（17 词）</a>
-          <a href="/lianxi/en-running-shoes" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">跑鞋能让你更快吗（16 词）</a>
-        </div>
-      </div>
+    <div id="lianxi-progress" style="display:flex;align-items:center;gap:10px;background:var(--color-paper-2);border-radius:10px;padding:10px 13px;margin-bottom:14px;">
+      <span id="lianxi-progress-text" style="font-size:12.5px;color:var(--color-muted);">共 11 份材料，按每科的顺序练</span>
+      <button type="button" id="lianxi-reset" hidden style="margin-left:auto;flex-shrink:0;font-family:inherit;font-size:11.5px;background:transparent;border:0;color:var(--color-muted-3);cursor:pointer;text-decoration:underline;padding:0;">清空记录</button>
     </div>
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">文言</span>
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">课外文言短篇，点实词看释义和课内出处，题目照断句、实词、内容理解的考法出。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/lianxi/wenyan-yangzhen" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">杨震却金（11 词）</a>
-          <a href="/lianxi/wenyan-zhigan" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">执竿入城（10 词）</a>
-        </div>
+    <div id="lianxi-english" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">
+      <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px;">
+        <span style="flex-shrink:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">英语</span>
+        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-muted);">用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">3 篇</span>
       </div>
+      <a href="/lianxi/en-esports-captain" class="seq-row" data-slug="en-esports-captain" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="en-esports-captain" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">电竞队长（16 词）</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
+      <a href="/lianxi/en-short-video" class="seq-row" data-slug="en-short-video" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="en-short-video" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">短视频为什么停不下来（17 词）</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
+      <a href="/lianxi/en-running-shoes" class="seq-row" data-slug="en-running-shoes" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="en-running-shoes" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">3</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">跑鞋能让你更快吗（16 词）</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
     </div>
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">数学</span>
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">按知识点排，每道题先自己做，解答分步展开，每步都写为什么这么走。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/lianxi/math-quadratic-max" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">二次函数最值</a>
-          <a href="/lianxi/math-similar-triangles" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">相似三角形三模型</a>
-        </div>
+    <div id="lianxi-wenyan" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">
+      <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px;">
+        <span style="flex-shrink:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">文言</span>
+        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-muted);">课外文言短篇，点实词看释义和课内出处，题目照断句、实词、内容理解的考法出。</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">2 篇</span>
       </div>
+      <a href="/lianxi/wenyan-yangzhen" class="seq-row" data-slug="wenyan-yangzhen" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="wenyan-yangzhen" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">杨震却金（11 词）</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
+      <a href="/lianxi/wenyan-zhigan" class="seq-row" data-slug="wenyan-zhigan" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="wenyan-zhigan" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">执竿入城（10 词）</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
     </div>
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">物理</span>
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">卡人的都是判断链和动态过程，把每一步的依据摊开写。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/lianxi/phy-pressure-buoyancy" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">压强与浮力</a>
-          <a href="/lianxi/phy-dynamic-circuit" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">动态电路</a>
-        </div>
+    <div id="lianxi-math" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">
+      <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px;">
+        <span style="flex-shrink:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">数学</span>
+        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-muted);">按知识点排，每道题先自己做，解答分步展开，每步都写为什么这么走。</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">2 篇</span>
       </div>
+      <a href="/lianxi/math-quadratic-max" class="seq-row" data-slug="math-quadratic-max" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="math-quadratic-max" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">二次函数最值</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
+      <a href="/lianxi/math-similar-triangles" class="seq-row" data-slug="math-similar-triangles" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="math-similar-triangles" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">相似三角形三模型</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
     </div>
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">化学</span>
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">五十分里计算堆最能靠练拿分，守恒和浓度两条主线先铺开。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/lianxi/chem-mass-conservation" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">质量守恒</a>
-          <a href="/lianxi/chem-solution-concentration" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">溶液浓度</a>
-        </div>
+    <div id="lianxi-physics" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">
+      <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px;">
+        <span style="flex-shrink:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">物理</span>
+        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-muted);">卡人的都是判断链和动态过程，把每一步的依据摊开写。</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">2 篇</span>
       </div>
+      <a href="/lianxi/phy-pressure-buoyancy" class="seq-row" data-slug="phy-pressure-buoyancy" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="phy-pressure-buoyancy" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">压强与浮力</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
+      <a href="/lianxi/phy-dynamic-circuit" class="seq-row" data-slug="phy-dynamic-circuit" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="phy-dynamic-circuit" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">动态电路</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
+    </div>
+    <div id="lianxi-chem" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">
+      <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px;">
+        <span style="flex-shrink:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">化学</span>
+        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-muted);">五十分里计算堆最能靠练拿分，守恒和浓度两条主线先铺开。</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">2 篇</span>
+      </div>
+      <a href="/lianxi/chem-mass-conservation" class="seq-row" data-slug="chem-mass-conservation" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="chem-mass-conservation" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">质量守恒</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
+      <a href="/lianxi/chem-solution-concentration" class="seq-row" data-slug="chem-solution-concentration" style="display:flex;gap:9px;align-items:center;padding:7px 0 7px 34px;">
+        <span class="seq-n" data-slug="chem-solution-concentration" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
+        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">溶液浓度</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
     </div>
     <div style="font-size:12.5px;color:var(--color-muted-2);padding:12px 0 0;border-top:1px solid var(--color-rule);">材料还在往里加。想先练哪个知识点，微信上说一声，我按需求排。</div>
   <!-- practice:end -->
@@ -562,5 +605,6 @@ table,
 <script src="assets/analytics.js" defer></script>
 <script src="assets/contact.js" defer></script>
 <script src="assets/cta-bar.js" defer></script>
+<script src="assets/practice.js" defer></script>
 </body>
 </html>
