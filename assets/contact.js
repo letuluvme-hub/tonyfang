@@ -99,7 +99,7 @@
 
   var mail = document.createElement('div');
   mail.style.cssText = 'font-size:12px;color:var(--color-muted-3);margin-top:10px;';
-  mail.textContent = '也可以邮件：115900858511@163.com';
+  mail.textContent = '也可以邮件：15900858511@163.com';
 
   wrap.appendChild(btn);
   wrap.appendChild(guide);
@@ -109,7 +109,7 @@
 
   // 原来那行邮箱重复了，去掉
   var sib = wrap.nextElementSibling;
-  if (sib && sib.textContent.trim() === '115900858511@163.com') { sib.parentNode.removeChild(sib); }
+  if (sib && sib.textContent.trim() === '15900858511@163.com') { sib.parentNode.removeChild(sib); }
 
   // —— 复制逻辑（原页面的内联脚本只绑定了页面初始的 .copy-wx，这里自带一份）——
   function copied() {

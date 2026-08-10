@@ -475,6 +475,6 @@ GitHub Actions 的 `schedule` **只在默认分支触发**，所以定时采集�
 
 ## 说明
 
-- 联系方式：微信 15900858511（`assets/wechat-qr.png` 为真实二维码）；邮箱 115900858511@163.com
+- 联系方式：微信 15900858511（`assets/wechat-qr.png` 为真实二维码）；邮箱 15900858511@163.com
 - 标题字体 Noto Serif SC（Google Fonts）配 `Songti SC`/`SimSun` 系统兜底
 - 博客文章位于 `blog/`，新增文章后：在 `scripts/gen_sitemap.py` 的 `PAGES` 里加一行并跑一次生成 `sitemap.xml`，同时同步 `llms.txt` / `llms-full.txt`
