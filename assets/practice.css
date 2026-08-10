@@ -1,0 +1,216 @@
+/* 练习页专属样式（/lianxi/ 下的页面），由 scripts/gen_css.py 内联进各页。
+
+   只发给练习页，不进其余 46 个页面 —— 生词卡、词表、解答块这些别处用不上。
+   注入规则见 gen_css.py 里的 with_practice 判断。
+
+   全站用内联 style 属性写颜色，这里用 class 是因为这几个组件有状态
+   （卡片开/关、释义盖住/揭开、解答收起/展开），状态切换写在 class 上比
+   逐个改内联样式干净，JS 那边也只需要 toggle 一个类名。 */
+
+/* ── 正文里的生词 ─────────────────────────────────── */
+/* 用 button 而不是 span：键盘 Tab 得到，读屏会念出「按钮」，
+   而且能吃上 base.css 里已有的 :focus-visible 焦点环。
+   button 的浏览器默认样式要全部清掉，否则正文里会冒出一个个小方块。 */
+.w {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  border-bottom: 1px dashed var(--color-tutoring);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.w:hover { color: var(--color-tutoring); }
+
+/* 已经点开过的词换成实线，读者一眼看得出自己查过哪些 */
+.w.seen { border-bottom-style: solid; }
+
+/* 当前正在看的那个词高亮，从底部卡片抬眼回正文时能找回位置 */
+.w.on {
+  background: var(--color-tutoring-tint);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--color-tutoring-tint);
+}
+
+/* ── 释义卡（底部抬起）───────────────────────────── */
+/* 做成贴底的卡片而不是浮在单词旁边的气泡：气泡要算位置，靠近视口边缘还得翻
+   面，手机上十有八九会被裁掉一半。贴底不用算，长文里点最后一行的词也一样稳。
+   z-index 压过 cta-bar.js 的悬浮条（9990），卡片开着的时候把它盖住。 */
+#gloss {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9995;
+  transform: translateY(110%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+#gloss.on { transform: translateY(0); }
+
+#gloss-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  border-top: 2px solid var(--color-tutoring);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -8px 32px rgba(38, 37, 31, 0.22);
+  padding: 16px 22px calc(18px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  #gloss-inner { max-width: var(--shell-w-tablet); padding-left: 34px; padding-right: 34px; }
+}
+
+@media (min-width: 900px) {
+  #gloss-inner { max-width: var(--shell-w-desktop); padding-left: var(--shell-pad-wide); padding-right: var(--shell-pad-wide); }
+}
+
+/* ── 生词表 ───────────────────────────────────────── */
+/* 表格而不是卡片列表：读者要竖着扫一列中文释义，表格天然对齐。
+   在 375px 里塞五列会挤，所以拆成每词一行的块，靠边框分组。 */
+.vocab { border-top: 1px solid var(--color-rule); }
+
+.vocab-row {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.vocab-w {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.vocab-ipa {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted-3);
+  margin-left: 6px;
+}
+
+.vocab-tag {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.vocab-tag.core { color: var(--color-tutoring); background: var(--color-tutoring-tint); }
+.vocab-tag.ext { color: var(--color-muted); background: var(--color-paper-2); }
+
+/* 盖住释义做自测。用 visibility 而不是 display：留着原来的行高，
+   盖住前后表格不跳动，读者视线不用重新找行。 */
+.vocab.masked .vocab-cn > span { visibility: hidden; }
+
+.vocab.masked .vocab-cn {
+  background: repeating-linear-gradient(
+    90deg, var(--color-paper-2), var(--color-paper-2) 8px,
+    var(--color-border) 8px, var(--color-border) 9px);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* 盖住状态下点单行临时揭开，想不起来的那个词不用整表还原 */
+.vocab.masked .vocab-cn.peek { background: none; }
+.vocab.masked .vocab-cn.peek > span { visibility: visible; }
+
+/* ── 例题：解答块 ─────────────────────────────────── */
+/* 默认收起，读者不点就看不到答案。这是整个数理页面的核心动作，
+   对应站内《错题整理》《难题与压轴》讲的「先独立做再对答案」。
+   用 hidden 属性 + [hidden] 兜底：老 Safari 对 hidden 的默认样式不可靠，
+   而且页面里有 display:flex 的子块会把 hidden 顶掉。 */
+.solution[hidden] { display: none !important; }
+
+.step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.step-n {
+  flex-shrink: 0;
+  width: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-tutoring);
+  padding-top: 2px;
+}
+
+.step-do { font-size: 14.5px; color: var(--color-ink-2); margin-bottom: 3px; }
+.step-why { font-size: 13px; color: var(--color-muted); }
+
+/* ── 数学式子 ─────────────────────────────────────── */
+/* 不引 MathJax / KaTeX：全站零外部 JS 依赖这条不破，而且一个公式库
+   比整个站的 JS 加起来还大。中考范围的式子用 sup/sub 加 Unicode 够写。 */
+/* 不加 white-space: nowrap。加了短式子确实不会断，但长式子
+   （PD = y_P − y_D = (−x²+2x+3) − (−x+3) = −x²+3x）在 375px 下直接顶出版心，
+   右边一截看不见也滚不到 —— 试过一版，例 2 第三步的结果整段被切掉。
+   现在让它跟着空格换行，作者在运算符两侧留了空格，断点就落在运算符处。
+   真需要整行不断的长式子写成 .m-block，那个有自己的横向滚动。 */
+.m {
+  font-family: var(--font-mono);
+  font-size: 0.96em;
+  overflow-wrap: break-word;
+}
+
+/* 长式子在 375px 下会顶破版心，给它自己的横向滚动，别让整页横滚 */
+.m-block {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background: var(--color-paper-2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* 分数。上下两行加一条横线，比写成 a/b 好读，尤其嵌套的时候 */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 0.85em;
+  line-height: 1.25;
+  margin: 0 2px;
+}
+
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+
+/* ── 通用小按钮 ───────────────────────────────────── */
+.pbtn {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pbtn:hover { color: var(--color-tutoring); border-color: var(--color-tutoring-border); }
+
+.pbtn.primary {
+  background: var(--color-tutoring-tint);
+  color: var(--color-tutoring);
+  border-color: var(--color-tutoring-border);
+  font-weight: 700;
+}

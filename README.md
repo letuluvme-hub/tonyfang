@@ -27,6 +27,7 @@
 | `tutoring.html` | 拓基 · 初中全科辅导。同一套价值在前的顺序：Hero（CTA 下有「五科复习方法全部公开 ↓」锚点）→ **先自己学：五科方法** → 适合谁（「方法有了还是卡？」）→ 我会做这几件事 → **什么情况下才值得找我**（三条劝退式判断）→ 怎么开始 → 实操笔记 → FAQ → 定价 |
 | `zhongkao.html` | 上海中考学习干货合集。**分享海报的扫码承接页**：32 篇中考文章按四组编排（五科自学方法 / 2026 真题与复盘 / 择校三部曲 / 政策与规划），目录在前，辅导宣传卡和联系区在后。海报流量带 `?s=poster`，stats 里记 `ref:poster` |
 | `zhongkao-poster.html` | 分享海报的截图源页面（375×667 画布），noindex、不进 sitemap、不挂统计脚本。产出物是 `assets/zhongkao-poster.png`，重新生成见「海报再生成」一节 |
+| `lianxi/*.html` | 边读边练 · 练习材料（7 份：英语晨读 3、数学例题 2、物理例题 2）。整页由脚本从 `data/practice/*.json` 生成，**不要手改**，见下节。列表入口不另起门户，并在 `zhongkao.html` 的第五节里 |
 | `thesis.html` | 拓题 · 论文写作指导 |
 | `website.html` | 拓站 · 网站全栈开发 |
 | `research.html` | 拓市 · 数据调研 |
@@ -107,6 +108,74 @@ python3 scripts/gen_blog.py       # 改完注册表跑这一条，它会顺带�
 
 各服务页的板块指向对应分类的筛选结果（`/blog/?cat=tutor` 等），不是混排的全量列表；
 首页的板块是站点索引，保持指向 `/blog/`。
+
+## 练习材料：整页由脚本生成
+
+博客讲方法，`lianxi/` 下这批材料是照着方法练的东西。英语晨读用中考词汇写青少年题材的短文，
+点生词弹释义，文末生词表能盖住做自测；数理例题按知识点排，解答默认收起，点了才展开，
+分步解答分「做什么 / 为什么这么走」两栏。
+
+```bash
+python3 scripts/gen_practice.py    # 改完源文件跑这一条，它会连着调 gen_sitemap.py 和 gen_css.py
+```
+
+跟博客不同的是，练习页**连正文一起生成**（博客只生成派生列表，正文是手写 HTML）。
+之所以这么做：同一份词表要同时出现在正文标注、释义卡数据、文末生词表三个地方，
+手写必然对不上。脚本还能做手写做不到的自查，正文里标了 `[7|persuade]` 而词表没有第 7 条，
+直接报错退出。
+
+| 位置 | 生成内容 |
+|---|---|
+| `lianxi/<slug>.html` | 整页（head 元信息、JSON-LD、正文、生词表或例题、CTA、联系区、footer） |
+| `zhongkao.html` | 「伍 · 边读边练」的条目列表（`practice:start/end` 之间） |
+| `llms.txt` | 「## 中考练习材料」整节 |
+| `sitemap.xml` / 各页 `css:start/end` | 调 `gen_sitemap.py`、`gen_css.py` |
+
+新增一份材料：
+
+1. 写 `data/practice/<slug>.json`
+2. 在 `data/practice.json` 的 `items` 里加一条（`slug` / `subject` / `title` / `navTitle` / `date` / `summary`，数理再加 `point`）
+3. `python3 scripts/gen_practice.py`
+4. 按提示把 `llms-full.txt` 的摘要补上（脚本只提醒不代写）
+5. 标题里若有新汉字，跑一次 `python3 scripts/gen_fonts.py`（子集里没有的字会掉回宋体）
+
+### 源文件的两种形状
+
+英语晨读：`paragraphs` 里每段有 `en` 和 `cn`，正文用 `[序号|词形]` 标生词，
+词形可以带词尾变化（`[5|argued]`），词表里存原形。`words` 每条要有
+`id` / `w` / `ipa` / `pos` / `cn` / `eg` / `core`，`core` 区分中考核心词与拓展词。
+这一版核心词由写作者手标，脚本只检查字段在不在，不对考纲名单。以后要严格对表，
+再补一份 `data/vocab-syllabus.json` 让脚本自动打标。
+
+数理例题：`recall` 是开做之前要能直接说出来的几条，`problems` 每题要有
+`level` / `stem` / `hint` / `steps` / `answer` / `pitfall`，`steps` 每步的 `do` 和 `why`
+两栏都得写（缺一个脚本就报错）。
+
+**英文正文会被转义，数理的题干和解答不转义**——后者要写 `<sup>`、`<sub>`、`.m`、`.frac`
+这些排式子的标签。源文件是自己写的，不接受外部输入，所以这么分是安全的。
+
+### 公式不引 MathJax / KaTeX
+
+全站零外部 JS 依赖这条不破，而且一个公式库比整个站的 JS 加起来还大。中考范围的式子
+用 `<sup>` `<sub>` 加 Unicode（√ ² ≤ ∠ △ π ⊥ ∽）够写，分数用 `assets/practice.css` 的
+`.frac` 两行结构。**`.m` 不要加 `white-space: nowrap`**：加了短式子确实不会断，但
+`PD = y_P − y_D = (−x²+2x+3) − (−x+3) = −x²+3x` 这种长式子在 375px 下会顶出版心，
+右边一截既看不见也滚不到（例 2 第三步就这么被切掉过）。真需要整行不断的写成 `.m-block`，
+那个有自己的横向滚动。
+
+### 交互与埋点
+
+`assets/practice.js`（点词、盖释义、展开解答、中文对照、小题）+ `assets/practice.css`。
+样式只发给 `lianxi/` 下的页面，注入规则在 `gen_css.py` 的 `with_practice` 判断里，
+做法和 `shell.css` 只发给 `.shell` 页面一样。
+
+**收起状态由 JS 在启动时施加，不写死在 HTML 里**。反过来做的话，JS 挂掉或还没加载完，
+读者就看不到解答了。现在关掉 JS 重看，正文、生词表、解答、中文对照全都能读到。
+
+新增五个事件：`word_tap`、`gloss_hide`、`answer_reveal`、`variant_open`、`quiz_submit`，
+每个每页只记一次（读者点二十个生词是同一个行为）。这五个**已经加进
+`scripts/collect_stats.py` 的 `KNOWN`**，以后再加新事件同样要同步，否则聚合时会被丢掉。
+这几个信号比 pv 更能说明材料有没有真的被用起来。
 
 ## 两个 Pages 项目
 

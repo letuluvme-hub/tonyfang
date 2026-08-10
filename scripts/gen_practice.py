@@ -1,0 +1,568 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""从 data/practice.json 和 data/practice/*.json 生成练习页，并同步各处派生内容。
+
+    python3 scripts/gen_practice.py
+
+新增一份材料的流程：
+
+  1. 写 data/practice/<slug>.json（正文、词表或题目解答）
+  2. 在 data/practice.json 的 items 里加一条
+  3. 跑本脚本
+  4. 按提示把 llms-full.txt 的摘要补上（长文，脚本只提醒不代写）
+
+脚本重写这几处，不要再手改：
+
+  - lianxi/<slug>.html   整页
+  - zhongkao.html        「伍 · 边读边练」版块（practice:start/end 之间）
+  - llms.txt             「## 中考练习材料」整节
+  - sitemap.xml          调 gen_sitemap.py
+  - 各页的 css:start/end  调 gen_css.py（新页面要注入 token 与练习页样式）
+
+为什么正文也由脚本生成，而不是像博客那样手写 HTML：同一份词表要同时出现在
+正文标注、释义卡数据、文末生词表三个地方，手写必然对不上。博客那边一篇文章
+要同步 6 处，已经漏过一次；练习页把这类重复交给脚本，只留一份源 JSON。
+"""
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://fangtuo.top"
+
+REG = os.path.join(ROOT, "data/practice.json")
+SRC_DIR = os.path.join(ROOT, "data/practice")
+OUT_DIR = os.path.join(ROOT, "lianxi")
+ZHONGKAO = os.path.join(ROOT, "zhongkao.html")
+LLMS = os.path.join(ROOT, "llms.txt")
+LLMS_FULL = os.path.join(ROOT, "llms-full.txt")
+
+START = "  <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->"
+END = "  <!-- practice:end -->"
+
+# 正文里的生词标注：[序号|词形]。词形可以带词尾变化（[3|persuaded]），
+# 释义卡按序号取词，所以表里存的是原形，正文显示的是句子里的实际形式。
+GLOSS = re.compile(r"\[(\d+)\|([^\]]+)\]")
+
+
+def read(p):
+    return io.open(p, encoding="utf-8").read()
+
+
+def write(p, s):
+    io.open(p, "w", encoding="utf-8").write(s)
+
+
+def esc(s):
+    return (str(s).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+
+
+def attr(s):
+    return esc(s).replace('"', "&quot;")
+
+
+def load():
+    reg = json.loads(read(REG))
+    items = []
+    for it in reg["items"]:
+        path = os.path.join(SRC_DIR, it["slug"] + ".json")
+        if not os.path.exists(path):
+            sys.exit("缺源文件 data/practice/%s.json" % it["slug"])
+        src = json.loads(read(path))
+        src.update(it)          # 注册表里的字段优先，标题日期只写一处
+        items.append(src)
+    return reg["subjects"], items
+
+
+# ── 页面骨架 ──────────────────────────────────────────────────────────
+
+HEAD = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<title>{title} — 方拓工作室</title>
+<meta name="description" content="{desc}">
+<meta name="keywords" content="{kw}">
+<meta property="og:title" content="{title} — 方拓工作室">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{base}/lianxi/{slug}">
+<meta property="og:url" content="{base}/lianxi/{slug}">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="{base}/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#FAF9F6">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">{ld}</script>
+<style>
+.sec-h{{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
+  position:relative;padding-left:18px;line-height:1.45;}}
+.sec-h::before{{content:"";position:absolute;left:0;top:0.62em;width:11px;height:2px;
+  background:var(--color-tutoring);}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
+
+  <main>
+  <article style="padding:24px 22px 8px;">
+    <a href="/zhongkao#lianxi" style="font-size:12.5px;color:var(--color-muted-2);">← 边读边练</a>
+"""
+
+TAIL = """  </article>
+
+  <div style="padding:24px 22px 6px;">
+    <div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:14px;padding:22px 20px;text-align:center;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin-bottom:6px;">{cta_h}</div>
+      <div style="font-size:13px;color:var(--color-tutoring-deep);margin-bottom:16px;">{cta_p}</div>
+      <a href="#wechat" data-cta="price" style="display:block;padding:13px 0;background:var(--color-brand);color:var(--color-paper);font-size:15.5px;font-weight:700;letter-spacing:2px;border-radius:10px;">先做免费学情诊断</a>
+      <div style="font-size:12.5px;color:var(--color-muted-2);margin-top:12px;">更多练习材料在<a href="/zhongkao#lianxi" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">中考干货合集</a></div>
+    </div>
+  </div>
+
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
+    <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:170px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
+    <div style="position:relative;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">练下来还是卡，就来问我。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注「辅导」</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">115900858511@163.com</div>
+    </div>
+  </div>
+  </main>
+
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/zhongkao" style="color:var(--color-muted);">中考干货</a>
+      <a href="/tutoring" style="color:var(--color-muted);">辅导介绍</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+    </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+
+<script>
+(function () {{
+  document.querySelectorAll('.copy-wx').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      var t = '15900858511';
+      function done() {{ b.textContent = '已复制'; setTimeout(function () {{ b.textContent = '复制'; }}, 1500); }}
+      function fallback() {{
+        var i = document.createElement('input');
+        i.value = t; i.setAttribute('readonly', ''); document.body.appendChild(i); i.select(); i.setSelectionRange(0, t.length);
+        try {{ document.execCommand('copy'); done(); }} catch (e) {{}}
+        document.body.removeChild(i);
+      }}
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(t).then(done, fallback);
+      }} else {{ fallback(); }}
+    }});
+  }});
+}})();
+</script>
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+<script src="../assets/cta-bar.js" defer></script>
+<script src="../assets/practice.js" defer></script>
+</body>
+</html>
+"""
+
+
+def meta_row(pairs):
+    """标题下面那行元信息（词数 / 生词数 / 难度）"""
+    out = ['    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;">']
+    for k, v in pairs:
+        out.append(
+            '      <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);'
+            'background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">%s %s</span>'
+            % (esc(k), esc(v))
+        )
+    out.append("    </div>")
+    return out
+
+
+def howto(steps, title="怎么用这一篇"):
+    out = ['    <div style="background:var(--color-paper-2);border-radius:12px;padding:14px 16px;margin:0 0 20px;">',
+           '      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:9px;">%s</div>' % esc(title)]
+    for i, s in enumerate(steps, 1):
+        out.append(
+            '      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:6px;">'
+            '<span style="flex-shrink:0;font-family:var(--font-mono);font-size:11.5px;color:var(--color-tutoring);padding-top:2px;">%d</span>'
+            '<span style="font-size:13.5px;color:var(--color-ink-3);">%s</span></div>' % (i, esc(s))
+        )
+    out.append("    </div>")
+    return out
+
+
+# ── 英语晨读 ──────────────────────────────────────────────────────────
+
+def render_english(it):
+    words = {int(w["id"]): w for w in it["words"]}
+    out = []
+
+    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">英语晨读 · %s</span></div>' % esc(it["topic"]))
+    out.append('    <h1 style="margin:0 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
+    out.append('    <div style="font-size:14px;color:var(--color-muted);margin-bottom:12px;">%s</div>' % esc(it["titleCn"]))
+
+    core = sum(1 for w in it["words"] if w.get("core"))
+    out += meta_row([
+        ("词数", str(it["words_count"])),
+        ("生词", "%d 个" % len(it["words"])),
+        ("核心词", "%d 个" % core),
+        ("适合", it["grade"]),
+    ])
+
+    out += howto([
+        "先整篇读一遍，一个词都别查。读不懂的地方跳过去，只求知道大概在讲什么。",
+        "第二遍点开带下划线的生词，读完释义再回到句子里，看它在这句话里是怎么用的。",
+        "最后拉到文末的生词表，按「盖住释义」自己回忆一遍，想不起来的点开那一行。",
+    ])
+
+    out.append('    <div style="background:var(--color-tutoring-tint);border-left:3px solid var(--color-tutoring);border-radius:0 8px 8px 0;padding:11px 14px;margin:0 0 22px;font-size:13.5px;color:var(--color-ink-3);">%s</div>' % esc(it["intro"]))
+
+    # 正文
+    for i, para in enumerate(it["paragraphs"]):
+        # 英文正文整段转义后再替标注：[3|persuade] 里没有 HTML 特殊字符，
+        # 转义不会破坏标记。数理那边的题干反过来，允许写 HTML（要用 sup/sub 和
+        # .frac 排式子），源文件是自己写的，不接受外部输入。
+        body = GLOSS.sub(
+            lambda m: '<button type="button" class="w" data-w="%s">%s</button>' % (m.group(1), m.group(2)),
+            esc(para["en"]),
+        )
+        out.append('    <p style="margin:0 0 6px;font-size:16px;line-height:1.85;color:var(--color-ink-2);">%s</p>' % body)
+        out.append('    <button type="button" class="pbtn" data-toggle="cn%d" data-on="收起中文" hidden style="font-size:11.5px;padding:3px 10px;margin:0 0 16px;">中文对照</button>' % i)
+        out.append('    <div id="cn%d" style="font-size:13.5px;color:var(--color-muted);margin:0 0 16px;padding-left:10px;border-left:2px solid var(--color-border);">%s</div>' % (i, esc(para["cn"])))
+
+    # 生词表
+    out.append('    <div style="margin:30px 0 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">')
+    out.append('      <h2 class="sec-h" style="margin:0;">生词表（%d 个）</h2>' % len(it["words"]))
+    out.append('      <button type="button" id="mask-btn" class="pbtn" style="font-size:12px;padding:5px 12px;">盖住释义，自己回忆</button>')
+    out.append("    </div>")
+    out.append('    <div class="vocab">')
+    for w in it["words"]:
+        tag = ("core", "核心") if w.get("core") else ("ext", "拓展")
+        out.append('      <div class="vocab-row">')
+        out.append('        <div><span class="vocab-w">%s</span><span class="vocab-ipa">%s</span><span class="vocab-tag %s">%s</span></div>'
+                   % (esc(w["w"]), esc(w.get("ipa", "")), tag[0], tag[1]))
+        out.append('        <div class="vocab-cn" style="font-size:14px;color:var(--color-ink-2);margin-top:3px;"><span><span style="font-family:var(--font-mono);font-size:11.5px;color:var(--color-tutoring);margin-right:5px;">%s</span>%s</span></div>'
+                   % (esc(w.get("pos", "")), esc(w["cn"])))
+        if w.get("note"):
+            out.append('        <div style="font-size:12.5px;color:var(--color-muted-2);margin-top:3px;">%s</div>' % esc(w["note"]))
+        out.append('        <div style="font-size:13px;color:var(--color-muted);margin-top:4px;">%s</div>' % esc(w.get("eg", "")))
+        out.append("      </div>")
+    out.append("    </div>")
+
+    # 理解小题
+    if it.get("questions"):
+        out.append('    <h2 class="sec-h" style="margin:28px 0 4px;">读懂了没有</h2>')
+        out.append('    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:12px;">三道题只测有没有读懂，不测记不记得单词。</div>')
+        out.append('    <div id="quiz">')
+        for qi, q in enumerate(it["questions"]):
+            out.append('      <div data-q="%d" data-answer="%d" style="padding:12px 0;border-top:1px solid var(--color-rule);">' % (qi, q["answer"]))
+            out.append('        <div style="font-size:14.5px;color:var(--color-ink-2);margin-bottom:9px;">%d. %s</div>' % (qi + 1, esc(q["q"])))
+            for oi, opt in enumerate(q["options"]):
+                out.append('        <button type="button" data-opt="%d" style="display:block;width:100%%;text-align:left;font-family:inherit;font-size:13.5px;line-height:1.5;background:var(--color-paper);color:var(--color-ink-2);border:1px solid var(--color-border);border-radius:8px;padding:8px 11px;margin-bottom:6px;cursor:pointer;-webkit-appearance:none;appearance:none;">%s</button>'
+                           % (oi, esc(opt)))
+            out.append('        <div class="why" style="font-size:13px;color:var(--color-muted);background:var(--color-paper-2);border-radius:8px;padding:9px 11px;margin-top:4px;">%s</div>' % esc(q["why"]))
+            out.append("      </div>")
+        out.append("    </div>")
+
+    # 释义卡数据。放在页面里而不是另发一个请求：一篇文章的词表也就几 KB，
+    # 多一次请求反而更慢，而且断网状态下点词就没反应了。
+    dic = {str(w["id"]): {k: w.get(k, "") for k in ("w", "ipa", "pos", "cn", "note", "eg", "egCn")}
+           for w in it["words"]}
+    out.append('    <script type="application/json" id="gloss-data">%s</script>'
+               % json.dumps(dic, ensure_ascii=False).replace("<", "\\u003c"))
+
+    return "\n".join(out) + "\n"
+
+
+# ── 数理例题 ──────────────────────────────────────────────────────────
+
+SUBJ_CN = {"math": "数学", "physics": "物理"}
+
+
+def render_stem(it):
+    out = []
+    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">%s例题 · %s</span></div>'
+               % (SUBJ_CN[it["subject"]], esc(it["point"])))
+    out.append('    <h1 style="margin:0 0 10px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
+
+    out += meta_row([
+        ("知识点", it["point"]),
+        ("题量", "%d 道" % len(it["problems"])),
+        ("分量", it["weight"]),
+    ])
+
+    out += howto([
+        "先看「开做之前」里的几条，想不起来的翻回课本，别带着漏洞往下做。",
+        "每道题先自己动笔算，草稿纸上写完再点「看解答」。看着答案想「我也会」是最骗人的感觉。",
+        "对完答案看「容易错在哪」，再做一遍下面的变式，能独立做出来才算过。",
+    ], "怎么用这一页")
+
+    out.append('    <div style="background:var(--color-tutoring-tint);border-left:3px solid var(--color-tutoring);border-radius:0 8px 8px 0;padding:12px 14px;margin:0 0 24px;">')
+    out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:8px;">开做之前，这几条要能直接说出来</div>')
+    for r in it["recall"]:
+        out.append('      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;">'
+                   '<span style="color:var(--color-tutoring);flex-shrink:0;">·</span>'
+                   '<span style="font-size:13.5px;color:var(--color-ink-3);">%s</span></div>' % r)
+    out.append("    </div>")
+
+    for pi, p in enumerate(it["problems"], 1):
+        sid = "sol%d" % pi
+        out.append('    <div style="border-top:2px solid var(--color-ink);padding-top:14px;margin-top:26px;">')
+        out.append('      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">')
+        out.append('        <span style="font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:18px;font-weight:900;">例 %d</span>' % pi)
+        out.append('        <span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">%s</span>' % esc(p["level"]))
+        out.append("      </div>")
+        out.append('      <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">%s</div>' % p["stem"])
+        out.append('      <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。%s</div>' % p["hint"])
+        out.append('      <button type="button" class="pbtn" data-sol="%s" hidden style="display:block;width:100%%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>' % sid)
+
+        out.append('      <div class="solution" id="%s">' % sid)
+        for si, s in enumerate(p["steps"], 1):
+            out.append('        <div class="step"><span class="step-n">%d</span><div style="flex:1;min-width:0;">'
+                       '<div class="step-do">%s</div><div class="step-why">%s</div></div></div>' % (si, s["do"], s["why"]))
+        out.append('        <div style="background:var(--color-tutoring-tint);border-radius:8px;padding:11px 13px;margin:12px 0 0;">'
+                   '<span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">答案</span>'
+                   '<div style="font-size:14.5px;color:var(--color-ink);margin-top:4px;">%s</div></div>' % p["answer"])
+        out.append('        <div style="border:1px solid var(--color-border);border-radius:8px;padding:11px 13px;margin-top:10px;">'
+                   '<span style="font-family:var(--font-mono);font-size:11px;color:var(--color-brand);letter-spacing:2px;">容易错在哪</span>'
+                   '<div style="font-size:13.5px;color:var(--color-ink-3);margin-top:4px;">%s</div></div>' % p["pitfall"])
+        if p.get("variant"):
+            out.append('        <div style="margin-top:10px;">')
+            out.append('          <button type="button" class="pbtn" data-toggle="var%d" data-ev="variant_open" data-on="收起变式" hidden style="font-size:12px;">再做一道变式</button>' % pi)
+            out.append('          <div id="var%d" style="font-size:13.5px;color:var(--color-ink-3);background:var(--color-paper-2);border-radius:8px;padding:11px 13px;margin-top:8px;">%s</div>' % (pi, p["variant"]))
+            out.append("        </div>")
+        out.append("      </div>")
+        out.append("    </div>")
+
+    return "\n".join(out) + "\n"
+
+
+# ── JSON-LD ───────────────────────────────────────────────────────────
+
+def build_ld(it):
+    ld = {
+        "@context": "https://schema.org",
+        "@type": "LearningResource",
+        "name": it["title"],
+        "description": it["summary"],
+        "url": "%s/lianxi/%s" % (BASE, it["slug"]),
+        "inLanguage": "en" if it["subject"] == "english" else "zh-CN",
+        "datePublished": it["date"],
+        "dateModified": it["date"],
+        "educationalLevel": "初中 · 上海中考",
+        "isAccessibleForFree": True,
+        "author": {"@type": "Person", "name": "方拓", "url": BASE + "/"},
+        "publisher": {"@type": "Person", "name": "方拓", "url": BASE + "/"},
+    }
+    if it["subject"] == "english":
+        ld["learningResourceType"] = "阅读材料"
+        ld["teaches"] = "中考英语词汇与阅读"
+    else:
+        ld["learningResourceType"] = "例题与解答"
+        ld["teaches"] = it["point"]
+        # 每道题挂一条 Question/Answer。这是真能出富媒体结果的类型，
+        # 也是搜索引擎理解「这页有几道题」的唯一途径。
+        ld["hasPart"] = [
+            {
+                "@type": "Question",
+                "name": "例 %d（%s）" % (i, p["level"]),
+                "text": re.sub(r"<[^>]+>", "", p["stem"]),
+                "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", p["answer"])},
+            }
+            for i, p in enumerate(it["problems"], 1)
+        ]
+    return json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
+
+
+def render(it):
+    if it["subject"] == "english":
+        body = render_english(it)
+        kw = "中考英语阅读,中考英语单词,%s,英语生词表,初中英语阅读理解" % it["topic"]
+        cta = ("这篇读下来吃力？", "词汇量和阅读速度是两回事，学情诊断里我会分开测，告诉你该补哪一头。")
+    else:
+        body = render_stem(it)
+        kw = "%s,%s例题,中考%s,%s解题方法,上海中考" % (
+            it["point"], it["point"], SUBJ_CN[it["subject"]], it["point"])
+        cta = ("这类题总是卡在同一步？", "卡点大多不在这个知识点本身。带上你的草稿纸来，我看你怎么想的，比看答案有用。")
+
+    head = HEAD.format(
+        title=attr(it["title"]), desc=attr(it["summary"]), kw=attr(kw),
+        base=BASE, slug=it["slug"], ld=build_ld(it),
+    )
+    return head + body + TAIL.format(cta_h=esc(cta[0]), cta_p=esc(cta[1]))
+
+
+# ── zhongkao.html 的版块 ──────────────────────────────────────────────
+
+def build_block(subjects, items):
+    out = [START]
+    for sub in subjects:
+        mine = [i for i in items if i["subject"] == sub["slug"]]
+        if not mine:
+            continue
+        out.append('    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">')
+        out.append('      <span style="flex-shrink:0;width:32px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">%s</span>' % esc(sub["short"]))
+        out.append('      <div style="flex:1;min-width:0;">')
+        out.append('        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">%s</div>' % esc(sub["desc"]))
+        out.append('        <div style="display:flex;flex-wrap:wrap;gap:6px;">')
+        for i in mine:
+            out.append('          <a href="/lianxi/%s" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">%s</a>'
+                       % (i["slug"], esc(i["navTitle"])))
+        out.append("        </div>")
+        out.append("      </div>")
+        out.append("    </div>")
+    out.append('    <div style="font-size:12.5px;color:var(--color-muted-2);padding:12px 0 0;border-top:1px solid var(--color-rule);">材料还在往里加。想先练哪个知识点，微信上说一声，我按需求排。</div>')
+    out.append(END)
+    return "\n".join(out)
+
+
+def build_llms(subjects, items):
+    lines = ["## 中考练习材料（可在站内直接练）", "",
+             "英语晨读点开生词就有释义和例句，文末生词表可以盖住释义自测；数理例题的解答默认收起，"
+             "先自己做完再展开，每一步都写了「为什么这么做」。全部免费，不用注册。", ""]
+    for sub in subjects:
+        mine = [i for i in items if i["subject"] == sub["slug"]]
+        if not mine:
+            continue
+        lines.append("%s" % sub["name"])
+        for i in mine:
+            lines.append("- [%s](%s/lianxi/%s)：%s" % (i["title"], BASE, i["slug"], i.get("summary", "")))
+        lines.append("")
+    return "\n".join(lines)
+
+
+def splice(text, start, end, new):
+    i, j = text.index(start), text.index(end) + len(end)
+    return text[:i] + new + text[j:]
+
+
+def main():
+    subjects, items = load()
+
+    if not os.path.isdir(OUT_DIR):
+        os.makedirs(OUT_DIR)
+
+    for it in items:
+        write(os.path.join(OUT_DIR, it["slug"] + ".html"), render(it))
+    print("已生成 %d 个练习页" % len(items))
+
+    zk = read(ZHONGKAO)
+    if START not in zk:
+        sys.exit("zhongkao.html 里找不到 practice:start 标记，先手工加一次版块外壳")
+    write(ZHONGKAO, splice(zk, START, END, build_block(subjects, items)))
+
+    llms = read(LLMS)
+    m = re.search(r"## 中考练习材料.*?(?=\n## |\Z)", llms, re.S)
+    if not m:
+        sys.exit("llms.txt 里找不到「## 中考练习材料」小节")
+    write(LLMS, llms[: m.start()] + build_llms(subjects, items) + llms[m.end():])
+    print("已重写 zhongkao.html 的练习版块、llms.txt")
+
+    for script in ("scripts/gen_sitemap.py", "scripts/gen_css.py"):
+        r = subprocess.run([sys.executable, os.path.join(ROOT, script)],
+                           cwd=ROOT, capture_output=True, text=True)
+        sys.stdout.write(r.stdout)
+        if r.returncode:
+            sys.stderr.write(r.stderr)
+
+    # ── 自查 ──────────────────────────────────────────────────────
+    warn = []
+    full = read(LLMS_FULL)
+    subj_slugs = {s["slug"] for s in subjects}
+
+    for it in items:
+        who = it["slug"]
+        if it["subject"] not in subj_slugs:
+            warn.append("%s 的 subject「%s」不在 subjects 里" % (who, it["subject"]))
+        if not it.get("summary"):
+            warn.append("%s 缺 summary（llms.txt 要用）" % who)
+        if "/lianxi/%s" % it["slug"] not in full:
+            warn.append("llms-full.txt 缺《%s》的摘要（需手写）" % it["title"])
+
+        if it["subject"] == "english":
+            ids = {int(w["id"]) for w in it["words"]}
+            if len(ids) != len(it["words"]):
+                warn.append("%s 的词表里 id 有重复" % who)
+            used = set()
+            for para in it["paragraphs"]:
+                for m in GLOSS.finditer(para["en"]):
+                    used.add(int(m.group(1)))
+                if not para.get("cn"):
+                    warn.append("%s 有段落缺中文对照" % who)
+            for i in sorted(used - ids):
+                warn.append("%s 正文标了 [%d|…] 但词表里没有第 %d 条" % (who, i, i))
+            for i in sorted(ids - used):
+                w = next(x for x in it["words"] if int(x["id"]) == i)
+                warn.append("%s 词表有「%s」（id %d）但正文里没标注，读者点不到" % (who, w["w"], i))
+            for w in it["words"]:
+                miss = [k for k in ("w", "ipa", "pos", "cn", "eg") if not w.get(k)]
+                if miss:
+                    warn.append("%s 的「%s」缺字段：%s" % (who, w.get("w", "?"), "、".join(miss)))
+                if "core" not in w:
+                    warn.append("%s 的「%s」没标 core（核心词还是拓展词）" % (who, w["w"]))
+            for q in it.get("questions", []):
+                if not (0 <= q["answer"] < len(q["options"])):
+                    warn.append("%s 有小题的 answer 下标越界" % who)
+        else:
+            if not it.get("recall"):
+                warn.append("%s 缺 recall（开做之前要能说出来的几条）" % who)
+            for pi, p in enumerate(it.get("problems", []), 1):
+                for k in ("level", "stem", "hint", "answer", "pitfall"):
+                    if not p.get(k):
+                        warn.append("%s 例 %d 缺 %s" % (who, pi, k))
+                if not p.get("steps"):
+                    warn.append("%s 例 %d 没有分步解答" % (who, pi))
+                for si, s in enumerate(p.get("steps", []), 1):
+                    if not s.get("do") or not s.get("why"):
+                        warn.append("%s 例 %d 第 %d 步缺 do 或 why（两栏都要写）" % (who, pi, si))
+
+    # 注册表外的孤儿页面。改过 slug 之后旧文件会留在目录里，线上就有一个
+    # 谁都链不到、却被搜索引擎收录的死页。
+    known = {it["slug"] + ".html" for it in items}
+    for f in sorted(os.listdir(OUT_DIR)):
+        if f.endswith(".html") and f not in known:
+            warn.append("lianxi/%s 不在注册表里（改过 slug？删掉或补进 data/practice.json）" % f)
+
+    # 源文件多了没注册的，等于写了没上线
+    reg_slugs = {it["slug"] for it in items}
+    for f in sorted(os.listdir(SRC_DIR)):
+        if f.endswith(".json") and f[:-5] not in reg_slugs:
+            warn.append("data/practice/%s 没进注册表，页面不会生成" % f)
+
+    if warn:
+        print("\n还有下面几处要处理：")
+        for w in warn:
+            print("  ! " + w)
+        return 1
+
+    print("各处内容齐了，没有遗漏。")
+    print("提醒：新增了中文标题就跑一次 python3 scripts/gen_fonts.py，"
+          "字体子集里没有的字会掉回宋体。")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

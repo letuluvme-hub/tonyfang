@@ -1,0 +1,85 @@
+{
+  "_comment": "练习材料注册表：新增一份只改这里加对应的 data/practice/<slug>.json，然后跑 python3 scripts/gen_practice.py",
+  "subjects": [
+    {
+      "slug": "english",
+      "short": "英语",
+      "name": "英语晨读",
+      "desc": "用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。"
+    },
+    {
+      "slug": "math",
+      "short": "数学",
+      "name": "数学例题",
+      "desc": "按知识点排，每道题先自己做，解答分步展开，每步都写为什么这么走。"
+    },
+    {
+      "slug": "physics",
+      "short": "物理",
+      "name": "物理例题",
+      "desc": "卡人的都是判断链和动态过程，把每一步的依据摊开写。"
+    }
+  ],
+  "items": [
+    {
+      "slug": "en-esports-captain",
+      "subject": "english",
+      "title": "The Kid Who Picked the Team",
+      "navTitle": "电竞队长（16 词）",
+      "date": "2026-08-10",
+      "summary": "十三岁的 Leo 被教练指派挑出五个人打决赛，落选的两个好朋友不再跟他说话。他靠记比赛笔记找出全队在压力下的同一个毛病，用一个很小的改动把成绩拉了上来。16 个生词，其中 5 个是拓展词。"
+    },
+    {
+      "slug": "en-short-video",
+      "subject": "english",
+      "title": "Why One More Video Is Never One More",
+      "navTitle": "短视频为什么停不下来（17 词）",
+      "date": "2026-08-10",
+      "summary": "短视频 App 怎么用「下一条永远是未知的」把人留住，以及三个能真正管用的应对办法。读完既练了词，也知道自己刷不停不全是意志力的问题。17 个生词，其中 5 个是拓展词。"
+    },
+    {
+      "slug": "en-running-shoes",
+      "subject": "english",
+      "title": "Can Shoes Make You Faster?",
+      "navTitle": "跑鞋能让你更快吗（16 词）",
+      "date": "2026-08-10",
+      "summary": "一双碳板跑鞋被证明能省 4% 的力气，接着世界纪录就开始成片地被打破。这篇顺着实验怎么设计、结论怎么被检验讲下来，是一篇能练科学思维的阅读材料。16 个生词，其中 5 个是拓展词。"
+    },
+    {
+      "slug": "math-quadratic-max",
+      "subject": "math",
+      "title": "二次函数与线段最值：动点问题的三种常见问法",
+      "navTitle": "二次函数最值",
+      "point": "二次函数",
+      "date": "2026-08-10",
+      "summary": "抛物线上的动点求线段最长、面积最大、周长最短，三种问法用的是同一套动作，先设点、再把要求的量写成含 x 的式子、配方、检验取值范围。三道题从基础排到压轴，每步都写了为什么。"
+    },
+    {
+      "slug": "math-similar-triangles",
+      "subject": "math",
+      "title": "相似三角形的三个基本模型：A 字型、X 字型、一线三等角",
+      "navTitle": "相似三角形三模型",
+      "point": "相似三角形",
+      "date": "2026-08-10",
+      "summary": "相似题找不到对应边，多半是没认出图里的基本模型。A 字型、X 字型、一线三等角三个模型逐个给识别特征和对应边写法，一线三等角还给了压轴题里最常见的那种用法。"
+    },
+    {
+      "slug": "phy-pressure-buoyancy",
+      "subject": "physics",
+      "title": "压强与浮力：判断液面升降和压强变化的那条链",
+      "navTitle": "压强与浮力",
+      "point": "压强与浮力",
+      "date": "2026-08-10",
+      "summary": "冰化了液面升不升、物体从漂浮变悬浮容器底压强怎么变，这类题错的人多半是跳步。把「体积怎么变、深度怎么变、压强怎么变」这条链一环一环写出来，三道题从基础排到压轴。"
+    },
+    {
+      "slug": "phy-dynamic-circuit",
+      "subject": "physics",
+      "title": "动态电路：滑动变阻器一动，三个表的读数怎么变",
+      "navTitle": "动态电路",
+      "point": "欧姆定律与动态电路",
+      "date": "2026-08-10",
+      "summary": "滑片一移，电流表电压表跟着变，靠感觉猜的正确率一半都不到。串联并联先判清、再看总电阻、再看总电流、最后回到局部，四步顺序走下来每道题都一样。三道题含一道电表改接的压轴。"
+    }
+  ]
+}

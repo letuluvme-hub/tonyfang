@@ -40,6 +40,16 @@ def blog_pages():
             for p in reg["posts"]]
 
 
+def practice_pages():
+    """练习材料读 data/practice.json，同样不用改本文件。改完跑 gen_practice.py。"""
+    path = os.path.join(ROOT, "data/practice.json")
+    if not os.path.exists(path):
+        return []
+    reg = json.loads(io.open(path, encoding="utf-8").read())
+    return [("lianxi/%s.html" % i["slug"], "/lianxi/%s" % i["slug"], "monthly", "0.7")
+            for i in reg["items"]]
+
+
 def lastmod(path):
     """取该文件最后一次提交的日期；拿不到（新文件未提交）就用文件 mtime。"""
     try:
@@ -61,7 +71,7 @@ def main():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     missing = []
-    for src, url, freq, prio in PAGES + blog_pages():
+    for src, url, freq, prio in PAGES + blog_pages() + practice_pages():
         if not os.path.exists(os.path.join(ROOT, src)):
             missing.append(src)
             continue

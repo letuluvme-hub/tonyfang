@@ -33,6 +33,8 @@
   // 中考干货合集页（海报扫码承接页）用辅导的文案
   if (key === 'zhongkao') { key = 'tutoring'; }
   if (key) { m = msgs[key]; }
+  // 练习页（/lianxi/）承接的是中考辅导的读者，跟干货合集页同一套文案
+  else if (path.indexOf('/lianxi/') !== -1) { m = msgs.tutoring; }
   else if (path.indexOf('/blog/') !== -1) {
     // 博客按文章分类兜底到对应服务的文案
     if (/junior-high|zhongkao/.test(path)) { m = msgs.tutoring; }

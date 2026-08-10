@@ -1,0 +1,192 @@
+{
+  "slug": "en-short-video",
+  "subject": "english",
+  "topic": "科技与生活",
+  "titleCn": "为什么「再看一条」总会变成一小时",
+  "grade": "初二至初三",
+  "words_count": 332,
+  "intro": "打算刷五分钟，抬头一小时过去了。这篇讲 App 是怎么做到的，也讲三个真能管用的办法。生词偏科技和心理这一类，中考阅读的说明文常考这个题材。",
+  "paragraphs": [
+    {
+      "en": "You open the app to watch one video. Forty minutes later you are still there, and you cannot name a single clip you saw. This happens to almost everyone, and it is not a sign that your willpower is broken. The app was [1|designed] to hold your [2|attention], and it is very good at its job.",
+      "cn": "你打开 App 想看一条视频。四十分钟后你还在刷，而且说不出刚才看过哪一条。这事几乎每个人都遇到过，跟意志力薄弱没什么关系。这个 App 就是为了留住你的注意力做出来的，而且做得很好。"
+    },
+    {
+      "en": "Here is the part that matters. The app cannot [3|predict] which video you will love. It does not need to. It only needs to keep the next one uncertain. Some clips bore you and some feel like a small [4|reward], and because you never know which is coming, stopping feels like giving up right before the good one.",
+      "cn": "关键在这里。App 猜不到你会喜欢哪一条，它也不需要猜到。它只要让下一条保持未知就够了。有的无聊，有的像一份小奖励，而你永远不知道下一条是哪种，所以停下来就像在好东西出现的前一秒放弃。"
+    },
+    {
+      "en": "Slot machines work the same way, and researchers have known this for seventy years. An animal that gets food every single time will stop pressing the lever once it is full. An animal that gets food at random keeps pressing far longer. The word for this is intermittent reward, and your feed runs on it.",
+      "cn": "老虎机就是这个原理，研究者七十年前就知道了。每按一次都给食物的动物，吃饱了就不按了。随机给食物的动物，按的时间要长得多。这叫间歇性奖励，你的推荐流靠的就是它。"
+    },
+    {
+      "en": "The videos themselves are built to [5|avoid] any pause. The first second carries the loudest moment. Nothing ends cleanly, because a clean ending is a place where you might leave. When you finish one, a [6|similar] clip is already playing, and the [7|recommended] list has grown a little more accurate.",
+      "cn": "视频本身也是奔着不留空隙做的。第一秒就是最响的那一下。没有一条会干净地收尾，因为一个干净的收尾就是一个你可能离开的地方。你看完一条，下一条相似的已经在放了，推荐列表又准了一点。"
+    },
+    {
+      "en": "None of this means the videos are worthless. Plenty of them teach real things. The problem is that the time you spend is decided by the design, not by what you actually wanted, and two hours later the [8|unexpected] cost shows up in the homework you did not [9|continue].",
+      "cn": "这不代表那些视频没价值，里面确实有能学到东西的。问题在于你花掉多少时间是设计决定的，跟你本来想看多久无关，两小时后代价就出现在那份没写下去的作业上。"
+    },
+    {
+      "en": "So what works? Being [10|aware] of the trick helps a little, but not much on its own. Three things help more. Set a [11|limit] before you open the app rather than during, because the version of you that has already started will [12|refuse] every limit. Turn off autoplay, which puts the ending back. And keep the phone in another room while you study, since the [13|effect] of a phone lying face down on the desk is larger than most people expect.",
+      "cn": "那什么有用？知道了这套机制有一点用，但光知道没多大用。三件事更有用。在打开 App 之前就定好时间，别等开始之后再定，因为已经开始的那个你会拒绝任何限制。关掉自动播放，把「结束」还回来。写作业时把手机放到另一个房间，一台扣在桌上的手机造成的影响，比多数人以为的要大。"
+    },
+    {
+      "en": "One student I know ran a small [14|experiment] on herself for a month. She wrote down her screen time every night, and she [15|gradually] cut it from three hours to fifty minutes. She did not [16|stare] at a chart of her progress or use any special app. She just made the number visible to herself, and that was enough to [17|achieve] most of the change.",
+      "cn": "我认识的一个学生给自己做了一个月的小实验。她每晚记下屏幕使用时间，慢慢地从三小时降到五十分钟。她没有盯着什么进度图表，也没用什么特别的软件，只是让那个数字自己看得见，大部分改变就这么来了。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "design", "ipa": "/dɪˈzaɪn/", "pos": "v. / n.", "core": true,
+      "cn": "设计",
+      "note": "be designed to do sth. 被设计用来做某事，说明文里的高频被动结构。",
+      "eg": "The app was designed to hold your attention.",
+      "egCn": "这个 App 就是为了留住你的注意力做的。"
+    },
+    {
+      "id": 2, "w": "attention", "ipa": "/əˈtenʃn/", "pos": "n.", "core": true,
+      "cn": "注意，注意力",
+      "note": "pay attention to sth. 注意某事，to 后面跟名词或动名词。这个搭配几乎年年考。",
+      "eg": "The app was designed to hold your attention.",
+      "egCn": "这个 App 是为了留住你的注意力做的。"
+    },
+    {
+      "id": 3, "w": "predict", "ipa": "/prɪˈdɪkt/", "pos": "v.", "core": false,
+      "cn": "预测，预言",
+      "note": "pre-（预先）+ dict（说）。同一个词根还有 dictionary、dictation。",
+      "eg": "The app cannot predict which video you will love.",
+      "egCn": "App 猜不到你会喜欢哪一条。"
+    },
+    {
+      "id": 4, "w": "reward", "ipa": "/rɪˈwɔːd/", "pos": "n. / v.", "core": false,
+      "cn": "奖励，回报",
+      "note": "作动词是 reward sb. for sth. 因某事奖励某人。别跟 award（授予奖项）弄混。",
+      "eg": "Some clips feel like a small reward.",
+      "egCn": "有的视频像一份小奖励。"
+    },
+    {
+      "id": 5, "w": "avoid", "ipa": "/əˈvɔɪd/", "pos": "v.", "core": true,
+      "cn": "避免，躲开",
+      "note": "avoid doing sth.，后面跟动名词，不跟不定式。语法选择的常考点。",
+      "eg": "The videos are built to avoid any pause.",
+      "egCn": "视频是奔着不留空隙做的。"
+    },
+    {
+      "id": 6, "w": "similar", "ipa": "/ˈsɪmələ(r)/", "pos": "adj.", "core": true,
+      "cn": "相似的",
+      "note": "be similar to sth. 与……相似，介词是 to 不是 with。",
+      "eg": "A similar clip is already playing.",
+      "egCn": "下一条相似的已经在放了。"
+    },
+    {
+      "id": 7, "w": "recommend", "ipa": "/ˌrekəˈmend/", "pos": "v.", "core": false,
+      "cn": "推荐，建议",
+      "note": "两个 m 一个 c，拼写容易错。recommend doing sth. 建议做某事。",
+      "eg": "The recommended list has grown a little more accurate.",
+      "egCn": "推荐列表又准了一点。"
+    },
+    {
+      "id": 8, "w": "unexpected", "ipa": "/ˌʌnɪkˈspektɪd/", "pos": "adj.", "core": true,
+      "cn": "意外的，没预料到的",
+      "note": "un-（否定）+ expect（预料）+ -ed。会拆前后缀，生词就少一半。",
+      "eg": "The unexpected cost shows up in the homework.",
+      "egCn": "意料之外的代价出现在作业上。"
+    },
+    {
+      "id": 9, "w": "continue", "ipa": "/kənˈtɪnjuː/", "pos": "v.", "core": true,
+      "cn": "继续",
+      "note": "continue to do 和 continue doing 都对，意思差别很小。",
+      "eg": "the homework you did not continue",
+      "egCn": "那份你没写下去的作业"
+    },
+    {
+      "id": 10, "w": "aware", "ipa": "/əˈweə(r)/", "pos": "adj.", "core": false,
+      "cn": "意识到的，知道的",
+      "note": "be aware of sth. 意识到某事。写作里比 know 更书面。",
+      "eg": "Being aware of the trick helps a little.",
+      "egCn": "知道了这套机制有一点用。"
+    },
+    {
+      "id": 11, "w": "limit", "ipa": "/ˈlɪmɪt/", "pos": "n. / v.", "core": true,
+      "cn": "限制，限度",
+      "note": "set a limit 定一个限度。形容词 limited 有限的。",
+      "eg": "Set a limit before you open the app.",
+      "egCn": "在打开 App 之前就定好时间。"
+    },
+    {
+      "id": 12, "w": "refuse", "ipa": "/rɪˈfjuːz/", "pos": "v.", "core": true,
+      "cn": "拒绝",
+      "note": "refuse to do sth. 拒绝做某事，只跟不定式。跟 accept 是一对反义词。",
+      "eg": "The version of you that has already started will refuse every limit.",
+      "egCn": "已经开始的那个你会拒绝任何限制。"
+    },
+    {
+      "id": 13, "w": "effect", "ipa": "/ɪˈfekt/", "pos": "n.", "core": true,
+      "cn": "影响，效果",
+      "note": "have an effect on sth. 对……有影响。跟动词 affect 读音相近拼写不同，别写混。",
+      "eg": "The effect of a phone lying on the desk is larger than most people expect.",
+      "egCn": "一台放在桌上的手机造成的影响比多数人以为的大。"
+    },
+    {
+      "id": 14, "w": "experiment", "ipa": "/ɪkˈsperɪmənt/", "pos": "n.", "core": true,
+      "cn": "实验",
+      "note": "do / run an experiment 做实验。理化科普类阅读的高频词。",
+      "eg": "She ran a small experiment on herself for a month.",
+      "egCn": "她给自己做了一个月的小实验。"
+    },
+    {
+      "id": 15, "w": "gradually", "ipa": "/ˈɡrædʒuəli/", "pos": "adv.", "core": true,
+      "cn": "逐渐地",
+      "note": "形容词是 gradual。描述变化过程时比 slowly 更准。",
+      "eg": "She gradually cut it from three hours to fifty minutes.",
+      "egCn": "她慢慢地从三小时降到五十分钟。"
+    },
+    {
+      "id": 16, "w": "stare", "ipa": "/steə(r)/", "pos": "v.", "core": false,
+      "cn": "盯着看，凝视",
+      "note": "stare at sth. 盯着某物。跟 look at（看）、watch（观看）的区别在于时间长且专注。",
+      "eg": "She did not stare at a chart of her progress.",
+      "egCn": "她没有盯着什么进度图表。"
+    },
+    {
+      "id": 17, "w": "achieve", "ipa": "/əˈtʃiːv/", "pos": "v.", "core": true,
+      "cn": "实现，达到",
+      "note": "名词 achievement 成就。achieve one's goal 实现目标，写作常用。",
+      "eg": "That was enough to achieve most of the change.",
+      "egCn": "大部分改变就这么来了。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "According to the passage, why is the next video kept uncertain?",
+      "options": [
+        "Because the app cannot store enough videos to choose from.",
+        "Because uncertainty makes people keep watching, the way random rewards do.",
+        "Because users have asked for more variety in what they see."
+      ],
+      "answer": 1,
+      "why": "第二、三段合起来说的就是这件事。App 不需要猜准，只要让下一条未知，间歇性奖励让人一直按下去。存储量和用户要求文中都没提。"
+    },
+    {
+      "q": "Why does the writer suggest setting a limit before opening the app?",
+      "options": [
+        "Because the app will lock itself once the limit is reached.",
+        "Because you will not remember the limit later.",
+        "Because once you have started, you are likely to reject any limit."
+      ],
+      "answer": 2,
+      "why": "原句是 the version of you that has already started will refuse every limit。理由是开始之后的自己会拒绝限制，跟记不记得住无关，文中也没说 App 会自动锁。"
+    },
+    {
+      "q": "What made the student's screen time drop?",
+      "options": [
+        "She simply wrote the number down every night so she could see it.",
+        "She installed an app that blocked short videos.",
+        "She replaced watching videos with another hobby."
+      ],
+      "answer": 0,
+      "why": "最后一段说得很明白，She just made the number visible to herself。她没用特别的软件，文中也没提换了别的爱好。"
+    }
+  ]
+}

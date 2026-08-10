@@ -1,0 +1,189 @@
+{
+  "slug": "en-running-shoes",
+  "subject": "english",
+  "topic": "运动与科学",
+  "titleCn": "跑鞋真的能让你跑得更快吗",
+  "grade": "初三",
+  "words_count": 341,
+  "intro": "一双鞋被证明能省 4% 的力气，之后世界纪录成片地掉。这篇顺着「实验怎么做、结论怎么被检验、规则怎么改」讲下来，读的时候留意作者是怎么给出证据的，中考说明文最爱考这一层。",
+  "paragraphs": [
+    {
+      "en": "In 2016 a shoe company showed the world a running shoe with a curved carbon plate inside the sole. The company [1|claimed] it would make runners about four per cent more efficient. Runners have heard promises like this for decades, and most of them turned out to be advertising.",
+      "cn": "2016 年，一家鞋厂拿出一双鞋底里嵌着弧形碳板的跑鞋，声称它能让跑者的效率提高大约百分之四。这类承诺跑者听了几十年，多数最后都只是广告。"
+    },
+    {
+      "en": "This time a group of scientists decided to check. They asked eighteen [2|volunteers] to run on a treadmill in three different shoes, and they [3|measured] how much oxygen each runner used at the same speed. Oxygen use is a fair way to compare shoes, because a runner who needs less oxygen is spending less [4|energy] to cover the same ground.",
+      "cn": "这一次有一组科学家决定验一验。他们请了十八名志愿者穿三种不同的鞋在跑步机上跑，测量每个人在同一速度下的耗氧量。用耗氧量比较鞋是公平的，因为跑同样的路耗氧少，就说明花的能量少。"
+    },
+    {
+      "en": "The runners did not know which shoe was which. This detail matters more than it looks. If you believe a shoe is fast, you push a little harder without meaning to, and the [5|result] stops telling you anything about the shoe. Hiding the brand is how the scientists kept the [6|comparison] honest.",
+      "cn": "跑者并不知道自己穿的是哪一双。这个细节比看上去重要。如果你相信一双鞋很快，你会不自觉地多使一点劲，测出来的结果就跟鞋没关系了。把牌子藏起来，比较才站得住。"
+    },
+    {
+      "en": "The numbers came back close to the company's claim. On average the new shoe [7|reduced] energy cost by four per cent, and every single runner improved in it. The carbon plate was part of the story, but the softer foam mattered too. Both work by [8|returning] more of the energy that a runner puts into the ground on each step.",
+      "cn": "数据跟厂商说的差不多。新鞋平均把能量消耗降低了百分之四，而且每一个跑者穿上它都变快了。碳板是原因之一，更软的泡棉也起了作用。两者靠的都是把跑者每一步踩进地面的能量多还回来一些。"
+    },
+    {
+      "en": "Then the [9|evidence] arrived from the road. In the four years that followed, the marathon world [10|record] fell again and again, and a large share of the fastest times were run in shoes of this type. A single lab study can be wrong. A pattern this size across thousands of races is much harder to explain away.",
+      "cn": "接着，路面上的证据来了。之后的四年里，马拉松世界纪录一次次被刷新，跑出最快成绩的人里有很大一部分穿的是这类鞋。一次实验室研究可能出错，几千场比赛里这么大的规律就很难用别的理由解释掉。"
+    },
+    {
+      "en": "That success created a problem. If one company sells the [11|advantage] and others cannot match it, the race starts measuring shoes instead of runners. Officials argued about it for a year. In the end they did not [12|ban] the shoes. They wrote a [13|rule] instead: the sole may be no thicker than forty millimetres, and the shoe must be on sale to the public.",
+      "cn": "这个成功带来了麻烦。如果优势只有一家能卖，别家追不上，比赛比的就成了鞋而不是人。官方为这事争了一年，最后没有禁鞋，而是定了一条规则，鞋底不得厚于四十毫米，并且必须公开发售。"
+    },
+    {
+      "en": "So can shoes make you faster? For an elite marathon runner, four per cent is roughly five minutes, which is enormous. For a student running eight hundred metres at school, the [14|material] under your foot changes almost nothing, and your training changes almost everything. The honest answer [15|depends] on who is asking, and that is usually a sign that the question was too simple to begin with.",
+      "cn": "那么鞋能不能让你跑得更快？对顶尖马拉松选手来说，百分之四大约是五分钟，这个差距非常大。对一个在学校跑八百米的学生来说，脚下的材料几乎改变不了什么，训练几乎能改变一切。老实的回答要看问的人是谁，而这通常说明这个问题问得太笼统了。"
+    },
+    {
+      "en": "There is one more thing worth noticing. The scientists did not [16|prove] that the shoe wins races. They proved that it lowers the energy cost of running at a fixed speed. Those two sentences sound alike and they are not the same claim, and telling them apart is most of what science reading asks of you.",
+      "cn": "还有一件事值得注意。科学家证明的并不是这双鞋能赢比赛，他们证明的是它降低了固定速度下跑步的能量消耗。这两句话听着差不多，说的却不是一回事，而把它们分开，正是读科学文章最主要的功夫。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "claim", "ipa": "/kleɪm/", "pos": "v. / n.", "core": false,
+      "cn": "声称，宣称；主张",
+      "note": "claim that... 声称……。它只表示「说」，不表示「说的是真的」，说明文里作者常用它来跟自己的判断划清界限。",
+      "eg": "The company claimed it would make runners more efficient.",
+      "egCn": "厂商声称它能让跑者更省力。"
+    },
+    {
+      "id": 2, "w": "volunteer", "ipa": "/ˌvɒlənˈtɪə(r)/", "pos": "n. / v.", "core": false,
+      "cn": "志愿者；自愿做",
+      "note": "作动词是 volunteer to do sth. 自愿做某事。志愿服务类话题的必备词。",
+      "eg": "They asked eighteen volunteers to run on a treadmill.",
+      "egCn": "他们请了十八名志愿者在跑步机上跑。"
+    },
+    {
+      "id": 3, "w": "measure", "ipa": "/ˈmeʒə(r)/", "pos": "v. / n.", "core": true,
+      "cn": "测量；措施",
+      "note": "作名词还有「措施」的意思，take measures to do sth. 采取措施做某事。两个意思都要认得。",
+      "eg": "They measured how much oxygen each runner used.",
+      "egCn": "他们测量了每个跑者的耗氧量。"
+    },
+    {
+      "id": 4, "w": "energy", "ipa": "/ˈenədʒi/", "pos": "n.", "core": true,
+      "cn": "能量，精力",
+      "note": "不可数名词。形容词 energetic 精力充沛的。",
+      "eg": "A runner who needs less oxygen is spending less energy.",
+      "egCn": "耗氧少的跑者花的能量也少。"
+    },
+    {
+      "id": 5, "w": "result", "ipa": "/rɪˈzʌlt/", "pos": "n. / v.", "core": true,
+      "cn": "结果；导致",
+      "note": "as a result 结果，作插入语；result in 导致，result from 由……造成。两个介词方向相反，别记反。",
+      "eg": "The result stops telling you anything about the shoe.",
+      "egCn": "测出来的结果就跟鞋没关系了。"
+    },
+    {
+      "id": 6, "w": "comparison", "ipa": "/kəmˈpærɪsn/", "pos": "n.", "core": true,
+      "cn": "比较，对照",
+      "note": "动词是 compare，compare A with B 把 A 和 B 作比较。",
+      "eg": "Hiding the brand is how they kept the comparison honest.",
+      "egCn": "藏起牌子，比较才站得住。"
+    },
+    {
+      "id": 7, "w": "reduce", "ipa": "/rɪˈdjuːs/", "pos": "v.", "core": true,
+      "cn": "减少，降低",
+      "note": "reduce ... by 4% 降低了百分之四（降幅），reduce ... to 40% 降到百分之四十（终值）。by 和 to 意思完全不同，阅读里常在这里设陷阱。",
+      "eg": "The new shoe reduced energy cost by four per cent.",
+      "egCn": "新鞋把能量消耗降低了百分之四。"
+    },
+    {
+      "id": 8, "w": "return", "ipa": "/rɪˈtɜːn/", "pos": "v. / n.", "core": true,
+      "cn": "返回；归还，返还",
+      "note": "这篇里用的是「把能量还回来」这个意思，不是「回来」。一词多义要看句子。",
+      "eg": "Both work by returning more of the energy to the runner.",
+      "egCn": "两者都是靠把更多能量还给跑者。"
+    },
+    {
+      "id": 9, "w": "evidence", "ipa": "/ˈevɪdəns/", "pos": "n.", "core": true,
+      "cn": "证据",
+      "note": "不可数名词，不能说 an evidence 或 evidences。一条证据说 a piece of evidence。",
+      "eg": "Then the evidence arrived from the road.",
+      "egCn": "接着，路面上的证据来了。"
+    },
+    {
+      "id": 10, "w": "record", "ipa": "/ˈrekɔːd/", "pos": "n. / v.", "core": true,
+      "cn": "纪录；记录",
+      "note": "名词重音在前 /ˈrekɔːd/，动词重音在后 /rɪˈkɔːd/。人机对话里读错会扣分。",
+      "eg": "The marathon world record fell again and again.",
+      "egCn": "马拉松世界纪录一次次被刷新。"
+    },
+    {
+      "id": 11, "w": "advantage", "ipa": "/ədˈvɑːntɪdʒ/", "pos": "n.", "core": false,
+      "cn": "优势，好处",
+      "note": "take advantage of sth. 利用某事。反义词是 disadvantage。",
+      "eg": "If one company sells the advantage, the race measures shoes.",
+      "egCn": "如果优势只有一家能卖，比赛比的就成了鞋。"
+    },
+    {
+      "id": 12, "w": "ban", "ipa": "/bæn/", "pos": "v. / n.", "core": false,
+      "cn": "禁止",
+      "note": "重读闭音节，过去式双写为 banned。ban sb. from doing sth. 禁止某人做某事。",
+      "eg": "In the end they did not ban the shoes.",
+      "egCn": "最后他们没有禁鞋。"
+    },
+    {
+      "id": 13, "w": "rule", "ipa": "/ruːl/", "pos": "n. / v.", "core": true,
+      "cn": "规则；统治",
+      "note": "as a rule 通常，照例。break the rules 违反规则。",
+      "eg": "They wrote a rule instead.",
+      "egCn": "他们改为定了一条规则。"
+    },
+    {
+      "id": 14, "w": "material", "ipa": "/məˈtɪəriəl/", "pos": "n.", "core": false,
+      "cn": "材料，原料",
+      "note": "raw material 原材料。理化类阅读的高频词。",
+      "eg": "The material under your foot changes almost nothing.",
+      "egCn": "脚下的材料几乎改变不了什么。"
+    },
+    {
+      "id": 15, "w": "depend", "ipa": "/dɪˈpend/", "pos": "v.", "core": true,
+      "cn": "取决于，依靠",
+      "note": "depend on 固定搭配，on 不能丢。It depends on who is asking. 要看问的人是谁。",
+      "eg": "The honest answer depends on who is asking.",
+      "egCn": "老实的回答要看问的人是谁。"
+    },
+    {
+      "id": 16, "w": "prove", "ipa": "/pruːv/", "pos": "v.", "core": true,
+      "cn": "证明",
+      "note": "名词是 proof。prove that... 证明……。跟 claim 放在一起读，能看出作者对证据的态度。",
+      "eg": "The scientists did not prove that the shoe wins races.",
+      "egCn": "科学家证明的并不是这双鞋能赢比赛。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why did the scientists hide the brand of the shoes from the runners?",
+      "options": [
+        "To stop the runners from telling other companies about the test.",
+        "To keep the runners from trying harder in a shoe they believed was fast.",
+        "To make sure every runner wore the same size."
+      ],
+      "answer": 1,
+      "why": "第三段直接给了理由，If you believe a shoe is fast, you push a little harder without meaning to。目的是防止心理作用影响结果，跟保密和尺码都无关。"
+    },
+    {
+      "q": "How did officials finally deal with the new shoes?",
+      "options": [
+        "They banned the shoes from all races.",
+        "They allowed any shoe as long as it was tested in a lab.",
+        "They set limits on sole thickness and required public sale."
+      ],
+      "answer": 2,
+      "why": "第六段末尾写的是没有禁鞋，而是定了两条要求，鞋底不超过四十毫米、必须公开发售。实验室检测文中没有提到。"
+    },
+    {
+      "q": "What point does the last paragraph make?",
+      "options": [
+        "The study showed lower energy cost at a fixed speed, which is not the same as winning races.",
+        "The study was badly designed and its numbers cannot be trusted.",
+        "The shoe helps students as much as it helps elite runners."
+      ],
+      "answer": 0,
+      "why": "最后一段把两个说法明确分开了，降低固定速度下的能耗和赢得比赛不是同一个结论。作者并没有说研究做得差，第七段也说了学生受益很小。"
+    }
+  ]
+}

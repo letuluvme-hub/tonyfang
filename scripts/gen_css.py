@@ -8,7 +8,8 @@
   assets/tokens.css   设计 token（:root 变量）。全部 46 个页面都要。
   assets/fonts.css    自托管标题字体的 @font-face（由 gen_fonts.py 生成）。全部页面都要。
   assets/base.css     基础样式、语义标签、焦点环、动效偏好、数字对齐。全部页面都要。
-  assets/shell.css    .shell 版心与断点。只给用 .shell 外壳的 43 个页面。
+  assets/shell.css    .shell 版心与断点。只给用 .shell 外壳的页面。
+  assets/practice.css 生词卡、生词表、例题解答块。只给 lianxi/ 下的练习页。
 
 写入位置在页面 <style> 块里的 css:start / css:end 之间，这段勿手改。标记之外的
 规则是各页专属的（首页的 pulse-cta、博客的 .chip/.post-card 等），脚本不碰。
@@ -59,10 +60,12 @@ def strip_header(css):
     return re.sub(r"\A\s*/\*.*?\*/\s*", "", css, count=1, flags=re.DOTALL).strip()
 
 
-def build_block(tokens, fonts, base, shell, with_shell):
+def build_block(tokens, fonts, base, shell, practice, with_shell, with_practice):
     parts = [START, tokens, fonts, base]
     if with_shell:
         parts.append(shell)
+    if with_practice:
+        parts.append(practice)
     parts.append(END)
     return "\n".join(parts)
 
@@ -71,6 +74,7 @@ def main():
     tokens = strip_header((ROOT / "assets" / "tokens.css").read_text(encoding="utf-8"))
     base = strip_header((ROOT / "assets" / "base.css").read_text(encoding="utf-8"))
     shell = strip_header((ROOT / "assets" / "shell.css").read_text(encoding="utf-8"))
+    practice = strip_header((ROOT / "assets" / "practice.css").read_text(encoding="utf-8"))
     fonts_path = ROOT / "assets" / "fonts.css"
     fonts = strip_header(fonts_path.read_text(encoding="utf-8")) if fonts_path.exists() else ""
 
@@ -92,7 +96,9 @@ def main():
 
         # .shell 外壳的页面才需要 shell.css（版心与断点）；base.css 人人有份
         with_shell = 'class="shell"' in text
-        block = build_block(tokens, fonts, base, shell, with_shell)
+        # 生词卡、词表、解答块只有练习页用得上，不发给其余四十多个页面
+        with_practice = rel.parts[0] == "lianxi"
+        block = build_block(tokens, fonts, base, shell, practice, with_shell, with_practice)
 
         if START in text:
             # 已有标记：整段换掉
@@ -120,7 +126,10 @@ def main():
         if text != original:
             path.write_text(text, encoding="utf-8")
             written += 1
-            print(f"  {str(rel):50} {'+shell' if with_shell else 'base only'}")
+            tag = "+shell" if with_shell else "base only"
+            if with_practice:
+                tag += " +practice"
+            print(f"  {str(rel):50} {tag}")
         else:
             skipped += 1
 

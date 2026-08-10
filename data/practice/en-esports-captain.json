@@ -1,0 +1,185 @@
+{
+  "slug": "en-esports-captain",
+  "subject": "english",
+  "topic": "电竞",
+  "titleCn": "挑队友的那个孩子",
+  "grade": "初二至初三",
+  "words_count": 318,
+  "intro": "这篇讲一个初二男生被教练指派挑人打决赛，落选的两个好朋友不跟他说话了。故事本身不难，生词都是中考卷子上会考的那批，其中 persuade、admit、depend 三个的搭配几乎年年考。",
+  "paragraphs": [
+    {
+      "en": "Leo was thirteen when his school opened an esports club. Twenty students signed up, but only five could play in the [1|final] match. The coach handed Leo the list and asked him to [2|select] the five. Leo had never carried that kind of [3|responsibility] before.",
+      "cn": "Leo 十三岁那年学校开了电竞社。二十个人报名，决赛只能上五个。教练把名单交给他，让他挑出这五个人。这么大的责任他还是头一回担。"
+    },
+    {
+      "en": "The first week went badly. Two of his closest friends were left off the list, and they stopped sitting with him at lunch. Leo wanted to change his choices. His coach shook his head and said one thing: \"A team is five people who trust the same plan.\"",
+      "cn": "第一周很难过。两个最好的朋友没进名单，午饭也不跟他坐一桌了。Leo 想改，教练摇摇头，只说了一句：「一个队伍，是五个信同一套打法的人。」"
+    },
+    {
+      "en": "So Leo went back to the game instead. Every Friday he had to [4|persuade] his teammates to stay one extra hour. Two of them [5|argued] with him about it. One said practice felt pointless when the team kept losing anyway.",
+      "cn": "于是 Leo 回到游戏里去想办法。每个周五他都得说服队友多留一小时。有两个人为这事跟他吵过。其中一个说反正一直输，练也白练。"
+    },
+    {
+      "en": "He started keeping notes. After each match he wrote down the exact moment things fell apart. By the third week a pattern showed up on paper. Under [6|pressure], his players went quiet, and a silent team makes the same mistake twice in one game.",
+      "cn": "他开始记笔记，每场打完就写下崩盘的那个瞬间。到第三周，纸上的规律显出来了。一有压力，队里就没人说话，而一个不出声的队伍，一局里同样的错会犯两遍。"
+    },
+    {
+      "en": "The fix was small. Leo asked everyone to call out one short word the moment they moved. It felt silly for about two days. Their [7|average] score went up anyway, and their [8|performance] in long matches [9|improved] most of all. The whole change cost less [10|effort] than a single extra practice.",
+      "cn": "改动很小。Leo 要求每个人一动就喊一个短词报位置。头两天大家都觉得傻。平均分还是涨了，长局里的表现涨得最多。这个改动花的力气还不如加练一次。"
+    },
+    {
+      "en": "They lost the final by one round. Leo was [11|disappointed] for about a day. Then he [12|admitted] something to himself that he had not expected. He had learned more from this season than an easy win would have taught him. The two friends came back in the spring, and this time they knew why they had been left out.",
+      "cn": "决赛他们输了一局。Leo 难过了大概一天，然后跟自己承认了一件没想到的事。这个赛季教给他的，比轻松赢一场要多。春天那两个朋友回来了，这次他们知道自己当初为什么落选。"
+    },
+    {
+      "en": "His coach told the school that the club had found its captain. Leo still [13|depends] on his notebook. He keeps a [14|regular] practice schedule, stays [15|calm] when the score runs the wrong way, and checks his own [16|progress] every month. Those habits cost nothing, and they work far away from the game.",
+      "cn": "教练跟学校说，社团找到队长了。Leo 到现在还离不开那个本子。他按固定的时间表练，比分不利时不慌，每个月核对一次自己的进步。这些习惯不花钱，离开游戏一样管用。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "final", "ipa": "/ˈfaɪnl/", "pos": "n. / adj.", "core": true,
+      "cn": "决赛；最后的，最终的",
+      "note": "作名词是「决赛」，作形容词是「最后的」。中考阅读里两种词性都出现过。",
+      "eg": "Only five could play in the final match.",
+      "egCn": "决赛只有五个人能上场。"
+    },
+    {
+      "id": 2, "w": "select", "ipa": "/sɪˈlekt/", "pos": "v.", "core": false,
+      "cn": "挑选，选拔",
+      "note": "比 choose 正式，用在挑选拔的场合。select sb. to do sth. 挑某人做某事。",
+      "eg": "The coach asked him to select the five.",
+      "egCn": "教练让他挑出这五个人。"
+    },
+    {
+      "id": 3, "w": "responsibility", "ipa": "/rɪˌspɒnsəˈbɪləti/", "pos": "n.", "core": true,
+      "cn": "责任，职责",
+      "note": "形容词是 responsible，be responsible for 对……负责。这一组写作里很常用。",
+      "eg": "He had never carried that kind of responsibility before.",
+      "egCn": "这么大的责任他还是头一回担。"
+    },
+    {
+      "id": 4, "w": "persuade", "ipa": "/pəˈsweɪd/", "pos": "v.", "core": true,
+      "cn": "说服，劝说",
+      "note": "persuade sb. to do sth. 说服某人做某事。注意它含「说动了」的结果，只是劝而没劝动要用 try to persuade。",
+      "eg": "He had to persuade his teammates to stay one extra hour.",
+      "egCn": "他得说服队友多留一小时。"
+    },
+    {
+      "id": 5, "w": "argue", "ipa": "/ˈɑːɡjuː/", "pos": "v.", "core": false,
+      "cn": "争论，争吵",
+      "note": "argue with sb. about sth. 为某事跟某人争。名词是 argument。",
+      "eg": "Two of them argued with him about it.",
+      "egCn": "有两个人为这事跟他吵过。"
+    },
+    {
+      "id": 6, "w": "pressure", "ipa": "/ˈpreʃə(r)/", "pos": "n.", "core": true,
+      "cn": "压力",
+      "note": "under pressure 在压力之下，是个固定搭配，完形和写作都常用。",
+      "eg": "Under pressure, his players went quiet.",
+      "egCn": "一有压力，队里就没人说话。"
+    },
+    {
+      "id": 7, "w": "average", "ipa": "/ˈævərɪdʒ/", "pos": "adj. / n.", "core": false,
+      "cn": "平均的；平均数",
+      "note": "on average 平均而言。数据类阅读里几乎每篇都会出现。",
+      "eg": "Their average score went up anyway.",
+      "egCn": "他们的平均分还是涨了。"
+    },
+    {
+      "id": 8, "w": "performance", "ipa": "/pəˈfɔːməns/", "pos": "n.", "core": false,
+      "cn": "表现；演出",
+      "note": "动词是 perform。指「表现」和指「演出」两个意思都要认得。",
+      "eg": "Their performance in long matches improved most of all.",
+      "egCn": "他们在长局里的表现涨得最多。"
+    },
+    {
+      "id": 9, "w": "improve", "ipa": "/ɪmˈpruːv/", "pos": "v.", "core": true,
+      "cn": "改进，提高",
+      "note": "名词是 improvement。写作里想说「提高成绩」，improve one's grades 比 make progress 更直接。",
+      "eg": "Their performance improved most of all.",
+      "egCn": "他们的表现涨得最多。"
+    },
+    {
+      "id": 10, "w": "effort", "ipa": "/ˈefət/", "pos": "n.", "core": true,
+      "cn": "努力，力气",
+      "note": "make an effort to do sth. 努力做某事。写作里比 try hard 更有分量。",
+      "eg": "The whole change cost less effort than a single extra practice.",
+      "egCn": "整个改动花的力气还不如加练一次。"
+    },
+    {
+      "id": 11, "w": "disappointed", "ipa": "/ˌdɪsəˈpɔɪntɪd/", "pos": "adj.", "core": true,
+      "cn": "失望的",
+      "note": "be disappointed at / with sth. 对某事失望。形容人用 disappointed，形容事用 disappointing。",
+      "eg": "Leo was disappointed for about a day.",
+      "egCn": "Leo 难过了大概一天。"
+    },
+    {
+      "id": 12, "w": "admit", "ipa": "/ədˈmɪt/", "pos": "v.", "core": false,
+      "cn": "承认；准许进入",
+      "note": "admit doing sth. 承认做过某事，后面跟动名词，不跟不定式。这个点语法选择常考。",
+      "eg": "Then he admitted something to himself.",
+      "egCn": "然后他跟自己承认了一件事。"
+    },
+    {
+      "id": 13, "w": "depend", "ipa": "/dɪˈpend/", "pos": "v.", "core": true,
+      "cn": "依靠，取决于",
+      "note": "depend on 是固定搭配，on 不能丢。It depends. 视情况而定，口语里很常用。",
+      "eg": "Leo still depends on his notebook.",
+      "egCn": "Leo 到现在还离不开那个本子。"
+    },
+    {
+      "id": 14, "w": "regular", "ipa": "/ˈreɡjələ(r)/", "pos": "adj.", "core": true,
+      "cn": "有规律的，定期的",
+      "note": "副词 regularly 经常，定期地。写作里描述习惯很好用。",
+      "eg": "He keeps a regular practice schedule.",
+      "egCn": "他按固定的时间表练。"
+    },
+    {
+      "id": 15, "w": "calm", "ipa": "/kɑːm/", "pos": "adj. / v.", "core": true,
+      "cn": "冷静的；使平静",
+      "note": "l 不发音。calm down 冷静下来。",
+      "eg": "He stays calm when the score runs the wrong way.",
+      "egCn": "比分不利的时候他不慌。"
+    },
+    {
+      "id": 16, "w": "progress", "ipa": "/ˈprəʊɡres/", "pos": "n.", "core": true,
+      "cn": "进步，进展",
+      "note": "不可数名词，不能说 a progress 或 progresses。make progress 取得进步。",
+      "eg": "He checks his own progress every month.",
+      "egCn": "他每个月核对一次自己的进步。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why did the coach tell Leo not to change the list?",
+      "options": [
+        "Because the two friends were not good enough at the game.",
+        "Because a team works on a shared plan rather than on friendship.",
+        "Because the rules did not allow any change after the list was handed in."
+      ],
+      "answer": 1,
+      "why": "教练原话是 A team is five people who trust the same plan，讲的是队伍靠共同的打法，跟朋友关系无关。文中没说那两个人水平不够，也没提规则不许改。"
+    },
+    {
+      "q": "What did Leo's notes finally show him?",
+      "options": [
+        "His teammates practised too little each week.",
+        "The team stopped communicating whenever the pressure rose.",
+        "The team always lost because of one weak player."
+      ],
+      "answer": 1,
+      "why": "第四段写得很直接，Under pressure, his players went quiet。笔记找出来的规律是压力一来就没人说话，不是练得少，也不是某一个人拖后腿。"
+    },
+    {
+      "q": "What does the last paragraph suggest about Leo's habits?",
+      "options": [
+        "They only help him inside the game.",
+        "They are expensive but worth the money.",
+        "They cost nothing and are useful outside the game too."
+      ],
+      "answer": 2,
+      "why": "最后一句是 Those habits cost nothing, and they work far away from the game，两点都在这一句里。far away from the game 就是「离开游戏也管用」。"
+    }
+  ]
+}
