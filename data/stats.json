@@ -80,14 +80,15 @@
    "pv": 4
   },
   "2026-08-10": {
-   "pv": 1
+   "pv": 3,
+   "scroll_50": 1
   }
  },
  "devices": {
   "d": 20,
-  "m": 47
+  "m": 48
  },
- "lastPoll": 1786322223,
+ "lastPoll": 1786340344,
  "pages": {
   "/": 138,
   "/blog/": 10,
@@ -113,25 +114,27 @@
   "/blog/zhongkao-2026-physics-questions": 2,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
+  "/lianxi/math-quadratic-max": 1,
   "/research": 1,
   "/thesis": 10,
   "/tutoring": 8,
-  "/website": 5
+  "/website": 5,
+  "/zhongkao": 1
  },
  "referrers": {
   "bing.com": 2,
   "cn.bing.com": 6,
-  "fangtuo.top": 73,
+  "fangtuo.top": 74,
   "weixin110.qq.com": 3,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "ee1oypm42zhx"
+  "fzOqmA14nwAv"
  ],
  "sources": {
-  "direct": 134,
-  "internal": 73,
+  "direct": 135,
+  "internal": 74,
   "search:Bing": 9,
   "search:Google": 1,
   "social:微信": 3
@@ -140,18 +143,18 @@
   "article_read": 23,
   "blog_click": 40,
   "cta_click": 4,
-  "pv": 220,
-  "scroll_50": 40,
+  "pv": 222,
+  "scroll_50": 41,
   "scroll_90": 14,
   "service_click": 9,
   "share_click": 1,
   "wechat_copy": 1,
   "wechat_view": 51
  },
- "updatedAt": "2026-08-10 10:36",
+ "updatedAt": "2026-08-10 16:07",
  "visits": {
   "new": 23,
-  "ret": 44,
-  "total": 67
+  "ret": 45,
+  "total": 68
  }
 }
