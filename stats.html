@@ -193,6 +193,43 @@ table,
   line-height: 1.7;
 }
 
+/* ── 站内导航条 ───────────────────────────────────── */
+/* 四个主页面的 header 下面各挂一条，四项固定：边读边练 / 中考干货 / 一对一辅导 /
+   实操笔记。三个中考页面原来各自指来指去，读者不知道全站到底有几个去处，这一条
+   是把去处一次摊开。
+   当前页那项写成 <span aria-current="page">，不做成链接 —— 点了不动的链接会让人
+   以为页面卡住了。
+   四项合计 324px，375px 的版心（去掉左右各 22px 还剩 331px）刚好排得下；320px 排
+   不下，所以留了横向滚动。不用 flex-wrap，换行之后导航条会长成两行的方块，和
+   header 挤在一起分不清主次。滚动条不藏，窄屏是唯一露出它的场合，正好当提示。 */
+.sitenav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 药丸内边距 10px 而不是更宽松的 13px，是为了让四项在 375px 下正好排得下
+   （四项合计 324px，版心去掉左右各 22px 还剩 331px）。再宽一点第四项就要被切一半。 */
+.sitenav > * {
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sitenav > [aria-current="page"] {
+  background: var(--color-tutoring-tint);
+  border-color: var(--color-tutoring-border);
+  color: var(--color-tutoring);
+  font-weight: 700;
+}
+
 /* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
    JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
    box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width

@@ -209,6 +209,43 @@ table,
   line-height: 1.7;
 }
 
+/* ── 站内导航条 ───────────────────────────────────── */
+/* 四个主页面的 header 下面各挂一条，四项固定：边读边练 / 中考干货 / 一对一辅导 /
+   实操笔记。三个中考页面原来各自指来指去，读者不知道全站到底有几个去处，这一条
+   是把去处一次摊开。
+   当前页那项写成 <span aria-current="page">，不做成链接 —— 点了不动的链接会让人
+   以为页面卡住了。
+   四项合计 324px，375px 的版心（去掉左右各 22px 还剩 331px）刚好排得下；320px 排
+   不下，所以留了横向滚动。不用 flex-wrap，换行之后导航条会长成两行的方块，和
+   header 挤在一起分不清主次。滚动条不藏，窄屏是唯一露出它的场合，正好当提示。 */
+.sitenav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 药丸内边距 10px 而不是更宽松的 13px，是为了让四项在 375px 下正好排得下
+   （四项合计 324px，版心去掉左右各 22px 还剩 331px）。再宽一点第四项就要被切一半。 */
+.sitenav > * {
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sitenav > [aria-current="page"] {
+  background: var(--color-tutoring-tint);
+  border-color: var(--color-tutoring-border);
+  color: var(--color-tutoring);
+  font-weight: 700;
+}
+
 /* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
    JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
    box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
@@ -288,7 +325,7 @@ table,
   border-left:2px solid var(--color-tutoring-border);}
 .symptoms li{padding:7px 0;font-size:14.5px;color:var(--color-ink-3);line-height:1.65;}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"是一对一还是小班？","acceptedAnswer":{"@type":"Answer","text":"以一对一为主，线上线下都可以。基础相近的两个孩子可以拼一组，分摊下来每人便宜不少。"}},{"@type":"Question","name":"全科都能辅导吗？语文呢？","acceptedAnswer":{"@type":"Answer","text":"数理化英是强项科目。语文我擅长作文，通过应试写作指导提高写作能力，写作上去了阅读理解也会跟着提高；语文其他部分靠积累，文言文和古诗我会帮孩子排进度，每周背哪几篇、什么时候抽查。"}},{"@type":"Question","name":"多久能看到效果？","acceptedAnswer":{"@type":"Answer","text":"一般 4-6 周能看到明显变化。第一次课前会做学情诊断，哪一块丢分最多就先补哪一块。"}},{"@type":"Question","name":"家长怎么了解进度？","acceptedAnswer":{"@type":"Answer","text":"每个阶段（约 4 次课）给家长一份书面反馈：学了什么、掌握程度、下一步计划。"}},{"@type":"Question","name":"线上上课效果会打折吗？","acceptedAnswer":{"@type":"Answer","text":"用带手写批注的在线白板，讲题过程和线下一致；录屏可以回看，复习反而更方便。"}},{"@type":"Question","name":"第一次摸底要准备什么？","acceptedAnswer":{"@type":"Answer","text":"让孩子带上近期的错题本或试卷。我边讲题边聊，半小时就能摸清基础、习惯和薄弱点，当场给出学业规划建议。"}},{"@type":"Question","name":"上海中考的名额分配、自招也能咨询吗？","acceptedAnswer":{"@type":"Answer","text":"能，这正是升学规划的一部分。2026 年上海约 13.8 万人中考，市重点录取率两成出头；名额分配批次按中考成绩加综合评价共 800 分、平行志愿投档，「名额到校」还要求在籍满 3 年。孩子走名额分配、自招还是裸考更划算，第一次免费诊断时就能帮你捋清楚。"}},{"@type":"Question","name":"方法都写在博客里了，还需要找你补吗？","acceptedAnswer":{"@type":"Answer","text":"自己能跑起来就不用。那十二篇写的就是我上课带孩子做的动作，家长照着盯、孩子照着练，是能出效果的。需要人的通常是三种情况：订正时说不清错在哪一步、同一类错误按方法练了三周还不见少、题做对了却讲不出为什么。这三种自己很难破，因为孩子看不见自己的思维过程。"}},{"@type":"Question","name":"补到什么时候可以停？","acceptedAnswer":{"@type":"Answer","text":"停得越早越好，因为目标是让孩子自己会学。可以停的标志有三个：他能自己把卷子上的丢分归类、错题本上写得出具体错在哪一步、每周的固定动作不用人盯着也做。到了这一步我会主动提减课时，中考前留几次答疑就够。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"是一对一还是小班？","acceptedAnswer":{"@type":"Answer","text":"以一对一为主，线上线下都可以。基础相近的两个孩子可以拼一组，分摊下来每人便宜不少。"}},{"@type":"Question","name":"全科都能辅导吗？语文呢？","acceptedAnswer":{"@type":"Answer","text":"数理化英是强项科目。语文我擅长作文，通过应试写作指导提高写作能力，写作上去了阅读理解也会跟着提高；语文其他部分靠积累，文言文和古诗我会帮孩子排进度，每周背哪几篇、什么时候抽查。"}},{"@type":"Question","name":"多久能看到效果？","acceptedAnswer":{"@type":"Answer","text":"一般 4-6 周能看到明显变化。第一次课前会做学情诊断，哪一块丢分最多就先补哪一块。"}},{"@type":"Question","name":"家长怎么了解进度？","acceptedAnswer":{"@type":"Answer","text":"每个阶段（约 4 次课）给家长一份书面反馈：学了什么、掌握程度、下一步计划。"}},{"@type":"Question","name":"线上上课效果会打折吗？","acceptedAnswer":{"@type":"Answer","text":"用带手写批注的在线白板，讲题过程和线下一致；录屏可以回看，复习反而更方便。"}},{"@type":"Question","name":"第一次摸底要准备什么？","acceptedAnswer":{"@type":"Answer","text":"让孩子带上近期的错题本或试卷。我边讲题边聊，半小时就能摸清基础、习惯和薄弱点，当场给出学业规划建议。"}},{"@type":"Question","name":"上海中考的名额分配、自招也能咨询吗？","acceptedAnswer":{"@type":"Answer","text":"能，这正是升学规划的一部分。2026 年上海约 13.8 万人中考，市重点录取率两成出头；名额分配批次按中考成绩加综合评价共 800 分、平行志愿投档，「名额到校」还要求在籍满 3 年。孩子走名额分配、自招还是裸考更划算，第一次免费诊断时就能帮你捋清楚。"}},{"@type":"Question","name":"方法都写在博客里了，还需要找你补吗？","acceptedAnswer":{"@type":"Answer","text":"自己能跑起来就不用。中考干货页那十几篇写的就是我上课带孩子做的动作，家长照着盯、孩子照着练，是能出效果的。需要人的通常是三种情况：订正时说不清错在哪一步、同一类错误按方法练了三周还不见少、题做对了却讲不出为什么。这三种自己很难破，因为孩子看不见自己的思维过程。"}},{"@type":"Question","name":"补到什么时候可以停？","acceptedAnswer":{"@type":"Answer","text":"停得越早越好，因为目标是让孩子自己会学。可以停的标志有三个：他能自己把卷子上的丢分归类、错题本上写得出具体错在哪一步、每周的固定动作不用人盯着也做。到了这一步我会主动提减课时，中考前留几次答疑就够。"}}]}</script>
 </head>
 <body>
 <div class="shell">
@@ -301,8 +338,18 @@ table,
     <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
   </header>
 
-  <!-- Hero：作业纸 + 成绩单 -->
   <main>
+  <!-- 站内导航条：四个主页面共用一份，样式在 assets/shell.css 的 .sitenav。 -->
+  <div style="padding:10px 22px 2px;">
+    <nav class="sitenav" aria-label="站内导航">
+      <a href="/#lianxi">边读边练</a>
+      <a href="/zhongkao">中考干货</a>
+      <span aria-current="page">一对一辅导</span>
+      <a href="/blog/">实操笔记</a>
+    </nav>
+  </div>
+
+  <!-- Hero：作业纸 + 成绩单 -->
   <div style="padding:34px 22px 36px;background:repeating-linear-gradient(180deg,#FDFCF8,#FDFCF8 27px,#EFEBDF 27px,#EFEBDF 28px);">
     <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:34px;line-height:1.35;font-weight:900;">上海初中全科辅导</h1>
     <p style="margin:0 0 10px;font-size:15px;color:var(--color-muted);">全科查漏补缺 + 学习方法 + 升学规划。做到最后是让孩子自己会学，剩下带不动的地方我来。</p>
@@ -318,76 +365,20 @@ table,
       </div>
     </div>
     <a href="#wechat" data-cta="hero" style="display:block;text-align:center;padding:15px 0;background:var(--color-brand);color:var(--color-paper);font-size:16.5px;font-weight:700;letter-spacing:2px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.3);">免费咨询 · 加微信聊</a>
-    <div style="text-align:center;font-size:12.5px;color:var(--color-muted-2);margin-top:12px;">还不想联系？<a href="#methods" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">五科复习方法全部公开 ↓</a>，照着练不花钱</div>
+    <div style="text-align:center;font-size:12.5px;color:var(--color-muted-2);margin-top:12px;">还不想联系？<a href="/zhongkao#xuefa" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">五科复习方法全部公开</a>，照着练不花钱</div>
   </div>
 
-  <!-- 五科自学方法：先给方法，再谈补课 -->
-  <div id="methods" style="scroll-margin-top:64px;padding:26px 22px 12px;">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;">
-      <h2 class="sec-h" style="margin:0;">先自己学：五科方法</h2>
-      <a href="/blog/zhongkao-xuefa-overview" style="font-size:13px;color:var(--color-muted-2);">总纲 →</a>
-    </div>
-    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:12px;">上课时我带孩子做的动作，都写成文章公开了。先照着练，不花钱；练不动的地方，往下看我怎么带。</div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">语文</span>
+  <!-- 方法目录不在这一页。全站只留 /zhongkao#xuefa 那一份，这里原先是重复的第二份
+       （68 行、12 个链接跟首页一模一样）。这一页只管「谈」：我是谁、怎么带、什么情况
+       值得找、流程和价格。 -->
+  <div id="methods" style="scroll-margin-top:64px;padding:24px 22px 6px;">
+    <a href="/zhongkao#xuefa" style="display:flex;align-items:center;gap:12px;background:var(--color-paper-2);border:1px solid var(--color-border);border-radius:12px;padding:14px 16px;">
       <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">文言文卡在课内背得出、课外读不懂；阅读先认题型再回文找依据；作文靠素材卡加立意分层。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-chinese-wenyanwen" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">文言文</a>
-          <a href="/blog/zhongkao-chinese-reading" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">现代文阅读</a>
-          <a href="/blog/zhongkao-chinese-writing" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">作文</a>
-        </div>
+        <div style="font-size:14.5px;font-weight:700;margin-bottom:3px;">先自己学，五科方法 16 篇</div>
+        <div style="font-size:12.5px;color:var(--color-muted-2);line-height:1.6;">上课带孩子做的动作都公开了，照着练不花钱。练不动的地方，再看下面我怎么带。</div>
       </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">数学</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">基础有三条可验标准；错题本用三栏法记错因；压轴题按三级练，先只做第一问。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-math-fundamentals" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">基础怎么算扎实</a>
-          <a href="/blog/zhongkao-math-error-log" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">错题整理</a>
-          <a href="/blog/zhongkao-math-hard-problems" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">难题与压轴</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">英语</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">单词分认得、会拼、会用三层，卷子在不同地方考不同层；作文二十分拆开看丢在哪。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-english-vocabulary" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">单词</a>
-          <a href="/blog/zhongkao-english-writing" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">写作</a>
-          <a href="/blog/english-vocab-forgetting" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">背了就忘怎么办</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">物理</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">概念懂没懂看能不能说出条件，实验题给分给的是因果链，错题分概念错和表达错两类。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-physics-concepts" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">概念与实验</a>
-          <a href="/blog/junior-physics-habits" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">初二就掉队</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);border-bottom:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">化学</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">初三才开课只有一学年，把五十分拆成记忆、计算、探究三堆，一堆一堆过。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-chemistry-concepts" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">五十分怎么拿</a>
-          <a href="/blog/grade9-chemistry-prep" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">暑假抢跑什么</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="font-size:12.5px;color:var(--color-muted-2);padding:12px 0 0;">初三全年怎么排、三轮复习各干什么，另有一篇 <a href="/blog/zhongkao-review-plan" style="color:var(--color-tutoring);font-weight:600;">节奏表</a>。</div>
+      <span style="color:var(--color-muted-5);font-size:14px;flex-shrink:0;">→</span>
+    </a>
   </div>
 
   <!-- 边读边练：练习区入口卡。材料清单在 /#lianxi，由 gen_practice.py 维护 -->
@@ -616,7 +607,7 @@ table,
           <span style="font-size:15px;font-weight:600;">方法都写在博客里了，还需要找你补吗？</span>
           <span class="faq-icon" style="color:var(--color-tutoring);font-size:18px;flex-shrink:0;transform:rotate(0deg);transition:transform 0.25s;display:inline-block;">+</span>
         </div>
-        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">自己能跑起来就不用。那十二篇写的就是我上课带孩子做的动作，家长照着盯、孩子照着练，是能出效果的。需要人的通常是三种情况：订正时说不清错在哪一步、同一类错误按方法练了三周还不见少、题做对了却讲不出为什么。这三种自己很难破，因为孩子看不见自己的思维过程。先从<a href="/blog/zhongkao-xuefa-overview" style="color:var(--color-tutoring);font-weight:600;">《五科怎么自己复习》</a>那篇的丢分归类做起。</div>
+        <div class="faq-a" style="display:none;padding:0 2px 16px;font-size:14px;color:var(--color-muted);">自己能跑起来就不用。中考干货页那十几篇写的就是我上课带孩子做的动作，家长照着盯、孩子照着练，是能出效果的。需要人的通常是三种情况：订正时说不清错在哪一步、同一类错误按方法练了三周还不见少、题做对了却讲不出为什么。这三种自己很难破，因为孩子看不见自己的思维过程。先从<a href="/blog/zhongkao-xuefa-overview" style="color:var(--color-tutoring);font-weight:600;">《五科怎么自己复习》</a>那篇的丢分归类做起。</div>
       </div>
       <div class="faq-item" data-open="0" style="border-bottom:1px solid var(--color-rule);">
         <div class="faq-q" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 2px;cursor:pointer;">

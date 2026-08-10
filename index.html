@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
-<title>上海中考边读边练 · 免费练习材料与五科复习方法 · 方拓工作室 — 论文指导 / 网站开发 / 数据调研</title>
-<meta name="description" content="方拓一人工作室（上海）：11 份中考练习材料免费用，文言文和英语点词看注释，数理化例题先自己做再看分步解答；语数英物化复习方法 12 篇全部公开。练不动的地方再找我，第一次学情诊断免费。也做论文指导、网站开发、数据调研。">
-<meta name="keywords" content="上海中考,中考练习材料,文言文阅读练习,中考英语阅读,初中数理化例题,上海中考辅导,初三一对一,中考学习方法,毕业论文指导,企业官网制作,小红书数据分析,方拓">
+<title>上海中考边读边练 · 11 份练习材料免费用 · 方拓工作室</title>
+<meta name="description" content="方拓一人工作室（上海）：11 份中考练习材料免费用，文言文和英语点词看注释，数理化例题先自己做再看分步解答。五科复习方法 16 篇全部公开，照着练不花钱。练不动的地方再找我，第一次学情诊断免费。">
+<meta name="keywords" content="上海中考,中考练习材料,文言文阅读练习,中考英语阅读,初中数理化例题,初中化学练习,上海中考辅导,初三一对一,中考学习方法,方拓">
 <meta property="og:title" content="上海中考边读边练 · 11 份练习材料免费用 · 方拓工作室">
 <meta property="og:description" content="文言文、英语晨读和数理化例题，点开就能练，不用注册；五科复习方法全部公开。练不动的地方带上卷子来，第一次学情诊断免费。">
 <meta property="og:type" content="website">
@@ -209,6 +209,43 @@ table,
   line-height: 1.7;
 }
 
+/* ── 站内导航条 ───────────────────────────────────── */
+/* 四个主页面的 header 下面各挂一条，四项固定：边读边练 / 中考干货 / 一对一辅导 /
+   实操笔记。三个中考页面原来各自指来指去，读者不知道全站到底有几个去处，这一条
+   是把去处一次摊开。
+   当前页那项写成 <span aria-current="page">，不做成链接 —— 点了不动的链接会让人
+   以为页面卡住了。
+   四项合计 324px，375px 的版心（去掉左右各 22px 还剩 331px）刚好排得下；320px 排
+   不下，所以留了横向滚动。不用 flex-wrap，换行之后导航条会长成两行的方块，和
+   header 挤在一起分不清主次。滚动条不藏，窄屏是唯一露出它的场合，正好当提示。 */
+.sitenav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 药丸内边距 10px 而不是更宽松的 13px，是为了让四项在 375px 下正好排得下
+   （四项合计 324px，版心去掉左右各 22px 还剩 331px）。再宽一点第四项就要被切一半。 */
+.sitenav > * {
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sitenav > [aria-current="page"] {
+  background: var(--color-tutoring-tint);
+  border-color: var(--color-tutoring-border);
+  color: var(--color-tutoring);
+  font-weight: 700;
+}
+
 /* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
    JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
    box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
@@ -293,14 +330,8 @@ table,
   transition:color var(--dur-base) var(--ease-out);}
 .review-toggle:hover{color:var(--color-brand);}
 
-/* 首屏下面那张「你正卡在哪」的清单。发丝线分隔，行首一条悬吊短横 ——
-   不用对号，因为这几条是问题不是成就。 */
-.symptoms{list-style:none;margin:0 0 16px;padding:0;
-  border-top:1px solid var(--color-tutoring-border);}
-.symptoms li{position:relative;padding:11px 0 11px 22px;font-size:14px;
-  color:var(--color-ink-3);border-bottom:1px solid var(--color-tutoring-border);}
-.symptoms li::before{content:"";position:absolute;left:2px;top:1.28em;
-  width:11px;height:1.5px;background:var(--color-tutoring);}
+/* .symptoms 那张「你正卡在哪」的清单随辅导板块一起搬去 /tutoring 了，
+   首页只留一句话加一个入口，所以这里的样式也删掉。tutoring.html 有自己的一份。 */
 </style>
 </head>
 <body>
@@ -329,7 +360,19 @@ table,
   </header>
 
   <main>
-  <div style="padding:36px 22px 40px;position:relative;overflow:hidden;">
+  <!-- 站内导航条：四个主页面共用一份，样式在 assets/shell.css 的 .sitenav。
+       四个页面都放在 header 正下方同一位置，滚回顶部永远在原地。
+       加新的主页面时，四处都要补一项，别只加一处。 -->
+  <div style="padding:10px 22px 2px;">
+    <nav class="sitenav" aria-label="站内导航">
+      <span aria-current="page">边读边练</span>
+      <a href="/zhongkao">中考干货</a>
+      <a href="/tutoring">一对一辅导</a>
+      <a href="/blog/">实操笔记</a>
+    </nav>
+  </div>
+
+  <div style="padding:26px 22px 40px;position:relative;overflow:hidden;">
     <div style="position:absolute;right:-36px;top:-10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:230px;font-weight:900;color:var(--color-paper-3);line-height:1;user-select:none;">拓</div>
     <div style="position:relative;">
       <div style="display:inline-flex;align-items:center;gap:8px;background:var(--color-paper-2);border:1px solid var(--color-border);border-radius:999px;padding:5px 14px;font-size:12.5px;color:var(--color-muted);margin-bottom:18px;">
@@ -340,18 +383,6 @@ table,
       <a href="#lianxi" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 0;background:var(--color-brand);color:var(--color-paper);font-size:16.5px;font-weight:700;letter-spacing:1px;border-radius:10px;animation:pulse-cta 2.6s ease-in-out infinite;">直接开始练 ↓</a>
       <a href="#wechat" data-cta="hero" style="display:block;text-align:center;margin-top:10px;padding:12px 0;border:1.5px solid var(--color-brand);color:var(--color-brand);font-size:14.5px;font-weight:700;letter-spacing:1px;border-radius:10px;">免费约学情诊断</a>
       <div style="text-align:center;font-size:12px;color:var(--color-muted-3);margin-top:10px;">练习材料照着用不花钱 · 卡住了再来，第一次诊断免费</div>
-    </div>
-  </div>
-
-  <!-- 访客分流：非家长访客第一屏内就能找到自己的入口 -->
-  <div style="padding:0 22px 10px;">
-    <div style="display:flex;align-items:center;gap:10px;background:var(--color-paper-2);border:1px solid var(--color-border);border-radius:12px;padding:10px 14px;">
-      <span style="font-size:12.5px;color:var(--color-muted-2);flex-shrink:0;">不是家长？</span>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
-        <a href="/thesis" style="font-size:12.5px;background:var(--color-white);border:1px solid var(--color-border);border-radius:999px;padding:4px 12px;color:var(--color-thesis);font-weight:600;white-space:nowrap;">论文指导</a>
-        <a href="/website" style="font-size:12.5px;background:var(--color-white);border:1px solid var(--color-border);border-radius:999px;padding:4px 12px;color:var(--color-website);font-weight:600;">做网站</a>
-        <a href="/research" style="font-size:12.5px;background:var(--color-white);border:1px solid var(--color-border);border-radius:999px;padding:4px 12px;color:var(--color-research);font-weight:600;">要数据</a>
-      </div>
     </div>
   </div>
 
@@ -462,100 +493,36 @@ table,
   <!-- practice:end -->
   </div>
 
-  <!-- 五科方法目录：先给价值再谈服务（内容营销的先给后取；互惠与权威靠展示方法建立）。
-       主 CTA 落到这里，服务块在它下面接住「练不动」的人。 -->
-  <div id="methods" style="scroll-margin-top:64px;padding:10px 22px 12px;">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;">
-      <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;letter-spacing:1px;margin:0;">贰 · 先自己学，五科方法</h2>
-      <a href="/blog/zhongkao-xuefa-overview" style="font-size:13px;color:var(--color-muted-2);">总纲 →</a>
-    </div>
-    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:12px;">上课带孩子做的动作，都公开成文章了。从<a href="/blog/zhongkao-xuefa-overview" style="color:var(--color-tutoring);font-weight:600;">总纲</a>进，先分清丢分类型，再挑对应科目。</div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">语文</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">文言文卡在课内背得出、课外读不懂；阅读先认题型再回文找依据；作文靠素材卡加立意分层。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-chinese-wenyanwen" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">文言文</a>
-          <a href="/blog/zhongkao-chinese-reading" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">现代文阅读</a>
-          <a href="/blog/zhongkao-chinese-writing" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">作文</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">数学</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">基础有三条可验标准；错题本用三栏法记错因；压轴题按三级练，先只做第一问。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-math-fundamentals" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">基础怎么算扎实</a>
-          <a href="/blog/zhongkao-math-error-log" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">错题整理</a>
-          <a href="/blog/zhongkao-math-hard-problems" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">难题与压轴</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">英语</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">单词分认得、会拼、会用三层，卷子在不同地方考不同层；作文二十分拆开看丢在哪。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-english-vocabulary" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">单词</a>
-          <a href="/blog/zhongkao-english-writing" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">写作</a>
-          <a href="/blog/english-vocab-forgetting" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">背了就忘怎么办</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">物理</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">概念懂没懂看能不能说出条件，实验题给分给的是因果链，错题分概念错和表达错两类。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-physics-concepts" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">概念与实验</a>
-          <a href="/blog/junior-physics-habits" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">初二就掉队</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--color-rule);border-bottom:1px solid var(--color-rule);">
-      <span style="flex-shrink:0;width:32px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">化学</span>
-      <div style="flex:1;">
-        <div style="font-size:13px;color:var(--color-muted);margin-bottom:6px;">初三才开课只有一学年，把五十分拆成记忆、计算、探究三堆，一堆一堆过。</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <a href="/blog/zhongkao-chemistry-concepts" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">五十分怎么拿</a>
-          <a href="/blog/grade9-chemistry-prep" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:6px;padding:3px 9px;">暑假抢跑什么</a>
-        </div>
-      </div>
-    </div>
-
-    <div style="font-size:12.5px;color:var(--color-muted-2);padding:12px 0 0;">初三全年怎么排、三轮复习各干什么，另有一篇 <a href="/blog/zhongkao-review-plan" style="color:var(--color-tutoring);font-weight:600;">节奏表</a>。</div>
+  <!-- 贰 · 方法卡。完整的五科方法目录只留在 /zhongkao#xuefa 一处。
+       这里原先也铺着一份 69 行的同款目录，tutoring 页还有第三份，12 个链接一模一样，
+       三个页面互相指，读者不知道该待在哪一页。留一份，另外两处改成卡片指过去。 -->
+  <div id="methods" style="scroll-margin-top:64px;padding:14px 22px 12px;">
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;letter-spacing:1px;margin:0 0 10px;">贰 · 练之前，先读方法</h2>
+    <a href="/zhongkao#xuefa" style="display:block;background:var(--color-paper-2);border:1px solid var(--color-border);border-radius:14px;padding:18px 18px 16px;">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:6px;">中考干货 · 五科自学方法</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin-bottom:6px;">语数英物化，16 篇</div>
+      <div style="font-size:13.5px;color:var(--color-muted);margin-bottom:14px;">上课带孩子做的动作都写下来公开了。先从总纲分清丢分是哪一类，再挑对应科目。照着练不花钱。</div>
+      <span style="display:block;text-align:center;padding:12px 0;background:var(--color-tutoring);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">去读五科方法 →</span>
+    </a>
   </div>
 
-  <!-- 主打服务：中考辅导 -->
-  <div style="padding:6px 22px 10px;">
-    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;letter-spacing:1px;margin:0 0 4px;">方法练不动的地方，<br>我来带。</h2>
-    <div style="font-size:13px;color:var(--color-muted-2);margin-bottom:16px;">孩子是下面这样，方法多半自己跑不起来。课都是我自己上，当年中考数理化满分</div>
-    <!-- 这四条是读者身上的问题，不是已完成事项。原来每条前面挂个 ✓ 是反的：
-         对号表示「做到了」。四张等宽等色的填充卡也压平了它们之间的差别。
-         改成一张清单，悬吊的短横只做行首标记，不表态。 -->
-    <ul class="symptoms">
-      <li>上课听得懂，一考试就掉链子</li>
-      <li>错题订正了，同类题还在错</li>
-      <li>偏科，一科拖垮总分</li>
-      <li>马上初三，心里没底</li>
-    </ul>
-    <div style="font-size:12.5px;color:var(--color-tutoring-deep);text-align:center;margin-bottom:14px;">学情诊断 · 查漏补缺 · 五科方法 · 升学规划 · 家长反馈</div>
-    <a href="/tutoring" style="display:block;text-align:center;padding:14px 0;background:var(--color-brand);color:var(--color-paper);font-size:15.5px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做 →</a>
-    <div style="font-size:12px;color:var(--color-muted-2);background:#FAF6EE;border:1px dashed var(--color-tutoring-border);border-radius:8px;padding:9px 12px;margin-top:12px;line-height:1.65;">第一次学情诊断免费。诊断完我觉得不用补的，会直接说，把上面的方法带回去练两个月再看。</div>
+  <!-- 叁 · 辅导卡。服务细节（怎么带、什么情况值得找、流程、价格、FAQ）全在 /tutoring，
+       首页只留一句话和一个入口，不再复述一遍。 -->
+  <div style="padding:14px 22px 10px;">
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;letter-spacing:1px;margin:0 0 10px;">叁 · 练不动的地方，我来带</h2>
+    <div style="background:var(--color-white);border:1px solid var(--color-tutoring-chip);border-radius:14px;padding:18px 18px 16px;">
+      <div style="font-size:14px;color:var(--color-ink-3);line-height:1.75;margin-bottom:14px;">上课听得懂、一考试就掉链子，或者错题订正完同类题还在错，这种自己很难破，孩子看不见自己的思维过程。上海初中全科一对一，课都是我自己上。</div>
+      <a href="/tutoring" style="display:block;text-align:center;padding:13px 0;background:var(--color-brand);color:var(--color-paper);font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看辅导怎么做 →</a>
+      <div style="font-size:12px;color:var(--color-muted-2);text-align:center;margin-top:10px;line-height:1.65;">第一次学情诊断免费。我觉得不用补的会直接说，把方法带回去练两个月再看。</div>
+    </div>
   </div>
 
-  <!-- 实操笔记：首页 h1 面向中考家长，主位放中考文章（方法总纲→真题→政策，覆盖主要关切）。
-       论文/建站/数据的文章走 /blog/ 与各服务页的笔记板块，论文访客从分流条进 /thesis。 -->
+  <!-- 实操笔记：首页只列中考文章（择校→真题→政策，覆盖家长的主要关切）。
+       论文/建站/数据的文章走 /blog/ 和各服务页自己的笔记板块，首页正文不再露出。 -->
   <div style="padding:26px 22px 4px;">
     <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;">
       <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:700;letter-spacing:2px;">实操笔记</span>
-      <a href="/blog/" style="font-size:13px;color:var(--color-muted-2);">全部 47 篇 →</a>
+      <a href="/blog/?cat=tutor" style="font-size:13px;color:var(--color-muted-2);">中考 32 篇 →</a>
     </div>
     <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:6px;">不着急联系也行，先看看我怎么讲中考</div>
     <a href="/blog/shanghai-sixiao-overview" style="display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--color-rule);font-size:14px;">
@@ -572,44 +539,6 @@ table,
       <span style="flex-shrink:0;font-size:10.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:1px 6px;">政策</span>
       <span style="flex:1;font-weight:600;">名额分配到校/到区是什么？谁能报</span>
       <span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-03</span>
-    </a>
-    <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--color-border);">
-      <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:2px;">也写论文、建站和数据 · <a href="/blog/" style="color:var(--color-muted);font-weight:600;">共 15 篇 →</a></div>
-    </div>
-    <a href="/blog/thesis-proposal-rejections" style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--color-rule);font-size:13.5px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-thesis);background:var(--color-thesis-tint);border-radius:4px;padding:1px 6px;">论文</span>
-      <span style="flex:1;color:var(--color-ink-3);">开题报告被打回，多半是这四个地方</span>
-      <span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-05</span>
-    </a>
-    <a href="/blog/website-landing-page-difference" style="display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--color-rule);font-size:13.5px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-website);background:var(--color-website-tint);border-radius:4px;padding:1px 6px;">建站</span>
-      <span style="flex:1;color:var(--color-ink-3);">落地页和官网不是一回事：花钱之前先分清</span>
-      <span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-05</span>
-    </a>
-    <a href="/blog/xiaohongshu-competitor-tracking" style="display:flex;align-items:center;gap:8px;padding:10px 0;font-size:13.5px;">
-      <span style="flex-shrink:0;font-size:10.5px;color:var(--color-research);background:var(--color-research-tint);border-radius:4px;padding:1px 6px;">数据</span>
-      <span style="flex:1;color:var(--color-ink-3);">竞品在小红书推什么：一张表就能做的监测法</span>
-      <span style="font-family:monospace;font-size:11px;color:var(--color-muted-5);flex-shrink:0;">08-05</span>
-    </a>
-  </div>
-
-  <!-- 次要：其他三项 -->
-  <div style="padding:24px 22px 6px;">
-    <div style="font-size:12.5px;color:var(--color-muted-2);letter-spacing:1px;margin-bottom:10px;">工作室也能帮你做这些</div>
-    <a href="/thesis" style="display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--color-rule);">
-      <div style="width:30px;height:30px;border-radius:8px;background:var(--color-thesis-tint);color:var(--color-thesis);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">文</div>
-      <div style="flex:1;"><span style="font-size:14.5px;font-weight:600;">毕业论文指导</span><span style="font-size:12.5px;color:var(--color-muted-2);"> · 免费领书面开题诊断</span></div>
-      <span style="color:var(--color-muted-5);font-size:14px;flex-shrink:0;">→</span>
-    </a>
-    <a href="/website" style="display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--color-rule);">
-      <div style="width:30px;height:30px;border-radius:8px;background:var(--color-website-tint);color:var(--color-website);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">站</div>
-      <div style="flex:1;"><span style="font-size:14.5px;font-weight:600;">网站开发</span><span style="font-size:12.5px;color:var(--color-muted-2);"> · 设计到上线一个人包</span></div>
-      <span style="color:var(--color-muted-5);font-size:14px;flex-shrink:0;">→</span>
-    </a>
-    <a href="/research" style="display:flex;align-items:center;gap:12px;padding:12px 2px;">
-      <div style="width:30px;height:30px;border-radius:8px;background:var(--color-research-tint);color:var(--color-research);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;">市</div>
-      <div style="flex:1;"><span style="font-size:14.5px;font-weight:600;">数据调研</span><span style="font-size:12.5px;color:var(--color-muted-2);"> · 只用公开数据，不碰隐私</span></div>
-      <span style="color:var(--color-muted-5);font-size:14px;flex-shrink:0;">→</span>
     </a>
   </div>
 

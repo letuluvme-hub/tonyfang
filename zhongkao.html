@@ -207,6 +207,43 @@ table,
   line-height: 1.7;
 }
 
+/* ── 站内导航条 ───────────────────────────────────── */
+/* 四个主页面的 header 下面各挂一条，四项固定：边读边练 / 中考干货 / 一对一辅导 /
+   实操笔记。三个中考页面原来各自指来指去，读者不知道全站到底有几个去处，这一条
+   是把去处一次摊开。
+   当前页那项写成 <span aria-current="page">，不做成链接 —— 点了不动的链接会让人
+   以为页面卡住了。
+   四项合计 324px，375px 的版心（去掉左右各 22px 还剩 331px）刚好排得下；320px 排
+   不下，所以留了横向滚动。不用 flex-wrap，换行之后导航条会长成两行的方块，和
+   header 挤在一起分不清主次。滚动条不藏，窄屏是唯一露出它的场合，正好当提示。 */
+.sitenav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 药丸内边距 10px 而不是更宽松的 13px，是为了让四项在 375px 下正好排得下
+   （四项合计 324px，版心去掉左右各 22px 还剩 331px）。再宽一点第四项就要被切一半。 */
+.sitenav > * {
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sitenav > [aria-current="page"] {
+  background: var(--color-tutoring-tint);
+  border-color: var(--color-tutoring-border);
+  color: var(--color-tutoring);
+  font-weight: 700;
+}
+
 /* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
    JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
    box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
@@ -292,12 +329,22 @@ table,
   </header>
 
   <main>
+  <!-- 站内导航条：四个主页面共用一份，样式在 assets/shell.css 的 .sitenav。 -->
+  <div style="padding:10px 22px 2px;">
+    <nav class="sitenav" aria-label="站内导航">
+      <a href="/#lianxi">边读边练</a>
+      <span aria-current="page">中考干货</span>
+      <a href="/tutoring">一对一辅导</a>
+      <a href="/blog/">实操笔记</a>
+    </nav>
+  </div>
+
   <!-- Hero：干货在前，联系放次位 -->
   <div style="padding:34px 22px 32px;background:repeating-linear-gradient(180deg,#FDFCF8,#FDFCF8 27px,#EFEBDF 27px,#EFEBDF 28px);">
     <div style="display:inline-block;font-family:monospace;font-size:10.5px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);border-radius:999px;padding:3px 12px;margin-bottom:12px;background:var(--color-paper);">上海中考 · 干货合集</div>
     <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:32px;line-height:1.35;font-weight:900;">上海中考学习干货</h1>
-    <p style="margin:0 0 10px;font-size:15px;color:var(--color-muted);">32 篇文章免费读。五科怎么复习、真题怎么读，还有择校和名额分配，都收在这一页。练习材料在首页。</p>
-    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:18px;">都是我上课带孩子做的动作，写下来公开了。先照着练，不花钱。</div>
+    <p style="margin:0 0 10px;font-size:15px;color:var(--color-muted);">32 篇文章免费读。五科怎么复习、真题怎么读，还有择校和名额分配，都收在这一页。全站的方法文章只有这一份目录。</p>
+    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:18px;">都是我上课带孩子做的动作，写下来公开了。这一页管读，读完去首页动手练。</div>
     <a href="#xuefa" style="display:block;text-align:center;padding:15px 0;background:var(--color-brand);color:var(--color-paper);font-size:16.5px;font-weight:700;letter-spacing:2px;border-radius:10px;box-shadow:0 6px 18px rgba(181,68,46,0.3);">从五科复习方法读起 ↓</a>
     <div style="text-align:center;font-size:12.5px;color:var(--color-muted-2);margin-top:10px;">想直接动手练？<a href="/#lianxi" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">去首页的练习区</a></div>
     <div style="text-align:center;font-size:12.5px;color:var(--color-muted-2);margin-top:8px;">想直接聊孩子的情况？<a href="#wechat" data-cta="hero" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">加微信，第一次学情诊断免费</a></div>
