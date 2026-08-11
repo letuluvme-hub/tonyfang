@@ -89,16 +89,16 @@
    "wechat_view": 6
   },
   "2026-08-11": {
-   "pv": 1
+   "pv": 2
   }
  },
  "devices": {
-  "d": 21,
+  "d": 22,
   "m": 57
  },
- "lastPoll": 1786381138,
+ "lastPoll": 1786409523,
  "pages": {
-  "/": 154,
+  "/": 155,
   "/blog/": 11,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
@@ -140,10 +140,10 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "pXbOy5Fz3d2H"
+  "pUhQFbbmnUUZ"
  ],
  "sources": {
-  "direct": 144,
+  "direct": 145,
   "internal": 87,
   "search:Bing": 9,
   "search:Google": 1,
@@ -153,7 +153,7 @@
   "article_read": 23,
   "blog_click": 41,
   "cta_click": 5,
-  "pv": 248,
+  "pv": 249,
   "scroll_50": 49,
   "scroll_90": 20,
   "service_click": 12,
@@ -161,10 +161,10 @@
   "wechat_copy": 1,
   "wechat_view": 57
  },
- "updatedAt": "2026-08-11 03:19",
+ "updatedAt": "2026-08-11 10:30",
  "visits": {
-  "new": 26,
+  "new": 27,
   "ret": 52,
-  "total": 78
+  "total": 79
  }
 }
