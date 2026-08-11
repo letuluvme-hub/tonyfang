@@ -89,16 +89,24 @@
    "wechat_view": 6
   },
   "2026-08-11": {
-   "pv": 2
+   "answer_reveal": 1,
+   "pv": 7,
+   "scroll_50": 3
+  },
+  "2026-08-12": {
+   "pv": 4,
+   "scroll_50": 2,
+   "scroll_90": 2,
+   "wechat_view": 2
   }
  },
  "devices": {
-  "d": 22,
-  "m": 57
+  "d": 24,
+  "m": 60
  },
- "lastPoll": 1786409523,
+ "lastPoll": 1786474272,
  "pages": {
-  "/": 155,
+  "/": 158,
   "/blog/": 11,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
@@ -125,46 +133,53 @@
   "/lianxi/en-esports-captain": 2,
   "/lianxi/math-quadratic-max": 1,
   "/lianxi/wenyan-yangzhen": 1,
+  "/lianxi/yuedu-tiepihe": 2,
+  "/lianxi/zuowen-dierci": 1,
   "/research": 1,
-  "/thesis": 10,
-  "/tutoring": 12,
+  "/thesis": 11,
+  "/tutoring": 14,
   "/website": 5,
   "/zhongkao": 3
  },
  "referrers": {
   "bing.com": 2,
   "cn.bing.com": 6,
-  "fangtuo.top": 87,
+  "fangtuo.top": 91,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "pUhQFbbmnUUZ"
+  "65HjYDxD4x5I",
+  "Mn0jZC2iL8it",
+  "RoVtcZVYp3FG",
+  "Tlugsfos44AI",
+  "mhn1E17LxvjC"
  ],
  "sources": {
-  "direct": 145,
-  "internal": 87,
+  "direct": 150,
+  "internal": 91,
   "search:Bing": 9,
   "search:Google": 1,
   "social:微信": 7
  },
  "totals": {
+  "answer_reveal": 1,
   "article_read": 23,
   "blog_click": 41,
   "cta_click": 5,
-  "pv": 249,
-  "scroll_50": 49,
-  "scroll_90": 20,
+  "pv": 258,
+  "scroll_50": 54,
+  "scroll_90": 22,
   "service_click": 12,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 57
+  "wechat_view": 59
  },
- "updatedAt": "2026-08-11 21:45",
+ "updatedAt": "2026-08-12 03:27",
  "visits": {
-  "new": 27,
-  "ret": 52,
-  "total": 79
+  "new": 30,
+  "ret": 54,
+  "total": 84
  }
 }
