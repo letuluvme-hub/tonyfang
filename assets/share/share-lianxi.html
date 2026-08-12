@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1440px; }
+  body {
+    font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;
+    color:#26251F; background:#FAF9F6; overflow:hidden; position:relative;
+  }
+  .serif { font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif; }
+  .watermark {
+    position:absolute; right:-130px; top:340px; font-size:820px; font-weight:900;
+    color:#26251F; opacity:0.035; line-height:1; z-index:0; pointer-events:none;
+  }
+  .wrap { position:relative; z-index:1; padding:42px 72px 0; }
+
+  /* 顶部品牌行 */
+  .brand { display:flex; align-items:center; gap:20px; margin-bottom:26px; }
+  .logo {
+    width:78px; height:78px; background:#B5442E; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    color:#FAF9F6; font-size:48px; font-weight:900;
+  }
+  .brand-name { font-size:30px; font-weight:700; letter-spacing:2px; }
+  .brand-url { font-size:24px; color:#8B8578; margin-top:4px; letter-spacing:1px; }
+
+  /* 标题区 */
+  .tagline { display:inline-block; background:#B5442E; color:#FAF9F6; font-size:24px;
+    font-weight:700; letter-spacing:6px; padding:9px 24px; border-radius:999px; margin-bottom:18px; }
+  h1 { font-size:78px; font-weight:900; letter-spacing:4px; line-height:1.14; margin-bottom:14px; }
+  h1 .red { color:#B5442E; }
+  .sub { font-size:28px; color:#6E6A62; letter-spacing:1px; margin-bottom:28px; }
+  .sub b { color:#26251F; }
+
+  /* 学科卡片 */
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:20px; }
+  .card {
+    background:#fff; border:1px solid #ECE8DF; border-radius:18px;
+    padding:19px 24px 17px; box-shadow:0 4px 14px rgba(38,37,31,0.05);
+  }
+  .card h2 { font-size:32px; font-weight:900; letter-spacing:2px; margin-bottom:6px; display:flex; align-items:center; gap:12px; }
+  .dot { width:16px; height:16px; border-radius:5px; flex:0 0 auto; }
+  .card .what { font-size:23px; font-weight:700; margin-bottom:9px; }
+  .card ul { list-style:none; }
+  .card li { font-size:22px; color:#6E6A62; line-height:1.5; }
+
+  /* 干货合集条 */
+  .band {
+    background:#26251F; color:#FAF9F6; border-radius:18px;
+    padding:21px 28px; margin-bottom:17px;
+  }
+  .band .big { font-size:33px; font-weight:900; letter-spacing:2px; margin-bottom:8px; }
+  .band .big em { font-style:normal; color:#E8B23A; }
+  .band .small { font-size:23px; color:rgba(250,249,246,0.75); letter-spacing:1px; }
+
+  .trust { font-size:21px; color:#8B8578; letter-spacing:0.5px; margin-bottom:17px; }
+
+  /* 底部 CTA */
+  .cta {
+    background:#fff; border:1px solid #ECE8DF; border-radius:22px;
+    padding:22px 30px; display:flex; align-items:center; gap:34px;
+    box-shadow:0 6px 18px rgba(38,37,31,0.06);
+  }
+  .qr { width:186px; height:186px; border-radius:12px; flex:0 0 auto; }
+  .cta-line1 { font-size:32px; font-weight:900; letter-spacing:1px; margin-bottom:8px; }
+  .cta-line1 span { color:#B5442E; }
+  .cta-line2 { font-size:24px; color:#6E6A62; margin-bottom:8px; }
+  .cta-url { font-size:38px; font-weight:900; color:#B5442E; letter-spacing:2px; margin-bottom:7px; }
+  .cta-free { font-size:22px; color:#8B8578; }
+</style>
+</head>
+<body>
+<div class="watermark serif">拓</div>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="logo serif">拓</div>
+    <div>
+      <div class="brand-name serif">方拓个人工作室</div>
+      <div class="brand-url">fangtuo.top</div>
+    </div>
+  </div>
+
+  <div class="tagline">免费 · 持续更新</div>
+  <h1 class="serif">初中生的<br><span class="red">免费学习资料站</span></h1>
+  <div class="sub"><b>英语·数学·语文·物理·化学</b>，打开网站就能读、就能练</div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 class="serif"><span class="dot" style="background:#3D5A80"></span>英 语</h2>
+      <div class="what" style="color:#3D5A80">趣味阅读 · 中考词汇</div>
+      <ul>
+        <li>《短视频为什么停不下来》</li>
+        <li>《跑鞋能让你更快吗》</li>
+        <li>单词从「认得」到「会用」</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 class="serif"><span class="dot" style="background:#A8763E"></span>数 学</h2>
+      <div class="what" style="color:#A8763E">例题精讲 · 难题压轴</div>
+      <ul>
+        <li>二次函数最值</li>
+        <li>相似三角形三大模型</li>
+        <li>错题整理三栏法</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 class="serif"><span class="dot" style="background:#B5442E"></span>语 文</h2>
+      <div class="what" style="color:#B5442E">文言文 · 阅读 · 作文</div>
+      <ul>
+        <li>文言文精读《杨震却金》</li>
+        <li>记叙文四大题型讲解</li>
+        <li>全命题作文怎么写</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2 class="serif"><span class="dot" style="background:#4A7A6B"></span>物理 · 化学</h2>
+      <div class="what" style="color:#4A7A6B">知识点例题一题一讲</div>
+      <ul>
+        <li>压强与浮力 / 动态电路</li>
+        <li>质量守恒 / 溶液浓度</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="big serif"><em>32 篇</em>中考干货，全部免费读</div>
+    <div class="small">五科自学方法 · 2026 真题逐题精讲 · 上海择校与名额分配</div>
+  </div>
+
+  <div class="trust">内容都是我 1 对 1 课上带孩子做的动作 —— 中考数理化满分 · 全国中学生英语能力竞赛二等奖</div>
+
+  <div class="cta">
+    <img class="qr" src="../wechat-qr.png" alt="微信二维码">
+    <div>
+      <div class="cta-url serif">fangtuo.top</div>
+      <div class="cta-line1">扫码加微信，<span>孩子学习问题免费聊</span></div>
+      <div class="cta-line2">微信号：15900858511</div>
+      <div class="cta-free">第一次学情诊断免费 · 转发给需要的家长和同学</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
