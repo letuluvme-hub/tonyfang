@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=Archivo+Black&display=swap">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { width:1080px; height:1440px; }
@@ -11,71 +11,72 @@
     color:#26251F; background:#FAF9F6; overflow:hidden; position:relative;
   }
   .hand { font-family:'Ma Shan Zheng','Noto Serif CJK SC',serif; font-weight:400; }
+  .en { font-family:'Archivo Black',sans-serif; }
   .watermark {
-    position:absolute; right:-140px; top:270px; font-size:880px;
-    color:#26251F; opacity:0.045; line-height:1; z-index:0;
-    font-family:'Ma Shan Zheng',serif; transform:rotate(6deg);
+    position:absolute; right:-140px; top:280px; font-size:880px;
+    color:#26251F; opacity:0.035; line-height:1; z-index:0;
+    font-family:'Ma Shan Zheng',serif;
   }
   .topbar { height:16px; background:#B5442E; }
-  .wrap { position:relative; z-index:1; padding:38px 64px 0; }
+  .wrap { position:relative; z-index:1; padding:40px 72px 0; }
 
   /* 顶部品牌行 */
-  .brand { display:flex; align-items:center; gap:16px; margin-bottom:26px; }
+  .brand { display:flex; align-items:center; gap:16px; margin-bottom:30px; }
   .logo {
     width:70px; height:70px; background:#B5442E; border-radius:16px;
     display:flex; align-items:center; justify-content:center;
-    color:#FAF9F6; font-size:46px; transform:rotate(-4deg);
-    box-shadow:3px 4px 0 rgba(38,37,31,0.8);
+    color:#FAF9F6; font-size:46px;
   }
   .brand-name { font-size:32px; letter-spacing:3px; }
+  .brand-en { margin-left:auto; font-size:22px; letter-spacing:3px; color:#8B8578; }
 
   /* 标题区 */
   .tagline {
-    display:inline-block; background:#E8B23A; color:#26251F; font-size:34px;
-    letter-spacing:4px; padding:12px 30px; border-radius:14px;
-    transform:rotate(-3deg); box-shadow:5px 6px 0 rgba(38,37,31,0.85);
-    margin-bottom:30px; margin-left:8px;
+    display:inline-block; background:#26251F; color:#FAF9F6; font-size:30px;
+    letter-spacing:5px; padding:11px 28px; border-radius:999px;
+    margin-bottom:30px;
   }
-  h1 { font-size:112px; letter-spacing:2px; line-height:1.1; margin-bottom:18px; }
+  h1 { font-size:112px; letter-spacing:2px; line-height:1.12; margin-bottom:18px; }
   h1 .red { color:#B5442E; }
   h1 .mark { position:relative; display:inline-block; }
-  h1 .mark svg { position:absolute; left:0; bottom:-14px; width:100%; height:26px; }
-  .sub { font-size:38px; color:#26251F; letter-spacing:2px; margin-bottom:36px; }
+  h1 .mark svg { position:absolute; left:0; bottom:-12px; width:100%; height:24px; }
+  .sub { font-size:38px; color:#26251F; letter-spacing:2px; margin-bottom:38px; }
   .sub span { color:#B5442E; font-size:44px; }
 
-  /* 学科大色条 */
-  .rows { display:flex; flex-direction:column; gap:22px; margin-bottom:34px; }
+  /* 学科列表：统一白卡 */
+  .rows { display:flex; flex-direction:column; gap:16px; margin-bottom:30px; }
   .row {
-    display:flex; align-items:center; border-radius:22px; padding:16px 36px;
-    color:#fff; box-shadow:0 10px 22px rgba(38,37,31,0.18);
+    display:flex; align-items:center; background:#fff;
+    border:2px solid #E6E2D8; border-radius:18px; padding:16px 30px;
+    box-shadow:0 4px 12px rgba(38,37,31,0.05);
   }
-  .row.r1 { transform:rotate(-1.2deg); }
-  .row.r2 { transform:rotate(1.1deg); }
-  .row.r3 { transform:rotate(-0.9deg); }
-  .row.r4 { transform:rotate(1.3deg); }
-  .row .name { font-size:56px; letter-spacing:8px; width:250px; }
-  .row .desc { font-size:36px; letter-spacing:2px; opacity:0.96; }
-  .row .arrow { margin-left:auto; font-size:48px; font-family:'Ma Shan Zheng',serif; }
+  .row .badge {
+    width:64px; height:64px; background:#B5442E; color:#FAF9F6; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:40px; margin-right:26px; flex:0 0 auto;
+    font-family:'Ma Shan Zheng',serif;
+  }
+  .row .name { font-size:42px; letter-spacing:4px; width:225px; }
+  .row .desc { font-size:32px; color:#6E6A62; letter-spacing:2px; font-family:'Noto Sans CJK SC',sans-serif; font-weight:700; }
 
   /* 干货合集条 */
   .band {
-    background:#26251F; color:#FAF9F6; border-radius:22px;
-    padding:20px 36px; margin-bottom:32px; transform:rotate(-0.6deg);
+    background:#26251F; color:#FAF9F6; border-radius:18px;
+    padding:22px 34px; margin-bottom:26px;
     display:flex; align-items:baseline; gap:6px;
-    box-shadow:0 10px 22px rgba(38,37,31,0.2);
   }
-  .band .big { font-size:46px; letter-spacing:3px; }
-  .band .big em { font-style:normal; color:#E8B23A; font-size:62px; font-family:'Ma Shan Zheng',serif; }
+  .band .big { font-size:44px; letter-spacing:3px; }
+  .band .big em { font-style:normal; color:#E8B23A; font-size:58px; font-family:'Ma Shan Zheng',serif; }
 
   /* 底部 CTA */
   .cta { display:flex; align-items:center; gap:44px; }
-  .qr-box { background:#fff; border:3px solid #26251F; border-radius:22px; padding:15px; flex:0 0 auto;
-    transform:rotate(2deg); box-shadow:7px 8px 0 rgba(181,68,46,0.9); }
-  .qr { width:212px; height:212px; display:block; image-rendering:pixelated; }
-  .cta-url { font-size:76px; color:#B5442E; letter-spacing:3px; margin-bottom:8px; }
-  .cta-line1 { font-size:42px; letter-spacing:3px; margin-bottom:8px; }
+  .qr-box { background:#fff; border:2px solid #E6E2D8; border-radius:20px; padding:15px; flex:0 0 auto;
+    box-shadow:0 6px 16px rgba(38,37,31,0.08); }
+  .qr { width:210px; height:210px; display:block; image-rendering:pixelated; }
+  .cta-url { font-size:62px; color:#B5442E; letter-spacing:4px; margin-bottom:14px; }
+  .cta-line1 { font-size:40px; letter-spacing:3px; margin-bottom:8px; }
   .cta-line1 b { color:#B5442E; font-weight:400; }
-  .cta-line2 { font-size:28px; color:#6E6A62; letter-spacing:2px; }
+  .cta-line2 { font-size:27px; color:#8B8578; letter-spacing:2px; font-family:'Noto Sans CJK SC',sans-serif; }
 </style>
 </head>
 <body>
@@ -86,6 +87,7 @@
   <div class="brand">
     <div class="logo hand">拓</div>
     <div class="brand-name">方拓个人工作室</div>
+    <div class="brand-en en">FANGTUO.TOP</div>
   </div>
 
   <div class="tagline">全部免费 · 持续更新</div>
@@ -93,17 +95,17 @@
   <div class="sub">打开就能<span>读</span>、就能<span>练</span>，不用注册</div>
 
   <div class="rows">
-    <div class="row r1" style="background:#3D5A80">
-      <div class="name hand">英 语</div><div class="desc">趣味文章 · 背中考词汇</div><div class="arrow">→</div>
+    <div class="row">
+      <div class="badge">英</div><div class="name hand">英 语</div><div class="desc">趣味文章 · 背中考词汇</div>
     </div>
-    <div class="row r2" style="background:#A8763E">
-      <div class="name hand">数 学</div><div class="desc">例题精讲 · 难题压轴</div><div class="arrow">→</div>
+    <div class="row">
+      <div class="badge">数</div><div class="name hand">数 学</div><div class="desc">例题精讲 · 难题压轴</div>
     </div>
-    <div class="row r3" style="background:#B5442E">
-      <div class="name hand">语 文</div><div class="desc">文言文 · 阅读 · 作文</div><div class="arrow">→</div>
+    <div class="row">
+      <div class="badge">语</div><div class="name hand">语 文</div><div class="desc">文言文 · 阅读 · 作文</div>
     </div>
-    <div class="row r4" style="background:#4A7A6B">
-      <div class="name hand">理 化</div><div class="desc">知识点例题一题一讲</div><div class="arrow">→</div>
+    <div class="row">
+      <div class="badge">理</div><div class="name hand">理 化</div><div class="desc">知识点例题一题一讲</div>
     </div>
   </div>
 
@@ -114,7 +116,7 @@
   <div class="cta">
     <div class="qr-box"><img class="qr" src="qr-fangtuo-site.png" alt="网站二维码"></div>
     <div>
-      <div class="cta-url hand">fangtuo.top</div>
+      <div class="cta-url en">FANGTUO.TOP</div>
       <div class="cta-line1">长按识别二维码，<b>直接进站免费学</b></div>
       <div class="cta-line2">转发给需要的家长和同学</div>
     </div>
