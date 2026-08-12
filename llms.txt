@@ -60,6 +60,20 @@
 ## 实操笔记（博客）
 
 - [实操笔记（博客列表）](https://fangtuo.top/blog/)
+- [上海中考英语怎么从 130 冲到 148：笔试和人机对话分开抓](https://fangtuo.top/blog/zhongkao-english-study-method)：中考英语 150 = 笔试 140 + 人机对话 10。听力用精听三遍法找模式、语法做体检表逐考点突破、阅读先读题再回文定位、作文审题列要点写完检查三遍、人机对话每天 10 分钟录音练到不卡壳。附各年级训练侧重。
+- [中考语文作文拿不到一类卷，多半差在这三个地方](https://fangtuo.top/blog/zhongkao-chinese-zuowen)：作文三个常见问题：审题只看表面（多问一层「为什么」）、没有细节（用五感法替换抽象感受）、语言追求华丽反而失真（用具体动作替换形容词）。附文言文 120 高频实词表方法、古诗词理解性默写、阅读赏析题「手法+内容+效果+情感」四步法。
+- [数学总在「会做的题」上丢分？不是粗心，是习惯有漏洞](https://fangtuo.top/blog/zhongkao-math-common-mistakes)：「粗心」是假诊断，三类真漏洞：审题跳步（画圈标条件）、计算跳步（草稿纸分区写、移项标变号）、不检查或检查方法不对（用不同方法验证、预留 10 分钟）。附压轴题分问拿分策略、错题按类型分组复盘法、各年级训练侧重。
+- [英语精读练习（一）：三篇中考难度短文逐段带读](https://fangtuo.top/blog/english-reading-practice-1)：三篇中考难度阅读短文（The Library That Travels / Why Do We Forget / A Different Kind of Supermarket），每篇附生词注释、5 道阅读理解题和详细解析。
+- [英语精读练习（二）：说明文与议论文专练](https://fangtuo.top/blog/english-reading-practice-2)：两篇中考阅读（How Do Birds Find Their Way Home / Should Students Have Part-time Jobs），分别练说明文抓结构和议论文辨论点，附阅读技巧、生词、理解题和解析。
+- [英语范文精读（一）：三篇中考话题作文逐句学](https://fangtuo.top/blog/english-essay-practice-1)：三篇中考话题范文（My Best Friend / A Special Weekend / The Importance of Reading），每篇附生词与短语、写作技巧点评、全文中文翻译。
+- [英语范文精读（二）：书信、议论文与写人](https://fangtuo.top/blog/english-essay-practice-2)：三篇不同体裁范文（A Letter to My Future Self / Should Students Use Mobile Phones at School / The Person I Admire Most），练书信格式、议论结构和写人技巧。
+- [英语范文精读（三）：四篇实用话题作文](https://fangtuo.top/blog/english-essay-practice-3)：四篇实用话题范文（How to Stay Healthy / An Unforgettable Trip / My Dream Job / Protecting the Environment），附生词、写作技巧和翻译。
+- [数学例题精练：代数与方程](https://fangtuo.top/blog/math-practice-algebra)：8 道代数例题覆盖一元一次方程、一元二次方程（含公式法与因式分解）、分式方程（含增根检验）、不等式与不等式组（含整数解），每题逐步解析。
+- [数学例题精练：几何](https://fangtuo.top/blog/math-practice-geometry)：8 道几何例题覆盖三角形全等与相似判定、平行四边形与矩形性质、圆的弧长与面积、坐标几何与综合证明，每题逐步解析。
+- [数学例题精练：函数](https://fangtuo.top/blog/math-practice-functions)：8 道函数例题覆盖一次函数求解析式与应用、反比例函数图像性质、二次函数顶点式转换与抛物线应用、函数综合（直线与双曲线交点、抛物线面积），每题逐步解析。
+- [文言文精读练习（一）：三篇中考必背古文逐句精讲](https://fangtuo.top/blog/wenyanwen-practice-1)：三篇必背古文（《陋室铭》《爱莲说》《送东阳马生序》节选）逐句精讲，每篇附 10+ 重点字词注释、3 道句子翻译练习、3 道理解分析题，含详细答案。
+- [物理例题精练：力学](https://fangtuo.top/blog/physics-practice-mechanics)：8 道力学例题覆盖二力平衡与牛顿定律、固体与液体压强计算、浮力与物体浮沉、杠杆平衡与滑轮组效率，每题附公式推导和计算过程（g = 10 N/kg）。
+- [化学例题精练：核心知识点](https://fangtuo.top/blog/chemistry-practice-basics)：8 道化学例题覆盖化学方程式配平与质量计算、溶质质量分数与溶解度、酸碱盐反应判断与离子方程式、金属活动性顺序与置换反应，每题逐步解析。
 - [上海「四校」逐校拆解：上中、华二、复附、交附到底有什么不同](https://fangtuo.top/blog/shanghai-sixiao-overview)：四校统招线只差 3–5 分，真正的区别在办学风格——上中理科最强管理最严、华二竞赛金牌最多、复附人文通识最好且进复旦占比最高、交附工科科创突出且进交大占比最高。附四校对比表与「按学科倾向 + 按孩子性格」两条选校判断。
 - [八大金刚逐校盘点：四校之外最值得冲的八所上海市重点](https://fangtuo.top/blog/shanghai-bada-jingang)：七宝（准四校）、南模、建平、格致、大同、延安、控江、复兴逐校分析统招线、一本率与特色。三条实操建议：本区八大优先（名额分配是最大通道）、七宝是唯一值得跨区冲的、进校后实验班与普通班的差距比校际差距更大。
 - [四校分校与郊区五虎：不在市中心也能上好高中](https://fangtuo.top/blog/shanghai-fenxiao-wuhu)：华二紫竹/闵行/宝山/普陀/松江、交附嘉定/闵行、复附浦东/青浦、上中东校逐校定位，以及郊区五虎（松江二中、金山中学、青浦高级、奉贤中学、崇明中学）。郊区考生的三层择校策略：冲四校本部 / 本区分校与五虎 / 区重点实验班。
