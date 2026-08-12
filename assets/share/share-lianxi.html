@@ -2,108 +2,120 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&display=swap">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   html,body { width:1080px; height:1440px; }
   body {
-    font-family:'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif;
+    font-family:'ZCOOL KuaiLe','Noto Sans CJK SC',sans-serif;
     color:#26251F; background:#FAF9F6; overflow:hidden; position:relative;
   }
-  .serif { font-family:'Noto Serif CJK SC','Songti SC','SimSun',serif; }
+  .hand { font-family:'Ma Shan Zheng','Noto Serif CJK SC',serif; font-weight:400; }
   .watermark {
-    position:absolute; right:-150px; top:300px; font-size:900px; font-weight:900;
-    color:#26251F; opacity:0.04; line-height:1; z-index:0;
+    position:absolute; right:-140px; top:270px; font-size:880px;
+    color:#26251F; opacity:0.045; line-height:1; z-index:0;
+    font-family:'Ma Shan Zheng',serif; transform:rotate(6deg);
   }
-  .topbar { height:18px; background:#B5442E; }
-  .wrap { position:relative; z-index:1; padding:36px 64px 0; }
+  .topbar { height:16px; background:#B5442E; }
+  .wrap { position:relative; z-index:1; padding:38px 64px 0; }
 
   /* 顶部品牌行 */
-  .brand { display:flex; align-items:center; gap:18px; margin-bottom:28px; }
+  .brand { display:flex; align-items:center; gap:16px; margin-bottom:26px; }
   .logo {
-    width:72px; height:72px; background:#B5442E; border-radius:15px;
+    width:70px; height:70px; background:#B5442E; border-radius:16px;
     display:flex; align-items:center; justify-content:center;
-    color:#FAF9F6; font-size:44px; font-weight:900;
+    color:#FAF9F6; font-size:46px; transform:rotate(-4deg);
+    box-shadow:3px 4px 0 rgba(38,37,31,0.8);
   }
-  .brand-name { font-size:30px; font-weight:700; letter-spacing:2px; }
+  .brand-name { font-size:32px; letter-spacing:3px; }
 
   /* 标题区 */
   .tagline {
-    display:inline-block; background:#E8B23A; color:#26251F; font-size:30px;
-    font-weight:900; letter-spacing:5px; padding:12px 30px; border-radius:12px;
-    transform:rotate(-2.5deg); box-shadow:4px 5px 0 rgba(38,37,31,0.85);
-    margin-bottom:26px; margin-left:6px;
+    display:inline-block; background:#E8B23A; color:#26251F; font-size:34px;
+    letter-spacing:4px; padding:12px 30px; border-radius:14px;
+    transform:rotate(-3deg); box-shadow:5px 6px 0 rgba(38,37,31,0.85);
+    margin-bottom:30px; margin-left:8px;
   }
-  h1 { font-size:92px; font-weight:900; letter-spacing:3px; line-height:1.13; margin-bottom:14px; }
+  h1 { font-size:112px; letter-spacing:2px; line-height:1.1; margin-bottom:18px; }
   h1 .red { color:#B5442E; }
-  .sub { font-size:34px; font-weight:700; color:#26251F; letter-spacing:2px; margin-bottom:30px; }
-  .sub span { color:#B5442E; }
+  h1 .mark { position:relative; display:inline-block; }
+  h1 .mark svg { position:absolute; left:0; bottom:-14px; width:100%; height:26px; }
+  .sub { font-size:38px; color:#26251F; letter-spacing:2px; margin-bottom:36px; }
+  .sub span { color:#B5442E; font-size:44px; }
 
   /* 学科大色条 */
-  .rows { display:flex; flex-direction:column; gap:15px; margin-bottom:24px; }
+  .rows { display:flex; flex-direction:column; gap:22px; margin-bottom:34px; }
   .row {
-    display:flex; align-items:center; border-radius:20px; padding:17px 34px;
-    color:#fff; box-shadow:0 8px 20px rgba(38,37,31,0.16);
+    display:flex; align-items:center; border-radius:22px; padding:16px 36px;
+    color:#fff; box-shadow:0 10px 22px rgba(38,37,31,0.18);
   }
-  .row .name { font-size:46px; font-weight:900; letter-spacing:6px; width:260px; }
-  .row .desc { font-size:34px; font-weight:700; letter-spacing:2px; opacity:0.95; }
-  .row .arrow { margin-left:auto; font-size:40px; font-weight:900; opacity:0.85; }
+  .row.r1 { transform:rotate(-1.2deg); }
+  .row.r2 { transform:rotate(1.1deg); }
+  .row.r3 { transform:rotate(-0.9deg); }
+  .row.r4 { transform:rotate(1.3deg); }
+  .row .name { font-size:56px; letter-spacing:8px; width:250px; }
+  .row .desc { font-size:36px; letter-spacing:2px; opacity:0.96; }
+  .row .arrow { margin-left:auto; font-size:48px; font-family:'Ma Shan Zheng',serif; }
 
   /* 干货合集条 */
   .band {
-    background:#26251F; color:#FAF9F6; border-radius:20px;
-    padding:20px 34px; margin-bottom:24px; display:flex; align-items:center; gap:8px;
+    background:#26251F; color:#FAF9F6; border-radius:22px;
+    padding:20px 36px; margin-bottom:32px; transform:rotate(-0.6deg);
+    display:flex; align-items:baseline; gap:6px;
+    box-shadow:0 10px 22px rgba(38,37,31,0.2);
   }
-  .band .big { font-size:40px; font-weight:900; letter-spacing:2px; }
-  .band .big em { font-style:normal; color:#E8B23A; font-size:50px; }
+  .band .big { font-size:46px; letter-spacing:3px; }
+  .band .big em { font-style:normal; color:#E8B23A; font-size:62px; font-family:'Ma Shan Zheng',serif; }
 
   /* 底部 CTA */
-  .cta { display:flex; align-items:center; gap:42px; }
-  .qr-box { background:#fff; border:3px solid #26251F; border-radius:20px; padding:14px; flex:0 0 auto;
-    box-shadow:6px 7px 0 rgba(181,68,46,0.9); }
-  .qr { width:196px; height:196px; display:block; }
-  .cta-url { font-size:58px; font-weight:900; color:#B5442E; letter-spacing:2px; margin-bottom:12px; }
-  .cta-line1 { font-size:36px; font-weight:900; letter-spacing:2px; margin-bottom:10px; }
-  .cta-line2 { font-size:28px; color:#6E6A62; letter-spacing:1px; }
+  .cta { display:flex; align-items:center; gap:44px; }
+  .qr-box { background:#fff; border:3px solid #26251F; border-radius:22px; padding:15px; flex:0 0 auto;
+    transform:rotate(2deg); box-shadow:7px 8px 0 rgba(181,68,46,0.9); }
+  .qr { width:212px; height:212px; display:block; image-rendering:pixelated; }
+  .cta-url { font-size:76px; color:#B5442E; letter-spacing:3px; margin-bottom:8px; }
+  .cta-line1 { font-size:42px; letter-spacing:3px; margin-bottom:8px; }
+  .cta-line1 b { color:#B5442E; font-weight:400; }
+  .cta-line2 { font-size:28px; color:#6E6A62; letter-spacing:2px; }
 </style>
 </head>
 <body>
 <div class="topbar"></div>
-<div class="watermark serif">拓</div>
+<div class="watermark">拓</div>
 <div class="wrap">
 
   <div class="brand">
-    <div class="logo serif">拓</div>
-    <div class="brand-name serif">方拓个人工作室</div>
+    <div class="logo hand">拓</div>
+    <div class="brand-name">方拓个人工作室</div>
   </div>
 
   <div class="tagline">全部免费 · 持续更新</div>
-  <h1 class="serif">初中五科<br><span class="red">免费学习资料站</span></h1>
-  <div class="sub">打开网站就能<span>读</span>、就能<span>练</span>，不用注册</div>
+  <h1 class="hand">初中五科<br><span class="red mark">免费学习资料站<svg viewBox="0 0 100 6" preserveAspectRatio="none"><path d="M2 4 Q 30 1 50 3.5 T 98 2.5" fill="none" stroke="#E8B23A" stroke-width="2.6" stroke-linecap="round"/></svg></span></h1>
+  <div class="sub">打开就能<span>读</span>、就能<span>练</span>，不用注册</div>
 
   <div class="rows">
-    <div class="row" style="background:#3D5A80">
-      <div class="name serif">英 语</div><div class="desc">趣味文章 · 背中考词汇</div><div class="arrow">→</div>
+    <div class="row r1" style="background:#3D5A80">
+      <div class="name hand">英 语</div><div class="desc">趣味文章 · 背中考词汇</div><div class="arrow">→</div>
     </div>
-    <div class="row" style="background:#A8763E">
-      <div class="name serif">数 学</div><div class="desc">例题精讲 · 难题压轴</div><div class="arrow">→</div>
+    <div class="row r2" style="background:#A8763E">
+      <div class="name hand">数 学</div><div class="desc">例题精讲 · 难题压轴</div><div class="arrow">→</div>
     </div>
-    <div class="row" style="background:#B5442E">
-      <div class="name serif">语 文</div><div class="desc">文言文 · 阅读 · 作文</div><div class="arrow">→</div>
+    <div class="row r3" style="background:#B5442E">
+      <div class="name hand">语 文</div><div class="desc">文言文 · 阅读 · 作文</div><div class="arrow">→</div>
     </div>
-    <div class="row" style="background:#4A7A6B">
-      <div class="name serif">理 化</div><div class="desc">知识点例题一题一讲</div><div class="arrow">→</div>
+    <div class="row r4" style="background:#4A7A6B">
+      <div class="name hand">理 化</div><div class="desc">知识点例题一题一讲</div><div class="arrow">→</div>
     </div>
   </div>
 
   <div class="band">
-    <div class="big serif"><em>32 篇</em> 中考干货，全部免费读</div>
+    <div class="big hand"><em>32 篇</em> 中考干货，全部免费读</div>
   </div>
 
   <div class="cta">
-    <div class="qr-box"><img class="qr" src="../wechat-qr.png" alt="微信二维码"></div>
+    <div class="qr-box"><img class="qr" src="qr-fangtuo-site.png" alt="网站二维码"></div>
     <div>
-      <div class="cta-url serif">fangtuo.top</div>
-      <div class="cta-line1">扫码加微信 · 免费领学习资料</div>
+      <div class="cta-url hand">fangtuo.top</div>
+      <div class="cta-line1">长按识别二维码，<b>直接进站免费学</b></div>
       <div class="cta-line2">转发给需要的家长和同学</div>
     </div>
   </div>
