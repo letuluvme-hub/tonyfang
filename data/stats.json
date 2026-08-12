@@ -94,17 +94,17 @@
    "scroll_50": 3
   },
   "2026-08-12": {
-   "pv": 4,
+   "pv": 5,
    "scroll_50": 2,
    "scroll_90": 2,
    "wechat_view": 2
   }
  },
  "devices": {
-  "d": 24,
+  "d": 25,
   "m": 60
  },
- "lastPoll": 1786474272,
+ "lastPoll": 1786511343,
  "pages": {
   "/": 158,
   "/blog/": 11,
@@ -127,7 +127,7 @@
   "/blog/zhongkao-2026-crosssubject-questions": 6,
   "/blog/zhongkao-2026-math-questions": 4,
   "/blog/zhongkao-2026-math-review": 5,
-  "/blog/zhongkao-2026-physics-questions": 2,
+  "/blog/zhongkao-2026-physics-questions": 3,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
   "/lianxi/en-esports-captain": 2,
@@ -150,14 +150,10 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "65HjYDxD4x5I",
-  "Mn0jZC2iL8it",
-  "RoVtcZVYp3FG",
-  "Tlugsfos44AI",
-  "mhn1E17LxvjC"
+  "uXntPCAbKOuS"
  ],
  "sources": {
-  "direct": 150,
+  "direct": 151,
   "internal": 91,
   "search:Bing": 9,
   "search:Google": 1,
@@ -168,7 +164,7 @@
   "article_read": 23,
   "blog_click": 41,
   "cta_click": 5,
-  "pv": 258,
+  "pv": 259,
   "scroll_50": 54,
   "scroll_90": 22,
   "service_click": 12,
@@ -176,10 +172,10 @@
   "wechat_copy": 1,
   "wechat_view": 59
  },
- "updatedAt": "2026-08-12 10:47",
+ "updatedAt": "2026-08-12 15:55",
  "visits": {
-  "new": 30,
+  "new": 31,
   "ret": 54,
-  "total": 84
+  "total": 85
  }
 }
