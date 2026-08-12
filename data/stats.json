@@ -98,15 +98,18 @@
    "scroll_50": 2,
    "scroll_90": 2,
    "wechat_view": 2
+  },
+  "2026-08-13": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 25,
+  "d": 26,
   "m": 60
  },
- "lastPoll": 1786511343,
+ "lastPoll": 1786555131,
  "pages": {
-  "/": 158,
+  "/": 159,
   "/blog/": 11,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
@@ -142,7 +145,7 @@
   "/zhongkao": 3
  },
  "referrers": {
-  "bing.com": 2,
+  "bing.com": 3,
   "cn.bing.com": 6,
   "fangtuo.top": 91,
   "weixin110.qq.com": 6,
@@ -150,12 +153,12 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "uXntPCAbKOuS"
+  "4YzqK9ED673f"
  ],
  "sources": {
   "direct": 151,
   "internal": 91,
-  "search:Bing": 9,
+  "search:Bing": 10,
   "search:Google": 1,
   "social:微信": 7
  },
@@ -164,7 +167,7 @@
   "article_read": 23,
   "blog_click": 41,
   "cta_click": 5,
-  "pv": 259,
+  "pv": 260,
   "scroll_50": 54,
   "scroll_90": 22,
   "service_click": 12,
@@ -172,10 +175,10 @@
   "wechat_copy": 1,
   "wechat_view": 59
  },
- "updatedAt": "2026-08-12 21:50",
+ "updatedAt": "2026-08-13 03:29",
  "visits": {
-  "new": 31,
+  "new": 32,
   "ret": 54,
-  "total": 85
+  "total": 86
  }
 }
