@@ -206,6 +206,56 @@
         "slug": "zhongkao-chemistry-concepts",
         "why": "把五十分拆成记忆、计算、探究三堆，这里练的是计算堆"
       }
+    },
+    {
+      "slug": "wenyan-chentaiqiu",
+      "subject": "wenyan",
+      "title": "陈太丘与友期行：守信、知礼，课内名篇的课外考法",
+      "navTitle": "陈太丘与友期（11 词）",
+      "date": "2026-08-13",
+      "summary": "《世说新语》选段，约 100 字。陈太丘与友人约定正午出行，过了时间友人未到，太丘独自离开。七岁的元方在门口以「无信」「无礼」两句话驳得友人惭愧下车。11 个标注实词全部课内学过，配断句、实词、内容理解三道题。",
+      "method": {
+        "slug": "zhongkao-chinese-wenyanwen",
+        "why": "课外文言的三遍读法，以及实词卡怎么做"
+      }
+    },
+    {
+      "slug": "en-ai-homework",
+      "subject": "english",
+      "title": "When the Machine Does Your Homework",
+      "navTitle": "AI 代写作业（16 词）",
+      "date": "2026-08-13",
+      "summary": "一个女生发现 AI 工具可以秒出作业答案，成绩突然变好。期中考试全靠自己时一塌糊涂，向老师坦白后学会把 AI 当检查工具而不是替代品。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "math-circle-tangent",
+      "subject": "math",
+      "title": "圆与切线：判定、性质、切线长定理的三种用法",
+      "navTitle": "圆与切线",
+      "point": "圆与切线",
+      "date": "2026-08-13",
+      "summary": "切线的判定与性质、切线长定理、弦切角定理，三道题从基础排到压轴。基础题用切线性质加勾股定理，中档题用切线长定理加三角函数，压轴题把切线、直径、圆周角串在一起。",
+      "method": {
+        "slug": "zhongkao-math-hard-problems",
+        "why": "压轴题的三级练法，五个几何模型里圆的三条就在这里练"
+      }
+    },
+    {
+      "slug": "phy-lens-imaging",
+      "subject": "physics",
+      "title": "凸透镜成像：物距变了，像怎么变",
+      "navTitle": "凸透镜成像",
+      "point": "凸透镜成像",
+      "date": "2026-08-13",
+      "summary": "三个成像区间的规律、动态分析口诀、照相机投影仪放大镜的对应关系。三道题从基础判断像的性质，到动态分析光屏移动方向，再到实验压轴——遮住半块透镜像会怎样、手机拍照怎么拍大一点。",
+      "method": {
+        "slug": "zhongkao-physics-concepts",
+        "why": "概念三验：说得出条件、举得出反例、画得出光路图"
+      }
     }
   ]
 }
