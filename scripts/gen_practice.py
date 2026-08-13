@@ -871,6 +871,9 @@ def main():
     home = read(HOME)
     if START not in home:
         sys.exit("index.html 里找不到 practice:start 标记，先手工加一次版块外壳")
+    # 首页 title / meta / 首屏徽章里写死的材料数，2026-08 曾在 11→13 时忘了改，
+    # 从此交给脚本一起刷
+    home = re.sub(r"\d+ 份(中考)?练习材料", lambda m: "%d 份%s练习材料" % (len(items), m.group(1) or ""), home)
     write(HOME, splice(home, START, END, build_block(subjects, items)))
 
     zk = read(ZHONGKAO)
@@ -882,7 +885,9 @@ def main():
     m = re.search(r"## 中考练习材料.*?(?=\n## |\Z)", llms, re.S)
     if not m:
         sys.exit("llms.txt 里找不到「## 中考练习材料」小节")
-    write(LLMS, llms[: m.start()] + build_llms(subjects, items) + llms[m.end():])
+    llms = llms[: m.start()] + build_llms(subjects, items) + llms[m.end():]
+    llms = re.sub(r"\d+ 份(中考)?练习材料", lambda m2: "%d 份%s练习材料" % (len(items), m2.group(1) or ""), llms)
+    write(LLMS, llms)
     print("已重写首页课程表、zhongkao 入口卡、llms.txt")
 
     for script in ("scripts/gen_sitemap.py", "scripts/gen_css.py"):

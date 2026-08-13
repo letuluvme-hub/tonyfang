@@ -122,8 +122,10 @@ def build_block(cats, posts, groups):
     out.append('  <div style="padding:30px 22px 4px;">')
     out.append("    <h1 style=\"margin:0 0 6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;"
                'font-size:28px;font-weight:900;letter-spacing:2px;">实操笔记</h1>')
+    # 计数句不提「四个板块」：篇数由筛选 JS 改写，点了分类之后
+    # 「四个板块，7 篇」就成了一句错话，板块的事交给下面的筛选条自己说
     out.append('    <p style="margin:0 0 16px;font-size:14px;color:var(--color-muted-2);">边做事，边把有用的方法写下来。'
-               '四个板块，<span id="post-count">%d</span> 篇，标 <span style="font-family:monospace;'
+               '下面 <span id="post-count">%d</span> 篇，标 <span style="font-family:monospace;'
                'font-size:12px;color:var(--color-muted);border:1px solid var(--color-border-3);border-radius:4px;padding:0 4px;">图</span>'
                " 的配了图解。</p>" % len(posts))
     out.append("  </div>")
