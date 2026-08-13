@@ -223,25 +223,6 @@ def crumb(it, sub):
             % (sep, sep, sub["slug"], esc(sub["short"]), sep, esc(tail)))
 
 
-def method_card(it):
-    """「这套动作出自哪篇」。练习页不是孤立的题库，每一份都对应站里一篇讲方法的
-    文章；反过来那几篇文章末尾也会列出该练哪几篇（见 build_blog_cards）。"""
-    m = it.get("method")
-    if not m:
-        return ""
-    return ('    <a href="/blog/%s" style="display:flex;gap:11px;align-items:flex-start;'
-            'background:var(--color-paper);border:1px solid var(--color-tutoring-border);'
-            'border-radius:12px;padding:13px 15px;margin:0 0 20px;">'
-            '<span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
-            'color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;'
-            'padding:2px 7px;margin-top:2px;">方法</span>'
-            '<span style="flex:1;min-width:0;">'
-            '<span style="display:block;font-size:13.5px;font-weight:700;color:var(--color-ink);margin-bottom:2px;">'
-            '这套动作出自哪篇 →</span>'
-            '<span style="display:block;font-size:12.5px;color:var(--color-muted);">%s</span></span></a>'
-            % (m["slug"], esc(m["why"])))
-
-
 def series_card(it, sub, mine):
     """同科序列卡。形制沿用博客的 series_nav（圆序号、当前篇标出），
     差别是这里还留了打勾的位置，由 practice.js 按本机进度填。"""
@@ -355,8 +336,7 @@ def render_reading(it):
     cfg = READING[it["subject"]]
     out = []
 
-    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">%s · %s</span></div>' % (cfg["badge"], esc(it["topic"])))
-    out.append('    <h1 style="margin:0 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
+    out.append('    <h1 style="margin:16px 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
     out.append('    <div style="font-size:14px;color:var(--color-muted);margin-bottom:12px;">%s</div>' % esc(it["titleCn"]))
 
     core = sum(1 for w in it["words"] if w.get("core"))
@@ -366,11 +346,9 @@ def render_reading(it):
         (cfg["core_label"], "%d 个" % core),
         ("适合", it["grade"]),
     ])
+    out.append('    <p style="font-size:15px;line-height:1.85;color:var(--color-ink-2);margin:0 0 20px;">%s</p>' % esc(it["intro"]))
 
     out += howto(cfg["howto"])
-    out.append(method_card(it))
-
-    out.append('    <div style="background:var(--color-tutoring-tint);border-left:3px solid var(--color-tutoring);border-radius:0 8px 8px 0;padding:11px 14px;margin:0 0 22px;font-size:13.5px;color:var(--color-ink-3);">%s</div>' % esc(it["intro"]))
 
     # 正文。para["text"]（文言文用它放原文）优先，英语的老字段名是 en。
     # 正文整段转义后再替标注：[3|persuade] 里没有 HTML 特殊字符，转义不会破坏
@@ -444,8 +422,7 @@ def render_reading(it):
 
 def render_yuedu(it):
     out = []
-    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">现代文阅读 · %s</span></div>' % esc(it["topic"]))
-    out.append('    <h1 style="margin:0 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
+    out.append('    <h1 style="margin:16px 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
     out.append('    <div style="font-size:14px;color:var(--color-muted);margin-bottom:12px;">%s</div>' % esc(it["titleCn"]))
 
     total = sum(q["points"] for q in it["questions"])
@@ -461,7 +438,6 @@ def render_yuedu(it):
         "每道题先自己在纸上写完整答案，写完再点开对。心里想个大概就去看答案，等于没做。",
         "对答案不是看对错，是逐条比得分点。哪个点没写到，回原文找那一句，问自己当时为什么没往这个角度想。",
     ], "怎么用这一页")
-    out.append(method_card(it))
 
     out.append('    <div style="border-top:2px solid var(--color-ink);padding-top:14px;margin-top:8px;">')
     out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:12px;">原文 · 段号是给你回文找依据用的</div>')
@@ -516,8 +492,7 @@ def render_yuedu(it):
 
 def render_zuowen(it):
     out = []
-    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">作文 · %s</span></div>' % esc(it["topic"]))
-    out.append('    <h1 style="margin:0 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
+    out.append('    <h1 style="margin:16px 0 4px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
     out.append('    <div style="font-size:14px;color:var(--color-muted);margin-bottom:12px;">%s</div>' % esc(it["titleCn"]))
 
     out += meta_row([
@@ -533,7 +508,6 @@ def render_zuowen(it):
         "限时写完整篇再点开范文。范文的旁批写的是每段在干什么，对着看自己那一段在干什么。",
         "最后按改稿清单过一遍，隔一天再看一次。",
     ], "怎么用这一页")
-    out.append(method_card(it))
 
     out.append('    <div style="border:2px solid var(--color-ink);border-radius:12px;padding:16px 18px;margin:0 0 22px;">')
     out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:8px;">题目</div>')
@@ -593,12 +567,9 @@ SUBJ_CN = {"math": "数学", "physics": "物理", "chem": "化学"}
 
 def render_stem(it):
     out = []
-    out.append('    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;border:1px solid var(--color-tutoring-border);padding:3px 10px;border-radius:999px;">%s例题 · %s</span></div>'
-               % (SUBJ_CN[it["subject"]], esc(it["point"])))
-    out.append('    <h1 style="margin:0 0 10px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
+    out.append('    <h1 style="margin:16px 0 10px;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:25px;line-height:1.4;font-weight:900;">%s</h1>' % esc(it["title"]))
 
     out += meta_row([
-        ("知识点", it["point"]),
         ("题量", "%d 道" % len(it["problems"])),
         ("分量", it["weight"]),
     ])
@@ -608,7 +579,6 @@ def render_stem(it):
         "每道题先自己动笔算，草稿纸上写完再点「看解答」。看着答案想「我也会」是最骗人的感觉。",
         "对完答案看「容易错在哪」，再做一遍下面的变式，能独立做出来才算过。",
     ], "怎么用这一页")
-    out.append(method_card(it))
 
     out.append('    <div style="background:var(--color-tutoring-tint);border-left:3px solid var(--color-tutoring);border-radius:0 8px 8px 0;padding:12px 14px;margin:0 0 24px;">')
     out.append('      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:8px;">开做之前，这几条要能直接说出来</div>')
@@ -901,6 +871,9 @@ def main():
     home = read(HOME)
     if START not in home:
         sys.exit("index.html 里找不到 practice:start 标记，先手工加一次版块外壳")
+    # 首页 title / meta / 首屏徽章里写死的材料数，2026-08 曾在 11→13 时忘了改，
+    # 从此交给脚本一起刷
+    home = re.sub(r"\d+ 份(中考)?练习材料", lambda m: "%d 份%s练习材料" % (len(items), m.group(1) or ""), home)
     write(HOME, splice(home, START, END, build_block(subjects, items)))
 
     zk = read(ZHONGKAO)
@@ -912,7 +885,9 @@ def main():
     m = re.search(r"## 中考练习材料.*?(?=\n## |\Z)", llms, re.S)
     if not m:
         sys.exit("llms.txt 里找不到「## 中考练习材料」小节")
-    write(LLMS, llms[: m.start()] + build_llms(subjects, items) + llms[m.end():])
+    llms = llms[: m.start()] + build_llms(subjects, items) + llms[m.end():]
+    llms = re.sub(r"\d+ 份(中考)?练习材料", lambda m2: "%d 份%s练习材料" % (len(items), m2.group(1) or ""), llms)
+    write(LLMS, llms)
     print("已重写首页课程表、zhongkao 入口卡、llms.txt")
 
     for script in ("scripts/gen_sitemap.py", "scripts/gen_css.py"):
