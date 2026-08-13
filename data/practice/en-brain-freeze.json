@@ -1,0 +1,181 @@
+{
+  "slug": "en-brain-freeze",
+  "subject": "english",
+  "topic": "Body · Science",
+  "titleCn": "冰淇淋头痛的三秒钟",
+  "grade": "初二至初三",
+  "words_count": 322,
+  "intro": "一大口冰淇淋下去，额头突然一阵刺痛，三秒后又没事了。这三秒里你身体到底发生了什么？这篇短文从上颚的血管胀缩讲到大脑搞错疼痛位置，最后还教你一招让头疼立刻消失。文章词汇以中考科普阅读高频词为主，blood、nerve、signal、temperature 这些词在完形和阅读里经常碰到。",
+  "paragraphs": [
+    {
+      "en": "You take a huge bite of ice cream on a hot day. For one second, nothing happens. Then a [1|sharp] pain hits your forehead, as if someone pressed a cold finger right into your brain. You grab your head and squeeze your eyes shut. Three seconds later, it is gone. What just happened in those three seconds?",
+      "cn": "大热天你咬了一大口冰淇淋。一秒钟过去，什么感觉都没有。然后额头突然一阵刺痛，像有人拿冰凉的手指戳进了你的脑子。你抱住头，闭紧眼睛。三秒钟后，疼痛消失了。刚才那三秒钟到底发生了什么？"
+    },
+    {
+      "en": "This strange headache has a name: brain [2|freeze]. Doctors call it a \"cold stimulus headache.\" Nearly everyone has felt it at least once. It lasts only a few seconds, yet those seconds feel terrible. So what [3|triggers] this tiny attack?",
+      "cn": "这种奇怪的头痛有个名字，叫 brain freeze，也就是「脑冻」。医学上的正式说法是「冷刺激性头痛」。几乎每个人都经历过，持续时间只有几秒，但那几秒确实很难受。它到底是怎么被触发的？"
+    },
+    {
+      "en": "The cold does not need to reach your [4|throat]. The problem starts higher up, at the roof of your mouth. When ice cream sits there, it drops the [5|temperature] of the tissue very quickly. Your body does not like [6|sudden] changes. The [7|blood] vessels near that area [8|expand] — they open wide to rush warm blood upward and protect the brain.",
+      "cn": "冷的东西不用一路滑到嗓子里。问题出在更高的位置，就在你的上颚。冰淇淋贴在那里，会让周围组织的温度迅速下降。你的身体受不了突然的变化。上颚附近的血管会扩张开来，赶紧把温热的血液往上送，保护大脑。"
+    },
+    {
+      "en": "Then, just as fast, those vessels [9|narrow] again. This [10|rapid] change sends a [11|signal] through a large [12|nerve] called the trigeminal nerve, which covers both the roof of your mouth and your forehead. When the brain receives the signal, it cannot tell where the trouble started. It reads the [13|pain] as coming from the forehead. Scientists call this \"referred pain.\"",
+      "cn": "紧接着，这些血管又飞快地收缩回去。这一快速的变化会通过一根叫三叉神经的大神经发出信号。三叉神经同时管着你的上颚和前额。大脑收到信号后，分不清疼痛到底来自哪里，就把它当成了前额在疼。科学家管这个叫「牵涉痛」。"
+    },
+    {
+      "en": "Why does the body do this at all? Some scientists believe it is a way of [14|warning] you. Too much cold near the brain could be dangerous, so the headache forces you to stop eating for a moment. Your body cannot send you a text message, so it sends pain instead.",
+      "cn": "身体为什么要这样？有些科学家认为这是身体在提醒你。太冷的东西离大脑太近可能有危险，头痛让你不得不停一下。你的身体没法给你发短信，只好用疼痛代替。"
+    },
+    {
+      "en": "The good news is that [15|relief] comes fast. Next time brain freeze hits, [16|press] your tongue flat against the roof of your mouth. The warmth heats the tissue back up, the vessels calm down, and the pain fades within seconds. Now you can finish your ice cream. Just take smaller bites this time.",
+      "cn": "好消息是来得快好得也快。下次脑冻发作，把舌头贴平在上颚上。舌头的温度会把组织暖回来，血管平静下来，几秒钟内疼痛就会消失。现在你可以继续吃冰淇淋了，只是这回慢一点。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "sharp", "ipa": "/ʃɑːp/", "pos": "adj.", "core": true,
+      "cn": "尖锐的，剧烈的，锋利的",
+      "note": "sharp pain 剧烈的疼痛，sharp knife 锋利的刀。阅读里常考一词多义，注意区分「剧烈/尖锐/锋利」。",
+      "eg": "Then a sharp pain hits your forehead.",
+      "egCn": "然后额头突然一阵刺痛。"
+    },
+    {
+      "id": 2, "w": "freeze", "ipa": "/friːz/", "pos": "v. / n.", "core": false,
+      "cn": "结冰，冻结；极冷",
+      "note": "过去式 froze，过去分词 frozen。frozen food 冷冻食品。brain freeze 是冰淇淋头痛的俗称。",
+      "eg": "This strange headache has a name: brain freeze.",
+      "egCn": "这种奇怪的头痛有个名字，叫「脑冻」。"
+    },
+    {
+      "id": 3, "w": "trigger", "ipa": "/ˈtrɪɡə(r)/", "pos": "v. / n.", "core": true,
+      "cn": "触发，引发；扳机",
+      "note": "比 cause 更强调「一下子引发」。科普阅读和完形填空里描述因果关系时常见。",
+      "eg": "So what triggers this tiny attack?",
+      "egCn": "它到底是怎么被触发的？"
+    },
+    {
+      "id": 4, "w": "throat", "ipa": "/θrəʊt/", "pos": "n.", "core": false,
+      "cn": "喉咙，咽喉",
+      "note": "have a sore throat 嗓子疼，clear one's throat 清嗓子。th 发 /θ/，不要读成 /s/。",
+      "eg": "The cold does not need to reach your throat.",
+      "egCn": "冷的东西不用一路滑到嗓子里。"
+    },
+    {
+      "id": 5, "w": "temperature", "ipa": "/ˈtemprətʃə(r)/", "pos": "n.", "core": true,
+      "cn": "温度，体温",
+      "note": "take one's temperature 量体温。拼写较长，注意中间不要漏字母。at a temperature of 在……的温度下。",
+      "eg": "It drops the temperature of the tissue very quickly.",
+      "egCn": "它会让周围组织的温度迅速下降。"
+    },
+    {
+      "id": 6, "w": "sudden", "ipa": "/ˈsʌdn/", "pos": "adj.", "core": true,
+      "cn": "突然的",
+      "note": "副词 suddenly 写作常用。all of a sudden 也表示突然，口语化一些。a sudden change 突变。",
+      "eg": "Your body does not like sudden changes.",
+      "egCn": "你的身体受不了突然的变化。"
+    },
+    {
+      "id": 7, "w": "blood", "ipa": "/blʌd/", "pos": "n.", "core": true,
+      "cn": "血，血液",
+      "note": "blood vessel 血管，blood pressure 血压。形容词 bloody 阅读里偶尔见到。注意 oo 发 /ʌ/ 不发 /uː/。",
+      "eg": "The blood vessels near that area expand.",
+      "egCn": "附近的血管扩张开来。"
+    },
+    {
+      "id": 8, "w": "expand", "ipa": "/ɪkˈspænd/", "pos": "v.", "core": false,
+      "cn": "扩大，扩张，膨胀",
+      "note": "expand 强调「变大、撑开」，反义词 contract 或 narrow。科普文章里描述物体体积变化时常用。",
+      "eg": "The blood vessels near that area expand — they open wide to rush warm blood upward.",
+      "egCn": "附近的血管扩张开来，赶紧把温热的血液往上送。"
+    },
+    {
+      "id": 9, "w": "narrow", "ipa": "/ˈnærəʊ/", "pos": "v. / adj.", "core": false,
+      "cn": "变窄，收缩；狭窄的",
+      "note": "作形容词「窄的」，a narrow road 窄路。这篇里作动词，表示血管收缩回去。反义词 wide / widen。",
+      "eg": "Then, just as fast, those vessels narrow again.",
+      "egCn": "紧接着，这些血管又飞快地收缩回去。"
+    },
+    {
+      "id": 10, "w": "rapid", "ipa": "/ˈræpɪd/", "pos": "adj.", "core": false,
+      "cn": "快速的，迅速的",
+      "note": "比 fast 和 quick 更书面。副词 rapidly 在阅读里经常出现。rapid growth / rapid change 是常见搭配。",
+      "eg": "This rapid change sends a signal through a large nerve.",
+      "egCn": "这一快速的变化通过一根大神经发出了信号。"
+    },
+    {
+      "id": 11, "w": "signal", "ipa": "/ˈsɪɡnəl/", "pos": "n. / v.", "core": true,
+      "cn": "信号；发信号",
+      "note": "traffic signal 交通信号灯，send / receive a signal 发出/收到信号。作动词表示「发出信号」或「表明」。",
+      "eg": "When the brain receives the signal, it cannot tell where the trouble started.",
+      "egCn": "大脑收到信号后，分不清疼痛到底来自哪里。"
+    },
+    {
+      "id": 12, "w": "nerve", "ipa": "/nɜːv/", "pos": "n.", "core": true,
+      "cn": "神经",
+      "note": "形容词 nervous 紧张的，是中考高频词。get on sb.'s nerves 让某人心烦，口语里常见。",
+      "eg": "This sends a signal through a large nerve called the trigeminal nerve.",
+      "egCn": "信号通过一根叫三叉神经的大神经传出去。"
+    },
+    {
+      "id": 13, "w": "pain", "ipa": "/peɪn/", "pos": "n.", "core": true,
+      "cn": "疼痛，痛苦",
+      "note": "have a pain in 某处疼。形容词 painful 痛苦的。跟 pane（窗格）读音一样，拼写不同。",
+      "eg": "It reads the pain as coming from the forehead.",
+      "egCn": "大脑把疼痛当成了来自前额的。"
+    },
+    {
+      "id": 14, "w": "warn", "ipa": "/wɔːn/", "pos": "v.", "core": true,
+      "cn": "警告，提醒",
+      "note": "warn sb. about/of sth. 警告某人某事，warn sb. not to do sth. 警告某人别做某事。名词 warning。",
+      "eg": "Some scientists believe it is a way of warning you.",
+      "egCn": "有些科学家认为这是身体在提醒你。"
+    },
+    {
+      "id": 15, "w": "relief", "ipa": "/rɪˈliːf/", "pos": "n.", "core": true,
+      "cn": "缓解，宽慰",
+      "note": "to one's relief 让人宽慰的是，写作常用的状语。with / in relief 如释重负地。feel relief 感到轻松。",
+      "eg": "The good news is that relief comes fast.",
+      "egCn": "好消息是来得快好得也快。"
+    },
+    {
+      "id": 16, "w": "press", "ipa": "/pres/", "pos": "v. / n.", "core": true,
+      "cn": "按，压；新闻界",
+      "note": "press the button 按按钮，press against 紧贴。作名词还有「新闻界」的意思，中考阅读里有时考一词多义。",
+      "eg": "Press your tongue flat against the roof of your mouth.",
+      "egCn": "把舌头贴平在上颚上。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "What causes the sharp pain during brain freeze?",
+      "options": [
+        "The ice cream freezes part of your brain.",
+        "Blood vessels near the roof of your mouth expand and then narrow very quickly.",
+        "The cold goes down your throat and hurts your stomach."
+      ],
+      "answer": 1,
+      "why": "第三段和第四段解释了原因。冰淇淋让上颚附近的血管先扩张再收缩，这个快速变化通过神经发出信号，导致前额疼痛。大脑并没有被冻住，冷的东西也不需要到嗓子里。"
+    },
+    {
+      "q": "Why do you feel the pain in your forehead instead of in your mouth?",
+      "options": [
+        "The trigeminal nerve covers both the mouth and the forehead, so the brain gets confused about where the pain started.",
+        "Cold air goes up through your nose to your forehead.",
+        "Your forehead has more blood vessels than your mouth."
+      ],
+      "answer": 0,
+      "why": "第四段解释了这一点。三叉神经同时管着上颚和前额，大脑收到信号后分不清来源，就把疼痛当成来自前额的。文章没有提到冷空气经过鼻子，也没有说前额血管比嘴里多。"
+    },
+    {
+      "q": "According to the article, what can you do to stop brain freeze quickly?",
+      "options": [
+        "Drink cold water to cool down the blood vessels.",
+        "Close your eyes and wait for about ten minutes.",
+        "Press your tongue against the roof of your mouth to warm it up."
+      ],
+      "answer": 2,
+      "why": "最后一段给出了方法，把舌头贴平在上颚上，舌头的温度会把组织暖回来，血管平静下来，疼痛几秒内消失。文章没有提到喝冷水，而且疼痛只持续几秒，不需要等十分钟。"
+    }
+  ]
+}
