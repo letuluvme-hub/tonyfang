@@ -1,0 +1,149 @@
+{
+  "slug": "en-sleep-brain",
+  "subject": "english",
+  "topic": "Science · Health",
+  "titleCn": "你的大脑为什么需要睡觉",
+  "grade": "初二至初三",
+  "words_count": 342,
+  "intro": "这篇科普文章讲睡眠和学习的关系。一个学生熬夜复习反而考砸了，大脑在睡觉时到底在忙什么，青少年每天该睡多久，怎样才能睡得更好。文章里的词汇以中考高频词为主，perform、memory、experiment、affect 这些词在完形和阅读里经常碰到。",
+  "paragraphs": [
+    {
+      "en": "Li Wei stayed up until one a.m. studying for his English test. He read his vocabulary list again and again, trying to remember every word. But the next morning, he could not [1|perform] well on the exam. His mind felt slow, and he [2|struggled] to answer questions he had known just hours before. What went wrong?",
+      "cn": "李伟为了准备英语考试熬到凌晨一点。他把词汇表翻来覆去地看，想把每个词都记住。可第二天早上考试的时候，他根本发挥不出来。脑子转得很慢，几个小时前明明还会的题，怎么也答不上来。到底哪里出了问题？"
+    },
+    {
+      "en": "The answer lies in how our brains work during sleep. While you sleep, your brain is still busy. It sorts through everything you learned that day and moves important information into long-term [3|memory]. Scientists compare this to organizing files on a computer. Without enough sleep, this [4|process] cannot finish properly.",
+      "cn": "答案藏在大脑睡眠时的工作方式里。你睡觉的时候，大脑并没有闲着。它会把你白天学到的东西整理一遍，把重要的信息存进长期记忆。科学家把这个过程比作整理电脑里的文件。睡眠不足的话，这个过程就没法好好完成。"
+    },
+    {
+      "en": "This matters even more for teenagers. A young person's brain is still [5|developing], especially the parts that control learning. Doctors say teenagers need eight to ten hours of sleep each night, but most middle school students only get six or seven. That [6|amount] may sound close enough, but even a small [7|lack] of sleep makes a real difference.",
+      "cn": "对青少年来说，睡眠更加重要。年轻人的大脑还在发育，尤其是控制学习能力的那些区域。医生说青少年每晚需要八到十个小时的睡眠，可大多数初中生只睡六七个小时。听上去差得不多，但哪怕少睡一点，影响也很明显。"
+    },
+    {
+      "en": "A famous [8|experiment] showed just how much sleep matters for learning. Scientists divided students into two groups. One group slept well the night before a test, while the other group stayed up all night to study. The results were clear. The well-rested group [9|scored] about twenty percent higher. [10|Research] like this tells us that sleep is not wasted time.",
+      "cn": "一个著名的实验表明了睡眠对学习的影响有多大。科学家把学生分成两组。一组考试前一晚睡得好，另一组通宵复习。结果很明显，睡够了的那组成绩高出大约百分之二十。这类研究告诉我们，睡觉并不是在浪费时间。"
+    },
+    {
+      "en": "So why do many teenagers sleep so poorly? One big reason is [11|screens]. The blue light from phones tricks the brain into thinking it is still daytime. Drinking coffee or tea in the afternoon hurts too, because [12|caffeine] keeps the brain awake for hours. And having no fixed sleep [13|schedule] can [14|affect] how quickly you fall asleep.",
+      "cn": "那为什么很多青少年睡不好？一个重要原因是屏幕。手机发出的蓝光会让大脑误以为还是白天。下午喝咖啡或茶也有影响，因为咖啡因能让大脑保持清醒好几个小时。再加上没有固定的作息时间，入睡速度也会受影响。"
+    },
+    {
+      "en": "The good news is that better sleep is not hard to get. First, put your phone away at least thirty minutes before bed. Second, go to sleep at the same time every night. Third, [15|review] your notes before you close your eyes. Your brain will keep working on them overnight, and by morning, the [16|quality] of your memory may surprise you.",
+      "cn": "好消息是，想睡好觉并不难。第一，睡前至少三十分钟把手机放到一边。第二，每天在同一个时间上床。第三，睡觉之前把当天的笔记过一遍。大脑会在夜里继续处理这些内容，到了早上，你记住的东西可能多得出乎意料。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "perform", "ipa": "/pəˈfɔːm/", "pos": "v.", "core": true,
+      "cn": "表现；表演；执行",
+      "note": "perform well/badly 表现好/差，考试和写作里常用。名词 performance 也是中考词。",
+      "eg": "But the next morning, he could not perform well on the exam.",
+      "egCn": "可第二天早上考试的时候，他根本发挥不出来。"
+    },
+    {
+      "id": 2, "w": "struggle", "ipa": "/ˈstrʌɡl/", "pos": "v.", "core": false,
+      "cn": "挣扎；费力地做",
+      "note": "struggle to do sth. 费力做某事，struggle with sth. 跟某事作斗争。阅读理解里描写人物困境时常见。",
+      "eg": "He struggled to answer questions he had known just hours before.",
+      "egCn": "几个小时前明明还会的题，他怎么也答不上来。"
+    },
+    {
+      "id": 3, "w": "memory", "ipa": "/ˈmeməri/", "pos": "n.", "core": true,
+      "cn": "记忆，记忆力",
+      "note": "long-term memory 长期记忆，have a good/bad memory 记性好/差。动词 memorize 背诵、记住，也是考试常见词。",
+      "eg": "It sorts through everything you learned that day and moves important information into long-term memory.",
+      "egCn": "它会把你白天学到的东西整理一遍，把重要的信息存进长期记忆。"
+    },
+    {
+      "id": 4, "w": "process", "ipa": "/ˈprəʊses/", "pos": "n. / v.", "core": false,
+      "cn": "过程；处理",
+      "note": "作名词指一个过程或步骤，作动词指处理信息。in the process of 在……过程中。科普文章里出现频率很高。",
+      "eg": "Without enough sleep, this process cannot finish properly.",
+      "egCn": "睡眠不足的话，这个过程就没法好好完成。"
+    },
+    {
+      "id": 5, "w": "develop", "ipa": "/dɪˈveləp/", "pos": "v.", "core": true,
+      "cn": "发展；发育；开发",
+      "note": "developing country 发展中国家，中考阅读常考话题词。名词 development。注意拼写，p 前面没有 e。",
+      "eg": "A young person's brain is still developing, especially the parts that control learning.",
+      "egCn": "年轻人的大脑还在发育，尤其是控制学习能力的那些区域。"
+    },
+    {
+      "id": 6, "w": "amount", "ipa": "/əˈmaʊnt/", "pos": "n.", "core": true,
+      "cn": "数量，总量",
+      "note": "a large/small amount of 大量/少量的，后面跟不可数名词。跟 number 的区别是中考语法选择题常考点。",
+      "eg": "That amount may sound close enough, but even a small lack of sleep makes a real difference.",
+      "egCn": "听上去差得不多，但哪怕少睡一点，影响也很明显。"
+    },
+    {
+      "id": 7, "w": "lack", "ipa": "/læk/", "pos": "n. / v.", "core": true,
+      "cn": "缺乏，不足",
+      "note": "lack of sth. 缺乏某物，作动词时直接跟宾语，不加 of。a lack of sleep/exercise 是写作好用的搭配。",
+      "eg": "Even a small lack of sleep makes a real difference.",
+      "egCn": "哪怕少睡一点，影响也很明显。"
+    },
+    {
+      "id": 8, "w": "experiment", "ipa": "/ɪkˈsperɪmənt/", "pos": "n.", "core": true,
+      "cn": "实验",
+      "note": "do/carry out an experiment 做实验。science experiment 科学实验。拼写较长，注意中间的 -peri-。",
+      "eg": "A famous experiment showed just how much sleep matters for learning.",
+      "egCn": "一个著名的实验表明了睡眠对学习的影响有多大。"
+    },
+    {
+      "id": 9, "w": "score", "ipa": "/skɔː(r)/", "pos": "v. / n.", "core": true,
+      "cn": "得分；分数",
+      "note": "score high/low 得分高/低，作名词 test score 考试成绩。写作里 get a high score 也常用。",
+      "eg": "The well-rested group scored about twenty percent higher.",
+      "egCn": "睡够了的那组成绩高出大约百分之二十。"
+    },
+    {
+      "id": 10, "w": "research", "ipa": "/rɪˈsɜːtʃ/", "pos": "n.", "core": true,
+      "cn": "研究，调查",
+      "note": "不可数名词，不能说 a research 或 researches。do research on 对……做研究。科普类阅读里经常出现。",
+      "eg": "Research like this tells us that sleep is not wasted time.",
+      "egCn": "这类研究告诉我们，睡觉并不是在浪费时间。"
+    },
+    {
+      "id": 11, "w": "screen", "ipa": "/skriːn/", "pos": "n.", "core": true,
+      "cn": "屏幕，荧幕",
+      "note": "screen time 屏幕时间，on screen 在屏幕上。近年中考阅读经常涉及手机和屏幕使用的话题。",
+      "eg": "One big reason is screens.",
+      "egCn": "一个重要原因是屏幕。"
+    },
+    {
+      "id": 12, "w": "caffeine", "ipa": "/ˈkæfiːn/", "pos": "n.", "core": false,
+      "cn": "咖啡因",
+      "note": "不可数名词。含咖啡因的饮料包括 coffee、tea、energy drinks。科普类阅读里是常见话题词。",
+      "eg": "Drinking coffee or tea in the afternoon hurts too, because caffeine keeps the brain awake for hours.",
+      "egCn": "下午喝咖啡或茶也有影响，因为咖啡因能让大脑保持清醒好几个小时。"
+    },
+    {
+      "id": 13, "w": "schedule", "ipa": "/ˈʃedjuːl/", "pos": "n.", "core": false,
+      "cn": "时间表，日程",
+      "note": "on schedule 按时，behind schedule 落后于计划。sleep schedule 指每天固定的作息时间。",
+      "eg": "Having no fixed sleep schedule can affect how quickly you fall asleep.",
+      "egCn": "没有固定的作息时间会影响入睡的速度。"
+    },
+    {
+      "id": 14, "w": "affect", "ipa": "/əˈfekt/", "pos": "v.", "core": true,
+      "cn": "影响",
+      "note": "affect 是动词，effect 是名词，拼写混淆是中考常考点。affect sb./sth. 后面直接跟宾语，不加介词。",
+      "eg": "Having no fixed sleep schedule can affect how quickly you fall asleep.",
+      "egCn": "没有固定的作息时间会影响入睡的速度。"
+    },
+    {
+      "id": 15, "w": "review", "ipa": "/rɪˈvjuː/", "pos": "v.", "core": true,
+      "cn": "复习；回顾",
+      "note": "review for a test 为考试复习。也可以作名词，book review 书评。写作中用 review 比 go over 更正式。",
+      "eg": "Third, review your notes before you close your eyes.",
+      "egCn": "第三，睡觉之前把当天的笔记过一遍。"
+    },
+    {
+      "id": 16, "w": "quality", "ipa": "/ˈkwɒləti/", "pos": "n.", "core": false,
+      "cn": "质量，品质",
+      "note": "high/good quality 高质量，quality of life 生活质量。也可以作形容词表示「优质的」，如 quality time 有意义的时光。",
+      "eg": "By morning, the quality of your memory may surprise you.",
+      "egCn": "到了早上，你记住的东西可能多得出乎意料。"
+    }
+  ]
+}

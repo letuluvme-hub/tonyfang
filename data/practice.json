@@ -220,6 +220,18 @@
       }
     },
     {
+      "slug": "wenyan-zhengrenmaili",
+      "subject": "wenyan",
+      "title": "郑人买履：宁信尺寸也不信自己的脚",
+      "navTitle": "郑人买履（10 词）",
+      "date": "2026-08-13",
+      "summary": "《韩非子》寓言，约 60 字。郑国人量好脚的尺寸去买鞋，到了集市忘带尺寸，回家取来时集市已散。旁人问他为什么不用脚试，他说宁可信尺寸。10 个标注实词里 7 个课内学过，「度」字一词两义是全篇的考点核心。",
+      "method": {
+        "slug": "zhongkao-chinese-wenyanwen",
+        "why": "课外文言的三遍读法，以及实词卡怎么做"
+      }
+    },
+    {
       "slug": "en-ai-homework",
       "subject": "english",
       "title": "When the Machine Does Your Homework",
@@ -255,6 +267,81 @@
       "method": {
         "slug": "zhongkao-physics-concepts",
         "why": "概念三验：说得出条件、举得出反例、画得出光路图"
+      }
+    },
+    {
+      "slug": "yuedu-loudengpao",
+      "subject": "yuedu",
+      "title": "楼道灯：谁在天亮前把灯换好的",
+      "navTitle": "记叙文四题型 · 楼道灯",
+      "date": "2026-08-13",
+      "summary": "原创记叙文约 1000 字，老楼道的灯总是坏，每次天亮前就有人换好。叙述者从嫌黑到好奇再到发现是五楼的老人每天凌晨检查六层楼十二盏灯。老人住院后灯暗了一个多星期，叙述者自己买灯泡换上。四道题分别考概括、人物形象、赏析和理解感悟，共 16 分。",
+      "method": {
+        "slug": "zhongkao-chinese-reading",
+        "why": "拆参考答案那一步，这里替你拆好了，照着比自己丢的是哪个点"
+      }
+    },
+    {
+      "slug": "zuowen-nayike",
+      "subject": "zuowen",
+      "title": "那一刻，我____：半命题怎么选准一个瞬间",
+      "navTitle": "半命题 · 那一刻",
+      "date": "2026-08-13",
+      "summary": "以「那一刻，我____」为题的半命题作文。先把立意拆成事件层、情感层、认识层三档，各标出分数段；给五张素材卡（父母变老、老师严厉、朋友沉默帮忙、失败后看法不同、一次不一样的告别）；范文约 640 字写「那一刻，我长大了」，看见爸爸拧不开瓶盖的手在抖。范文默认收起，先自己写再点开。",
+      "method": {
+        "slug": "zhongkao-chinese-writing",
+        "why": "立意分三层那套说法，这里配了一道题和一篇范文，逐段对着看"
+      }
+    },
+    {
+      "slug": "en-sleep-brain",
+      "subject": "english",
+      "title": "Why Your Brain Needs Sleep",
+      "navTitle": "大脑为什么要睡觉（16 词）",
+      "date": "2026-08-13",
+      "summary": "一个初中生熬夜背书反而考砸了，引出大脑在睡眠中怎么整理和存储记忆。文章接着给出实验数据（睡好的学生比通宵的高 20%）和三个管用的睡眠习惯。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "phy-lever-pulley",
+      "subject": "physics",
+      "title": "简单机械：杠杆画力臂和滑轮组数绳子",
+      "navTitle": "杠杆与滑轮",
+      "point": "简单机械",
+      "date": "2026-08-13",
+      "summary": "杠杆平衡条件、三种杠杆分类、定滑轮和动滑轮的区别、滑轮组绳子段数和机械效率的算法。三道题从杠杆平衡基础算力，到滑轮组求拉力和效率，再到杠杆加浮力的综合压轴。",
+      "method": {
+        "slug": "zhongkao-physics-concepts",
+        "why": "实验题给分给的是因果链，力臂画法和绳子段数判断是两个年年出的点"
+      }
+    },
+    {
+      "slug": "chem-metal-activity",
+      "subject": "chem",
+      "title": "金属活动性：从置换反应到滤液滤渣压轴",
+      "navTitle": "金属活动性",
+      "point": "金属活动性",
+      "date": "2026-08-13",
+      "summary": "金属活动性顺序表、置换反应三条判断规则、实验设计验证方法、现象描述三件事、铁生成亚铁盐的易错点。三道题从铁钉放入硫酸铜的基础题，到设计实验验证铁铜银顺序，再到锌粉加入混合盐溶液的滤液滤渣压轴。",
+      "method": {
+        "slug": "zhongkao-chemistry-concepts",
+        "why": "把五十分拆成记忆、计算、探究三堆，这里练的是探究堆"
+      }
+    },
+    {
+      "slug": "math-congruent-tri",
+      "subject": "math",
+      "title": "全等三角形的五种判定，从公共边到互余凑角",
+      "navTitle": "全等三角形五判定",
+      "point": "全等三角形",
+      "date": "2026-08-13",
+      "summary": "SSS、SAS、ASA、AAS、HL 五种判定方法逐个用。三道题从证等腰三角形（SAS 加公共边）到拆四边形找内错角（SAS），再到等腰直角三角形里用互余凑等角（AAS）。每步写了为什么这么走，也标了最容易踩的坑。",
+      "method": {
+        "slug": "zhongkao-math-hard-problems",
+        "why": "压轴题的三级练法，几何证明第一步就是全等，这里练找等量到选判定"
       }
     }
   ]
