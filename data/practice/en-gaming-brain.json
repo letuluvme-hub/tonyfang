@@ -1,0 +1,181 @@
+{
+  "slug": "en-gaming-brain",
+  "subject": "english",
+  "topic": "Gaming · Brain Science",
+  "titleCn": "打游戏到底伤不伤脑子",
+  "grade": "初二至初三",
+  "words_count": 331,
+  "intro": "这篇文章讲打游戏对大脑的真实影响。快节奏射击能练反应速度，策略游戏能培养创造性思维，听着挺美。但成瘾、注意力下降、睡眠不足也是实打实的问题。到底是好是坏？读完你会发现答案比一句话复杂得多。文章里的词汇以中考高频词为主，reaction、decision、focus、control 这些在阅读和完形里经常碰到。",
+  "paragraphs": [
+    {
+      "en": "Your parents have probably told you that video games are rotting your [1|brain]. Scientists say... well, it depends on which part of the brain you ask about. Over the past ten years, [2|research] teams around the world have studied thousands of young gamers. Their findings are more [3|complex] than either side expected. Before you use this as an excuse to play all weekend, read the next paragraph.",
+      "cn": "你爸妈大概跟你说过，打游戏会把脑子打坏。科学家的回答嘛，得看你问的是大脑哪个部分。过去十年，世界各地的研究团队测了几千个年轻玩家，结果比哪边想的都复杂。不过先别拿这个当借口打一整个周末，往下读一段再说。"
+    },
+    {
+      "en": "Fast action games can sharpen your [4|reaction] time — the speed at which your brain responds to a sudden change on screen. Players who game regularly also make quicker [5|decisions] under pressure. Several studies show that games improve [6|visual] thinking, the ability to picture a shape from different angles and [7|solve] spatial problems in your head.",
+      "cn": "快节奏的动作游戏能磨快你的反应速度，也就是大脑对屏幕上突然变化做出回应的快慢。经常打游戏的人在压力下做判断也更利索。好几项研究还显示，游戏能提高视觉思维能力，让你更擅长在脑子里翻转形状、解决空间问题。"
+    },
+    {
+      "en": "Strategy games push your brain in another direction. They ask you to plan, fail, adjust, and try again. That loop builds [8|creative] thinking. Every time you face a new [9|challenge] in a game, your brain practises switching between ideas, and that skill carries over into schoolwork and real life.",
+      "cn": "策略类游戏锻炼的是另一个方向。你得定计划、失败、调整、再来一次。这个循环能培养创造性思维。每次在游戏里碰到新的难关，大脑就练了一遍在不同思路之间切换，这个本事放到学习和日常生活里一样管用。"
+    },
+    {
+      "en": "Now the bad news. The same reward system that makes games exciting can also cause [10|addiction]. When a game gives you points, coins, or a victory screen every few minutes, your brain starts wanting more. It becomes harder to [11|focus] on slower tasks like reading or homework, and some players lose [12|control] of how much time they spend playing.",
+      "cn": "坏消息来了。游戏之所以让人兴奋，靠的是大脑里的奖励系统，而这个系统也能引发成瘾。游戏每隔几分钟就发积分、金币或胜利画面，大脑就开始想要更多。于是再去做读书写作业这类慢活，就更难集中注意力了，有些玩家管不住自己花多少时间在游戏上。"
+    },
+    {
+      "en": "Sleep is another problem. Many teens play late into the night and go to school the next day feeling exhausted. Over time, this does real [13|harm] to memory and learning. If gaming becomes your only [14|habit] after school, your body and your friendships both pay the price.",
+      "cn": "睡眠也是个问题。很多青少年打到深夜，第二天到学校整个人都是废的。时间一长，记忆和学习能力真会受损。如果放学后只剩打游戏这一个习惯，身体和朋友关系都要付代价。"
+    },
+    {
+      "en": "So are video games good or bad? The honest answer is that both sides have a point. Games can [15|benefit] your brain, but only when you play in moderation. The key is [16|balance] — enjoy your games, get your sleep, and keep the rest of your life moving. Your brain will thank you either way.",
+      "cn": "那游戏到底是好是坏？说实话，两边各有各的道理。游戏确实能让大脑受益，前提是别过量。关键在于平衡，玩该玩的，睡该睡的，别让生活只剩下一件事。你的大脑两头都会领情。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "brain", "ipa": "/breɪn/", "pos": "n.", "core": true,
+      "cn": "大脑，脑",
+      "note": "中考科普类阅读里出现率很高。use your brain 动动脑子。注意元音字母组合 ai 发 /eɪ/，跟 rain、train 同一类。",
+      "eg": "Your parents have probably told you that video games are rotting your brain.",
+      "egCn": "你爸妈大概跟你说过，打游戏会把脑子打坏。"
+    },
+    {
+      "id": 2, "w": "research", "ipa": "/rɪˈsɜːtʃ/", "pos": "n.", "core": true,
+      "cn": "研究，调查",
+      "note": "不可数名词，不能说 a research。do research on 对……做研究。科普类文章里几乎每篇都有这个词。",
+      "eg": "Research teams around the world have studied thousands of young gamers.",
+      "egCn": "世界各地的研究团队测了几千个年轻玩家。"
+    },
+    {
+      "id": 3, "w": "complex", "ipa": "/ˈkɒmpleks/", "pos": "adj.", "core": false,
+      "cn": "复杂的",
+      "note": "比 difficult 多一层意思，强调事情有多个层面交织在一起。阅读里遇到它可以替换成 not simple 来理解。",
+      "eg": "Their findings are more complex than either side expected.",
+      "egCn": "结果比哪边想的都复杂。"
+    },
+    {
+      "id": 4, "w": "reaction", "ipa": "/riˈækʃn/", "pos": "n.", "core": true,
+      "cn": "反应",
+      "note": "reaction time 反应时间，have a quick/slow reaction 反应快/慢。动词 react，react to sth. 对……作出反应。化学课上说的「反应」也是这个词。",
+      "eg": "Fast action games can sharpen your reaction time.",
+      "egCn": "快节奏的动作游戏能磨快你的反应速度。"
+    },
+    {
+      "id": 5, "w": "decision", "ipa": "/dɪˈsɪʒn/", "pos": "n.", "core": true,
+      "cn": "决定，决策",
+      "note": "make a decision 做决定，写作必背搭配。动词 decide 后面跟 to do sth.，decide on sth. 决定某事。",
+      "eg": "Players who game regularly also make quicker decisions under pressure.",
+      "egCn": "经常打游戏的人在压力下做判断也更利索。"
+    },
+    {
+      "id": 6, "w": "visual", "ipa": "/ˈvɪʒuəl/", "pos": "adj.", "core": false,
+      "cn": "视觉的",
+      "note": "来自 vision（视力）。visual effect 视觉效果。科普类阅读里的拓展词，认识就行，写作里用不太到。",
+      "eg": "Several studies show that games improve visual thinking.",
+      "egCn": "好几项研究显示游戏能提高视觉思维能力。"
+    },
+    {
+      "id": 7, "w": "solve", "ipa": "/sɒlv/", "pos": "v.", "core": true,
+      "cn": "解决，解答",
+      "note": "solve a problem 解决问题，solve a puzzle 解谜。名词 solution，注意搭配是 solution to（不用 of）。",
+      "eg": "Games improve the ability to picture a shape from different angles and solve spatial problems.",
+      "egCn": "游戏能让你更擅长从不同角度想象形状、解决空间问题。"
+    },
+    {
+      "id": 8, "w": "creative", "ipa": "/kriˈeɪtɪv/", "pos": "adj.", "core": true,
+      "cn": "有创造力的",
+      "note": "名词 creativity 创造力，动词 create 创造。creative thinking 创造性思维，写作里描述解题方法时可以用。",
+      "eg": "That loop builds creative thinking.",
+      "egCn": "这个循环能培养创造性思维。"
+    },
+    {
+      "id": 9, "w": "challenge", "ipa": "/ˈtʃælɪndʒ/", "pos": "n. / v.", "core": true,
+      "cn": "挑战；向……挑战",
+      "note": "face a challenge 面对挑战。形容词 challenging 有挑战性的，写作里可以替代 difficult，更高级。",
+      "eg": "Every time you face a new challenge in a game, your brain practises switching between ideas.",
+      "egCn": "每次在游戏里碰到新的难关，大脑就练了一遍在不同思路之间切换。"
+    },
+    {
+      "id": 10, "w": "addiction", "ipa": "/əˈdɪkʃn/", "pos": "n.", "core": false,
+      "cn": "上瘾，成瘾",
+      "note": "形容词 addicted，be addicted to 对……上瘾，to 是介词后面跟名词或动名词。近年中考话题阅读里常见。",
+      "eg": "The same reward system that makes games exciting can also cause addiction.",
+      "egCn": "游戏之所以让人兴奋，靠的是大脑里的奖励系统，而这个系统也能引发成瘾。"
+    },
+    {
+      "id": 11, "w": "focus", "ipa": "/ˈfəʊkəs/", "pos": "v. / n.", "core": true,
+      "cn": "集中（注意力）；焦点",
+      "note": "focus on 集中于，固定搭配。写作里可以替代 pay attention to，更简洁。名词和动词同形。",
+      "eg": "It becomes harder to focus on slower tasks like reading or homework.",
+      "egCn": "再去做读书写作业这类慢活，就更难集中注意力了。"
+    },
+    {
+      "id": 12, "w": "control", "ipa": "/kənˈtrəʊl/", "pos": "n. / v.", "core": true,
+      "cn": "控制，掌控",
+      "note": "lose control of 失去对……的控制，under control 在掌控中。动词变形注意双写 l，controlled、controlling。",
+      "eg": "Some players lose control of how much time they spend playing.",
+      "egCn": "有些玩家管不住自己花多少时间在游戏上。"
+    },
+    {
+      "id": 13, "w": "harm", "ipa": "/hɑːm/", "pos": "n. / v.", "core": false,
+      "cn": "伤害，损害",
+      "note": "do harm to 对……造成伤害。形容词 harmful，be harmful to 意思一样。完形和阅读里两种说法都常考。",
+      "eg": "Over time, this does real harm to memory and learning.",
+      "egCn": "时间一长，记忆和学习能力真会受损。"
+    },
+    {
+      "id": 14, "w": "habit", "ipa": "/ˈhæbɪt/", "pos": "n.", "core": true,
+      "cn": "习惯",
+      "note": "form/develop a habit 养成习惯，get into the habit of doing sth. 养成做某事的习惯。写作里描述好习惯坏习惯都会用到这个词。",
+      "eg": "If gaming becomes your only habit after school, your body and your friendships both pay the price.",
+      "egCn": "如果放学后只剩打游戏这一个习惯，身体和朋友关系都要付代价。"
+    },
+    {
+      "id": 15, "w": "benefit", "ipa": "/ˈbenɪfɪt/", "pos": "v. / n.", "core": false,
+      "cn": "使受益；好处",
+      "note": "benefit from 从……中获益，be of benefit to 对……有益。阅读理解里跟 advantage 是近义词，注意区分。",
+      "eg": "Games can benefit your brain, but only when you play in moderation.",
+      "egCn": "游戏确实能让大脑受益，前提是别过量。"
+    },
+    {
+      "id": 16, "w": "balance", "ipa": "/ˈbæləns/", "pos": "n. / v.", "core": true,
+      "cn": "平衡",
+      "note": "keep a balance between A and B 在A和B之间保持平衡。a balanced diet 均衡饮食，也是阅读常见搭配。",
+      "eg": "The key is balance — enjoy your games, get your sleep, and keep the rest of your life moving.",
+      "egCn": "关键在于平衡，玩该玩的，睡该睡的，别让生活只剩下一件事。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "According to the article, what can fast action games improve?",
+      "options": [
+        "Your ability to write essays more quickly.",
+        "Your reaction speed and decision-making under pressure.",
+        "Your long-term memory for vocabulary."
+      ],
+      "answer": 1,
+      "why": "第二段明确说快节奏的动作游戏能磨快反应速度，经常打游戏的人在压力下做判断更利索。文章没提写作文，也没说游戏能提高词汇的长期记忆。"
+    },
+    {
+      "q": "Why does the author say some players find it hard to focus on homework?",
+      "options": [
+        "Because homework has too many pages to finish.",
+        "Because the reward system in games trains the brain to want quick rewards.",
+        "Because their parents take away their computers at night."
+      ],
+      "answer": 1,
+      "why": "第四段讲游戏的奖励系统每隔几分钟就发积分和胜利画面，大脑习惯了就更难在慢活上集中注意力。作业页数和父母没收电脑都跟这段的内容无关。"
+    },
+    {
+      "q": "What is the author's final message about video games?",
+      "options": [
+        "Students should stop playing video games completely.",
+        "Playing more games will make students smarter.",
+        "Games have both good and bad effects, and balance matters most."
+      ],
+      "answer": 2,
+      "why": "最后一段说两边各有道理，游戏确实能让大脑受益但前提是别过量，关键在于平衡。全文既没叫大家别玩，也没说多玩就能变聪明。"
+    }
+  ]
+}

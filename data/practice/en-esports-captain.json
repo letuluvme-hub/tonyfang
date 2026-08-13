@@ -5,11 +5,11 @@
   "titleCn": "挑队友的那个孩子",
   "grade": "初二至初三",
   "words_count": 318,
-  "intro": "这篇讲一个初二男生被教练指派挑人打决赛，落选的两个好朋友不跟他说话了。故事本身不难，生词都是中考卷子上会考的那批，其中 persuade、admit、depend 三个的搭配几乎年年考。",
+  "intro": "教练叫你挑五个人打决赛，你的两个好朋友落选了，午饭就不跟你坐了。这个故事读起来快，但 persuade、admit、depend 三个词的搭配中考几乎年年出。",
   "paragraphs": [
     {
-      "en": "Leo was thirteen when his school opened an esports club. Twenty students signed up, but only five could play in the [1|final] match. The coach handed Leo the list and asked him to [2|select] the five. Leo had never carried that kind of [3|responsibility] before.",
-      "cn": "Leo 十三岁那年学校开了电竞社。二十个人报名，决赛只能上五个。教练把名单交给他，让他挑出这五个人。这么大的责任他还是头一回担。"
+      "en": "Have you ever had to choose between winning and keeping your friends? Leo was thirteen when his coach handed him a list of twenty names. Only five would play in the [1|final]. The rest would watch. The coach wanted Leo to [2|select] the five — and that kind of [3|responsibility] lands differently when two of those twenty names belong to your best friends.",
+      "cn": "你有没有遇到过这种事，赢和留住朋友只能选一样？Leo 十三岁那年，教练递给他一张二十个人的名单。只有五个人能打决赛，其余的只能看。教练让 Leo 来挑这五个人。这份责任搁在谁身上都重，可那二十个名字里有两个是你最好的朋友，那就完全不一样了。"
     },
     {
       "en": "The first week went badly. Two of his closest friends were left off the list, and they stopped sitting with him at lunch. Leo wanted to change his choices. His coach shook his head and said one thing: \"A team is five people who trust the same plan.\"",
@@ -41,22 +41,22 @@
       "id": 1, "w": "final", "ipa": "/ˈfaɪnl/", "pos": "n. / adj.", "core": true,
       "cn": "决赛；最后的，最终的",
       "note": "作名词是「决赛」，作形容词是「最后的」。中考阅读里两种词性都出现过。",
-      "eg": "Only five could play in the final match.",
-      "egCn": "决赛只有五个人能上场。"
+      "eg": "Only five would play in the final.",
+      "egCn": "只有五个人能打决赛。"
     },
     {
       "id": 2, "w": "select", "ipa": "/sɪˈlekt/", "pos": "v.", "core": false,
       "cn": "挑选，选拔",
       "note": "比 choose 正式，用在挑选拔的场合。select sb. to do sth. 挑某人做某事。",
-      "eg": "The coach asked him to select the five.",
-      "egCn": "教练让他挑出这五个人。"
+      "eg": "The coach wanted Leo to select the five.",
+      "egCn": "教练让 Leo 来挑这五个人。"
     },
     {
       "id": 3, "w": "responsibility", "ipa": "/rɪˌspɒnsəˈbɪləti/", "pos": "n.", "core": true,
       "cn": "责任，职责",
       "note": "形容词是 responsible，be responsible for 对……负责。这一组写作里很常用。",
-      "eg": "He had never carried that kind of responsibility before.",
-      "egCn": "这么大的责任他还是头一回担。"
+      "eg": "That kind of responsibility lands differently when two names belong to your best friends.",
+      "egCn": "那二十个名字里有两个是你最好的朋友，这份责任就完全不一样了。"
     },
     {
       "id": 4, "w": "persuade", "ipa": "/pəˈsweɪd/", "pos": "v.", "core": true,

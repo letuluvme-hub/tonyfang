@@ -5,11 +5,11 @@
   "titleCn": "为什么「再看一条」总会变成一小时",
   "grade": "初二至初三",
   "words_count": 332,
-  "intro": "打算刷五分钟，抬头一小时过去了。这篇讲 App 是怎么做到的，也讲三个真能管用的办法。生词偏科技和心理这一类，中考阅读的说明文常考这个题材。",
+  "intro": "打算刷五分钟，抬头一小时过去了。这不全是你意志力的问题，App 就是这么设计的。这篇讲它怎么把你留住的，也讲三个真管用的办法。design、avoid、limit 这些词说明文里老出现。",
   "paragraphs": [
     {
-      "en": "You open the app to watch one video. Forty minutes later you are still there, and you cannot name a single clip you saw. This happens to almost everyone, and it is not a sign that your willpower is broken. The app was [1|designed] to hold your [2|attention], and it is very good at its job.",
-      "cn": "你打开 App 想看一条视频。四十分钟后你还在刷，而且说不出刚才看过哪一条。这事几乎每个人都遇到过，跟意志力薄弱没什么关系。这个 App 就是为了留住你的注意力做出来的，而且做得很好。"
+      "en": "You open the app to watch one video. Just one. Forty minutes later you are still scrolling, and you cannot name a single clip you saw. Before you blame yourself, here is something worth knowing: the app was [1|designed] to hold your [2|attention], and it is better at its job than you are at resisting it.",
+      "cn": "你打开 App 想看一条视频。就一条。四十分钟后你还在刷，而且说不出刚才看过哪一条。先别怪自己，有件事值得知道：这个 App 就是为了抓住你的注意力做出来的，而且它做这件事比你抵抗它厉害得多。"
     },
     {
       "en": "Here is the part that matters. The app cannot [3|predict] which video you will love. It does not need to. It only needs to keep the next one uncertain. Some clips bore you and some feel like a small [4|reward], and because you never know which is coming, stopping feels like giving up right before the good one.",

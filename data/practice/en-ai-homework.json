@@ -5,11 +5,11 @@
   "titleCn": "当机器替你写作业",
   "grade": "初二至初三",
   "words_count": 336,
-  "intro": "这篇讲一个初二女生偶然发现了 AI 工具，用它来写作业，成绩飙升，结果期中考试翻车了。故事不长，但里面好几个中考必背词都是卷子上的常客，像 realize、depend on、be honest with，完形和写作年年考。读完想一想：工具到底应该怎么用才对？",
+  "intro": "一个初二女生用 AI 写作业，成绩飙升，同学都来找她帮忙。然后期中考试来了，手边只有一支笔。realize、depend on、be honest with 这些词完形和写作年年考。",
   "paragraphs": [
     {
-      "en": "Mia was in eighth grade when she [1|discovered] a new AI tool on her phone. It could answer any homework question and write essays in seconds. She told nobody about it at first, but the [2|shortcut] was too good to give up.",
-      "cn": "Mia 上初二时在手机上发现了一款新的 AI 工具。它能回答任何作业问题，几秒钟就写出一篇作文。她一开始谁也没告诉，但这条捷径实在太好了，舍不得放弃。"
+      "en": "What if you found a tool that could finish all your homework — perfectly — in under ten seconds? Mia [1|discovered] one on her phone in eighth grade. It answered every question, wrote essays that got full marks, and nobody had a clue. The [2|shortcut] felt like a superpower.",
+      "cn": "要是有一个工具，十秒之内帮你把所有作业做完，还全对呢？Mia 上初二时在手机上就发现了这么一个东西。它能回答所有问题，写出来的作文拿满分，没人看得出来。这条捷径用起来像开了挂。"
     },
     {
       "en": "That week, Mia used the AI to [3|complete] every English exercise. The sentences were smooth and correct. Her teacher, Ms. Chen, gave her full marks and even read one paragraph out loud to the class. Mia felt [4|proud], yet a small voice inside asked whether she really [5|deserved] the praise.",
@@ -37,15 +37,15 @@
       "id": 1, "w": "discover", "ipa": "/dɪˈskʌvə(r)/", "pos": "v.", "core": true,
       "cn": "发现，发觉",
       "note": "discover 后面直接跟宾语，不加 about。名词 discovery 阅读理解题干里经常出现。完形常考。",
-      "eg": "Mia was in eighth grade when she discovered a new AI tool.",
-      "egCn": "Mia 上初二时发现了一款新的 AI 工具。"
+      "eg": "Mia discovered one on her phone in eighth grade.",
+      "egCn": "Mia 上初二时在手机上发现了这么一个东西。"
     },
     {
       "id": 2, "w": "shortcut", "ipa": "/ˈʃɔːtkʌt/", "pos": "n.", "core": false,
       "cn": "捷径，近路",
       "note": "take a shortcut 走捷径，可以指实际的近路，也可以比喻做事图省事。阅读里常用作比喻义。",
-      "eg": "The shortcut was too good to give up.",
-      "egCn": "这条捷径好得让人舍不得放弃。"
+      "eg": "The shortcut felt like a superpower.",
+      "egCn": "这条捷径用起来像开了挂。"
     },
     {
       "id": 3, "w": "complete", "ipa": "/kəmˈpliːt/", "pos": "v. / adj.", "core": true,
