@@ -69,10 +69,10 @@
 - [英语范文精读（二）：书信、议论文与写人](https://fangtuo.top/blog/english-essay-practice-2)：三篇不同体裁范文（A Letter to My Future Self / Should Students Use Mobile Phones at School / The Person I Admire Most），练书信格式、议论结构和写人技巧。
 - [英语范文精读（三）：四篇实用话题作文](https://fangtuo.top/blog/english-essay-practice-3)：四篇实用话题范文（How to Stay Healthy / An Unforgettable Trip / My Dream Job / Protecting the Environment），附生词、写作技巧和翻译。
 - [数学例题精练：代数与方程](https://fangtuo.top/blog/math-practice-algebra)：8 道代数例题覆盖一元一次方程、一元二次方程（含公式法与因式分解）、分式方程（含增根检验）、不等式与不等式组（含整数解），每题逐步解析。
-- [数学例题精练：几何](https://fangtuo.top/blog/math-practice-geometry)：8 道几何例题覆盖三角形全等与相似判定、平行四边形与矩形性质、圆的弧长与面积、坐标几何与综合证明，每题逐步解析。
+- [数学例题精练：几何](https://fangtuo.top/blog/math-practice-geometry)：8 道几何例题覆盖三角形全等与相似判定、平行四边形与矩形性质、圆的弧长与面积、坐标几何与综合证明，每题配图并逐步解析。
 - [数学例题精练：函数](https://fangtuo.top/blog/math-practice-functions)：8 道函数例题覆盖一次函数求解析式与应用、反比例函数图像性质、二次函数顶点式转换与抛物线应用、函数综合（直线与双曲线交点、抛物线面积），每题逐步解析。
 - [文言文精读练习（一）：三篇中考必背古文逐句精讲](https://fangtuo.top/blog/wenyanwen-practice-1)：三篇必背古文（《陋室铭》《爱莲说》《送东阳马生序》节选）逐句精讲，每篇附 10+ 重点字词注释、3 道句子翻译练习、3 道理解分析题，含详细答案。
-- [物理例题精练：力学](https://fangtuo.top/blog/physics-practice-mechanics)：8 道力学例题覆盖二力平衡与牛顿定律、固体与液体压强计算、浮力与物体浮沉、杠杆平衡与滑轮组效率，每题附公式推导和计算过程（g = 10 N/kg）。
+- [物理例题精练：力学](https://fangtuo.top/blog/physics-practice-mechanics)：8 道力学例题覆盖二力平衡与牛顿定律、固体与液体压强计算、浮力与物体浮沉、杠杆平衡与滑轮组效率，每题配示意图，附公式推导和计算过程（g = 10 N/kg）。
 - [化学例题精练：核心知识点](https://fangtuo.top/blog/chemistry-practice-basics)：8 道化学例题覆盖化学方程式配平与质量计算、溶质质量分数与溶解度、酸碱盐反应判断与离子方程式、金属活动性顺序与置换反应，每题逐步解析。
 - [上海「四校」逐校拆解：上中、华二、复附、交附到底有什么不同](https://fangtuo.top/blog/shanghai-sixiao-overview)：四校统招线只差 3–5 分，真正的区别在办学风格——上中理科最强管理最严、华二竞赛金牌最多、复附人文通识最好且进复旦占比最高、交附工科科创突出且进交大占比最高。附四校对比表与「按学科倾向 + 按孩子性格」两条选校判断。
 - [八大金刚逐校盘点：四校之外最值得冲的八所上海市重点](https://fangtuo.top/blog/shanghai-bada-jingang)：七宝（准四校）、南模、建平、格致、大同、延安、控江、复兴逐校分析统招线、一本率与特色。三条实操建议：本区八大优先（名额分配是最大通道）、七宝是唯一值得跨区冲的、进校后实验班与普通班的差距比校际差距更大。
