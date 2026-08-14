@@ -400,35 +400,18 @@ table,
     </nav>
   </div>
 
-  <div style="padding:22px 22px 10px;position:relative;overflow:hidden;">
-    <div style="position:absolute;right:-30px;top:-6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:150px;font-weight:900;color:var(--color-paper-3);line-height:1;user-select:none;">拓</div>
-    <div style="position:relative;">
-      <div style="display:inline-flex;align-items:center;gap:8px;background:var(--color-paper-2);border:1px solid var(--color-border);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--color-muted);margin-bottom:12px;">
-        <span style="width:7px;height:7px;background:var(--color-ok);border-radius:50%;"></span>上海中考 · 34 份练习材料免费用
-      </div>
-      <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.4;font-weight:900;">初中这几年，先教会孩子自己学。</h1>
-      <p style="margin:0;font-size:14px;color:var(--color-muted);">语数英物化的练习材料公开写在下面，点开就能做。练不动的地方我来带，<a href="#wechat" data-cta="hero" style="color:var(--color-brand);font-weight:700;border-bottom:1px solid var(--color-tutoring-border);">第一次学情诊断免费</a>。</p>
-    </div>
-  </div>
-
-  <!-- 边读边练：首页正文只剩这一块。学科条、进度条、按科分节的课程表都由
-       scripts/gen_practice.py 从 data/practice.json 生成，勿手改标记之间的内容。
+  <!-- 边读边练：首页正文只剩这一块，所以版块标题就是页面的 h1。
+       学科条、进度行、按科分节的课程表都由 scripts/gen_practice.py
+       从 data/practice.json 生成，勿手改标记之间的内容。
        每科先露两条、其余收进「还有 N 篇」，收起是 practice.js 施加的，
        关掉 JS 三十四条全在页面上。 -->
-  <div id="lianxi" style="scroll-margin-top:64px;padding:6px 22px 12px;">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;">
-      <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;letter-spacing:1px;margin:0;">边读边练</h2>
-      <a href="/zhongkao" style="font-size:13px;color:var(--color-muted-2);">五科方法 →</a>
+  <div id="lianxi" style="scroll-margin-top:64px;padding:18px 22px 12px;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;">
+      <h1 style="margin:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;line-height:1.35;font-weight:900;">上海中考边读边练</h1>
+      <a href="/zhongkao" style="flex-shrink:0;font-size:13px;color:var(--color-muted-2);">五科方法 →</a>
     </div>
-    <div style="font-size:12.5px;color:var(--color-muted-2);margin-bottom:10px;">不用注册也不收费，转给同学也是点开就能用</div>
-
-    <!-- 怎么用：一半的人是从别人的转发进来的，得先知道答案是收起来的、要自己做完再点开。
-         原来这里是一张三步卡片，占掉一百六十来像素，把第一条材料挤到第二屏去了；
-         三步的完整版每份材料的页面开头都有，首页留一句话就够。 -->
-    <div style="display:flex;gap:9px;align-items:flex-start;background:var(--color-paper-2);border-radius:10px;padding:9px 12px;margin-bottom:12px;">
-      <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);line-height:1.7;">怎么用</span>
-      <span style="flex:1;min-width:0;font-size:12.5px;color:var(--color-muted);line-height:1.7;">先自己做完，再点开对答案，错的记下来。答案和解析都收在按钮后面。</span>
-    </div>
+    <p style="margin:0 0 4px;font-size:14px;color:var(--color-muted);line-height:1.7;">语数英物化的练习材料，点开就能做，不用注册也不收费。答案和解析收在按钮后面，先自己做完再对。</p>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--color-muted-3);line-height:1.7;">练不动的地方我来带，<a href="#wechat" data-cta="hero" style="color:var(--color-brand);font-weight:700;">第一次学情诊断免费</a>。</p>
   <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
       <a href="#lianxi-english" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 11px;">英语 15</a>
@@ -437,8 +420,8 @@ table,
       <a href="#lianxi-physics" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 11px;">物理 4</a>
       <a href="#lianxi-chem" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 11px;">化学 3</a>
     </div>
-    <div id="lianxi-progress" style="display:flex;align-items:center;gap:10px;background:var(--color-paper-2);border-radius:10px;padding:10px 13px;margin-bottom:14px;">
-      <span id="lianxi-progress-text" style="font-size:12.5px;color:var(--color-muted);">共 34 份材料，按每科的顺序练</span>
+    <div id="lianxi-progress" style="display:flex;align-items:center;gap:10px;padding:0 0 10px;margin-bottom:2px;">
+      <span id="lianxi-progress-text" style="font-size:12px;color:var(--color-muted-3);">共 34 份材料，按每科的顺序练</span>
       <button type="button" id="lianxi-reset" hidden style="margin-left:auto;flex-shrink:0;font-family:inherit;font-size:11.5px;background:transparent;border:0;color:var(--color-muted-3);cursor:pointer;text-decoration:underline;padding:0;">清空记录</button>
     </div>
     <div id="lianxi-english" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">
@@ -786,7 +769,12 @@ table,
   <!-- 中考干货 / 一对一辅导 / 实操笔记原来在这里各占一节。首页改成自学为主之后
        正文只留边读边练，这三块走顶部的站内导航和页脚，正文不再复述一遍。 -->
 
-  <div style="display:flex;justify-content:space-between;padding:26px 30px;margin:14px 0 0;">
+  <div style="padding:26px 22px 0;">
+    <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;line-height:1.45;">初中这几年，先教会孩子自己学。</div>
+    <div style="font-size:13px;color:var(--color-muted-2);margin-top:6px;">材料照着练不花钱。练到卡住的地方，再找我。</div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;padding:20px 30px 0;margin:0;">
     <div style="text-align:center;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;font-weight:900;" data-nums>100+</div><div style="font-size:11px;color:var(--color-muted-3);">带过的学生和客户</div></div>
     <div style="width:1px;background:var(--color-border);"></div>
     <div style="text-align:center;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;font-weight:900;" data-nums>30+</div><div style="font-size:11px;color:var(--color-muted-3);">项目交付</div></div>

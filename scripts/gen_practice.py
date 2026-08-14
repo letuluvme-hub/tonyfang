@@ -808,11 +808,12 @@ def build_block(subjects, items):
                    'border-radius:999px;padding:4px 11px;">%s %d</a>' % (key, esc(name), n))
     out.append("    </div>")
 
-    # 进度条。数字和进度条宽度都由 JS 写，静态 HTML 里是「共 N 篇」的中性说法，
-    # 关掉 JS 读到的仍是一句通顺的话。
+    # 进度行。数字由 JS 写，静态 HTML 里是「共 N 篇」的中性说法，关掉 JS 读到的
+    # 仍是一句通顺的话。原来它是一条带底色的横带，跟上面的学科条、下面的科目头
+    # 一起把列表压在三层框里；现在就是一行小字。
     out.append('    <div id="lianxi-progress" style="display:flex;align-items:center;gap:10px;'
-               'background:var(--color-paper-2);border-radius:10px;padding:10px 13px;margin-bottom:14px;">')
-    out.append('      <span id="lianxi-progress-text" style="font-size:12.5px;color:var(--color-muted);">'
+               'padding:0 0 10px;margin-bottom:2px;">')
+    out.append('      <span id="lianxi-progress-text" style="font-size:12px;color:var(--color-muted-3);">'
                '共 %d 份材料，按每科的顺序练</span>' % len(items))
     out.append('      <button type="button" id="lianxi-reset" hidden style="margin-left:auto;flex-shrink:0;'
                'font-family:inherit;font-size:11.5px;background:transparent;border:0;color:var(--color-muted-3);'
