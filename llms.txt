@@ -12,7 +12,7 @@
 
 ## 页面
 
-- [首页](https://fangtuo.top/)：**站点主入口，管「练」。边读边练的完整课程表就在这一页**（24 份练习材料，文言文与英语点词看注释、数理化例题先做再看解答，可记本机进度）；其下是通往方法目录和辅导服务的两张卡、三篇中考文章、客户评价与联系方式。论文/网站/数据三项服务只在页脚保留链接
+- [首页](https://fangtuo.top/)：**站点主入口，管「练」。边读边练的完整课程表就在这一页**（34 份练习材料，文言文与英语点词看注释、数理化例题先做再看解答，可记本机进度）；其下是通往方法目录和辅导服务的两张卡、三篇中考文章、客户评价与联系方式。论文/网站/数据三项服务只在页脚保留链接
 - [上海初中一对一辅导（中考）](https://fangtuo.top/tutoring)：管「谈」，讲我是谁、怎么带、什么情况值得找、流程与价格。一对一为主，学情诊断、查漏补缺、作文提分、学习方法、升学规划（名额分配/自招/志愿填报）、阶段性家长书面反馈；第一次学情诊断免费，线上线下都可
 - [上海中考学习干货合集](https://fangtuo.top/zhongkao)：管「读」，32 篇中考文章的总目录，按五科自学方法、2026 真题与复盘、择校三部曲、政策与规划四组编排，全部免费读。全站的五科方法目录只有这一份（#xuefa），练习材料在首页，这一页只留一个入口卡
 - [毕业论文一对一指导](https://fangtuo.top/thesis)：面向本科/硕士/在职MBA毕业生，选题诊断、开题报告打磨、结构梳理、逐段批注、答辩准备；书面开题诊断免费（每人一次，48 小时回一页纸意见），修改指导每千字 100 元（300 元起），全程陪跑 4999 元起；全程一对一、按周推进、严格保密
@@ -83,6 +83,16 @@
 - [Can Shoes Make You Faster?](https://fangtuo.top/lianxi/en-running-shoes)：一双碳板跑鞋被证明能省 4% 的力气，接着世界纪录就开始成片地被打破。这篇顺着实验怎么设计、结论怎么被检验讲下来，是一篇能练科学思维的阅读材料。16 个生词，其中 5 个是拓展词。
 - [When the Machine Does Your Homework](https://fangtuo.top/lianxi/en-ai-homework)：一个女生发现 AI 工具可以秒出作业答案，成绩突然变好。期中考试全靠自己时一塌糊涂，向老师坦白后学会把 AI 当检查工具而不是替代品。16 个生词，其中 5 个是拓展词。
 - [Why Your Brain Needs Sleep](https://fangtuo.top/lianxi/en-sleep-brain)：一个初中生熬夜背书反而考砸了，引出大脑在睡眠中怎么整理和存储记忆。文章接着给出实验数据（睡好的学生比通宵的高 20%）和三个管用的睡眠习惯。16 个生词，其中 5 个是拓展词。
+- [Level Up Your Brain](https://fangtuo.top/lianxi/en-gaming-brain)：打游戏到底伤不伤脑子？研究说看怎么打、打多久。适量的策略类游戏能练反应速度和注意力切换，但每天超过三小时好处就没了。16 个生词，其中 5 个是拓展词。
+- [Why Cats Always Land on Their Feet](https://fangtuo.top/lianxi/en-cat-physics)：猫从腿上掉下去就能四脚着地，一百多年来科学家都解释不了。1960 年代慢动作摄像机终于拍到了答案，连 NASA 都拿这个研究去设计宇航员在太空里翻身。16 个生词，其中 5 个是拓展词。
+- [The Pizza Problem](https://fangtuo.top/lianxi/en-pizza-math)：两个九寸披萨加起来面积比不上一个十二寸的，这是圆面积公式在生活里最直观的例子。文章从一次点餐争论讲到数学验证，16 个生词，其中 5 个是拓展词。
+- [Gone by Breakfast](https://fangtuo.top/lianxi/en-dream-forget)：刚醒来明明记得梦的内容，洗完脸就全忘了。大脑在 REM 睡眠阶段关掉了存储记忆的开关，所以梦很难留下来。16 个生词，其中 5 个是拓展词。
+- [The Dog Who Knew a Thousand Words](https://fangtuo.top/lianxi/en-dog-words)：一只叫 Chaser 的边境牧羊犬能听懂一千多个玩具的名字，心理学家花三年训练它，发现狗学词的方式跟小孩学语言有相似之处。16 个生词，其中 5 个是拓展词。
+- [The Three-Second Headache](https://fangtuo.top/lianxi/en-brain-freeze)：吃冰淇淋太快会突然头疼三秒钟。上颚温度骤降，血管先收缩再扩张，大脑误把扩张当成了疼痛。16 个生词，其中 5 个是拓展词。
+- [Would You Move to Mars?](https://fangtuo.top/lianxi/en-mars-live)：搬去火星听起来酷，但没有空气、零下六十度、单程飞八个月、两年回不来。文章列出了火星生活的真实条件，让你自己决定去不去。16 个生词，其中 5 个是拓展词。
+- [Think You Can Spot a Liar?](https://fangtuo.top/lianxi/en-lie-detect)：眼神飘忽就是撒谎？其实专业研究者的判断准确率也只比猜硬币高一点。文章讲了测谎的科学实验，也拆了几个关于撒谎的常见误解。16 个生词，其中 5 个是拓展词。
+- [What If You Couldn't See Red?](https://fangtuo.top/lianxi/en-color-blind)：全班四十个人里可能有两个男生分不清红和绿。色觉靠视网膜里三种锥体细胞混合信号，少一种就混不对。石原色觉测试用了一百多年，靠的是圆点里藏数字。16 个生词，其中 5 个是拓展词。
+- [Why Broccoli Tastes Terrible (to Some People)](https://fangtuo.top/lianxi/en-taste-tongue)：有人觉得西兰花苦得咽不下去，有人觉得完全没味道。差别在基因，TAS2R38 基因决定你能不能尝到苦味化合物。超级味觉者的味蕾密度是普通人的好几倍。16 个生词，其中 5 个是拓展词。
 
 数学例题
 - [二次函数与线段最值：动点问题的三种常见问法](https://fangtuo.top/lianxi/math-quadratic-max)：抛物线上的动点求线段最长、面积最大、周长最短，三种问法用的是同一套动作，先设点、再把要求的量写成含 x 的式子、配方、检验取值范围。三道题从基础排到压轴，每步都写了为什么。

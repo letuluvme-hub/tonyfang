@@ -343,6 +343,126 @@
         "slug": "zhongkao-math-hard-problems",
         "why": "压轴题的三级练法，几何证明第一步就是全等，这里练找等量到选判定"
       }
+    },
+    {
+      "slug": "en-gaming-brain",
+      "subject": "english",
+      "title": "Level Up Your Brain",
+      "navTitle": "打游戏伤不伤脑子（16 词）",
+      "date": "2026-08-14",
+      "summary": "打游戏到底伤不伤脑子？研究说看怎么打、打多久。适量的策略类游戏能练反应速度和注意力切换，但每天超过三小时好处就没了。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-cat-physics",
+      "subject": "english",
+      "title": "Why Cats Always Land on Their Feet",
+      "navTitle": "猫为什么摔不坏（16 词）",
+      "date": "2026-08-14",
+      "summary": "猫从腿上掉下去就能四脚着地，一百多年来科学家都解释不了。1960 年代慢动作摄像机终于拍到了答案，连 NASA 都拿这个研究去设计宇航员在太空里翻身。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-pizza-math",
+      "subject": "english",
+      "title": "The Pizza Problem",
+      "navTitle": "买大披萨更划算（16 词）",
+      "date": "2026-08-14",
+      "summary": "两个九寸披萨加起来面积比不上一个十二寸的，这是圆面积公式在生活里最直观的例子。文章从一次点餐争论讲到数学验证，16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-dream-forget",
+      "subject": "english",
+      "title": "Gone by Breakfast",
+      "navTitle": "你的梦去哪了（16 词）",
+      "date": "2026-08-14",
+      "summary": "刚醒来明明记得梦的内容，洗完脸就全忘了。大脑在 REM 睡眠阶段关掉了存储记忆的开关，所以梦很难留下来。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-dog-words",
+      "subject": "english",
+      "title": "The Dog Who Knew a Thousand Words",
+      "navTitle": "认识一千个词的狗（16 词）",
+      "date": "2026-08-14",
+      "summary": "一只叫 Chaser 的边境牧羊犬能听懂一千多个玩具的名字，心理学家花三年训练它，发现狗学词的方式跟小孩学语言有相似之处。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-brain-freeze",
+      "subject": "english",
+      "title": "The Three-Second Headache",
+      "navTitle": "冰淇淋头痛（16 词）",
+      "date": "2026-08-14",
+      "summary": "吃冰淇淋太快会突然头疼三秒钟。上颚温度骤降，血管先收缩再扩张，大脑误把扩张当成了疼痛。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-mars-live",
+      "subject": "english",
+      "title": "Would You Move to Mars?",
+      "navTitle": "你愿意搬去火星吗（16 词）",
+      "date": "2026-08-14",
+      "summary": "搬去火星听起来酷，但没有空气、零下六十度、单程飞八个月、两年回不来。文章列出了火星生活的真实条件，让你自己决定去不去。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-lie-detect",
+      "subject": "english",
+      "title": "Think You Can Spot a Liar?",
+      "navTitle": "你能看出谁在撒谎吗（16 词）",
+      "date": "2026-08-14",
+      "summary": "眼神飘忽就是撒谎？其实专业研究者的判断准确率也只比猜硬币高一点。文章讲了测谎的科学实验，也拆了几个关于撒谎的常见误解。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-color-blind",
+      "subject": "english",
+      "title": "What If You Couldn't See Red?",
+      "navTitle": "看不见红色的世界（16 词）",
+      "date": "2026-08-14",
+      "summary": "全班四十个人里可能有两个男生分不清红和绿。色觉靠视网膜里三种锥体细胞混合信号，少一种就混不对。石原色觉测试用了一百多年，靠的是圆点里藏数字。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
+    },
+    {
+      "slug": "en-taste-tongue",
+      "subject": "english",
+      "title": "Why Broccoli Tastes Terrible (to Some People)",
+      "navTitle": "西兰花为什么难吃（16 词）",
+      "date": "2026-08-14",
+      "summary": "有人觉得西兰花苦得咽不下去，有人觉得完全没味道。差别在基因，TAS2R38 基因决定你能不能尝到苦味化合物。超级味觉者的味蕾密度是普通人的好几倍。16 个生词，其中 5 个是拓展词。",
+      "method": {
+        "slug": "zhongkao-english-vocabulary",
+        "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
+      }
     }
   ]
 }
