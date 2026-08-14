@@ -53,6 +53,8 @@ BRIEF_END = "  <!-- practice-brief:end -->"
 # 释义卡按序号取词，所以表里存的是原形，正文显示的是句子里的实际形式。
 GLOSS = re.compile(r"\[(\d+)\|([^\]]+)\]")
 
+DISPLAY = "'Noto Serif SC','Songti SC','SimSun',serif"
+
 
 def read(p):
     return io.open(p, encoding="utf-8").read()
@@ -883,6 +885,74 @@ def build_block(subjects, items):
     return "\n".join(out)
 
 
+MAP_START = "  <!-- sitemap-block:start 由 scripts/gen_practice.py 生成，勿手改 -->"
+MAP_END = "  <!-- sitemap-block:end -->"
+
+
+def build_map(subjects, items):
+    """首页练习清单下面那块「站上还有什么」。
+
+    站上三样东西（练习、文章、辅导）本来只靠导航条上四个词区分，那四个词
+    既不说数量也不说里面装着什么。这块把三样各自有多少、分成哪几组一次写清，
+    数字全部从 data/practice.json 和 data/posts.json 算，不手写。
+    """
+    posts = json.loads(read(os.path.join(ROOT, "data/posts.json")))
+    by_cat = {}
+    for p in posts["posts"]:
+        by_cat[p["cat"]] = by_cat.get(p["cat"], 0) + 1
+    by_group = {}
+    for p in posts["posts"]:
+        if p.get("group"):
+            by_group[p["group"]] = by_group.get(p["group"], 0) + 1
+    gname = {g["id"]: g["name"] for g in posts["groups"]}
+    cname = {c["slug"]: c["name"] for c in posts["categories"]}
+    total_posts = len(posts["posts"])
+
+    prac = " · ".join("%s %d" % (name, sum(count(items, s) for s in subs))
+                      for _, name, subs in chips(subjects, items))
+
+    # 中考文章分四组，最后一组是没归到专题里的政策与规划
+    zk_groups = [g for g in posts["groups"] if g["cat"] == "tutor"]
+    # 组名在 zhongkao 页上带着「中考 / 上海」的前缀，放进这一行会重复三遍，
+    # 而这块的上下文已经写着「方法与升学」，前缀去掉更好扫
+    def short(n):
+        return re.sub(r"(上海中考|中考|上海)", "", n).strip()
+
+    zk_parts = ["%s %d" % (short(gname[g["id"]]), by_group.get(g["id"], 0)) for g in zk_groups]
+    loose = by_cat.get("tutor", 0) - sum(by_group.get(g["id"], 0) for g in zk_groups)
+    if loose:
+        zk_parts.append("政策与规划 %d" % loose)
+
+    others = " · ".join("%s %d" % (cname[c], by_cat.get(c, 0))
+                        for c in ("tutor", "thesis", "web", "data") if by_cat.get(c))
+
+    rows = [
+        ("/#lianxi", "练习", "%d 份" % len(items), prac),
+        ("/zhongkao", "方法与升学", "%d 篇" % by_cat.get("tutor", 0), " · ".join(zk_parts)),
+        ("/tutoring", "一对一辅导", "", "学情诊断、查漏补缺、升学规划。第一次诊断免费"),
+        ("/blog/", "全部文章", "%d 篇" % total_posts, others),
+    ]
+
+    out = [MAP_START,
+           '  <div style="padding:22px 22px 0;">',
+           '    <h2 style="margin:0 0 10px;font-family:%s;font-size:19px;font-weight:700;'
+           'letter-spacing:2px;">站上还有什么</h2>' % DISPLAY]
+    for k, (href, name, n, sub) in enumerate(rows):
+        top = "border-top:1px solid var(--color-rule);" if k else ""
+        out.append('    <a href="%s" style="display:block;padding:11px 0;%s">' % (href, top))
+        out.append('      <div style="display:flex;gap:10px;align-items:baseline;">')
+        out.append('        <span style="flex:1;min-width:0;font-size:14.5px;font-weight:700;">%s</span>' % name)
+        out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
+                   'color:var(--color-muted-3);">%s</span>' % n)
+        out.append('        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>')
+        out.append("      </div>")
+        out.append('      <div style="font-size:12.5px;color:var(--color-muted-2);line-height:1.7;'
+                   'margin-top:2px;">%s</div>' % esc(sub))
+        out.append("    </a>")
+    out += ["  </div>", MAP_END]
+    return "\n".join(out)
+
+
 def build_brief(subjects, items):
     """zhongkao 上的精简入口卡。完整课程表在首页，这里只报科目和数量再指过去，
     两页内容不重复，免得同一份清单在两个 URL 上自己跟自己抢排名。"""
@@ -1005,7 +1075,11 @@ def main():
     # 首页 title / meta / 首屏徽章里写死的材料数，2026-08 曾在 11→13 时忘了改，
     # 从此交给脚本一起刷
     home = re.sub(r"\d+ 份(中考)?练习材料", lambda m: "%d 份%s练习材料" % (len(items), m.group(1) or ""), home)
-    write(HOME, splice(home, START, END, build_block(subjects, items)))
+    home = splice(home, START, END, build_block(subjects, items))
+    if MAP_START not in home:
+        sys.exit("index.html 里找不到 sitemap-block:start 标记，先手工加一次外壳")
+    home = splice(home, MAP_START, MAP_END, build_map(subjects, items))
+    write(HOME, home)
 
     zk = read(ZHONGKAO)
     if BRIEF_START not in zk:

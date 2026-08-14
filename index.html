@@ -377,13 +377,13 @@ table,
       </button>
     </div>
     <nav id="menu-panel" style="display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--color-paper);border-bottom:1px solid var(--color-border);padding:6px 22px 14px;box-shadow:0 12px 24px rgba(38,37,31,0.10);">
-    <a href="/" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);color:var(--color-brand);">首页</a>
-    <a href="/zhongkao" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">中考干货</a>
-    <a href="/tutoring" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">初中辅导</a>
+    <a href="/" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);color:var(--color-brand);">练习</a>
+    <a href="/zhongkao" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">方法与升学</a>
+    <a href="/tutoring" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">一对一辅导</a>
+    <a href="/blog/" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">全部文章</a>
     <a href="/thesis" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">论文指导</a>
     <a href="/website" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">网站开发</a>
-    <a href="/research" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">数据调研</a>
-    <a href="/blog/" style="padding:11px 2px;">实操笔记</a>
+    <a href="/research" style="padding:11px 2px;">数据调研</a>
     </nav>
   </header>
 
@@ -393,10 +393,10 @@ table,
        加新的主页面时，四处都要补一项，别只加一处。 -->
   <div style="padding:10px 22px 2px;">
     <nav class="sitenav" aria-label="站内导航">
-      <span aria-current="page">边读边练</span>
-      <a href="/zhongkao">中考干货</a>
+      <span aria-current="page">练习</span>
+      <a href="/zhongkao">方法与升学</a>
       <a href="/tutoring">一对一辅导</a>
-      <a href="/blog/">实操笔记</a>
+      <a href="/blog/">全部文章</a>
     </nav>
   </div>
 
@@ -406,10 +406,7 @@ table,
        每科先露两条、其余收进「还有 N 篇」，收起是 practice.js 施加的，
        关掉 JS 三十四条全在页面上。 -->
   <div id="lianxi" style="scroll-margin-top:64px;padding:18px 22px 12px;">
-    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px;">
-      <h1 style="margin:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;line-height:1.35;font-weight:900;">上海中考边读边练</h1>
-      <a href="/zhongkao" style="flex-shrink:0;font-size:13px;color:var(--color-muted-2);">五科方法 →</a>
-    </div>
+    <h1 style="margin:0 0 6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;line-height:1.35;font-weight:900;">上海中考边读边练</h1>
     <p style="margin:0 0 4px;font-size:14px;color:var(--color-muted);line-height:1.7;">语数英物化的练习材料，点开就能做，不用注册也不收费。答案和解析收在按钮后面，先自己做完再对。</p>
     <p style="margin:0 0 12px;font-size:12.5px;color:var(--color-muted-3);line-height:1.7;">练不动的地方我来带，<a href="#wechat" data-cta="hero" style="color:var(--color-brand);font-weight:700;">第一次学情诊断免费</a>。</p>
   <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->
@@ -769,6 +766,46 @@ table,
   <!-- 中考干货 / 一对一辅导 / 实操笔记原来在这里各占一节。首页改成自学为主之后
        正文只留边读边练，这三块走顶部的站内导航和页脚，正文不再复述一遍。 -->
 
+  <!-- 站上还有什么：三样东西各有多少、分成哪几组，数字由 scripts/gen_practice.py
+       从 data/practice.json 和 data/posts.json 算，勿手改标记之间的内容。 -->
+  <!-- sitemap-block:start 由 scripts/gen_practice.py 生成，勿手改 -->
+  <div style="padding:22px 22px 0;">
+    <h2 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:700;letter-spacing:2px;">站上还有什么</h2>
+    <a href="/#lianxi" style="display:block;padding:11px 0;">
+      <div style="display:flex;gap:10px;align-items:baseline;">
+        <span style="flex:1;min-width:0;font-size:14.5px;font-weight:700;">练习</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">34 份</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--color-muted-2);line-height:1.7;margin-top:2px;">英语 15 · 语文 8 · 数学 4 · 物理 4 · 化学 3</div>
+    </a>
+    <a href="/zhongkao" style="display:block;padding:11px 0;border-top:1px solid var(--color-rule);">
+      <div style="display:flex;gap:10px;align-items:baseline;">
+        <span style="flex:1;min-width:0;font-size:14.5px;font-weight:700;">方法与升学</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">32 篇</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--color-muted-2);line-height:1.7;margin-top:2px;">五科自学方法 12 · 2026 真题与复盘 10 · 择校三部曲 3 · 政策与规划 7</div>
+    </a>
+    <a href="/tutoring" style="display:block;padding:11px 0;border-top:1px solid var(--color-rule);">
+      <div style="display:flex;gap:10px;align-items:baseline;">
+        <span style="flex:1;min-width:0;font-size:14.5px;font-weight:700;">一对一辅导</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);"></span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--color-muted-2);line-height:1.7;margin-top:2px;">学情诊断、查漏补缺、升学规划。第一次诊断免费</div>
+    </a>
+    <a href="/blog/" style="display:block;padding:11px 0;border-top:1px solid var(--color-rule);">
+      <div style="display:flex;gap:10px;align-items:baseline;">
+        <span style="flex:1;min-width:0;font-size:14.5px;font-weight:700;">全部文章</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">47 篇</span>
+        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+      </div>
+      <div style="font-size:12.5px;color:var(--color-muted-2);line-height:1.7;margin-top:2px;">中考 32 · 论文 7 · 建站 4 · 数据 4</div>
+    </a>
+  </div>
+  <!-- sitemap-block:end -->
+
   <div style="padding:26px 22px 0;">
     <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;line-height:1.45;">初中这几年，先教会孩子自己学。</div>
     <div style="font-size:13px;color:var(--color-muted-2);margin-top:6px;">材料照着练不花钱。练到卡住的地方，再找我。</div>
@@ -853,13 +890,13 @@ table,
 
   <footer style="padding:22px 22px 34px;background:var(--color-paper-2);">
     <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;">
-      <a href="/" style="color:var(--color-muted);">首页</a>
-      <a href="/zhongkao" style="color:var(--color-muted);">中考干货</a>
+      <a href="/" style="color:var(--color-muted);">练习</a>
+      <a href="/zhongkao" style="color:var(--color-muted);">方法与升学</a>
       <a href="/tutoring" style="color:var(--color-muted);">一对一辅导</a>
+      <a href="/blog/" style="color:var(--color-muted);">全部文章</a>
       <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
       <a href="/website" style="color:var(--color-muted);">网站开发</a>
       <a href="/research" style="color:var(--color-muted);">数据调研</a>
-      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
     </div>
     <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
     <!-- 业务之外写的几页科普。跟业务无关，所以放在版权行下面、比导航再轻一档：

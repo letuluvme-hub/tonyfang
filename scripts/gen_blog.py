@@ -13,6 +13,7 @@
   - blog/index.html  head 里的 Blog JSON-LD
   - blog/<slug>.html 系列文章正文末尾的系列导航（series:start/end 之间）
   - llms.txt         「## 实操笔记（博客）」整节
+  - index.html       首页的「站上还有什么」（篇数变了要刷新，转调 gen_practice.py）
   - sitemap.xml      调 gen_sitemap.py 重新生成
 
 之所以要有这个脚本：一篇文章要出现在 6 个地方，手工同步漏过一次
@@ -283,6 +284,17 @@ def main():
     write(LLMS, llms[: m.start()] + build_llms(posts) + llms[m.end():])
 
     touched = write_series(cats, posts)
+
+    # 首页那块「站上还有什么」写着各类文章的篇数，数字从 data/posts.json 算，
+    # 但那块归 gen_practice.py 生成。改完文章只跑本脚本的话首页就会停在旧数字上，
+    # 所以这里替站长把它一起跑了（gen_practice 不反过来调本脚本，不会绕回来）。
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/gen_practice.py")],
+                       cwd=ROOT, capture_output=True, text=True)
+    if r.returncode:
+        sys.stdout.write(r.stdout)
+        sys.stderr.write(r.stderr)
+        sys.exit("gen_practice.py 没跑通，首页的篇数没刷新")
+    print("已顺带刷新首页的「站上还有什么」")
 
     r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/gen_sitemap.py")],
                        cwd=ROOT, capture_output=True, text=True)
