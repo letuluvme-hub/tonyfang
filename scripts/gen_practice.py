@@ -766,6 +766,29 @@ def seq_row(it, n, meta):
     ]
 
 
+def count(items, sub):
+    return len([i for i in items if i["subject"] == sub["slug"]])
+
+
+def chips(subjects, items):
+    """学科条的条目。带 group 的几科（文言/现代文/作文都属语文）合成一枚，
+    锚点指到那一组的容器。返回 (锚点 slug, 显示名, 属于它的 subject 列表)。"""
+    out = []
+    seen = {}
+    for sub in subjects:
+        if not count(items, sub):
+            continue
+        g = sub.get("group")
+        if not g:
+            out.append((sub["slug"], sub["short"], [sub]))
+        elif g in seen:
+            seen[g][2].append(sub)
+        else:
+            seen[g] = (sub["groupSlug"], g, [sub])
+            out.append(seen[g])
+    return out
+
+
 def build_block(subjects, items):
     """首页的「边读边练」课程表。按科分节、条目带序号和分量，进度由 practice.js 填。
 
@@ -775,15 +798,14 @@ def build_block(subjects, items):
     """ % OPEN_ROWS
     out = [START]
 
-    # 学科条：科目和篇数一眼扫完，点了跳到那一节
+    # 学科条：科目和篇数一眼扫完，点了跳到那一节。语文三块合成一枚，
+    # 五枚比七枚好扫，也跟下面的分组对得上。
     out.append('    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">')
-    for sub in subjects:
-        n = len([i for i in items if i["subject"] == sub["slug"]])
-        if not n:
-            continue
+    for key, name, subs in chips(subjects, items):
+        n = sum(count(items, s) for s in subs)
         out.append('      <a href="#lianxi-%s" style="font-size:12.5px;color:var(--color-tutoring);'
                    'background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);'
-                   'border-radius:999px;padding:4px 11px;">%s %d</a>' % (sub["slug"], esc(sub["short"]), n))
+                   'border-radius:999px;padding:4px 11px;">%s %d</a>' % (key, esc(name), n))
     out.append("    </div>")
 
     # 进度条。数字和进度条宽度都由 JS 写，静态 HTML 里是「共 N 篇」的中性说法，
@@ -797,15 +819,42 @@ def build_block(subjects, items):
                'cursor:pointer;text-decoration:underline;padding:0;">清空记录</button>')
     out.append("    </div>")
 
+    group_open = None
     for sub in subjects:
         mine = [i for i in items if i["subject"] == sub["slug"]]
         if not mine:
             continue
-        out.append('    <div id="lianxi-%s" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">' % sub["slug"])
+
+        # 语文那三块（文言 / 现代文 / 作文）在一个组里，组头写总数，
+        # 三块各自还是独立小节，序号和收起都按小节算。
+        g = sub.get("group")
+        if group_open and group_open != g:
+            out.append("    </div>")
+            group_open = None
+        if g and group_open != g:
+            total = sum(count(items, s) for s in subjects if s.get("group") == g)
+            out.append('    <div id="lianxi-%s" style="scroll-margin-top:64px;padding:12px 0 0;'
+                       'border-top:1px solid var(--color-rule);">' % sub["groupSlug"])
+            out.append('      <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:8px;">')
+            out.append('        <span style="flex:1;min-width:0;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;'
+                       'font-size:15px;font-weight:900;color:var(--color-tutoring);">%s</span>' % esc(g))
+            out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
+                       'color:var(--color-muted-3);">%d 篇 · 分三块</span>' % total)
+            out.append("      </div>")
+            group_open = g
+
+        # 组里的小节缩进一格、不再画分隔线，省得跟组头抢层级
+        if g:
+            out.append('    <div id="lianxi-%s" style="scroll-margin-top:64px;padding:0 0 10px 12px;'
+                       'border-left:2px solid var(--color-tutoring-tint);margin-bottom:8px;">' % sub["slug"])
+        else:
+            out.append('    <div id="lianxi-%s" style="scroll-margin-top:64px;padding:12px 0;'
+                       'border-top:1px solid var(--color-rule);">' % sub["slug"])
         # 科名和分量同一行，说明另起一行占满宽度。原来三样挤在一行，说明一长
-        # 就把篇数顶到自己上方，七科排下来每科的头部都长得不一样。
+        # 就把篇数顶到自己上方，几科排下来每科的头部都长得不一样。
         out.append('      <div style="display:flex;gap:10px;align-items:baseline;">')
-        out.append('        <span style="flex:1;min-width:0;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">%s</span>' % esc(sub["short"]))
+        out.append('        <span style="flex:1;min-width:0;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:%s;font-weight:900;color:var(--color-tutoring);">%s</span>'
+                   % ("14px" if g else "15px", esc(sub["short"])))
         out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">%d 篇 · %s</span>'
                    % (len(mine), esc(sub["pace"])))
         out.append("      </div>")
@@ -825,6 +874,8 @@ def build_block(subjects, items):
             for k, i in enumerate(rest, len(head) + 1):
                 out += seq_row(i, k, item_meta(i))
             out.append("      </div>")
+        out.append("    </div>")
+    if group_open:
         out.append("    </div>")
     out.append('    <div style="font-size:12.5px;color:var(--color-muted-2);padding:12px 0 0;border-top:1px solid var(--color-rule);">材料还在往里加。想先练哪个知识点，微信上说一声，我按需求排。</div>')
     out.append(END)

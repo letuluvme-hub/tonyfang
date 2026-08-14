@@ -2,32 +2,38 @@
   "_comment": "练习材料注册表：新增一份只改这里加对应的 data/practice/<slug>.json，然后跑 python3 scripts/gen_practice.py",
   "subjects": [
     {
+      "slug": "english",
+      "short": "英语",
+      "name": "英语晨读",
+      "desc": "用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。",
+      "pace": "约 15 分钟"
+    },
+    {
       "slug": "wenyan",
       "short": "文言",
       "name": "文言晨读",
       "desc": "课外文言短篇，点实词看释义和课内出处，题目照断句、实词、内容理解的考法出。",
-      "pace": "约 10 分钟"
+      "pace": "约 10 分钟",
+      "group": "语文",
+      "groupSlug": "yuwen"
     },
     {
       "slug": "yuedu",
       "short": "现代文",
       "name": "现代文阅读",
       "desc": "原创记叙文配四种常考题型，答案按分值拆成得分点，每个点写清依据在第几段。",
-      "pace": "约 25 分钟"
+      "pace": "约 25 分钟",
+      "group": "语文",
+      "groupSlug": "yuwen"
     },
     {
       "slug": "zuowen",
       "short": "作文",
       "name": "作文",
       "desc": "一道题拆出三层立意，给素材卡和一篇逐段带旁批的范文，先自己写完再看。",
-      "pace": "约 45 分钟"
-    },
-    {
-      "slug": "english",
-      "short": "英语",
-      "name": "英语晨读",
-      "desc": "用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。",
-      "pace": "约 15 分钟"
+      "pace": "约 45 分钟",
+      "group": "语文",
+      "groupSlug": "yuwen"
     },
     {
       "slug": "math",
