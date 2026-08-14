@@ -119,6 +119,61 @@ python3 scripts/indexnow.py      # 需要时手动推一次 IndexNow
 2. **提交站长平台**：Bing Webmaster Tools 和百度搜索资源平台各提交一次 sitemap。国内多数 AI 搜索产品的检索层就是百度/必应/搜狗的索引，进不了这些索引，AI 里就不可能被召回。
 3. **攒站外引用**：这是目前最大的短板——全站没有任何外部链接指向。AI 搜索的召回严重依赖第三方提及，光靠站内优化到不了。
 
+## 英语朗读模块（`assets/tts.js`）
+
+英语的几篇练习材料原来一个音都没有——学生看得懂 `showed up`，不知道怎么念。中考听力 25 分 + 人机对话 10 分占 35/150，练材料却只能看不能听。这个模块给三类内容加上发音：
+
+| 入口 | 做什么 |
+|---|---|
+| 全文朗读 | 逐句播整篇原文，当前句高亮并自动滚动；播放中控制条吸顶（`top:64px`，让开站点导航），随时能停 |
+| 生词朗读 | 点生词即读；「连读全部」把整组生词过一遍 |
+| 例句朗读 | 点正文任意一句单独读；生词切到「单词+例句」后，自动从上方原文里找出用到这个词的那句连着读 |
+| 逐句跟读 | 每句读完留出等长空档（≥1.2 秒）让学生复述，对着练人机对话 |
+
+语速（0.75/1.0/1.25）和口音（美音/英音）存 localStorage，跨文章保持。
+
+### 接入方式：只加属性，不写脚本
+
+正文 HTML 不用改结构，控件、句子拆分、生词按钮全由脚本生成：
+
+```html
+<div data-tts="passage">…英文原文，每段一个 <p>…</div>
+<div data-tts="vocab">…生词框，词用 <b> 包着…</div>
+<script src="../assets/tts.js" defer></script>   <!-- 放在页尾，跟其他 assets 一起 -->
+```
+
+已接入：`english-reading-practice-1/2`、`english-essay-practice-1/2/3`（共 15 篇原文 / 169 个生词）。新写英语练习文章时按上面加两个属性 + 一行 script 即可。
+
+### ⚠️ 微信浏览器：双引擎，这是本模块最主要的复杂度
+
+两个内核表现完全不同，**只做特性检测会误判**：
+
+| 环境 | `speechSynthesis` | 实际行为 |
+|---|---|---|
+| iOS 微信（WKWebView）/ Safari / 桌面 Chrome | 可用 | 走 Web Speech，离线、零请求 |
+| **安卓微信（X5/XWeb）** | **对象存在，但 `getVoices()` 恒为空、`speak()` 静默失败** | 特性检测会说"支持"，然后点了没声音 |
+
+所以做了两层保险：
+
+1. **UA 预判**：安卓微信 / 安卓 WebView 直接走音频引擎，省掉 1.6 秒空等
+2. **运行时探测**：调 `speak()` 后 1.6 秒内没触发 `onstart` 就判定不可用，当场切音频引擎重放同一句，结论记进 sessionStorage，同一会话不再试错
+
+两个引擎都失败时提示「点右上角 ··· → 在浏览器打开」，不静默失灵。
+
+**音频引擎的声音来自有道词典的公开发音接口**（`dict.youdao.com/dictvoice`）。选它是因为国内可直连、免鉴权、`<audio>` 直接播不需要 CORS、单词整句都能读。**代价是这属于第三方未公开接口，可能限流或改动**——它只在 Web Speech 不可用时才会用到（主要是安卓微信）。真失效了，改 `assets/tts.js` 里的 `AUDIO_SRC` 一个函数就能换成自建的 Cloudflare Worker 转发（Pages 项目加 `functions/tts.js`，用任意 TTS 服务合成后返回 mp3），其余逻辑不用动。
+
+### 改完 `tts.js` 请跑一次回归
+
+安卓微信那个「对象存在但不出声」的坑本地点不出来，只能靠模拟。`scripts/test_tts.js` 把四种环境各跑一遍（Web Speech 可用 / speak() 静默失败→音频兜底 / 两个引擎都挂→给提示 / 安卓微信 UA→跳过探测），共 35 项断言：
+
+```bash
+python3 -m http.server 8848 &
+npm i -g playwright && npx playwright install chromium   # 仓库本身不带 node 依赖，装一次即可
+node scripts/test_tts.js
+```
+
+例句匹配在全部 169 个生词上命中 164 个（97%），未命中的是 `grow up→grew up` 这类不规则变形，会自动退化成只读单词。
+
 ## 本地预览
 
 ```bash
@@ -138,7 +193,7 @@ python3 -m http.server 8000
 2. **自建漏斗**：`assets/analytics.js` 把匿名事件发到 ntfy.sh 公共通道；GitHub Actions（`.github/workflows/collect-stats.yml`）每 6 小时拉取聚合到 `data/stats.json` 并自动重新部署；stats.html 读取渲染漏斗、近 14 天明细、页面排行与来源
 
    主漏斗：`pv` → `scroll_50`（看到页面一半）→ `cta_click`（label 区分 hero/nav/price/bar）→ `wechat_view`（见二维码）→ `wechat_copy`（复制微信号，最强线索信号）
-   补充事件：`scroll_90`、`qr_press`（长按二维码）、`wechat_open`、`tel_click`、`share_click`、`service_click`、`blog_click`、`article_read`
+   补充事件：`scroll_90`、`qr_press`（长按二维码）、`wechat_open`、`tel_click`、`share_click`、`service_click`、`blog_click`、`article_read`、`tts_play`（英语朗读播放，label 区分 passage/sentence/vocab/vocab_example）
 
    **新增事件必须同步加进 `scripts/collect_stats.py` 的 `KNOWN` 集合**，否则聚合时会被当未知事件丢弃。
 3. **实时兜底**：stats.html 底部的「近 12 小时」直接读 ntfy 事件通道，不受 6 小时聚合间隔影响（通道只保留 12 小时）
