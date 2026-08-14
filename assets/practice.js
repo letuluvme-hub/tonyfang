@@ -102,6 +102,22 @@
     }
   }
 
+  /* 首页课程表每科只露前几条，其余收在「还有 N 篇」后面。收起的那截里如果已经
+     有打过勾的，就把它展开：练过的痕迹被折叠藏起来，进度条说「已练 5 份」而列表
+     上一个勾都看不见，读者会以为记录丢了。 */
+  function openGroupsWithDone() {
+    var done = doneList();
+    if (!done.length) { return; }
+    Array.prototype.forEach.call(document.querySelectorAll('[data-toggle]'), function (btn) {
+      var box = document.getElementById(btn.getAttribute('data-toggle'));
+      if (!box || !box.hidden) { return; }
+      var hit = done.some(function (s) {
+        return box.querySelector('.seq-row[data-slug="' + s + '"]');
+      });
+      if (hit) { btn.click(); }
+    });
+  }
+
   function initProgress() {
     paintProgress();
     var reset = document.getElementById('lianxi-reset');
@@ -316,6 +332,8 @@
     initSolutions();
     initToggles();
     initQuiz();
+    /* 要等 initToggles 把该收的都收起来之后再看哪些该展开 */
+    openGroupsWithDone();
   }
 
   if (document.readyState === 'loading') {

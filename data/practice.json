@@ -5,43 +5,50 @@
       "slug": "wenyan",
       "short": "文言",
       "name": "文言晨读",
-      "desc": "课外文言短篇，点实词看释义和课内出处，题目照断句、实词、内容理解的考法出。"
+      "desc": "课外文言短篇，点实词看释义和课内出处，题目照断句、实词、内容理解的考法出。",
+      "pace": "约 10 分钟"
     },
     {
       "slug": "yuedu",
       "short": "现代文",
       "name": "现代文阅读",
-      "desc": "原创记叙文配四种常考题型，答案按分值拆成得分点，每个点写清依据在第几段。"
+      "desc": "原创记叙文配四种常考题型，答案按分值拆成得分点，每个点写清依据在第几段。",
+      "pace": "约 25 分钟"
     },
     {
       "slug": "zuowen",
       "short": "作文",
       "name": "作文",
-      "desc": "一道题拆出三层立意，给素材卡和一篇逐段带旁批的范文，先自己写完再看。"
+      "desc": "一道题拆出三层立意，给素材卡和一篇逐段带旁批的范文，先自己写完再看。",
+      "pace": "约 45 分钟"
     },
     {
       "slug": "english",
       "short": "英语",
       "name": "英语晨读",
-      "desc": "用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。"
+      "desc": "用中考词汇写的短文，点生词出释义和例句，文末生词表可以盖住自测。",
+      "pace": "约 15 分钟"
     },
     {
       "slug": "math",
       "short": "数学",
       "name": "数学例题",
-      "desc": "按知识点排，每道题先自己做，解答分步展开，每步都写为什么这么走。"
+      "desc": "按知识点排，每道题先自己做，解答分步展开，每步都写为什么这么走。",
+      "pace": "约 20 分钟"
     },
     {
       "slug": "physics",
       "short": "物理",
       "name": "物理例题",
-      "desc": "卡人的都是判断链和动态过程，把每一步的依据摊开写。"
+      "desc": "卡人的都是判断链和动态过程，把每一步的依据摊开写。",
+      "pace": "约 20 分钟"
     },
     {
       "slug": "chem",
       "short": "化学",
       "name": "化学例题",
-      "desc": "五十分里计算堆最能靠练拿分，守恒和浓度两条主线先铺开。"
+      "desc": "五十分里计算堆最能靠练拿分，守恒和浓度两条主线先铺开。",
+      "pace": "约 20 分钟"
     }
   ],
   "items": [
@@ -49,7 +56,7 @@
       "slug": "wenyan-yangzhen",
       "subject": "wenyan",
       "title": "杨震暮夜却金：一篇最典型的课外人物短传",
-      "navTitle": "杨震却金（11 词）",
+      "navTitle": "杨震却金",
       "date": "2026-08-10",
       "summary": "《后汉书》选段，约 90 字。杨震赴任途中，他举荐过的王密深夜怀金相赠，说没人知道，杨震答「天知，神知，我知，子知」。11 个标注实词里 7 个课内学过并写明出处，配断句、实词、内容理解三道题，都是上海课外文言文的考法。",
       "method": {
@@ -61,7 +68,7 @@
       "slug": "wenyan-zhigan",
       "subject": "wenyan",
       "title": "执竿入城：一则笑话里的两种蠢",
-      "navTitle": "执竿入城（10 词）",
+      "navTitle": "执竿入城",
       "date": "2026-08-10",
       "summary": "《笑林》里的寓言，约 70 字。鲁人拿长竿进不了城门，竖着横着都不行，一位老人自称见多识广，教他把竿子锯断。10 个标注词里 6 个课内学过（但、遂、俄、执等），三道题练断句、实词和寓意归纳。",
       "method": {
@@ -97,7 +104,7 @@
       "slug": "en-esports-captain",
       "subject": "english",
       "title": "The Kid Who Picked the Team",
-      "navTitle": "电竞队长（16 词）",
+      "navTitle": "电竞队长",
       "date": "2026-08-10",
       "summary": "十三岁的 Leo 被教练指派挑出五个人打决赛，落选的两个好朋友不再跟他说话。他靠记比赛笔记找出全队在压力下的同一个毛病，用一个很小的改动把成绩拉了上来。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -109,7 +116,7 @@
       "slug": "en-short-video",
       "subject": "english",
       "title": "Why One More Video Is Never One More",
-      "navTitle": "短视频为什么停不下来（17 词）",
+      "navTitle": "短视频为什么停不下来",
       "date": "2026-08-10",
       "summary": "短视频 App 怎么用「下一条永远是未知的」把人留住，以及三个能真正管用的应对办法。读完既练了词，也知道自己刷不停不全是意志力的问题。17 个生词，其中 5 个是拓展词。",
       "method": {
@@ -121,7 +128,7 @@
       "slug": "en-running-shoes",
       "subject": "english",
       "title": "Can Shoes Make You Faster?",
-      "navTitle": "跑鞋能让你更快吗（16 词）",
+      "navTitle": "跑鞋能让你更快吗",
       "date": "2026-08-10",
       "summary": "一双碳板跑鞋被证明能省 4% 的力气，接着世界纪录就开始成片地被打破。这篇顺着实验怎么设计、结论怎么被检验讲下来，是一篇能练科学思维的阅读材料。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -211,7 +218,7 @@
       "slug": "wenyan-chentaiqiu",
       "subject": "wenyan",
       "title": "陈太丘与友期行：守信、知礼，课内名篇的课外考法",
-      "navTitle": "陈太丘与友期（11 词）",
+      "navTitle": "陈太丘与友期",
       "date": "2026-08-13",
       "summary": "《世说新语》选段，约 100 字。陈太丘与友人约定正午出行，过了时间友人未到，太丘独自离开。七岁的元方在门口以「无信」「无礼」两句话驳得友人惭愧下车。11 个标注实词全部课内学过，配断句、实词、内容理解三道题。",
       "method": {
@@ -223,7 +230,7 @@
       "slug": "wenyan-zhengrenmaili",
       "subject": "wenyan",
       "title": "郑人买履：宁信尺寸也不信自己的脚",
-      "navTitle": "郑人买履（10 词）",
+      "navTitle": "郑人买履",
       "date": "2026-08-13",
       "summary": "《韩非子》寓言，约 60 字。郑国人量好脚的尺寸去买鞋，到了集市忘带尺寸，回家取来时集市已散。旁人问他为什么不用脚试，他说宁可信尺寸。10 个标注实词里 7 个课内学过，「度」字一词两义是全篇的考点核心。",
       "method": {
@@ -235,7 +242,7 @@
       "slug": "en-ai-homework",
       "subject": "english",
       "title": "When the Machine Does Your Homework",
-      "navTitle": "AI 代写作业（16 词）",
+      "navTitle": "AI 代写作业",
       "date": "2026-08-13",
       "summary": "一个女生发现 AI 工具可以秒出作业答案，成绩突然变好。期中考试全靠自己时一塌糊涂，向老师坦白后学会把 AI 当检查工具而不是替代品。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -297,7 +304,7 @@
       "slug": "en-sleep-brain",
       "subject": "english",
       "title": "Why Your Brain Needs Sleep",
-      "navTitle": "大脑为什么要睡觉（16 词）",
+      "navTitle": "大脑为什么要睡觉",
       "date": "2026-08-13",
       "summary": "一个初中生熬夜背书反而考砸了，引出大脑在睡眠中怎么整理和存储记忆。文章接着给出实验数据（睡好的学生比通宵的高 20%）和三个管用的睡眠习惯。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -348,7 +355,7 @@
       "slug": "en-gaming-brain",
       "subject": "english",
       "title": "Level Up Your Brain",
-      "navTitle": "打游戏伤不伤脑子（16 词）",
+      "navTitle": "打游戏伤不伤脑子",
       "date": "2026-08-14",
       "summary": "打游戏到底伤不伤脑子？研究说看怎么打、打多久。适量的策略类游戏能练反应速度和注意力切换，但每天超过三小时好处就没了。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -360,7 +367,7 @@
       "slug": "en-cat-physics",
       "subject": "english",
       "title": "Why Cats Always Land on Their Feet",
-      "navTitle": "猫为什么摔不坏（16 词）",
+      "navTitle": "猫为什么摔不坏",
       "date": "2026-08-14",
       "summary": "猫从腿上掉下去就能四脚着地，一百多年来科学家都解释不了。1960 年代慢动作摄像机终于拍到了答案，连 NASA 都拿这个研究去设计宇航员在太空里翻身。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -372,7 +379,7 @@
       "slug": "en-pizza-math",
       "subject": "english",
       "title": "The Pizza Problem",
-      "navTitle": "买大披萨更划算（16 词）",
+      "navTitle": "买大披萨更划算",
       "date": "2026-08-14",
       "summary": "两个九寸披萨加起来面积比不上一个十二寸的，这是圆面积公式在生活里最直观的例子。文章从一次点餐争论讲到数学验证，16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -384,7 +391,7 @@
       "slug": "en-dream-forget",
       "subject": "english",
       "title": "Gone by Breakfast",
-      "navTitle": "你的梦去哪了（16 词）",
+      "navTitle": "你的梦去哪了",
       "date": "2026-08-14",
       "summary": "刚醒来明明记得梦的内容，洗完脸就全忘了。大脑在 REM 睡眠阶段关掉了存储记忆的开关，所以梦很难留下来。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -396,7 +403,7 @@
       "slug": "en-dog-words",
       "subject": "english",
       "title": "The Dog Who Knew a Thousand Words",
-      "navTitle": "认识一千个词的狗（16 词）",
+      "navTitle": "认识一千个词的狗",
       "date": "2026-08-14",
       "summary": "一只叫 Chaser 的边境牧羊犬能听懂一千多个玩具的名字，心理学家花三年训练它，发现狗学词的方式跟小孩学语言有相似之处。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -408,7 +415,7 @@
       "slug": "en-brain-freeze",
       "subject": "english",
       "title": "The Three-Second Headache",
-      "navTitle": "冰淇淋头痛（16 词）",
+      "navTitle": "冰淇淋头痛",
       "date": "2026-08-14",
       "summary": "吃冰淇淋太快会突然头疼三秒钟。上颚温度骤降，血管先收缩再扩张，大脑误把扩张当成了疼痛。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -420,7 +427,7 @@
       "slug": "en-mars-live",
       "subject": "english",
       "title": "Would You Move to Mars?",
-      "navTitle": "你愿意搬去火星吗（16 词）",
+      "navTitle": "你愿意搬去火星吗",
       "date": "2026-08-14",
       "summary": "搬去火星听起来酷，但没有空气、零下六十度、单程飞八个月、两年回不来。文章列出了火星生活的真实条件，让你自己决定去不去。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -432,7 +439,7 @@
       "slug": "en-lie-detect",
       "subject": "english",
       "title": "Think You Can Spot a Liar?",
-      "navTitle": "你能看出谁在撒谎吗（16 词）",
+      "navTitle": "你能看出谁在撒谎吗",
       "date": "2026-08-14",
       "summary": "眼神飘忽就是撒谎？其实专业研究者的判断准确率也只比猜硬币高一点。文章讲了测谎的科学实验，也拆了几个关于撒谎的常见误解。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -444,7 +451,7 @@
       "slug": "en-color-blind",
       "subject": "english",
       "title": "What If You Couldn't See Red?",
-      "navTitle": "看不见红色的世界（16 词）",
+      "navTitle": "看不见红色的世界",
       "date": "2026-08-14",
       "summary": "全班四十个人里可能有两个男生分不清红和绿。色觉靠视网膜里三种锥体细胞混合信号，少一种就混不对。石原色觉测试用了一百多年，靠的是圆点里藏数字。16 个生词，其中 5 个是拓展词。",
       "method": {
@@ -456,7 +463,7 @@
       "slug": "en-taste-tongue",
       "subject": "english",
       "title": "Why Broccoli Tastes Terrible (to Some People)",
-      "navTitle": "西兰花为什么难吃（16 词）",
+      "navTitle": "西兰花为什么难吃",
       "date": "2026-08-14",
       "summary": "有人觉得西兰花苦得咽不下去，有人觉得完全没味道。差别在基因，TAS2R38 基因决定你能不能尝到苦味化合物。超级味觉者的味蕾密度是普通人的好几倍。16 个生词，其中 5 个是拓展词。",
       "method": {

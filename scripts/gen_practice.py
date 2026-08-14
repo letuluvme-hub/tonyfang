@@ -711,10 +711,81 @@ def render(it, subjects, items):
 
 # ── zhongkao.html 的版块 ──────────────────────────────────────────────
 
+# 每科先露几条，其余收进「还有 N 篇」。英语有 15 份，全铺开的话光它一科就占掉
+# 半屏以上，七科连着铺是一堵三十四行的墙，读者既挑不动也看不出各科的分量。
+OPEN_ROWS = 2
+# 只剩一两条还要点一下才看得到，那个按钮比它省下的两行更烦，所以尾巴短就全露出来
+MIN_HIDDEN = 2
+
+
+def item_meta(it):
+    """列表里那行分量说明。数字全部从材料源文件数出来，不写死也不估。"""
+    parts = []
+    if it["subject"] == "english":
+        parts.append("%d 词" % it["words_count"])
+        parts.append("%d 生词" % len(it["words"]))
+    elif it["subject"] == "wenyan":
+        parts.append("%d 字" % it["words_count"])
+        parts.append("%d 实词" % len(it["words"]))
+    elif it["subject"] in ("yuedu", "zuowen"):
+        parts.append("%d 字" % it["words_count"])
+    if it.get("questions"):
+        parts.append("%d 题" % len(it["questions"]))
+    if it.get("problems"):
+        parts.append("%d 道例题" % len(it["problems"]))
+    if it["subject"] == "zuowen":
+        parts.append("%d 层立意" % len(it.get("layers", [])))
+        parts.append("带旁批范文")
+    # 数理化写考频而不是知识点。知识点跟标题基本是同一句（标题「压强与浮力」，
+    # point 也是「压强与浮力」），列在标题下面等于把同一个词说两遍；
+    # 考的多不多才是挑哪道先做的依据。太长的考频只取逗号前那半句。
+    if it["subject"] in ("math", "physics", "chem") and it.get("weight"):
+        parts.append(re.split(r"[，,]", it["weight"])[0])
+    # 语言类里只有文言的题材值得写出来，人物短传还是寓言，考法不一样。
+    # 现代文和作文的题材在标题里已经有了。
+    elif it["subject"] == "wenyan" and it.get("topic"):
+        parts.append(it["topic"])
+    return " · ".join(parts)
+
+
+def seq_row(it, n, meta):
+    return [
+        '      <a href="/lianxi/%s" class="seq-row" data-slug="%s" style="display:flex;gap:9px;'
+        'align-items:flex-start;padding:8px 0 8px 34px;">' % (it["slug"], it["slug"]),
+        '        <span class="seq-n" data-slug="%s" style="flex-shrink:0;width:19px;height:19px;'
+        'line-height:19px;text-align:center;border-radius:50%%;background:var(--color-tutoring-tint);'
+        'color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">%d</span>' % (it["slug"], n),
+        '        <span style="flex:1;min-width:0;">',
+        '          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">%s</span>'
+        % esc(it["navTitle"]),
+        '          <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;'
+        'color:var(--color-muted-3);">%s</span>' % esc(meta),
+        "        </span>",
+        '        <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>',
+        "      </a>",
+    ]
+
+
 def build_block(subjects, items):
-    """zhongkao 页的「边读边练」版块。原来是一堆等重的药丸链接，读者看不出
-    先练哪个、练过哪个；现在按科分节、条目带序号，进度由 practice.js 填。"""
+    """首页的「边读边练」课程表。按科分节、条目带序号和分量，进度由 practice.js 填。
+
+    两处是为转发进来的人做的：顶上的学科条让人直接跳到自己要练的科，
+    每科只先露 %d 条、其余收进按钮，一屏之内七科都看得见。
+    收起是 JS 施加的（practice.js 的 [data-toggle]），关掉 JS 全部条目照样在页面上。
+    """ % OPEN_ROWS
     out = [START]
+
+    # 学科条：科目和篇数一眼扫完，点了跳到那一节
+    out.append('    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">')
+    for sub in subjects:
+        n = len([i for i in items if i["subject"] == sub["slug"]])
+        if not n:
+            continue
+        out.append('      <a href="#lianxi-%s" style="font-size:12.5px;color:var(--color-tutoring);'
+                   'background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);'
+                   'border-radius:999px;padding:4px 11px;">%s %d</a>' % (sub["slug"], esc(sub["short"]), n))
+    out.append("    </div>")
+
     # 进度条。数字和进度条宽度都由 JS 写，静态 HTML 里是「共 N 篇」的中性说法，
     # 关掉 JS 读到的仍是一句通顺的话。
     out.append('    <div id="lianxi-progress" style="display:flex;align-items:center;gap:10px;'
@@ -731,21 +802,29 @@ def build_block(subjects, items):
         if not mine:
             continue
         out.append('    <div id="lianxi-%s" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">' % sub["slug"])
-        out.append('      <div style="display:flex;gap:10px;align-items:baseline;margin-bottom:4px;">')
-        out.append('        <span style="flex-shrink:0;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">%s</span>' % esc(sub["short"]))
-        out.append('        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-muted);">%s</span>' % esc(sub["desc"]))
-        out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">%d 篇</span>' % len(mine))
+        # 科名和分量同一行，说明另起一行占满宽度。原来三样挤在一行，说明一长
+        # 就把篇数顶到自己上方，七科排下来每科的头部都长得不一样。
+        out.append('      <div style="display:flex;gap:10px;align-items:baseline;">')
+        out.append('        <span style="flex:1;min-width:0;font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">%s</span>' % esc(sub["short"]))
+        out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">%d 篇 · %s</span>'
+                   % (len(mine), esc(sub["pace"])))
         out.append("      </div>")
-        for k, i in enumerate(mine, 1):
-            out.append('      <a href="/lianxi/%s" class="seq-row" data-slug="%s" style="display:flex;gap:9px;'
-                       'align-items:center;padding:7px 0 7px 34px;">' % (i["slug"], i["slug"]))
-            out.append('        <span class="seq-n" data-slug="%s" style="flex-shrink:0;width:19px;height:19px;'
-                       'line-height:19px;text-align:center;border-radius:50%%;background:var(--color-tutoring-tint);'
-                       'color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">%d</span>'
-                       % (i["slug"], k))
-            out.append('        <span style="flex:1;min-width:0;font-size:13.5px;color:var(--color-ink-2);">%s</span>' % esc(i["navTitle"]))
-            out.append('        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>')
-            out.append("      </a>")
+        out.append('      <div style="font-size:13px;color:var(--color-muted);margin:2px 0 6px;">%s</div>' % esc(sub["desc"]))
+        head = mine if len(mine) - OPEN_ROWS < MIN_HIDDEN else mine[:OPEN_ROWS]
+        for k, i in enumerate(head, 1):
+            out += seq_row(i, k, item_meta(i))
+        rest = mine[len(head):]
+        if rest:
+            box = "lianxi-%s-rest" % sub["slug"]
+            out.append('      <button type="button" data-toggle="%s" data-on="收起这 %d 篇" hidden '
+                       'style="font-family:inherit;font-size:12.5px;line-height:1.4;background:var(--color-paper-2);'
+                       'color:var(--color-muted);border:1px solid var(--color-border);border-radius:999px;'
+                       'padding:5px 13px;margin:6px 0 0 34px;cursor:pointer;-webkit-appearance:none;appearance:none;">'
+                       "还有 %d 篇 ▾</button>" % (box, len(rest), len(rest)))
+            out.append('      <div id="%s">' % box)
+            for k, i in enumerate(rest, len(head) + 1):
+                out += seq_row(i, k, item_meta(i))
+            out.append("      </div>")
         out.append("    </div>")
     out.append('    <div style="font-size:12.5px;color:var(--color-muted-2);padding:12px 0 0;border-top:1px solid var(--color-rule);">材料还在往里加。想先练哪个知识点，微信上说一声，我按需求排。</div>')
     out.append(END)
