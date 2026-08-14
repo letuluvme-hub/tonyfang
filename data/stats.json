@@ -103,20 +103,21 @@
    "pv": 3
   },
   "2026-08-14": {
-   "pv": 3,
+   "blog_click": 1,
+   "pv": 11,
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 27,
+  "d": 29,
   "m": 64
  },
- "lastPoll": 1786655393,
+ "lastPoll": 1786693024,
  "pages": {
-  "/": 159,
-  "/blog/": 11,
+  "/": 164,
+  "/blog/": 12,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
@@ -147,27 +148,24 @@
   "/lianxi/zuowen-dierci": 1,
   "/research": 2,
   "/thesis": 13,
-  "/tutoring": 14,
+  "/tutoring": 15,
   "/website": 5,
-  "/zhongkao": 3
+  "/zhongkao": 4
  },
  "referrers": {
   "bing.com": 3,
   "cn.bing.com": 6,
-  "fangtuo.top": 91,
+  "fangtuo.top": 96,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "FEZrrMHsolJp",
-  "NzLEpkTywp5x",
-  "qU4qlDKIg7xV",
-  "y9bGCurTNEc6"
+  "1qCtTMPdUxMw"
  ],
  "sources": {
-  "direct": 156,
-  "internal": 91,
+  "direct": 159,
+  "internal": 96,
   "search:Bing": 10,
   "search:Google": 1,
   "social:微信": 7
@@ -175,9 +173,9 @@
  "totals": {
   "answer_reveal": 1,
   "article_read": 23,
-  "blog_click": 41,
+  "blog_click": 42,
   "cta_click": 5,
-  "pv": 265,
+  "pv": 273,
   "scroll_50": 55,
   "scroll_90": 23,
   "service_click": 12,
@@ -185,10 +183,10 @@
   "wechat_copy": 1,
   "wechat_view": 60
  },
- "updatedAt": "2026-08-14 10:48",
+ "updatedAt": "2026-08-14 15:52",
  "visits": {
   "new": 36,
-  "ret": 55,
-  "total": 91
+  "ret": 57,
+  "total": 93
  }
 }
