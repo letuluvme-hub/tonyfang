@@ -101,13 +101,19 @@
   },
   "2026-08-13": {
    "pv": 3
+  },
+  "2026-08-14": {
+   "pv": 3,
+   "scroll_50": 1,
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
   "d": 27,
-  "m": 61
+  "m": 64
  },
- "lastPoll": 1786586522,
+ "lastPoll": 1786655393,
  "pages": {
   "/": 159,
   "/blog/": 11,
@@ -139,8 +145,8 @@
   "/lianxi/wenyan-yangzhen": 1,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 1,
-  "/research": 1,
-  "/thesis": 11,
+  "/research": 2,
+  "/thesis": 13,
   "/tutoring": 14,
   "/website": 5,
   "/zhongkao": 3
@@ -154,10 +160,13 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "xiVDLUXQWDk9"
+  "FEZrrMHsolJp",
+  "NzLEpkTywp5x",
+  "qU4qlDKIg7xV",
+  "y9bGCurTNEc6"
  ],
  "sources": {
-  "direct": 153,
+  "direct": 156,
   "internal": 91,
   "search:Bing": 10,
   "search:Google": 1,
@@ -168,18 +177,18 @@
   "article_read": 23,
   "blog_click": 41,
   "cta_click": 5,
-  "pv": 262,
-  "scroll_50": 54,
-  "scroll_90": 22,
+  "pv": 265,
+  "scroll_50": 55,
+  "scroll_90": 23,
   "service_click": 12,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 59
+  "wechat_view": 60
  },
- "updatedAt": "2026-08-13 21:50",
+ "updatedAt": "2026-08-14 10:48",
  "visits": {
-  "new": 33,
+  "new": 36,
   "ret": 55,
-  "total": 88
+  "total": 91
  }
 }
