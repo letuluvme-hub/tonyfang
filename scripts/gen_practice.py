@@ -1234,7 +1234,7 @@ def main():
         return 1
 
     print("各处内容齐了，没有遗漏。")
-    print("提醒：新增了中文标题就跑一次 python3 scripts/gen_fonts.py，"
+    print("提醒：新增了中文标题就跑一次 python3 scripts/check_font_coverage.py，"
           "字体子集里没有的字会掉回宋体。")
     return 0
 

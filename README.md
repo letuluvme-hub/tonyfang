@@ -744,6 +744,12 @@ python3 scripts/gen_css.py       # 再把 @font-face 内联进各页
 | `claude/tonyfang-top-deployment-j1ogbk` | **线上部署源**，Cloudflare Pages 从这里构建 fangtuo.top。代码与数据的唯一真实来源 |
 | `claude/design-project-import-yqglix` | 仓库默认分支，**不部署**。只用来触发 `schedule` 类型的 workflow |
 
+⚠️ **两个分支是两套不同的文件树，不是新旧差几个提交**。默认分支落后得多，生产分支上有的
+`data/practice/`、`scripts/gen_practice.py`、`lianxi/` 在默认分支上根本不存在，「上海中考边读边练」
+在两边压根是不同的东西（生产分支是 `data/practice/*.json` 生成的 `lianxi/` 练习页，默认分支那边
+只有 `blog/` 博客文章）。**动手写内容之前先切到生产分支看清目录结构**，照着默认分支的结构写，
+脚本能跑、检查能过、PR 能合，但线上不会有任何变化。
+
 GitHub Actions 的 `schedule` **只在默认分支触发**，所以定时采集必须由默认分支发起；但站点是从生产分支部署的，数据得写回生产分支才看得到。
 
 **已修（2026-08-03）**：默认分支上的 `.github/workflows/collect-stats.yml` 里 `checkout` 的 `ref:` 改为指向生产分支——定时任务仍由默认分支触发，聚合结果直接提交回生产分支，Cloudflare 随即重建。所以**默认分支的 `data/stats.json` 已停止更新**，看数据只看生产分支这份。
