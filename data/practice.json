@@ -515,6 +515,45 @@
         "slug": "zhongkao-english-vocabulary",
         "why": "单词分认得、会拼、会用三层，卷子在不同地方考不同层"
       }
+    },
+    {
+      "slug": "phy-heat-capacity",
+      "subject": "physics",
+      "title": "比热容与物态变化：热学计算只有一条公式，错都错在温度差",
+      "navTitle": "比热容与物态变化",
+      "point": "热学：比热容与物态变化",
+      "date": "2026-08-14",
+      "summary": "热学是考纲五大块里此前唯一没练过的计算板块。Q = cmΔt 里的 Δt 是温度变化量不是末温，热平衡方程两边的 Δt 要各算各的。从基础吸热计算排到混合水温压轴，把这条公式的坑一次踩完。",
+      "method": {
+        "slug": "zhongkao-physics-concepts",
+        "why": "实验题给分给的是因果链，热平衡「谁放谁吸、各算各的 Δt」也是一条链"
+      }
+    },
+    {
+      "slug": "phy-electric-power",
+      "subject": "physics",
+      "title": "电功率与电能：铭牌上是额定值，读数要看实际电压",
+      "navTitle": "电功率与电能",
+      "point": "电功率与电能",
+      "date": "2026-08-14",
+      "summary": "「220V 40W」的灯接在 3V 上不再是 40W。额定和实际的区别、W = Pt 的两套单位、电水壶烧水的效率算法——电学计算大题的后半张卷子全在这三件事里，三道题从铭牌读数排到电热效率压轴。",
+      "method": {
+        "slug": "zhongkao-physics-concepts",
+        "why": "电路分析三步之后就是算功率，额定实际分不清是计算大题最大的坑"
+      }
+    },
+    {
+      "slug": "phy-sound-mirror",
+      "subject": "physics",
+      "title": "声与平面镜：回声一来一回，角度都从法线量起",
+      "navTitle": "声与平面镜",
+      "point": "声现象与平面镜成像",
+      "date": "2026-08-14",
+      "summary": "声和光的反射每年就几分选择填空，但坑位固定：回声测距忘了除以二、把镜面夹角当入射角、以为走近镜子像会变大。三道题把这三个坑一次踩完，这几分不该丢。",
+      "method": {
+        "slug": "zhongkao-physics-concepts",
+        "why": "概念三验：说得出条件、举得出反例，「像与物等大」就拿走近镜子这个反例来验"
+      }
     }
   ]
 }
