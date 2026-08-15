@@ -24,6 +24,7 @@ Disallow: /.claude/
 Disallow: /.github/
 Disallow: /scripts/
 Disallow: /README.md
+Disallow: /CLAUDE.md
 Disallow: /design.md
 Disallow: /skills-lock.json
 Disallow: /.gitignore

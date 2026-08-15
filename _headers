@@ -18,6 +18,9 @@
 /README.md
   X-Robots-Tag: noindex, nofollow
 
+/CLAUDE.md
+  X-Robots-Tag: noindex, nofollow
+
 /design.md
   X-Robots-Tag: noindex, nofollow
 
@@ -25,6 +28,11 @@
   X-Robots-Tag: noindex, nofollow
 
 /scripts/*
+  X-Robots-Tag: noindex, nofollow
+
+# stats.json / practice.json 是数据源，不是页面。noindex 只影响收录，
+# 不影响 stats.html 正常 fetch 它。
+/data/*
   X-Robots-Tag: noindex, nofollow
 
 /.agents/*
