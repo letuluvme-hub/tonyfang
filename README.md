@@ -376,6 +376,16 @@ on its feet.` 是一整句，按子节点拆会把按钮切成独立一句，朗
 Web Speech 不可用时才会用到。真失效了改 `AUDIO_SRC` 一个函数就能换成自建的 Cloudflare
 Worker 转发（Pages 项目加 `functions/tts.js`），其余逻辑不用动。
 
+#### ⚠️ 博客那 5 篇的标记会被合并覆盖
+
+练习页的标记写在 `gen_practice.py` 的模板里，跑一次生成器就回来了；**博客那 5 篇的
+`data-tts` 是直接写在正文 HTML 里的**，只存在于生产分支。谁把落后的分支合进生产分支，
+这几处就会被整段盖掉，而且不报错——2026-08-15 就掉过一次（`858d489` 合并默认分支），
+练习页好好的，5 篇博客的朗读全没了，线上过了几小时才发现。
+
+`gen_blog.py` 的自查现在盯着这件事：5 篇里少了 `data-tts="passage"` / `data-tts="vocab"` /
+`assets/tts.js` 任何一项就列出来并非 0 退出。合完分支记得跑一次。
+
 #### 改完 `tts.js` 请跑一次回归
 
 安卓微信那个坑本地点不出来，只能靠模拟。`scripts/test_tts.js` 跑五个场景共 48 项断言：
@@ -743,6 +753,12 @@ python3 scripts/gen_css.py       # 再把 @font-face 内联进各页
 |---|---|
 | `claude/tonyfang-top-deployment-j1ogbk` | **线上部署源**，Cloudflare Pages 从这里构建 fangtuo.top。代码与数据的唯一真实来源 |
 | `claude/design-project-import-yqglix` | 仓库默认分支，**不部署**。只用来触发 `schedule` 类型的 workflow |
+
+⚠️ **两个分支是两套不同的文件树，不是新旧差几个提交**。默认分支落后得多，生产分支上有的
+`data/practice/`、`scripts/gen_practice.py`、`lianxi/` 在默认分支上根本不存在，「上海中考边读边练」
+在两边压根是不同的东西（生产分支是 `data/practice/*.json` 生成的 `lianxi/` 练习页，默认分支那边
+只有 `blog/` 博客文章）。**动手写内容之前先切到生产分支看清目录结构**，照着默认分支的结构写，
+脚本能跑、检查能过、PR 能合，但线上不会有任何变化。
 
 GitHub Actions 的 `schedule` **只在默认分支触发**，所以定时采集必须由默认分支发起；但站点是从生产分支部署的，数据得写回生产分支才看得到。
 

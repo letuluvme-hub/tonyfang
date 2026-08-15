@@ -359,6 +359,23 @@ def main():
         if sorted(ix) != list(range(1, len(ix) + 1)):
             warn.append("系列「%s」序号不连续：%s" % (name, sorted(ix)))
 
+    # 英语博客的朗读标记（assets/tts.js）。这几个 data-tts 只写在正文 HTML 里，
+    # 不由任何脚本生成，所以一旦有人把落后的分支合进来就会被整段覆盖掉，而且悄无
+    # 声息——2026-08-15 就这么掉过一次：练习页（走 gen_practice.py 模板）好好的，
+    # 5 篇博客的朗读全没了，线上过了几个小时才发现。这里盯一眼，掉了就报出来。
+    for slug in sorted(p["slug"] for p in posts if p["slug"].startswith("english-")
+                       and "practice" in p["slug"]):
+        f = os.path.join(ROOT, "blog/%s.html" % slug)
+        if not os.path.exists(f):
+            continue
+        html = open(f, encoding="utf-8").read()
+        miss = [need for need in ('data-tts="passage"', 'data-tts="vocab"', "assets/tts.js")
+                if need not in html]
+        if miss:
+            warn.append("blog/%s.html 掉了朗读标记 %s"
+                        "（多半是把落后的分支合进来覆盖的，照 README「英语朗读」一节补回）"
+                        % (slug, "、".join(miss)))
+
     if warn:
         print("\n还有下面几处要处理：")
         for w in warn:
