@@ -191,7 +191,7 @@ TAIL = """{nav}  </article>
 <script src="../assets/contact.js" defer></script>
 <script src="../assets/cta-bar.js" defer></script>
 <script src="../assets/practice.js" defer></script>
-</body>
+{extra_js}</body>
 </html>
 """
 
@@ -362,7 +362,10 @@ def render_reading(it):
             lambda m: '<button type="button" class="w" data-w="%s">%s</button>' % (m.group(1), m.group(2)),
             esc(para.get("text") or para["en"]),
         )
-        out.append('    <p style="margin:0 0 6px;font-size:16px;line-height:1.85;color:var(--color-ink-2);">%s</p>' % body)
+        # data-tts="para" 是朗读模块认正文的标记（assets/tts.js）。只给英语打，
+        # 中文对照那个 div 不带标记，所以不会被读进去。
+        tts_attr = ' data-tts="para"' if it["subject"] == "english" else ""
+        out.append('    <p%s style="margin:0 0 6px;font-size:16px;line-height:1.85;color:var(--color-ink-2);">%s</p>' % (tts_attr, body))
         out.append('    <button type="button" class="pbtn" data-toggle="cn%d" data-on="收起%s" hidden style="font-size:11.5px;padding:3px 10px;margin:0 0 16px;">%s</button>' % (i, cn_label[:2], cn_label))
         out.append('    <div id="cn%d" style="font-size:13.5px;color:var(--color-muted);margin:0 0 16px;padding-left:10px;border-left:2px solid var(--color-border);">%s</div>' % (i, esc(para["cn"])))
 
@@ -381,7 +384,9 @@ def render_reading(it):
                    % (esc(w.get("pos", "")), esc(w["cn"])))
         if w.get("note"):
             out.append('        <div style="font-size:12.5px;color:var(--color-muted-2);margin-top:3px;">%s</div>' % esc(w["note"]))
-        out.append('        <div style="font-size:13px;color:var(--color-muted);margin-top:4px;">%s</div>' % esc(w.get("eg", "")))
+        eg_attr = ' data-tts="eg"' if it["subject"] == "english" else ""
+        out.append('        <div%s style="font-size:13px;color:var(--color-muted);margin-top:4px;">%s</div>'
+                   % (eg_attr, esc(w.get("eg", ""))))
         out.append("      </div>")
     out.append("    </div>")
 
@@ -708,7 +713,11 @@ def render(it, subjects, items):
         base=BASE, slug=it["slug"], ld=build_ld(it), crumb=crumb(it, sub),
     )
     nav = series_card(it, sub, mine) + "\n" + prev_next(it, mine) + "\n"
-    return head + body + TAIL.format(cta_h=esc(cta[0]), cta_p=esc(cta[1]), nav=nav)
+    # 朗读模块只发给英语页：兜底音源是英文词典接口，中文材料用不上
+    extra_js = ('<script src="../assets/tts.js" defer></script>\n'
+                if it["subject"] == "english" else "")
+    return head + body + TAIL.format(cta_h=esc(cta[0]), cta_p=esc(cta[1]), nav=nav,
+                                     extra_js=extra_js)
 
 
 # ── zhongkao.html 的版块 ──────────────────────────────────────────────

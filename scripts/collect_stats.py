@@ -33,7 +33,9 @@ KNOWN = {"pv", "cta_click", "wechat_view", "wechat_copy", "article_read",
          # 练习页（/lianxi/）的使用信号，由 assets/practice.js 上报。
          # 这几个比 pv 更能说明材料有没有真的被用起来：点开生词、盖住释义
          # 自测、展开解答、做小题，都是读者动了手才会有的事件。
-         "word_tap", "gloss_hide", "answer_reveal", "variant_open", "quiz_submit"}
+         "word_tap", "gloss_hide", "answer_reveal", "variant_open", "quiz_submit",
+         # 英语朗读（assets/tts.js），label 区分 passage / sentence / vocab / vocab_example
+         "tts_play"}
 
 # 老版本 analytics.js 不带 s 字段（浏览器缓存里可能还留着），这里按 referrer 兜底判一次，
 # 规则与 assets/analytics.js 保持一致。
