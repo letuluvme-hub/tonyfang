@@ -110,16 +110,16 @@
    "wechat_view": 3
   },
   "2026-08-15": {
-   "pv": 1
+   "pv": 6
   }
  },
  "devices": {
-  "d": 34,
+  "d": 39,
   "m": 64
  },
- "lastPoll": 1786771884,
+ "lastPoll": 1786780056,
  "pages": {
-  "/": 166,
+  "/": 167,
   "/blog/": 12,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
@@ -147,8 +147,12 @@
   "/lianxi/en-esports-captain": 2,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 1,
+  "/lianxi/math-circle-tangent": 1,
   "/lianxi/math-congruent-tri": 1,
   "/lianxi/math-quadratic-max": 1,
+  "/lianxi/math-similar-triangles": 1,
+  "/lianxi/phy-heat-capacity": 1,
+  "/lianxi/phy-sound-mirror": 1,
   "/lianxi/wenyan-yangzhen": 1,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 1,
@@ -167,10 +171,10 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "U6X3AHMGdH1X"
+  "ANztgw3i58bt"
  ],
  "sources": {
-  "direct": 165,
+  "direct": 170,
   "internal": 96,
   "search:Bing": 10,
   "search:Google": 1,
@@ -181,7 +185,7 @@
   "article_read": 23,
   "blog_click": 42,
   "cta_click": 5,
-  "pv": 279,
+  "pv": 284,
   "scroll_50": 55,
   "scroll_90": 23,
   "service_click": 12,
@@ -189,10 +193,10 @@
   "wechat_copy": 1,
   "wechat_view": 62
  },
- "updatedAt": "2026-08-15 15:00",
+ "updatedAt": "2026-08-15 21:01",
  "visits": {
-  "new": 41,
+  "new": 46,
   "ret": 57,
-  "total": 98
+  "total": 103
  }
 }
