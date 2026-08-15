@@ -326,6 +326,66 @@ Hero 主按钮直接锚到它。`/zhongkao` 保留为 32 篇文章的完整目�
 `scripts/collect_stats.py` 的 `KNOWN`**，以后再加新事件同样要同步，否则聚合时会被丢掉。
 这几个信号比 pv 更能说明材料有没有真的被用起来。
 
+### 英语朗读（`assets/tts.js`）
+
+英语材料原来一个音都没有——学生看得懂 `showed up`，不知道怎么念。中考听力 25 分 +
+人机对话 10 分占 35/150，练材料却只能看不能听。这个模块补上发音，覆盖 `lianxi/en-*`
+的 15 个练习页和 `blog/english-*` 的 5 篇精读/范文。
+
+| 入口 | 做什么 |
+|---|---|
+| 全文朗读 | 逐句播整篇，当前句高亮并自动滚动；播放中控制条吸顶（`top:64px`，让开站点导航） |
+| 生词朗读 | 点词即读；「连读全部」把整组生词过一遍 |
+| 例句朗读 | 点正文任意一句单独读；生词切到「单词+例句」再连着读一遍它的例句 |
+| 逐句跟读 | 每句读完留出等长空档（≥1.2 秒）让学生复述，对着练人机对话 |
+
+语速（0.75/1.0/1.25）和口音（美音/英音）存 localStorage，跨页保持。埋点 `tts_play`，
+label 区分 `passage` / `sentence` / `vocab` / `vocab_example`，同样**已加进 `KNOWN`**。
+
+两类页面接法不同：
+
+- **练习页**由 `gen_practice.py` 生成，所以改的是模板不是 HTML：英语页的正文段落带
+  `data-tts="para"`、词表例句带 `data-tts="eg"`，页尾多引一行 `tts.js`。非英语学科不注入
+  （兜底音源是英文词典接口，中文材料用不上）。例句直接读词条自带的 `eg`，100% 准确。
+- **博客**是手写 HTML，给原文框加 `data-tts="passage"`、生词框加 `data-tts="vocab"`，
+  页尾引 `tts.js`。那边词条没有例句，是从原文里模糊匹配出用到该词的句子，169 个词命中 164 个
+  （97%），`grow up→grew up` 这类不规则变形匹配不上，会自动退化成只读单词。
+
+**正文里嵌着 `practice.js` 的生词按钮，拆句不能按子节点做。** `It <button class="w">lands</button>
+on its feet.` 是一整句，按子节点拆会把按钮切成独立一句，朗读被打得稀碎。所以先把整段文本
+拼起来算句子边界，再用 `Range.surroundContents` 把字符区间圈回 DOM，而且必须**倒序**包
+（正序会因为切分文本节点让后面算好的偏移全部失效）。生词按钮原地不动、事件不断——
+`surroundContents` 移动的是同一批节点，不是克隆。点 `.w` 时朗读模块主动放行，
+释义卡照常弹出，`practice.js` 一行没改。释义卡里的喇叭也是 `MutationObserver` 挂上去的。
+
+#### ⚠️ 微信浏览器：双引擎，这是本模块最主要的复杂度
+
+两个内核表现完全不同，**只做特性检测会误判**：
+
+| 环境 | `speechSynthesis` | 实际行为 |
+|---|---|---|
+| iOS 微信（WKWebView）/ Safari / 桌面 Chrome | 可用 | 走 Web Speech，离线、零请求 |
+| **安卓微信（X5/XWeb）** | **对象存在，但 `getVoices()` 恒为空、`speak()` 静默失败** | 特性检测会说「支持」，然后点了没声音 |
+
+两层保险：按 UA 预判（安卓微信 / 安卓 WebView 直接走音频引擎，省掉 1.6 秒空等）；再加运行时
+探测（`speak()` 后 1.6 秒没 `onstart` 就当场切引擎重放同一句，结论记进 sessionStorage）。
+两个都失败时提示「点右上角 ··· → 在浏览器打开」，不静默失灵。
+
+音频引擎的声音来自**有道词典的公开发音接口**（`dict.youdao.com/dictvoice`）：国内可直连、
+免鉴权、`<audio>` 直接播不需要 CORS。**代价是第三方未公开接口，可能限流或改动**——只在
+Web Speech 不可用时才会用到。真失效了改 `AUDIO_SRC` 一个函数就能换成自建的 Cloudflare
+Worker 转发（Pages 项目加 `functions/tts.js`），其余逻辑不用动。
+
+#### 改完 `tts.js` 请跑一次回归
+
+安卓微信那个坑本地点不出来，只能靠模拟。`scripts/test_tts.js` 跑五个场景共 48 项断言：
+
+```bash
+python3 -m http.server 8848 &
+npm i -g playwright && npx playwright install chromium   # 仓库本身不带 node 依赖，装一次即可
+node scripts/test_tts.js
+```
+
 ## 两个 Pages 项目
 
 同一个仓库、同一个生产分支，在 Cloudflare 上挂了两个 Pages 项目：

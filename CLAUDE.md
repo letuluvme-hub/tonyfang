@@ -33,17 +33,49 @@
 
 ## 代码与部署
 
-详见 README.md。改完页面记得跑 `python3 scripts/gen_sitemap.py` 更新 sitemap。
+### 分支拓扑
+
+| 分支 | 用途 |
+|---|---|
+| `claude/tonyfang-top-deployment-j1ogbk` | **生产分支**，Cloudflare Pages 从这里构建 https://fangtuo.top/ ，push 即上线 |
+| `claude/design-project-import-yqglix` | 仓库默认分支，**不部署**，只为让 GitHub Actions schedule 能触发 |
+
+**所有改动都在生产分支上做。** 功能分支必须从生产分支拉出来，改完快进推回去。
+
+### 生成脚本与依赖
+
+改内容后要跑对应的生成脚本，脚本会连带更新 sitemap、CSS 等派生文件。
+
+```bash
+# 练习材料（data/practice/）
+python3 scripts/gen_practice.py    # 连带 sitemap 和 css
+
+# 博客（data/posts.json）
+python3 scripts/gen_blog.py        # 连带 sitemap
+
+# 样式（assets/*.css）
+python3 scripts/gen_css.py
+
+# 新增中文标题
+pip install fonttools brotli       # 首次需要装
+python3 scripts/gen_fonts.py       # 然后再跑一次 gen_css.py
+
+# 只改固定页面
+python3 scripts/gen_sitemap.py
+```
+
+详细的内容格式、页面分工、SEO 等见 README.md。
 
 ## 改完就上线（站长长期授权，不用每次问）
 
 线上是 https://fangtuo.top/ ，Cloudflare Pages 从 `claude/tonyfang-top-deployment-j1ogbk`
-分支构建。改完一件事，不问、不等，按顺序走完这五步：
+分支构建。改完一件事，不问、不等，按顺序走完这六步：
 
+0. 从生产分支拉功能分支：`git checkout claude/tonyfang-top-deployment-j1ogbk && git checkout -b <功能分支>`
 1. 跑完该跑的生成脚本和检查（清单见下），有一条不过就停下来修，修不好再找站长
 2. 在功能分支上提交，`git push -u origin <功能分支>`
 3. 把生产分支快进到同一个提交，`git push origin <功能分支>:claude/tonyfang-top-deployment-j1ogbk`
-4. 等 Cloudflare 构建完，用 `curl` 确认线上真的更新了（新页面返回 200、改过的文案能在线上抓到）
+4. 等 Cloudflare 构建完（一两分钟），用 `curl` 确认线上真的更新了（新页面返回 200、改过的文案能在线上抓到），例如 `curl -sS -o /dev/null -w '%{http_code}' https://fangtuo.top/<新页面路径>`
 5. 回报时给出线上地址
 
 第 4 步不能省。「推送成功」不等于「上线成功」，构建失败时两者看起来一模一样。构建要一两
