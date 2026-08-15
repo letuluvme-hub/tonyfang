@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<title>数学例题精练：方程组与列方程解应用题 — 方拓工作室</title>
+<meta name="description" content="初中数学方程组与应用题例题精练：二元一次方程组的代入与加减消元、二元二次方程组降次、行程与增长率与销售利润应用题、不等式方案题，每题附详细解题步骤。">
+<meta name="keywords" content="中考数学,二元一次方程组,二元二次方程组,列方程解应用题,增长率问题,销售利润问题,不等式应用">
+<meta property="og:title" content="数学例题精练：方程组与列方程解应用题 — 方拓工作室">
+<meta property="og:description" content="初中数学方程组与应用题例题精练：二元一次方程组的代入与加减消元、二元二次方程组降次、行程与增长率与销售利润应用题、不等式方案题，每题附详细解题步骤。">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://fangtuo.top/blog/math-practice-equation-applications">
+<meta property="og:url" content="https://fangtuo.top/blog/math-practice-equation-applications">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#FAF9F6">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"数学例题精练：方程组与列方程解应用题","description":"初中数学方程组与应用题例题精练：二元一次方程组的代入与加减消元、二元二次方程组降次、行程与增长率与销售利润应用题、不等式方案题，每题附详细解题步骤。","datePublished":"2026-08-14","dateModified":"2026-08-14","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/math-practice-equation-applications","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
+<noscript></noscript>
+<style>
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+  --color-thesis-muted:    #5A6B7E;  /* 论文相关的次要说明文字 */
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还在收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 动效 ─────────────────────────────────────── */
+  /* 具名缓动，别再直接写 ease —— 浏览器默认的 ease 两头都慢，UI 状态变化用
+     指数型 ease-out 更跟手。overshoot / bounce 一律不用。 */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 150ms;
+  --dur-base:  250ms;
+  --dur-long:  400ms;
+
+  /* ── 版心宽度（见 assets/base.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/noto-serif-sc-core.16dd0703.woff2') format('woff2-variations');
+  unicode-range: U+27-29,U+2B,U+2D-39,U+3D,U+3F,U+41-50,U+52-59,U+5F,U+61-69,U+6B-70,U+72-77,U+79-7A,U+A5,U+B7,U+2013-2014,U+2190,U+2460-2469,U+3000-3002,U+3008-3011,U+3014-3015,U+4E00-4E01,U+4E03,U+4E07,U+4E09-4E0B,U+4E0D-4E0E,U+4E13,U+4E16,U+4E18,U+4E1A,U+4E1C-4E1D,U+4E22,U+4E24-4E25,U+4E2A,U+4E2D,U+4E39-4E3B,U+4E3D,U+4E48-4E49,U+4E4B,U+4E4E,U+4E5D,U+4E5F-4E61,U+4E66,U+4E70-4E71,U+4E86,U+4E88,U+4E8B-4E8C,U+4E8E,U+4E91-4E92,U+4E94,U+4EA4,U+4EA7,U+4EAD-4EAE,U+4EB5,U+4EBA,U+4EC0,U+4ECA,U+4ECE,U+4ED6,U+4ED9,U+4EE3,U+4EE5,U+4EF6-4EF7,U+4EFB,U+4EFD,U+4F0D,U+4F17-4F18,U+4F1A,U+4F20,U+4F38,U+4F3C,U+4F46,U+4F4D-4F4F,U+4F53,U+4F55,U+4F59,U+4F5C,U+4F60,U+4F7F,U+4F8B,U+4F8D,U+4F9B,U+4FA7,U+4FDD,U+4FDF,U+4FE1,U+4FEF,U+500D,U+5019,U+501F,U+5021,U+503A,U+503C,U+503E,U+5047,U+505A,U+505C,U+5065,U+507F,U+50CF,U+5112,U+5143,U+5148-5149,U+514D,U+5165,U+5168,U+516B-516D,U+5171,U+5173-5174,U+5176-5178,U+517C,U+5185,U+518D,U+5199,U+51A0,U+51A4,U+51B0,U+51B2-51B3,U+51B5,U+51C0,U+51C6,U+51D1,U+51E0,U+51ED,U+51F8,U+51FA,U+51FD,U+5206-5207,U+5212,U+5217-521B,U+521D,U+5224,U+522B,U+5230,U+5236,U+523B,U+5242,U+524D,U+5265,U+5269,U+529B,U+529E-52A1,U+52A8,U+52B2-52B3,U+5316,U+533A,U+5341,U+5343,U+5347,U+534A,U+534E,U+5352,U+5355,U+5357,U+5361,U+5370,U+5373-5374,U+5377,U+5386,U+538B,U+539A,U+539F,U+53BB,U+53C1-53C2,U+53C8,U+53CA-53CD,U+53D1,U+53D6,U+53D8-53D9,U+53E3-53E5,U+53E9-53EB,U+53EF-53F1,U+53F3,U+53F7,U+5403-5404,U+5408,U+540C-540E,U+5411,U+5417,U+541B,U+542C,U+5438,U+543E,U+544A,U+5468,U+5473,U+547D,U+5484,U+548C,U+54A8,U+54C1,U+54CD,U+54EA,U+5510,U+558A,U+55DC,U+561B,U+5668,U+566B,U+56DB,U+56DE,U+56E0,U+56E2,U+56F4,U+56FA,U+56FD-56FE,U+5706,U+5708,U+5723,U+5728,U+5730,U+573A,U+5750-5751,U+5757,U+575A,U+578B,U+57CE,U+57DF,U+57FA,U+5806,U+586B,U+5883,U+58F3,U+58F9,U+5904,U+5907,U+590D,U+5916,U+591A,U+591C,U+591F,U+5927,U+5929-592A,U+5931,U+5934,U+5949,U+594F,U+5957,U+597D,U+5982,U+5996,U+59CB,U+5A92,U+5AE1,U+5B50,U+5B54,U+5B57,U+5B63,U+5B66,U+5B69,U+5B81,U+5B88-5B89,U+5B8B-5B8C,U+5B98,U+5B9A,U+5B9C-5B9E,U+5BA1,U+5BA4,U+5BB6,U+5BB9,U+5BBD,U+5BCC,U+5BD2,U+5BF8-5BF9,U+5BFC,U+5C0A,U+5C0F,U+5C11,U+5C1D,U+5C31,U+5C38,U+5C3A,U+5C3E-5C40,U+5C42,U+5C48,U+5C4A,U+5C4F,U+5C5E,U+5C65,U+5C71,U+5D07,U+5D29,U+5DE5-5DE6,U+5DEE,U+5DF1,U+5E02,U+5E08,U+5E18,U+5E26,U+5E2E,U+5E38,U+5E72-5E74,U+5E7C,U+5E7F,U+5E8F-5E90,U+5E93-5E95,U+5E9F,U+5EA6,U+5EF6,U+5EFA,U+5F00,U+5F0F,U+5F17,U+5F1F-5F20,U+5F3A,U+5F52-5F53,U+5F55,U+5F62,U+5F71,U+5F80,U+5F84,U+5F88,U+5F8A-5F8B,U+5F97-5F98,U+5FAA,U+5FB7,U+5FC3,U+5FC5-5FC6,U+5FD8,U+5FF5,U+5FFD,U+6001,U+600E,U+6015,U+601D,U+6020,U+6027,U+602A,U+603B,U+6052,U+606D,U+606F-6070,U+60A3,U+60A6,U+60C5,U+60DF,U+60EF,U+60F3,U+6108,U+610F,U+611A,U+611F,U+613F,U+6155,U+6162,U+61C2,U+6210-6211,U+6216,U+6240,U+624B,U+624D-624E,U+6252-6253,U+6263,U+6267,U+6276,U+6279,U+627E,U+6280,U+6284,U+628A,U+6293,U+6295,U+62A0,U+62A2,U+62A5,U+62C6,U+62C9,U+62D3,U+62D6,U+62E9,U+62FC,U+62FF,U+6307,U+6309,U+6311,U+6362,U+636E,U+6389,U+6392,U+63A2,U+63A5,U+63A7-63A8,U+63D0,U+63D2,U+63F4,U+641E,U+642C-642D,U+6458,U+6478,U+64CD,U+6512,U+6536,U+6539,U+653E,U+6545,U+6548,U+6559,U+655B,U+6562,U+6566,U+6570,U+6574,U+6587,U+6597,U+6599,U+65AD,U+65AF-65B0,U+65B9,U+65C1,U+65E0,U+65E2,U+65E5-65E6,U+65E8,U+65F6,U+660E,U+6613,U+662F,U+664B,U+665A,U+666E-666F,U+6691,U+66AE,U+66F2,U+66F4,U+66FF-6700,U+6708-6709,U+671B,U+671F,U+6728,U+672A-672C,U+672F,U+673A,U+6742,U+6746,U+674E,U+6750,U+6760-6761,U+6765,U+6768,U+677E-677F,U+6784,U+6789,U+6790,U+679C-679D,U+67B6,U+67D3,U+67E5,U+6807,U+680F,U+6821,U+6837-6838,U+683C,U+6848,U+6863,U+68AF-68B0,U+68C0,U+690D,U+695A,U+697C,U+6982,U+69DB,U+6A21,U+6B21,U+6B23,U+6B3E,U+6B63,U+6B65,U+6B67,U+6B7B,U+6BB5,U+6BCF,U+6BD4-6BD5,U+6C14,U+6C27,U+6C34,U+6C42,U+6C47,U+6C5F,U+6CA1,U+6CD5,U+6CE5,U+6D0B,U+6D17,U+6D1B,U+6D1E,U+6D3B,U+6D3E,U+6D41,U+6D4B,U+6D4F,U+6D53,U+6D66,U+6D6E,U+6D77,U+6D88,U+6D9F,U+6DB2,U+6DE4,U+6DF1,U+6E05,U+6E0A,U+6E23,U+6E38,U+6E83,U+6E90,U+6EB6,U+6ED1,U+6EE1,U+6EE4,U+6F0F,U+6FC2,U+6FEF,U+706F,U+7075,U+70AB,U+70B9,U+70ED,U+7109,U+7126,U+7167,U+7194,U+719F,U+7206,U+722C,U+7231,U+724C-724D,U+7261,U+7269,U+72EC,U+732E,U+7387,U+738B,U+73A9,U+73AF-73B0,U+73ED,U+7406,U+7434,U+751A,U+751F,U+7528,U+7535,U+753B,U+754C,U+7559,U+7565,U+7591,U+75D5,U+767D-767E,U+7684,U+76AE,U+76CA,U+76D0-76D2,U+76D8,U+76EE-76EF,U+76F2,U+76F4,U+76F8,U+7701,U+770B,U+771F,U+773C,U+7740,U+77AC,U+77E3,U+77E5,U+77ED,U+7801,U+7814,U+781A,U+7834,U+7840,U+7855,U+786E,U+78B0-78B1,U+793A,U+793C,U+793E,U+79B9,U+79CB,U+79CD,U+79D1-79D2,U+7A00,U+7A0B,U+7A0D,U+7A33,U+7A3F,U+7A76,U+7A7A,U+7A81,U+7ACB,U+7AD9,U+7ADE,U+7AE0,U+7AF9,U+7AFF,U+7B11,U+7B14,U+7B28,U+7B2C,U+7B49,U+7B54,U+7B56,U+7B7E,U+7B80,U+7B97,U+7BA1,U+7BC7,U+7C7B,U+7C97,U+7CBE,U+7CFB,U+7D20,U+7D2F,U+7EA2,U+7EA6-7EA7,U+7EAF,U+7EBF,U+7EC3-7EC4,U+7EC6-7EC7,U+7ECF,U+7ED3,U+7ED9,U+7EDF,U+7EF3-7EF4,U+7EFC-7EFD,U+7EFF,U+7F29,U+7F3A,U+7F51,U+7F57,U+7F6E,U+7FA4,U+7FFB,U+8001,U+8003,U+8005,U+800C,U+8033,U+804A,U+8054,U+805A,U+8086,U+80B2,U+80CC,U+80DC,U+80F6,U+80FD,U+811A,U+8131,U+817F,U+81C2,U+81EA,U+81F3-81F4,U+822A,U+8272,U+827A,U+8282,U+82B1,U+82D4,U+82F1,U+8303,U+8349,U+83B2,U+83B7,U+83CA,U+83F1,U+843D,U+845B,U+84DD,U+8513,U+8543,U+85CF,U+864E,U+866B,U+8679,U+867D,U+8700,U+8822,U+8840,U+884C,U+8861,U+8865,U+8868,U+88AB,U+88C5,U+897F,U+8981,U+89C1-89C2,U+89C4,U+89C6,U+89C8-89C9,U+89D2,U+89E3,U+8A00,U+8BA1-8BA2,U+8BA4,U+8BA9,U+8BAD-8BAE,U+8BB0,U+8BB2,U+8BBA,U+8BBF,U+8BC1,U+8BC4,U+8BC6,U+8BCD,U+8BD1,U+8BD5,U+8BDD,U+8BE2,U+8BE5,U+8BED,U+8BEF,U+8BF1,U+8BF4,U+8BF7-8BF8,U+8BFB,U+8BFE,U+8C01,U+8C03,U+8C08,U+8C13,U+8D1F,U+8D23-8D24,U+8D26-8D28,U+8D2B,U+8D30,U+8D35,U+8D39,U+8D4B,U+8D5B,U+8D70,U+8D77,U+8D8A-8D8B,U+8DB3,U+8DD1,U+8DDD,U+8DDF,U+8DE8,U+8DEF,U+8DF3,U+8DF5,U+8E29,U+8EAB,U+8F6C,U+8F6E,U+8F74,U+8F85,U+8F9E,U+8FB9,U+8FBE,U+8FC1,U+8FC7,U+8FD0-8FD1,U+8FD8-8FD9,U+8FDB-8FDC,U+8FDE,U+8FF0,U+8FFD,U+9001,U+9009,U+900F-9010,U+901A,U+901F,U+9038,U+903E,U+9047,U+904D,U+9053,U+90A3,U+90CA,U+90D1,U+90E8,U+90FD,U+914D,U+9178,U+9192,U+91C7,U+91CA,U+91CC-91CD,U+91CF,U+91D1,U+9488,U+949F,U+94B1,U+94C1,U+94ED,U+94FE,U+9519,U+9521,U+955C,U+957F,U+95E8,U+95EE,U+95F4,U+95FB,U+9605,U+961F,U+9633,U+9636,U+963B,U+9644,U+9646,U+9648,U+964B,U+964D,U+9676,U+9686,U+9690,U+9694,U+969C,U+96BE,U+96C6,U+96F6,U+9700,U+9707,U+9752,U+9760,U+9762,U+9875-9876,U+987A,U+9884,U+9890,U+9898,U+989D,U+98CE,U+98DF,U+9996,U+9999,U+99A8,U+9A6C,U+9A8C,U+9AA8,U+9AD8,U+9C7C,U+9C9C,U+9E3F,U+9EC4,U+9ED8,U+9F99,U+FF01,U+FF03-FF06,U+FF08-FF20,U+FF3B,U+FF3D,U+FF3F,U+FF5B-FF5E;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/noto-serif-sc-ext.c62b30c8.woff2') format('woff2-variations');
+  unicode-range: U+21-23,U+25-26,U+2A,U+2C,U+3A-3C,U+3E,U+40,U+5A-5B,U+5D,U+6A,U+71,U+78,U+7B-7E,U+B0,U+B2,U+D7,U+F1,U+101,U+12B,U+3C8,U+1E45,U+1E47,U+1E6D,U+207A-207B,U+2191-2193,U+2212,U+2248,U+2500,U+25CB,U+25CF,U+2713,U+2717,U+4E14,U+4E45,U+4E50,U+4E89,U+4E8F,U+4E9B,U+4EAB-4EAC,U+4EBF,U+4ECB,U+4ECD,U+4ED3,U+4EEA,U+4EEC,U+4F01,U+4F24,U+4F2A,U+4F30,U+4F5B,U+4F73,U+4F9D,U+4FBF,U+4FD7,U+4FEE,U+5012,U+504F,U+5077,U+50A8,U+513F,U+514B,U+5151,U+517B,U+5192,U+51B7,U+51E1,U+51FB,U+5229,U+5237-5238,U+523A,U+5267,U+526F,U+52BF,U+52C7,U+5305,U+5317,U+533B,U+5356,U+535A,U+5360,U+5366,U+5371,U+538C,U+53C9,U+53D7,U+53E0,U+53F2,U+53F8,U+5410,U+5426,U+542B,U+542F,U+5435,U+5439,U+543B,U+5458,U+54AF,U+552E-552F,U+559C,U+55D4,U+5654,U+56F0,U+5747,U+574F,U+5768,U+57CB,U+5802,U+58A8,U+58EB,U+58F0,U+592E,U+5938,U+5947,U+5973,U+5999,U+59FF,U+5B58,U+5B64,U+5B83,U+5B87,U+5B8F,U+5B97,U+5B99,U+5BA3,U+5BB3,U+5BC6,U+5BDF,U+5C1A,U+5C3D,U+5C45,U+5DE8,U+5DF2,U+5DF4,U+5E01,U+5E03,U+5E0C,U+5E45,U+5E55,U+5E76,U+5E97,U+5F02,U+5F15,U+5F26,U+5F31,U+5F39,U+5F69,U+5F7B-5F7C,U+5F81,U+5F85,U+5FAE,U+5FD7,U+5FE7,U+5FEB,U+6028,U+604B,U+6050,U+6068,U+6084,U+60AC,U+60B2,U+60D5,U+60E8,U+614C,U+614E,U+6167,U+618E,U+620F,U+6212,U+6218,U+622A,U+6237,U+623F,U+626B,U+6270,U+627F,U+6297-6298,U+629B,U+62AC,U+62B1,U+62B5,U+62C5,U+62CE,U+62D0,U+62E8,U+62EC,U+6301-6302,U+6321,U+6323-6325,U+635F,U+63CF,U+63ED,U+6446,U+6491,U+649E,U+64CE,U+652F,U+653F,U+6577,U+65A5,U+65CB,U+65E7,U+663E,U+667E,U+6682,U+66B4,U+66FC,U+670D,U+6740,U+6743,U+675F,U+676F,U+6781,U+67D0,U+67F4,U+6839,U+6846,U+684C,U+6876,U+69C3,U+6A2A,U+6B22,U+6B62,U+6B64,U+6B6A,U+6B8B,U+6BCD,U+6BD2,U+6C38,U+6CAB,U+6CBB,U+6CBF,U+6CE1-6CE2,U+6CE8,U+6CFC,U+6D45,U+6D4E,U+6D51,U+6D6A,U+6D85,U+6DA6,U+6DA8,U+6DE1,U+6DEB,U+6DF7,U+6E29,U+6E32,U+6E34,U+6EA2,U+6EDA,U+6EDE,U+706B,U+706D,U+70BD,U+70C8,U+70DF,U+70E7,U+7136,U+7184,U+71D5,U+7236,U+7247,U+7259,U+725B,U+7279,U+72B6,U+72E0,U+730E,U+731B-731C,U+7403,U+7529,U+7531,U+7537,U+7597,U+75BC,U+75C5,U+75C7,U+75D2,U+75DB,U+75F4,U+7686,U+76C8,U+76DB,U+7709,U+776C,U+7897,U+78C1,U+78E8,U+795E,U+7968,U+7985,U+79BB,U+79EF-79F0,U+79FB,U+7A7F,U+7A84,U+7A97,U+7AEF,U+7B52,U+7C38,U+7C92,U+7C98,U+7D22,U+7D27,U+7E41,U+7EAA,U+7EB3,U+7EB5,U+7EB9,U+7EC8,U+7ECD,U+7ED5,U+7EDD-7EDE,U+7EE7,U+7EEA,U+7EED,U+7EF7,U+7F18,U+7F1A,U+7F1D,U+7F20,U+7F8E,U+806A,U+8087,U+8089,U+80A1,U+80AF,U+80C0,U+8109,U+8138,U+8206,U+8212,U+82CF,U+82D7,U+82E6,U+8361,U+8363,U+836F,U+8377,U+840D,U+8574,U+8584,U+8651,U+865A,U+878D,U+884D,U+8870,U+88C1-88C2,U+89E6,U+8B66,U+8BA8,U+8BC9-8BCA,U+8C0B,U+8C0E,U+8C1B,U+8C28,U+8C31,U+8C61,U+8D22,U+8D2A,U+8D2C-8D2D,U+8D34,U+8D44,U+8D5A,U+8D5D,U+8D62,U+8D76,U+8D85,U+8DA3,U+8DCC,U+8E0F,U+8EB2,U+8F2A,U+8F66,U+8F7B,U+8F7D,U+8F83,U+8F90,U+8F93,U+8FDD,U+8FEB,U+8FF9,U+9000,U+9006,U+9012,U+9020,U+903C,U+907F,U+90AA,U+949E,U+94A9,U+9501,U+952E,U+95ED,U+95F8,U+9614,U+9634,U+963F-9640,U+9645,U+9650,U+9662,U+9664,U+9669,U+968F,U+96F7,U+9709,U+9759,U+975E,U+9879,U+9886,U+989C,U+98A0,U+98D8-98D9,U+996D,U+997F,U+9988,U+9A82,U+9E3D;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 焦点可见 ─────────────────────────────────────── */
+/* 在这之前全站没有任何 :focus 规则。键盘用户只能靠浏览器默认焦点环，而默认环
+   在铁锈红 CTA（--color-brand）上对比度不足，等于看不出焦点落在哪。
+   全站 650 个 <a> 和 50 个 <button> 都吃这条。
+   用 :focus-visible 而不是 :focus —— 鼠标点击不出环，只有键盘 Tab 才出。
+   不给焦点环加过渡：环若淡入，键盘用户在淡入的那段时间是没有指示的。 */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 深色底上的元素改用纸色环。实测对比度：墨色 #26251F 压在铁锈红 #B5442E 上
+   只有 2.80:1，不过 WCAG 非文本对比度 3:1 那条；换成纸色 #FAF9F6 是 5.21:1。
+   墨色区（--color-ink）上更极端 —— 同色，1.00:1，完全看不见。 */
+[style*="background:var(--color-brand)"]:focus-visible,
+[style*="background:var(--color-ink)"]:focus-visible,
+[style*="background:var(--color-ink)"] a:focus-visible,
+[style*="background:var(--color-ink)"] button:focus-visible,
+#ft-cta-bar-inner a:focus-visible,
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* 上面那组属性选择器只认内联 style 上的深色底。/cycle/、/glueball/、/ku/ 三个
+   科普页是 class 驱动的，深色底写在它们自己的 :root 里，选择器够不着 ——
+   所以给它们的 <html> 标了 data-theme="dark"，整页的焦点环直接换纸色。
+   不改用 currentColor：正文里那些灰字（muted-3 压在纸面上约 2.2:1）会拿到
+   一个同样看不清的环。 */
+
+/* ── 数字对齐 ─────────────────────────────────────── */
+/* 成列的数字要用等宽数形，否则每行宽度不一，竖着看是歪的。
+   只给表格和统计数字加，跑在正文里的数字（「48 小时」「¥100/千字」）保持
+   比例数形更好看。博客列表的日期本来就是 monospace，天然等宽，不用管。 */
+table,
+.nums,
+[data-nums] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── FAQ 展开图标 ─────────────────────────────────── */
+/* 四个服务页的 FAQ 共用这个加号，展开时转 45° 变成叉。
+   旋转必须落在 ::before 上，不能落在 .faq-icon 自己身上。元素一旦 rotate，
+   浏览器算的是整个盒子转过去的外接矩形：原来那版图标是个 11×31 的窄条
+   （31px 来自继承的 1.7 行高），转 45° 外接矩形有 30px 宽，比盒子本身宽出
+   7px，整行的 scrollWidth 跟着涨，逐元素查溢出时一直报这一处。加号本体只有
+   10px 见方，转起来外接 14px，放进 24px 的方框绰绰有余，一点不外溢。
+   开合状态直接从 .faq-item 的 data-open 读，各页 JS 不再写内联 transform，
+   关掉 JS 时首条默认展开的样子也对。 */
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.faq-icon::before {
+  content: "+";
+  display: block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.faq-item[data-open="1"] .faq-icon::before { transform: rotate(45deg); }
+
+/* ── 动效偏好 ─────────────────────────────────────── */
+/* 系统开了「减弱动态效果」就把动画停掉。全站原来只有 /ku/ 和 /glueball/ 两个
+   页面写了这条，其余 44 页没有 —— 首页那个 2.6 秒无限脉动的 CTA 和建站页无限
+   闪烁的光标，前庭敏感的读者关不掉。
+   animation-iteration-count 必须一起设 1：只把 duration 压到 0.01ms 的话，
+   infinite 动画会以每秒十万次的频率空转，比不改还糟。 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* css:end */
+body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+a{color:#26251F;text-decoration:none;}
+a:hover{color:#B5442E;}
+</style>
+</head>
+<body>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+
+  <article style="padding:26px 22px 8px;">
+    <a href="/blog/" style="font-size:12.5px;color:#8B8578;">← 实操笔记</a>
+    <div style="margin:16px 0 12px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;border:1px solid #DCC9AE;padding:3px 10px;border-radius:999px;background:#FAF9F6;">初中辅导</span></div>
+    <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">数学例题精练：方程组与列方程解应用题</h1>
+    <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 8 月 14 日</div>
+
+<p style="margin:0 0 20px;font-size:15px;color:#3F3D36;">「方程与代数」是中考数学分值最重的板块之一，除了已经练过的一元一次、一元二次、分式方程和不等式，还有两块必考内容：<b>方程组</b>（二元一次、二元二次）和<b>列方程解应用题</b>。应用题的难点从来不在计算，而在「设什么、根据哪句话列等量关系」。下面 8 道例题，建议先自己列式再看解析。</p>
+
+<!-- ==================== 一、二元一次方程组 ==================== -->
+
+<h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">一、二元一次方程组</h2>
+
+<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
+<div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 1</div>
+<div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">
+用代入消元法解方程组：<br>&nbsp;&nbsp;2x + y = 7&nbsp;&nbsp;&nbsp;…①<br>&nbsp;&nbsp;3x - 2y = 0&nbsp;&nbsp;&nbsp;…②
+</div>
+</div>
+<details style="margin:0 0 20px;">
+<summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
+<div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
+<b>【思路】</b>哪个未知数系数是 ±1，就用哪个式子表示它。①里 y 的系数是 1。<br><br><b>【由 ① 得】</b><br>y = 7 - 2x&nbsp;&nbsp;…③<br><br><b>【把 ③ 代入 ②】</b>（注意整体加括号）<br>3x - 2(7 - 2x) = 0<br>3x - 14 + 4x = 0<br>7x = 14<br>x = 2<br><br><b>【回代 ③】</b><br>y = 7 - 2 × 2 = 3<br><br><b>【解】</b>x = 2，y = 3<br><br><b>【检验】</b>① 2 × 2 + 3 = 7 ✓；② 3 × 2 - 2 × 3 = 0 ✓<br><br><span style="color:#B5442E;font-weight:700;">易错提醒：代入时一定要给整个式子加括号：-2(7 - 2x) 展开是 -14 + 4x，写成 -14 - 4x 是最高频的错误。方程组的解要写成一对，不能只写 x。</span>
+</div>
+</details>
+
+<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
+<div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 2</div>
+<div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">
+用加减消元法解方程组：<br>&nbsp;&nbsp;3x + 4y = 18&nbsp;&nbsp;&nbsp;…①<br>&nbsp;&nbsp;5x - 2y = 4&nbsp;&nbsp;&nbsp;…②
+</div>
+</div>
+<details style="margin:0 0 20px;">
+<summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
+<div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
+<b>【思路】</b>让某个未知数的系数变成互为相反数（或相等），再加（减）掉它。<br>这里 y 的系数是 4 和 -2，把 ② 乘 2 就能凑成 -4。<br><br><b>【② × 2】</b><br>10x - 4y = 8&nbsp;&nbsp;…③<br><br><b>【① + ③】</b>消去 y<br>(3x + 10x) + (4y - 4y) = 18 + 8<br>13x = 26<br>x = 2<br><br><b>【回代 ①】</b><br>3 × 2 + 4y = 18<br>4y = 12<br>y = 3<br><br><b>【解】</b>x = 2，y = 3<br><br><b>【检验】</b>② 5 × 2 - 2 × 3 = 10 - 6 = 4 ✓<br><br><span style="color:#B5442E;font-weight:700;">易错提醒：方程两边同乘一个数时，<b>每一项</b>都要乘，包括右边的常数项：② × 2 的右边是 8 而不是 4。</span>
+</div>
+</details>
+
+<!-- ==================== 二、二元二次方程组 ==================== -->
+
+<h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">二、二元二次方程组</h2>
+
+<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
+<div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 3</div>
+<div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">
+解方程组：<br>&nbsp;&nbsp;x + y = 5&nbsp;&nbsp;&nbsp;…①<br>&nbsp;&nbsp;x² + y² = 13&nbsp;&nbsp;&nbsp;…②
+</div>
+</div>
+<details style="margin:0 0 20px;">
+<summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
+<div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
+<b>【通法：用一次方程代入降次】</b><br><br><b>【由 ① 得】</b>y = 5 - x&nbsp;&nbsp;…③<br><br><b>【代入 ②】</b><br>x² + (5 - x)² = 13<br>x² + 25 - 10x + x² = 13<br>2x² - 10x + 12 = 0<br>两边除以 2：x² - 5x + 6 = 0<br>因式分解：(x - 2)(x - 3) = 0<br>x₁ = 2，x₂ = 3<br><br><b>【分别回代 ③】</b><br>x = 2 → y = 3<br>x = 3 → y = 2<br><br><b>【解】</b>两组解：<br>x = 2，y = 3&nbsp;&nbsp;或&nbsp;&nbsp;x = 3，y = 2<br><br><b>【检验】</b>2² + 3² = 4 + 9 = 13 ✓<br><br><span style="color:#B5442E;font-weight:700;">易错提醒：二元二次方程组的解常常有<b>两组</b>，求出 x 的两个值后要各自配对回代，不能把 x₁ 和 y₂ 混着写。</span>
+</div>
+</details>
+
+<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
+<div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 4</div>
+<div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">
+解方程组：<br>&nbsp;&nbsp;x + 2y = 3&nbsp;&nbsp;&nbsp;…①<br>&nbsp;&nbsp;x² - 4y² = 3&nbsp;&nbsp;&nbsp;…②
+</div>
+</div>
+<details style="margin:0 0 20px;">
+<summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
+<div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
+<b>【思路：先看能不能因式分解降次】</b>②的左边正好是平方差。<br><br><b>【分解 ②】</b><br>x² - 4y² = (x + 2y)(x - 2y) = 3<br><br><b>【把 ① 代进去】</b>已知 x + 2y = 3<br>3(x - 2y) = 3<br>x - 2y = 1&nbsp;&nbsp;…③<br><br><b>【① 与 ③ 组成二元一次方程组】</b><br>① + ③：2x = 4 → x = 2<br>① - ③：4y = 2 → y = 1/2<br><br><b>【解】</b>x = 2，y = 1/2<br><br><b>【检验】</b>① 2 + 2 × 1/2 = 3 ✓；② 4 - 4 × 1/4 = 4 - 1 = 3 ✓<br><br><span style="color:#B5442E;font-weight:700;">易错提醒：看到 x² - 4y²、x² - y²、x² + 2xy + y² 这类能分解的二次式，先分解再整体代入，比硬代入展开快一大截 —— 硬代入这题会得到一个带分数的一元二次方程。</span>
+</div>
+</details>
+
+<!-- ==================== 三、列方程解应用题 ==================== -->
+
+<h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;margin:26px 0 12px;">三、列方程解应用题</h2>
+
+<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
+<div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 5</div>
+<div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">
+甲、乙两地相距 120 千米。一辆快车和一辆慢车同时从甲地开往乙地，快车的速度比慢车每小时多 20 千米，结果快车比慢车早到 1 小时。求慢车的速度。
+</div>
+</div>
+<details style="margin:0 0 20px;">
+<summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
+<div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
+<b>【设未知数】</b>设慢车速度为 x 千米/时，则快车速度为 (x + 20) 千米/时。<br><br><b>【找等量关系】</b>「早到 1 小时」→ 慢车用时 - 快车用时 = 1<br>时间 = 路程 ÷ 速度<br><br><b>【列方程】</b><br>120/x - 120/(x + 20) = 1<br><br><b>【解方程】</b>两边同乘 x(x + 20)<br>120(x + 20) - 120x = x(x + 20)<br>120x + 2400 - 120x = x² + 20x<br>2400 = x² + 20x<br>x² + 20x - 2400 = 0<br>(x + 60)(x - 40) = 0<br>x₁ = 40，x₂ = -60<br><br><b>【检验并取舍】</b>速度不能为负，舍去 x = -60；<br>x = 40 时分母 x = 40 ≠ 0、x + 20 = 60 ≠ 0，不是增根。<br>验算：120/40 = 3 小时，120/60 = 2 小时，相差 1 小时 ✓<br><br><b>【答】</b>慢车的速度是 <b>40 千米/时</b>。<br><br><span style="color:#B5442E;font-weight:700;">易错提醒：分式方程解应用题要做<b>两次</b>检验：一是检验增根（分母不为零），二是检验是否符合实际意义（速度、人数、长度不能为负）。最后别忘了写「答」。</span>
+</div>
+</details>
+
+<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
+<div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 6</div>
+<div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">
+某商品原价 200 元，经过连续两次降价后售价为 162 元。若两次降价的百分率相同，求平均每次降价的百分率。
+</div>
+</div>
+<details style="margin:0 0 20px;">
+<summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
+<div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
+<b>【设未知数】</b>设平均每次降价的百分率为 x。<br><br><b>【找等量关系】</b>降价一次后是原价的 (1 - x) 倍，两次就是 (1 - x)²<br>原价 × (1 - x)² = 现价<br><br><b>【列方程】</b><br>200(1 - x)² = 162<br><br><b>【解方程】</b>用开平方法更快<br>(1 - x)² = 162/200 = 0.81<br>1 - x = ±0.9<br>x₁ = 0.1，x₂ = 1.9<br><br><b>【取舍】</b>降价百分率不可能大于 1（降 190% 没有意义），舍去 x = 1.9<br>x = 0.1 = 10%<br><br><b>【验算】</b>200 × 0.9 = 180，180 × 0.9 = 162 ✓<br><br><b>【答】</b>平均每次降价 <b>10%</b>。<br><br><span style="color:#B5442E;font-weight:700;">易错提醒：增长率模型统一是 a(1 ± x)ⁿ = b：增长用加号、下降用减号，n 是变化次数。两个根一定要按实际意义取舍，降价率必须在 0 到 1 之间。</span>
+</div>
+</details>
+
+<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
+<div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 7</div>
+<div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">
+某商品进价每件 40 元，售价每件 50 元时，每月可卖 500 件。市场调查发现：售价每上涨 1 元，每月销量就减少 10 件。若要使每月利润达到 8000 元，售价应定为多少元？
+</div>
+</div>
+<details style="margin:0 0 20px;">
+<summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
+<div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
+<b>【设未知数】</b>设售价上涨 x 元，则售价为 (50 + x) 元，每件利润为 (50 + x - 40) = (10 + x) 元，月销量为 (500 - 10x) 件。<br><br><b>【找等量关系】</b>每件利润 × 销量 = 总利润<br><br><b>【列方程】</b><br>(10 + x)(500 - 10x) = 8000<br><br><b>【解方程】</b>展开<br>5000 - 100x + 500x - 10x² = 8000<br>-10x² + 400x + 5000 = 8000<br>-10x² + 400x - 3000 = 0<br>两边除以 -10：x² - 40x + 300 = 0<br>(x - 10)(x - 30) = 0<br>x₁ = 10，x₂ = 30<br><br><b>【对应售价】</b><br>x = 10 → 售价 60 元，月销量 400 件，利润 20 × 400 = 8000 ✓<br>x = 30 → 售价 80 元，月销量 200 件，利润 40 × 200 = 8000 ✓<br><br><b>【答】</b>售价定为 <b>60 元或 80 元</b>。若题目另有「薄利多销」或「让顾客得实惠」的要求，则取 60 元。<br><br><span style="color:#B5442E;font-weight:700;">易错提醒：销售问题的两个根往往<b>都符合实际</b>，不能随手舍掉一个 —— 只有题目附加了条件（如「尽可能让利顾客」「销量不低于 300 件」）才做取舍。</span>
+</div>
+</details>
+
+<div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
+<div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 8</div>
+<div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">
+某商店计划购进 A、B 两种商品共 100 件。A 种进价 20 元、售价 30 元，B 种进价 35 元、售价 48 元。<br>（1）若购进这 100 件商品恰好用去 2750 元，求 A、B 各购进多少件？<br>（2）第二批仍购进两种商品共 100 件，要求获利不少于 1200 元，A 种最多能购进多少件？
+</div>
+</div>
+<details style="margin:0 0 20px;">
+<summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
+<div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
+<b>【（1）设未知数】</b>设购进 A 种 x 件，则 B 种 (100 - x) 件。<br><br><b>【列方程】</b>按总进价列<br>20x + 35(100 - x) = 2750<br>20x + 3500 - 35x = 2750<br>-15x = -750<br>x = 50<br>B 种：100 - 50 = 50 件<br><br><b>【验算】</b>20 × 50 + 35 × 50 = 1000 + 1750 = 2750 ✓<br><b>【答】</b>A、B 各购进 50 件。<br><br><b>【（2）设未知数】</b>设购进 A 种 a 件，则 B 种 (100 - a) 件。<br>每件利润：A 为 30 - 20 = 10 元，B 为 48 - 35 = 13 元。<br><br><b>【列不等式】</b>「不少于」就是 ≥<br>10a + 13(100 - a) ≥ 1200<br>10a + 1300 - 13a ≥ 1200<br>-3a ≥ -100<br>两边除以 -3，<b>不等号变向</b>：<br>a ≤ 100/3 ≈ 33.3<br><br><b>【取整数】</b>件数必须是非负整数，所以 a 最大取 <b>33</b><br>验算：10 × 33 + 13 × 67 = 330 + 871 = 1201 ≥ 1200 ✓<br>若取 34：340 + 13 × 66 = 340 + 858 = 1198 ﹤ 1200 ✗<br><br><b>【答】</b>A 种最多购进 <b>33 件</b>。<br><br><span style="color:#B5442E;font-weight:700;">易错提醒：方案类问题两个坑：一是除以负数忘了变不等号方向，二是算出 33.3 后直接答 33.3 件 —— 件数要取整数，还要代回去验一下临界值。</span>
+</div>
+</details>
+
+<!-- ==================== 自查清单 ==================== -->
+
+<div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:12px;padding:16px 16px 10px;margin:20px 0 22px;"><div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:10px;">方程组 · 应用题 · 自查清单</div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">代入消元时整体加括号，展开逐项变号</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">加减消元时方程两边每一项都要乘，包括常数项</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">二元二次方程组：先看能否因式分解降次，再考虑代入</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">二元二次方程组的解常有两组，x、y 要配对写</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">应用题四步：设未知数 → 找等量关系 → 列方程 → 检验并作答</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">分式方程应用题检验两次：增根 + 实际意义</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">增长率模型 a(1 ± x)ⁿ = b，百分率必须在 0 到 1 之间</span></div><div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px;"><span style="color:#A8763E;font-weight:900;flex-shrink:0;">✓</span><span style="font-size:13.5px;color:#4A473F;">不等式方案题：除以负数变号，结果取整数并代回验证临界值</span></div></div>
+
+<!-- ==================== CTA ==================== -->
+
+<div style="background:#F5EDE2;border:1px solid #DCC9AE;border-radius:14px;padding:20px;margin:28px 0 4px;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:6px;">遇到不会的题型？</div><div style="font-size:13.5px;color:#6E6A62;margin-bottom:14px;">把你的错题拍下来发给我，我帮你分析错在哪一步、是什么类型的漏洞，针对性地给你同类题练。第一次学情诊断免费。</div><a href="/tutoring" style="display:block;text-align:center;padding:12px 0;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:2px;border-radius:10px;">看看初中辅导怎么做</a></div>
+  </article>
+
+  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+    <div style="position:relative;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">觉得有用？聊聊你的情况。</div>
+      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">长按识别二维码 · 备注来意</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
+      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:#CFCABD;">115900858511@163.com</div>
+    </div>
+  </div>
+
+  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
+      <a href="/" style="color:#6E6A62;">首页</a>
+      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
+      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
+      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
+      <a href="/website" style="color:#6E6A62;">网站开发</a>
+      <a href="/research" style="color:#6E6A62;">数据调研</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </div>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy-wx').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = '15900858511';
+      function done() { b.textContent = '已复制'; setTimeout(function () { b.textContent = '复制'; }, 1500); }
+      function fallback() {
+        var i = document.createElement('input');
+        i.value = t; i.setAttribute('readonly', ''); document.body.appendChild(i); i.select(); i.setSelectionRange(0, t.length);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(i);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+<script src="../assets/cta-bar.js" defer></script>
+</body>
+</html>

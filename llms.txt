@@ -120,6 +120,30 @@
 ## 实操笔记（博客）
 
 - [实操笔记（博客列表）](https://fangtuo.top/blog/)
+- [数学例题精练：整式、因式分解与分式](https://fangtuo.top/blog/math-practice-polynomials)：8 道例题覆盖幂的四条运算性质与乘法公式、化简求值、因式分解（提公因式、平方差与完全平方、十字相乘、分组分解）、分式有意义与值为零的条件、约分通分与分式混合运算化简求值（含选值陷阱）、整体代入求 a²+b²、零指数负指数与科学记数法。
+- [数学例题精练：方程组与列方程解应用题](https://fangtuo.top/blog/math-practice-equation-applications)：8 道例题覆盖二元一次方程组的代入消元与加减消元、二元二次方程组的代入降次与因式分解降次、分式方程行程应用题（含增根与实际意义双重检验）、平均变化率模型 a(1±x)ⁿ=b、销售利润问题（两根均合理时的取舍）、方案选择类不等式应用（除负变号与取整验证）。
+- [数学例题精练：相似三角形与平面向量](https://fangtuo.top/blog/math-practice-similarity)：8 道例题覆盖连比设 k 法与黄金分割、平行线分线段成比例与面积比等于相似比平方、射影定理（CD²=AD·BD 等三式）的证明与计算、相似性质与测高应用及 A 字型对应关系、平面向量的三角形法则与平行四边形法则（中线向量、对角线向量）、共边成比例中项模型 AB²=BD·BC、动点与相似的面积函数（含取值范围）。
+- [数学例题精练：勾股定理与锐角三角比](https://fangtuo.top/blog/math-practice-trigonometry)：8 道例题覆盖勾股定理正逆定理与「两边」型分类讨论（3 和 4 求第三边得 5 或 √7）、梯子滑动问题、锐角三角比 sin/cos/tan/cot 的定义与同角互余关系、特殊角三角比计算与由三角比反求角、解直角三角形的设 k 法、仰角测高（记得加仪器高度）、坡度 i=铅垂高:水平宽的两类计算、非直角三角形作高转化（∠B=45°、∠C=30° 求 BC）。
+- [数学例题精练：图形运动（平移 · 旋转 · 翻折）](https://fangtuo.top/blog/math-practice-transformations)：8 道例题覆盖坐标平移规律与平移三性质、直线与抛物线的平移（左加右减，盯顶点）、中心对称坐标与正方形半角模型旋转证明 EF=BE+DF、等边三角形内点 PA=3/PB=4/PC=5 旋转 60° 求 ∠APB=150°、矩形折叠使 B 与 D 重合求折痕（AE=3，EF=2√5）、直角三角形沿 AD 折叠求 CD=3、抛物线关于 x 轴/y 轴/原点的三种对称变换、等边三角形平移的重叠面积函数 S=(√3/4)(6-t)²。
+- [数学例题精练：统计与概率](https://fangtuo.top/blog/math-practice-statistics)：8 道例题覆盖平均数/中位数/众数/方差的计算、用方差比较稳定性与加权平均成绩、扇形统计图圆心角与频数频率互求、总体个体样本与样本容量的表述及用样本估计总体、等可能事件概率与事件分类、两步事件的列表法与树状图（掷两骰和为 7、不放回摸球）、游戏公平性判断与规则改造、统计概率综合题（补全数据、圆心角、估计人数、无序选取求概率）。
+- [数学例题精练：平方根、立方根与实数](https://fangtuo.top/blog/math-practice-real-numbers)：8 道实数例题覆盖平方根与算术平方根的区分、√(a²)=|a| 的字母化简、双重非负性求值、开平方解方程、立方根的正负特性与开立方解方程、有理数与无理数判别、夹逼法估算与实数大小比较，每题逐步解析。
+- [数学例题精练：二次根式](https://fangtuo.top/blog/math-practice-radicals)：8 道二次根式例题覆盖有意义条件（含分母与双根号）、√(a²) 带字母化简、最简二次根式判别与化简（带分母、带平方因式）、乘除法则、分母有理化（含多项式分母的共轭式）、同类二次根式合并、平方差与完全平方公式的混合运算，每题逐步解析。
+- [上海中考英语怎么从 130 冲到 148：笔试和人机对话分开抓](https://fangtuo.top/blog/zhongkao-english-study-method)：中考英语 150 = 笔试 140 + 人机对话 10。听力用精听三遍法找模式、语法做体检表逐考点突破、阅读先读题再回文定位、作文审题列要点写完检查三遍、人机对话每天 10 分钟录音练到不卡壳。附各年级训练侧重。
+- [中考语文作文拿不到一类卷，多半差在这三个地方](https://fangtuo.top/blog/zhongkao-chinese-zuowen)：作文三个常见问题：审题只看表面（多问一层「为什么」）、没有细节（用五感法替换抽象感受）、语言追求华丽反而失真（用具体动作替换形容词）。附文言文 120 高频实词表方法、古诗词理解性默写、阅读赏析题「手法+内容+效果+情感」四步法。
+- [数学总在「会做的题」上丢分？不是粗心，是习惯有漏洞](https://fangtuo.top/blog/zhongkao-math-common-mistakes)：「粗心」是假诊断，三类真漏洞：审题跳步（画圈标条件）、计算跳步（草稿纸分区写、移项标变号）、不检查或检查方法不对（用不同方法验证、预留 10 分钟）。附压轴题分问拿分策略、错题按类型分组复盘法、各年级训练侧重。
+- [英语精读练习（一）：三篇中考难度短文逐段带读](https://fangtuo.top/blog/english-reading-practice-1)：三篇中考难度阅读短文（The Library That Travels / Why Do We Forget / A Different Kind of Supermarket），每篇附生词注释、5 道阅读理解题和详细解析。
+- [英语精读练习（二）：说明文与议论文专练](https://fangtuo.top/blog/english-reading-practice-2)：两篇中考阅读（How Do Birds Find Their Way Home / Should Students Have Part-time Jobs），分别练说明文抓结构和议论文辨论点，附阅读技巧、生词、理解题和解析。
+- [英语范文精读（一）：三篇中考话题作文逐句学](https://fangtuo.top/blog/english-essay-practice-1)：三篇中考话题范文（My Best Friend / A Special Weekend / The Importance of Reading），每篇附生词与短语、写作技巧点评、全文中文翻译。
+- [英语范文精读（二）：书信、议论文与写人](https://fangtuo.top/blog/english-essay-practice-2)：三篇不同体裁范文（A Letter to My Future Self / Should Students Use Mobile Phones at School / The Person I Admire Most），练书信格式、议论结构和写人技巧。
+- [英语范文精读（三）：四篇实用话题作文](https://fangtuo.top/blog/english-essay-practice-3)：四篇实用话题范文（How to Stay Healthy / An Unforgettable Trip / My Dream Job / Protecting the Environment），附生词、写作技巧和翻译。
+- [数学例题精练：代数与方程](https://fangtuo.top/blog/math-practice-algebra)：8 道代数例题覆盖一元一次方程、一元二次方程（含公式法与因式分解）、分式方程（含增根检验）、不等式与不等式组（含整数解），每题逐步解析。
+- [数学例题精练：几何](https://fangtuo.top/blog/math-practice-geometry)：8 道几何例题覆盖三角形全等与相似判定、平行四边形与矩形性质、圆的弧长与面积、坐标几何与综合证明，每题逐步解析。
+- [数学例题精练：函数](https://fangtuo.top/blog/math-practice-functions)：8 道函数例题覆盖一次函数求解析式与应用、反比例函数图像性质、二次函数顶点式转换与抛物线应用、函数综合（直线与双曲线交点、抛物线面积），每题逐步解析。
+- [文言文精读练习（一）：三篇中考必背古文逐句精讲](https://fangtuo.top/blog/wenyanwen-practice-1)：三篇必背古文（《陋室铭》《爱莲说》《送东阳马生序》节选）逐句精讲，每篇附 10+ 重点字词注释、3 道句子翻译练习、3 道理解分析题，含详细答案。
+- [物理例题精练：力学](https://fangtuo.top/blog/physics-practice-mechanics)：8 道力学例题覆盖二力平衡与牛顿定律、固体与液体压强计算、浮力与物体浮沉、杠杆平衡与滑轮组效率，每题附公式推导和计算过程（g = 10 N/kg）。
+- [化学例题精练：核心知识点](https://fangtuo.top/blog/chemistry-practice-basics)：8 道化学例题覆盖化学方程式配平与质量计算、溶质质量分数与溶解度、酸碱盐反应判断与离子方程式、金属活动性顺序与置换反应，每题逐步解析。
+- [物理例题精练：电学](https://fangtuo.top/blog/physics-practice-electricity)：8 道电学例题覆盖欧姆定律与串联分压、并联电路与滑动变阻器、额定功率与实际功率计算、电能（kW·h）与电流热效应，每题附公式推导和计算过程。
+- [物理例题精练：声、光、热](https://fangtuo.top/blog/physics-practice-sound-light-heat)：8 道例题覆盖回声测距（s = vt/2）与声音三特性辨析、光的反射定律与平面镜成像、凸透镜成像规律与焦距判断、比热容热量计算（Q = cmΔt）与六种物态变化吸放热判断，计算附完整过程、概念题附逐项分析。
 - [上海中考五科怎么自己复习：先分清三种丢分，再挑对应的练法](https://fangtuo.top/blog/zhongkao-xuefa-overview)：语数英物化自学方法的总入口。先用三张卷子把丢分分成「不会 / 会而不对 / 对而不快」三层，三层练法互不通用；五科共用「诊断—补漏—内化—复盘」每周一轮的循环，判断内化到位的标准是合上书讲得出来。附家长的三个动作（问补了哪一处、查错题本第二栏、盯睡眠节奏）与该找人的三条判断（说不清错因、三周没变化、会做但讲不出）。
 - [中考文言文：课内背得出、课外读不懂，断的是中间这一层](https://fangtuo.top/blog/zhongkao-chinese-wenyanwen)：上海中考古诗文约三十五分。默写靠错字本加理解性默写单练；课内篇目当实词虚词的例句库用，一词一张实词卡（义项、课内例句、易混提示），虚词重点管之其而以于五个；课外用三遍读法（不查通读抓人物事件、带题回读定位、精读要译的那句），常考的人物传记、寓言、笔记杂记各盯什么。附一周四次周计划和两条验收标准。
 - [中考现代文阅读：读懂了照样丢分，因为答案没按题型组织](https://fangtuo.top/blog/zhongkao-chinese-reading)：上海卷现代文约三十五分。读题第一个动作是给题目归类，记叙文六型（概括、词句含义、赏析、段落作用、人物形象、标题）各有固定骨架，信息类考定位比对与图表三句话。读第一遍只圈时间地点转换、议论抒情句、反复出现的物象、人物动作神态四样。真正提分的动作是把参考答案按分值拆成得分点逐点比对，并记「题型漏点表」。
