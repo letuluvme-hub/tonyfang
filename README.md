@@ -46,7 +46,7 @@
 题目只写在 `data/questions/<topic>.json`，页面全部由脚本生成，**不要手改 `math/` 下的 HTML**：
 
 ```bash
-python3 scripts/gen_practice.py     # 改完题库跑这一条，它会顺带调 gen_sitemap.py
+python3 scripts/gen_math.py     # 改完题库跑这一条，它会顺带调 gen_sitemap.py
 ```
 
 题目字段：

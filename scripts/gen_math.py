@@ -11,7 +11,7 @@
 跑完会自查：id 全局唯一、fill 必有 accept、choice 必有 options、每知识点难度分布，
 有问题列出来并以非 0 退出。
 
-  python3 scripts/gen_practice.py
+  python3 scripts/gen_math.py
 """
 import glob
 import io
@@ -71,8 +71,15 @@ def load_topics():
 
 # ——————————————————————— 页面骨架 ———————————————————————
 
+# 试点部署用：FT_PILOT=1 时给 /math/ 全部页面加 noindex，
+# 线上已经有一套 /lianxi/ 练习页，试点期间不参与收录、不抢排名。
+PILOT = os.environ.get("FT_PILOT") == "1"
+
+
 def head(title, desc, canon, depth, extra=""):
     up = "../" * depth
+    if PILOT and "robots" not in extra:
+        extra = '<meta name="robots" content="noindex,follow">\n' + extra
     return """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -167,7 +174,7 @@ def tail(depth, title, sub):
 }})();
 </script>
 <script src="{up}assets/analytics.js" defer></script>
-<script src="{up}assets/practice.js" defer></script>
+<script src="{up}assets/math-practice.js" defer></script>
 <script src="{up}assets/contact.js" defer></script>
 <script src="{up}assets/cta-bar.js" defer></script>
 </body>

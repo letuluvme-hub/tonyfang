@@ -52,7 +52,7 @@ def load_topics():
 
 
 def pick_diagnostic(topics):
-    """与 gen_practice.py 保持同一套抽题规则，保证 demo 和线上是同一张卷。"""
+    """与 gen_math.py 保持同一套抽题规则，保证 demo 和线上是同一张卷。"""
     picked = []
     for mod in MODULES:
         pool = [q for t in topics if t["module"] == mod
@@ -73,17 +73,16 @@ def data_uri(path):
         mime, base64.b64encode(io.open(path, "rb").read()).decode("ascii"))
 
 
-TEMPLATE = r"""<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>上海中考数学练习</title>
-<meta name="description" content="按上海中考考纲逐个知识点练透：88 道例题、分步解析、错题自动收集、诊断卷出薄弱点报告。">
+# 注意：输出的是「正文片段」，不带 <!DOCTYPE>/<html>/<head>/<body>。
+# 发布成 Artifact 时宿主会自己套一层骨架，我们再套一层就成了嵌套文档。
+# 片段在浏览器里直接打开也能正常渲染（html/head/body 会被自动补全）。
+TEMPLATE = r"""<title>上海中考数学练习</title>
 <style>
 /* 沿用线上站点已有的设计系统，demo 的职责是展示真实产品，不做二次设计。
-   刻意单一视觉世界（暖纸面），因此所有颜色都显式绘制，不依赖宿主主题。 */
+   刻意单一视觉世界（暖纸面）：因此所有颜色都显式绘制，并锁定 color-scheme，
+   否则宿主是深色主题时，UA 会把按钮文字翻成白色 —— 白底白字，按钮看起来就是空白框。 */
 :root{
+  color-scheme:light;
   --paper:#FAF9F6; --ground:#E5E2DA; --ink:#26251F; --brand:#B5442E;
   --gold:#A8763E; --wash:#F5EDE2; --line:#ECE8DF; --muted:#8B8578;
   --faint:#B0A99B; --body:#3F3D36; --pass:#2E7D5B; --washline:#E4D8C4;
@@ -98,7 +97,9 @@ body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 a{color:var(--ink);text-decoration:none;}
 button,input{font:inherit;}
-button{cursor:pointer;}
+/* 按钮不显式给 color 就会用 UA 的 buttontext 系统色，深色宿主下会翻成白色。
+   统一继承页面文字色，具体按钮再各自覆盖。 */
+button{cursor:pointer;color:var(--ink);}
 button:disabled{cursor:default;opacity:.9;}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
 
@@ -128,8 +129,8 @@ h2{font-family:var(--serif);font-size:17px;font-weight:900;margin:24px 0 12px;te
 .row{display:flex;gap:10px;}
 .row>*{flex:1;}
 
-.card{display:block;width:100%;text-align:left;background:#FFF;border:1px solid var(--line);
-  border-radius:12px;padding:14px 16px;margin-bottom:10px;}
+.card{display:block;width:100%;text-align:left;background:#FFF;color:var(--ink);
+  border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;}
 .card .t{font-family:var(--serif);font-size:16.5px;font-weight:700;}
 .card .d{font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.6;}
 .card .n{font-family:var(--mono);font-size:11px;color:var(--faint);
@@ -149,11 +150,12 @@ h2{font-family:var(--serif);font-size:17px;font-weight:900;margin:24px 0 12px;te
 .ctrl input{width:100%;font-size:15px;padding:10px 12px;border:1px solid var(--line);
   border-radius:8px;background:#FFF;color:var(--ink);}
 .ctrl .acts{display:flex;gap:8px;margin-top:8px;}
-.ctrl .acts button{flex:1;border-radius:8px;padding:10px;border:1px solid var(--line);background:#FFF;}
+.ctrl .acts button{flex:1;border-radius:8px;padding:10px;border:1px solid var(--line);
+  background:#FFF;color:var(--ink);}
 .ctrl .acts button.primary{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700;}
 .selfrate{display:flex;gap:8px;flex-wrap:wrap;}
 .selfrate button{flex:1;min-width:88px;font-size:13.5px;border-radius:8px;padding:9px 6px;
-  border:1px solid var(--line);background:#FFF;}
+  border:1px solid var(--line);background:#FFF;color:var(--ink);}
 .verdict{margin-top:10px;font-size:13.5px;font-weight:700;}
 .verdict.ok{color:var(--pass);} .verdict.no{color:var(--brand);}
 .hint{font-size:12.5px;color:var(--muted);margin-bottom:8px;}
@@ -189,7 +191,8 @@ details[open] summary::before{content:'▾ ';}
 .mrow .v{width:44px;text-align:right;font-variant-numeric:tabular-nums;}
 
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
-.cell{border-radius:8px;padding:9px 10px;border:1px solid;display:block;text-align:left;background:#FFF;}
+.cell{border-radius:8px;padding:9px 10px;border:1px solid;display:block;text-align:left;
+  background:#FFF;color:var(--ink);font:inherit;}
 .cell .nm{font-size:12.5px;font-weight:700;line-height:1.4;}
 .cell .st{font-size:10.5px;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums;}
 .cell.red{background:#F7E7E2;border-color:var(--brand);}
@@ -197,8 +200,9 @@ details[open] summary::before{content:'▾ ';}
 .cell.green{background:#E8F0EB;border-color:var(--pass);}
 .modlabel{font-size:11.5px;color:var(--muted);letter-spacing:1px;margin-bottom:7px;}
 
-.wrongitem{display:block;width:100%;text-align:left;background:#FFF;border:1px solid var(--line);
-  border-left:3px solid var(--brand);border-radius:10px;padding:13px 15px;margin-bottom:9px;}
+.wrongitem{display:block;width:100%;text-align:left;background:#FFF;color:var(--ink);
+  border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;
+  padding:13px 15px;margin-bottom:9px;}
 .wrongitem .s{font-size:13.5px;color:var(--body);line-height:1.7;}
 .wrongitem .m{font-size:11.5px;color:var(--faint);margin-top:7px;}
 
@@ -215,8 +219,6 @@ details[open] summary::before{content:'▾ ';}
 .demobar b{color:var(--brand);}
 .sp{height:8px;}
 </style>
-</head>
-<body>
 <div class="frame">
   <div class="bar">
     <div class="logo"><div class="mark">拓</div><span class="wordmark">方拓</span></div>
@@ -645,8 +647,6 @@ details[open] summary::before{content:'▾ ';}
   render();
 })();
 </script>
-</body>
-</html>
 """
 
 

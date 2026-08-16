@@ -97,7 +97,7 @@
 - 数学排版沿用纯文本 + Unicode（x²、√、π、△），MVP 不引入 KaTeX；
   压轴题需要复杂分式嵌套时再自托管（无 CDN 依赖原则不破）
 
-生成脚本 `scripts/gen_practice.py`（职责对齐 `gen_blog.py`）：生成知识点页（题目文本直接
+生成脚本 `scripts/gen_math.py`（职责对齐 `gen_blog.py`）：生成知识点页（题目文本直接
 渲染进 HTML 保 SEO，交互由 JS 渐进增强）、`/math/` 知识图谱区块、Quiz/Question JSON-LD、
 sitemap 与 llms.txt 增量，并自查（id 唯一、choice 必有 options、fill 必有 accept、
 每知识点三档难度齐全），有问题非 0 退出。
@@ -328,7 +328,7 @@ assets/practice.js            复用同一个练习器
 
 ### 阶段一：公共题库 MVP（跑通「有人做题」）
 
-1. `data/questions/` schema + `gen_practice.py` + 自查
+1. `data/questions/` schema + `gen_math.py` + 自查
 2. 迁移 85 道存量题（分批：先函数/几何/相似 3 个高搜索量知识点）
 3. `assets/practice.js` 练习器（三型判定 + 进度 + 自助错题本）
 4. `/math/` 首页 + 11 个知识点页 + `/math/review/`
