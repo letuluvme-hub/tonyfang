@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -626,6 +685,14 @@ table,
         <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-5);letter-spacing:1px;margin-top:4px;">图 · 例 2</div>
       </div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。木块密度比水小，静止后是什么状态？第二问别去算总压强再相减，直接算液面上升了多少更快。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">浸入深度</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="浸入深度" data-accept='["6", "6cm"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">容器底压强增加</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="容器底压强增加" data-accept='["300", "300Pa"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do"><span class="m">ρ<sub>木</sub> = 0.6 × 10³ kg/m³ &lt; ρ<sub>水</sub></span>，木块<b>漂浮</b>，因此 <span class="m">F<sub>浮</sub> = G<sub>木</sub></span>。</div><div class="step-why">先判状态。漂浮、悬浮还是沉底，决定了下面用哪个等式，判错了后面全废。</div></div></div>
@@ -651,6 +718,14 @@ table,
         <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-5);letter-spacing:1px;margin-top:4px;">图 · 例 3</div>
       </div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。完全浸没之后 <span class="m">V<sub>排</sub></span> 就固定了。第二问问的是「又增加」，比较的是浸没状态和漂浮状态，不是和没放木块时比。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">手对木块的压力</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="手对木块的压力" data-accept='["4", "4N"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">压强又增加</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="压强又增加" data-accept='["200", "200Pa"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol3">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">完全浸没时 <span class="m">V<sub>排</sub> = V<sub>木</sub> = 10³ cm³ = 1 × 10⁻³ m³</span>，<span class="m">F<sub>浮</sub> = ρ<sub>水</sub> g V<sub>排</sub> = 1000 × 10 × 10⁻³ = 10 N</span>。</div><div class="step-why">浸没是浮力的上限状态，排开体积等于物体体积，不用再讨论。</div></div></div>

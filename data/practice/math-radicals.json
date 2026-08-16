@@ -1,0 +1,101 @@
+{
+  "slug": "math-radicals",
+  "subject": "math",
+  "point": "二次根式",
+  "weight": "上海中考选择填空的常客，也是解方程和三角比的计算底子",
+  "recall": [
+    "二次根式 <span class=\"m\">√a</span> 有意义的条件是 <span class=\"m\">a ≥ 0</span>。放在分母上还要求不等于零，条件收紧成 <span class=\"m\">a > 0</span>。求取值范围的题就是把根号里的、分母上的条件各写一条，再取交集。",
+    "<span class=\"m\">√(a²) = |a|</span>，不是 <span class=\"m\">a</span>。带字母化简必须先判断这个字母是正是负，正的直接去掉绝对值，负的要添负号。这一条是二次根式里最容易被忽略的地方，题干给的 <span class=\"m\">x < 2</span> 一类条件就是为它准备的。",
+    "最简二次根式要满足两条，根号里不含能开得尽方的因数，分母里不含根号。化简的固定动作是先把根号里的数分解出完全平方因数提到外面，再看分母有没有根号，有就乘一个合适的式子把它有理化。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "求下列各式中字母的取值范围。<br>（1）<span class=\"m\">√(3 − 2x)</span>　（2）<span class=\"m\"><span class=\"frac\"><span>√(x + 1)</span><span>x − 2</span></span></span>",
+      "hint": "根号里的部分要大于等于零，分母不能等于零。第二小题两个条件都要写，最后取交集。",
+      "steps": [
+        {
+          "do": "第（1）题，根号里要非负，<span class=\"m\">3 − 2x ≥ 0</span>。",
+          "why": "被开方数不能是负数，这是二次根式有意义的唯一条件。这一小题分母上没有根号，只需要这一条。"
+        },
+        {
+          "do": "解得 <span class=\"m\">−2x ≥ −3</span>，两边同除以 <span class=\"m\">−2</span>，不等号变向，<span class=\"m\">x ≤ <span class=\"frac\"><span>3</span><span>2</span></span></span>。",
+          "why": "同除负数变号。也可以移项成 <span class=\"m\">3 ≥ 2x</span> 再除以正的 2，得到 <span class=\"m\"><span class=\"frac\"><span>3</span><span>2</span></span> ≥ x</span>，绕开变号这一步。"
+        },
+        {
+          "do": "第（2）题，根号里要非负，<span class=\"m\">x + 1 ≥ 0</span>，即 <span class=\"m\">x ≥ −1</span>；分母不能为零，<span class=\"m\">x − 2 ≠ 0</span>，即 <span class=\"m\">x ≠ 2</span>。",
+          "why": "两个位置各管一个条件，根号管非负，分母管非零。这里的分母是 <span class=\"m\">x − 2</span> 而不是根号，所以不用把它也压成大于零。"
+        },
+        {
+          "do": "取交集，<span class=\"m\">x ≥ −1</span> 且 <span class=\"m\">x ≠ 2</span>。",
+          "why": "两个条件要同时成立。写答案时两条都要出现，只写 <span class=\"m\">x ≥ −1</span> 会被判漏条件。"
+        }
+      ],
+      "answer": "（1）<span class=\"m\">x ≤ <span class=\"frac\"><span>3</span><span>2</span></span></span>；（2）<span class=\"m\">x ≥ −1</span> 且 <span class=\"m\">x ≠ 2</span>。",
+      "pitfall": "第（1）题除以负数忘记变号，写成 <span class=\"m\">x ≥ <span class=\"frac\"><span>3</span><span>2</span></span></span>。第（2）题只写根号的条件、漏掉分母不为零。还有一种情况要分清，如果分母本身带根号写成 <span class=\"m\"><span class=\"frac\"><span>1</span><span>√(x − 2)</span></span></span>，那条件就从 <span class=\"m\">x ≥ 2</span> 收紧成 <span class=\"m\">x > 2</span>。",
+      "variant": "求 <span class=\"m\"><span class=\"frac\"><span>1</span><span>√(5 − x)</span></span></span> 中 <span class=\"m\">x</span> 的取值范围。（根号在分母上，非负和非零两个条件合成一个，<span class=\"m\">5 − x > 0</span>，得 <span class=\"m\">x < 5</span>。）",
+      "check": [
+        {"label": "第（1）题的范围", "accept": ["x≤3/2", "x≤1.5", "≤3/2"]},
+        {"label": "第（2）题根号给出的条件", "accept": ["x≥-1", "≥-1"]},
+        {"label": "第（2）题分母给出的条件", "accept": ["x≠2", "≠2"]}
+      ],
+      "checkTip": "范围写成 x≤3/2 这样，不等号用 ≤ ≥ ≠"
+    },
+    {
+      "level": "中档",
+      "stem": "化简 <span class=\"m\">√((x − 2)²)</span>，其中 <span class=\"m\">x < 2</span>。",
+      "hint": "先套 <span class=\"m\">√(a²) = |a|</span>，再看 <span class=\"m\">x − 2</span> 是正是负来去绝对值。题干给的 <span class=\"m\">x < 2</span> 就是为这一步准备的。",
+      "steps": [
+        {
+          "do": "<span class=\"m\">√((x − 2)²) = |x − 2|</span>。",
+          "why": "开平方再平方回来得到的是绝对值，不是原式。这一步直接写成 <span class=\"m\">x − 2</span> 就丢了这道题的全部考点。"
+        },
+        {
+          "do": "由 <span class=\"m\">x < 2</span> 得 <span class=\"m\">x − 2 < 0</span>。",
+          "why": "把题干条件翻译成对 <span class=\"m\">x − 2</span> 这个整体的判断。绝对值里面是负数，去绝对值时要添负号。"
+        },
+        {
+          "do": "所以 <span class=\"m\">|x − 2| = −(x − 2) = 2 − x</span>。",
+          "why": "负数的绝对值等于它的相反数。写成 <span class=\"m\">2 − x</span> 更顺眼，也更容易看出这个结果确实是正的，和绝对值的性质对得上。"
+        }
+      ],
+      "answer": "<span class=\"m\">2 − x</span>。",
+      "pitfall": "直接写成 <span class=\"m\">x − 2</span> 是最常见的错，等于没看条件。另一种是知道要加负号但写成 <span class=\"m\">−x − 2</span>，负号要套住整个括号，<span class=\"m\">−(x − 2)</span> 展开是 <span class=\"m\">−x + 2</span>。检验的办法很简单，随便代一个满足 <span class=\"m\">x < 2</span> 的数，比如 <span class=\"m\">x = 0</span>，原式是 <span class=\"m\">√4 = 2</span>，<span class=\"m\">2 − x = 2</span> 对上了。",
+      "variant": "化简 <span class=\"m\">√(a²) − √((a − 1)²)</span>，其中 <span class=\"m\">0 < a < 1</span>。（<span class=\"m\">a > 0</span> 所以 <span class=\"m\">√(a²) = a</span>；<span class=\"m\">a − 1 < 0</span> 所以 <span class=\"m\">√((a − 1)²) = 1 − a</span>。原式 <span class=\"m\">= a − (1 − a) = 2a − 1</span>。两个根号各判各的符号。）",
+      "check": [
+        {"label": "化简结果", "accept": ["2-x", "2−x"]}
+      ],
+      "checkTip": "写成 2-x 这样"
+    },
+    {
+      "level": "压轴",
+      "stem": "计算 <span class=\"m\"><span class=\"frac\"><span>2</span><span>√3 − 1</span></span> + √12 − √27</span>。",
+      "hint": "三项各有各的动作。第一项分母有根号要有理化，后两项根号里有完全平方因数要提出来。全部化成最简之后再合并同类二次根式。",
+      "steps": [
+        {
+          "do": "第一项分母有理化。分母是 <span class=\"m\">√3 − 1</span>，乘它的共轭式 <span class=\"m\">√3 + 1</span>，<span class=\"m\"><span class=\"frac\"><span>2</span><span>√3 − 1</span></span> = <span class=\"frac\"><span>2(√3 + 1)</span><span>(√3 − 1)(√3 + 1)</span></span> = <span class=\"frac\"><span>2(√3 + 1)</span><span>3 − 1</span></span> = √3 + 1</span>。",
+          "why": "分母是两项、其中带根号时，乘共轭式让分母用上平方差公式变成有理数。<span class=\"m\">(√3 − 1)(√3 + 1) = 3 − 1 = 2</span>，正好和分子的 2 约掉。"
+        },
+        {
+          "do": "<span class=\"m\">√12 = √(4 × 3) = 2√3</span>。",
+          "why": "把根号里的数拆成完全平方数乘剩下的部分，完全平方那块开出来提到根号外。12 里最大的完全平方因数是 4。"
+        },
+        {
+          "do": "<span class=\"m\">√27 = √(9 × 3) = 3√3</span>。",
+          "why": "同样的动作，27 里的完全平方因数是 9。化到这里三项的根号部分都变成了 <span class=\"m\">√3</span>，可以合并了。"
+        },
+        {
+          "do": "原式 <span class=\"m\">= (√3 + 1) + 2√3 − 3√3 = (1 + 2 − 3)√3 + 1 = 1</span>。",
+          "why": "同类二次根式合并的时候只把系数相加减，根号部分不动，做法和合并同类项一样。这里 <span class=\"m\">√3</span> 的系数正好抵消，只剩常数 1。"
+        }
+      ],
+      "answer": "<span class=\"m\">1</span>。",
+      "pitfall": "有理化时只给分子乘、忘了分母也要乘，或者共轭式的符号写错乘成 <span class=\"m\">√3 − 1</span> 本身。合并时把 <span class=\"m\">√3</span> 的系数和常数项混在一起加，也是常见错误，<span class=\"m\">√3</span> 和 1 不是同类项，不能相加。算完可以估一下，<span class=\"m\">√3 ≈ 1.73</span>，原式约等于 <span class=\"m\">2.73 + 3.46 − 5.20 ≈ 0.99</span>，和 1 对得上。",
+      "variant": "计算 <span class=\"m\"><span class=\"frac\"><span>1</span><span>√5 + 2</span></span> + √20</span>。（有理化得 <span class=\"m\"><span class=\"frac\"><span>√5 − 2</span><span>5 − 4</span></span> = √5 − 2</span>，<span class=\"m\">√20 = 2√5</span>，原式 <span class=\"m\">= 3√5 − 2</span>。这次系数没抵消，根号项要留着。）",
+      "check": [
+        {"label": "计算结果", "accept": ["1"]}
+      ],
+      "checkTip": "写最简形式"
+    }
+  ]
+}

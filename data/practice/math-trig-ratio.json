@@ -1,0 +1,97 @@
+{
+  "slug": "math-trig-ratio",
+  "subject": "math",
+  "point": "锐角三角比",
+  "weight": "上海中考 22 题几乎年年考测高或测距的应用题",
+  "recall": [
+    "四个三角比都以锐角为准来分对边邻边。<span class=\"m\">sin A = <span class=\"frac\"><span>对边</span><span>斜边</span></span></span>，<span class=\"m\">cos A = <span class=\"frac\"><span>邻边</span><span>斜边</span></span></span>，<span class=\"m\">tan A = <span class=\"frac\"><span>对边</span><span>邻边</span></span></span>，<span class=\"m\">cot A = <span class=\"frac\"><span>邻边</span><span>对边</span></span></span>。哪条是对边取决于盯着哪个角，换个角看同一条边就从对边变成邻边，做题时先在图上把那个角圈出来。",
+    "三个特殊角的值考前默写一遍。<span class=\"m\">sin 30° = <span class=\"frac\"><span>1</span><span>2</span></span></span>，<span class=\"m\">sin 45° = <span class=\"frac\"><span>√2</span><span>2</span></span></span>，<span class=\"m\">sin 60° = <span class=\"frac\"><span>√3</span><span>2</span></span></span>，余弦倒过来排，正切是 <span class=\"m\"><span class=\"frac\"><span>√3</span><span>3</span></span></span>、<span class=\"m\">1</span>、<span class=\"m\">√3</span>。<span class=\"m\">tan 30°</span> 和 <span class=\"m\">tan 60°</span> 记反是上海卷最常见的失分点之一。",
+    "仰角是视线与水平线的夹角，不是视线与竖直物体的夹角。测高题里人或仪器本身有高度，算完塔顶到水平视线那一段还要把仪器高加回去。坡度 <span class=\"m\">i</span> 写成 <span class=\"m\">1 : 2</span> 这种形式，指的是铅垂高比水平宽，等于坡角的正切值。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "在 <span class=\"m\">Rt△ABC</span> 中，<span class=\"m\">∠C = 90°</span>，<span class=\"m\">AB = 5</span>，<span class=\"m\">BC = 3</span>。求 <span class=\"m\">sin A</span>、<span class=\"m\">cos A</span> 和 <span class=\"m\">tan A</span>。",
+      "hint": "先用勾股定理把第三条边补齐，再对着 <span class=\"m\">∠A</span> 分清楚谁是对边谁是邻边。<span class=\"m\">∠C</span> 是直角，所以 <span class=\"m\">AB</span> 是斜边。",
+      "steps": [
+        {
+          "do": "<span class=\"m\">∠C = 90°</span>，所以 <span class=\"m\">AB</span> 是斜边。由勾股定理，<span class=\"m\">AC = √(AB² − BC²) = √(25 − 9) = 4</span>。",
+          "why": "直角所对的那条边才是斜边。看到 3 和 5 要反应过来这是 3-4-5，第三边是 4，不用真去开方。"
+        },
+        {
+          "do": "盯住 <span class=\"m\">∠A</span>。<span class=\"m\">BC</span> 在 <span class=\"m\">∠A</span> 的对面，是对边；<span class=\"m\">AC</span> 挨着 <span class=\"m\">∠A</span>，是邻边；<span class=\"m\">AB</span> 是斜边。",
+          "why": "这一步是整道题的关键。对边邻边跟着角走，换成 <span class=\"m\">∠B</span> 来看，<span class=\"m\">BC</span> 就变成邻边了。做题时先把角标出来再套公式。"
+        },
+        {
+          "do": "<span class=\"m\">sin A = <span class=\"frac\"><span>BC</span><span>AB</span></span> = <span class=\"frac\"><span>3</span><span>5</span></span></span>，<span class=\"m\">cos A = <span class=\"frac\"><span>AC</span><span>AB</span></span> = <span class=\"frac\"><span>4</span><span>5</span></span></span>，<span class=\"m\">tan A = <span class=\"frac\"><span>BC</span><span>AC</span></span> = <span class=\"frac\"><span>3</span><span>4</span></span></span>。",
+          "why": "正弦余弦的分母都是斜边，正切的分母是邻边。算完可以拿 <span class=\"m\">sin²A + cos²A = 1</span> 验一下，<span class=\"m\"><span class=\"frac\"><span>9</span><span>25</span></span> + <span class=\"frac\"><span>16</span><span>25</span></span> = 1</span>，对上了。"
+        }
+      ],
+      "answer": "<span class=\"m\">sin A = <span class=\"frac\"><span>3</span><span>5</span></span></span>，<span class=\"m\">cos A = <span class=\"frac\"><span>4</span><span>5</span></span></span>，<span class=\"m\">tan A = <span class=\"frac\"><span>3</span><span>4</span></span></span>。",
+      "pitfall": "最常见的是把 <span class=\"m\">sin A</span> 和 <span class=\"m\">cos A</span> 写反，根子在没分清对边邻边。另一个坑是斜边找错，直角在哪里斜边就在它对面，题目把直角标在 <span class=\"m\">∠B</span> 时斜边就是 <span class=\"m\">AC</span>，不能一律拿最长的字母组合当斜边。",
+      "variant": "同一个三角形，求 <span class=\"m\">sin B</span> 和 <span class=\"m\">tan B</span>。（对 <span class=\"m\">∠B</span> 来说 <span class=\"m\">AC</span> 是对边、<span class=\"m\">BC</span> 是邻边，<span class=\"m\">sin B = <span class=\"frac\"><span>4</span><span>5</span></span></span>，<span class=\"m\">tan B = <span class=\"frac\"><span>4</span><span>3</span></span></span>。可以看到 <span class=\"m\">sin B = cos A</span>，两个锐角互余时正弦余弦互换。）",
+      "check": [
+        {"label": "sin A", "accept": ["3/5", "0.6"]},
+        {"label": "cos A", "accept": ["4/5", "0.8"]},
+        {"label": "tan A", "accept": ["3/4", "0.75"]}
+      ],
+      "checkTip": "分数写成 3/5 这样"
+    },
+    {
+      "level": "中档",
+      "stem": "小明在离旗杆底部 <span class=\"m\">20</span> 米的地方用测角仪测得旗杆顶端的仰角为 <span class=\"m\">60°</span>，测角仪高 <span class=\"m\">1.5</span> 米。求旗杆的高度（<span class=\"m\">√3 ≈ 1.73</span>，结果精确到 <span class=\"m\">0.1</span> 米）。",
+      "hint": "先画图，把测角仪的高度单独画成一小段。仰角所在的直角三角形上边是从视线高度算起的，不是从地面算起。",
+      "steps": [
+        {
+          "do": "设旗杆为 <span class=\"m\">AB</span>，测角仪在 <span class=\"m\">D</span> 处，视线水平线交旗杆于 <span class=\"m\">E</span>。<span class=\"m\">DE = 20</span>，<span class=\"m\">BE = 1.5</span>，<span class=\"m\">∠ADE = 60°</span>。",
+          "why": "把图分成两截，上面一截 <span class=\"m\">AE</span> 靠三角比算，下面一截 <span class=\"m\">BE</span> 就是仪器高。不画图直接算，十有八九会把 1.5 米忘掉。"
+        },
+        {
+          "do": "在 <span class=\"m\">Rt△ADE</span> 中，<span class=\"m\">tan 60° = <span class=\"frac\"><span>AE</span><span>DE</span></span></span>，所以 <span class=\"m\">AE = DE · tan 60° = 20 × √3 ≈ 20 × 1.73 = 34.6</span>。",
+          "why": "已知邻边 <span class=\"m\">DE</span>、要求对边 <span class=\"m\">AE</span>，用正切。<span class=\"m\">tan 60° = √3</span> 而不是 <span class=\"m\"><span class=\"frac\"><span>√3</span><span>3</span></span></span>，记反的话答案会小成三分之一。"
+        },
+        {
+          "do": "<span class=\"m\">AB = AE + BE = 34.6 + 1.5 = 36.1</span>（米）。",
+          "why": "最后这一步是这类题真正的考点。算出 <span class=\"m\">34.6</span> 就交卷，丢的就是那 1 分。题目给了仪器高度，就是等着你加回去。"
+        }
+      ],
+      "answer": "旗杆高约 <span class=\"m\">36.1</span> 米。",
+      "pitfall": "两个坑。一是把仰角当成视线与旗杆的夹角，那样就该用 <span class=\"m\">cot</span> 或者拿 <span class=\"m\">30°</span> 去算。仰角永远是抬头的视线与水平线的夹角。二是漏加测角仪的高度，凡是题干里出现了仪器高、人眼高、楼顶到眼睛的高度，最后一步必然要加回去。",
+      "variant": "如果仰角改成 <span class=\"m\">45°</span>，其余条件不变，旗杆有多高。（<span class=\"m\">AE = 20 × tan 45° = 20</span>，<span class=\"m\">AB = 20 + 1.5 = 21.5</span> 米。<span class=\"m\">tan 45° = 1</span>，这时对边和邻边一样长。）",
+      "check": [
+        {"label": "旗杆高度（米）", "accept": ["36.1", "36.1米"]}
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
+    },
+    {
+      "level": "压轴",
+      "stem": "在 <span class=\"m\">△ABC</span> 中，<span class=\"m\">∠B = 45°</span>，<span class=\"m\">∠C = 30°</span>，<span class=\"m\">AB = 6√2</span>。求 <span class=\"m\">BC</span> 的长。",
+      "hint": "这不是直角三角形，三角比用不上。从 <span class=\"m\">A</span> 向 <span class=\"m\">BC</span> 作高，把它劈成两个直角三角形，那条高是两边共用的桥。",
+      "steps": [
+        {
+          "do": "过 <span class=\"m\">A</span> 作 <span class=\"m\">AD ⊥ BC</span> 于 <span class=\"m\">D</span>，把 <span class=\"m\">△ABC</span> 分成 <span class=\"m\">Rt△ABD</span> 和 <span class=\"m\">Rt△ACD</span>。",
+          "why": "非直角三角形求边长，通法就是作高转化。高要作在两个已知角之间的那条边上，这样两个直角三角形各含一个已知角。"
+        },
+        {
+          "do": "在 <span class=\"m\">Rt△ABD</span> 中，<span class=\"m\">∠B = 45°</span>，<span class=\"m\">AD = AB · sin 45° = 6√2 × <span class=\"frac\"><span>√2</span><span>2</span></span> = 6</span>，<span class=\"m\">BD = AB · cos 45° = 6</span>。",
+          "why": "<span class=\"m\">45°</span> 的直角三角形两条直角边相等，算出 <span class=\"m\">AD = BD = 6</span> 正好印证。<span class=\"m\">6√2 × <span class=\"frac\"><span>√2</span><span>2</span></span></span> 要算成 <span class=\"m\"><span class=\"frac\"><span>6 × 2</span><span>2</span></span> = 6</span>，别把 <span class=\"m\">√2 × √2</span> 算成 <span class=\"m\">2√2</span>。"
+        },
+        {
+          "do": "在 <span class=\"m\">Rt△ACD</span> 中，<span class=\"m\">∠C = 30°</span>，<span class=\"m\">DC = <span class=\"frac\"><span>AD</span><span>tan 30°</span></span> = <span class=\"frac\"><span>6</span><span><span class=\"frac\"><span>√3</span><span>3</span></span></span></span> = 6√3</span>。",
+          "why": "<span class=\"m\">AD</span> 是这两个直角三角形共用的边，它就是把左右两半连起来的那个量。已知对边求邻边，可以用 <span class=\"m\">tan</span> 作除法，也可以直接用 <span class=\"m\">cot 30° = √3</span> 作乘法。"
+        },
+        {
+          "do": "<span class=\"m\">BC = BD + DC = 6 + 6√3</span>。",
+          "why": "两段拼起来才是整条 <span class=\"m\">BC</span>。垂足 <span class=\"m\">D</span> 落在 <span class=\"m\">BC</span> 内部时用加法，如果某个角是钝角、垂足落到延长线上，那就要改成减法。"
+        }
+      ],
+      "answer": "<span class=\"m\">BC = 6 + 6√3</span>。",
+      "pitfall": "最容易出错的是高作错地方。高必须作在两个已知角之间的边上，作到别的边上会得到一个既不含 <span class=\"m\">45°</span> 也不含 <span class=\"m\">30°</span> 的直角三角形，算不下去。另外结果保留精确值 <span class=\"m\">6 + 6√3</span> 就行，题目没要求取近似就不要写成 <span class=\"m\">16.39</span>。",
+      "variant": "若把 <span class=\"m\">∠C</span> 改成 <span class=\"m\">60°</span>，其余条件不变，<span class=\"m\">BC</span> 是多少。（<span class=\"m\">AD = BD = 6</span> 不变，<span class=\"m\">DC = <span class=\"frac\"><span>6</span><span>tan 60°</span></span> = <span class=\"frac\"><span>6</span><span>√3</span></span> = 2√3</span>，<span class=\"m\">BC = 6 + 2√3</span>。分母有根号要有理化。）",
+      "check": [
+        {"label": "BC", "accept": ["6+6√3", "6+6根号3"]}
+      ],
+      "checkTip": "写精确值，根号写成 √3 或者根号3 都行"
+    }
+  ]
+}

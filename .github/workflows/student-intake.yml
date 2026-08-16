@@ -1,0 +1,104 @@
+name: 错题录入
+
+# 线上录入链路：手机上填 issue 表单 → 这个工作流写进 data/students/<编号>.json
+# → 重新生成 /s/<token>/ 页 → 推生产分支 → Cloudflare Pages 自动部署 → 回复链接并关闭 issue。
+# 全程不碰代码、不用本地表格。
+#
+# 注意：issue 事件用的是**默认分支**上的这份工作流；但数据和页面写到**生产分支**（下面的 BRANCH），
+# 因为线上是从生产分支构建的。两边都要有这份代码才完整。
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: student-intake        # 串行，避免两条 issue 同时改同一个学生文件
+  cancel-in-progress: false
+
+env:
+  BRANCH: claude/tonyfang-top-deployment-j1ogbk
+
+jobs:
+  intake:
+    # 只处理带这两个标签的 issue，其它 issue 一概不动
+    if: >
+      contains(github.event.issue.labels.*.name, '错题录入') ||
+      contains(github.event.issue.labels.*.name, '本周重练')
+    runs-on: ubuntu-latest
+    steps:
+      - name: 只信任仓库主人提交的表单
+        # issue 谁都能开（哪怕私有仓库将来加了协作者），录入必须限定本人
+        if: github.event.issue.user.login != github.repository_owner
+        run: |
+          echo "issue 作者 ${{ github.event.issue.user.login }} 不是仓库主人，跳过"
+          exit 1
+
+      - name: Checkout 生产分支
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.BRANCH }}
+
+      - name: 取出表单正文
+        env:
+          BODY: ${{ github.event.issue.body }}
+        run: printf '%s' "$BODY" > /tmp/issue-body.md
+
+      - name: 写进学生数据
+        id: apply
+        run: |
+          KIND=错题录入
+          if [ "${{ contains(github.event.issue.labels.*.name, '本周重练') }}" = "true" ]; then
+            KIND=本周重练
+          fi
+          set +e
+          OUT=$(python3 scripts/apply_intake.py "$KIND" /tmp/issue-body.md)
+          CODE=$?
+          set -e
+          echo "code=$CODE" >> "$GITHUB_OUTPUT"
+          {
+            echo 'reply<<INTAKE_EOF'
+            echo "$OUT"
+            echo 'INTAKE_EOF'
+          } >> "$GITHUB_OUTPUT"
+
+      - name: 重新生成学生页
+        if: steps.apply.outputs.code == '0'
+        run: |
+          python3 scripts/gen_student.py "$(cat .intake-student)"
+          rm -f .intake-student
+
+      - name: 提交并部署
+        if: steps.apply.outputs.code == '0'
+        run: |
+          git config user.name "intake-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/students s
+          if git diff --cached --quiet; then
+            echo "没有变化"
+            exit 0
+          fi
+          git commit -m "错题录入 #${{ github.event.issue.number }}：${{ github.event.issue.title }}"
+          git push          # 推生产分支后 Cloudflare Pages 自动构建
+
+      - name: 回复 issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const ok = '${{ steps.apply.outputs.code }}' === '0';
+            const body = `${{ toJSON(steps.apply.outputs.reply) }}`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body: JSON.parse(body),
+            });
+            if (ok) {
+              await github.rest.issues.update({
+                owner: context.repo.owner, repo: context.repo.repo,
+                issue_number: context.issue.number, state: 'closed',
+                state_reason: 'completed',
+              });
+            }

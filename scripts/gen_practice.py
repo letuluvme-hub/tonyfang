@@ -72,6 +72,11 @@ def attr(s):
     return esc(s).replace('"', "&quot;")
 
 
+def attr_json(obj):
+    """把列表塞进 HTML 属性给 practice.js 解析。属性用单引号包，所以只需转义单引号。"""
+    return json.dumps(obj, ensure_ascii=False).replace("'", "&#39;")
+
+
 def load():
     reg = json.loads(read(REG))
     items = []
@@ -611,6 +616,26 @@ def render_stem(it):
             out.append('        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-5);letter-spacing:1px;margin-top:4px;">图 · 例 %d</div>' % pi)
             out.append("      </div>")
         out.append('      <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。%s</div>' % p["hint"])
+        # 能判的题先填答案再判，判完自动展开解答。判不了的（证明、现象描述）
+        # 数据里不写 check，保持原来的「点开看解答」。
+        if p.get("check"):
+            out.append('      <div class="pcheck" data-check="%s" hidden>' % sid)
+            out.append('        <div class="pcheck-hd">先自己算，把结果填进来</div>')
+            for bi, b in enumerate(p["check"]):
+                out.append('        <div class="pblank">'
+                           '<span class="pblank-lb">%s</span>'
+                           '<input class="pblank-in" type="text" inputmode="text" '
+                           'autocomplete="off" autocapitalize="off" spellcheck="false" '
+                           'aria-label="%s" data-accept=\'%s\'>'
+                           '<span class="pblank-mk" aria-hidden="true"></span></div>'
+                           % (esc(b["label"]), esc(b["label"]), attr_json(b["accept"])))
+            tip = p.get("checkTip") or "写最简形式，单位可写可不写"
+            # 这行没有做 % 格式化，百分号不要写成 %%，否则原样输出成非法 CSS
+            out.append('        <button type="button" class="pbtn primary" data-check-go '
+                       'style="display:block;width:100%;padding:10px 0;">对答案</button>')
+            out.append('        <div class="pcheck-out" hidden></div>')
+            out.append('        <div class="pcheck-tip">%s</div>' % esc(tip))
+            out.append("      </div>")
         out.append('      <button type="button" class="pbtn" data-sol="%s" hidden style="display:block;width:100%%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>' % sid)
 
         out.append('      <div class="solution" id="%s">' % sid)
@@ -1220,6 +1245,13 @@ def main():
                 for si, s in enumerate(p.get("steps", []), 1):
                     if not s.get("do") or not s.get("why"):
                         warn.append("%s 例 %d 第 %d 步缺 do 或 why（两栏都要写）" % (who, pi, si))
+                for bi, b in enumerate(p.get("check") or [], 1):
+                    if not b.get("label"):
+                        warn.append("%s 例 %d 第 %d 空缺 label（要写清楚填的是哪个量）" % (who, pi, bi))
+                    if not b.get("accept"):
+                        warn.append("%s 例 %d 第 %d 空缺 accept（至少给一个标准答案）" % (who, pi, bi))
+                    elif not isinstance(b["accept"], list):
+                        warn.append("%s 例 %d 第 %d 空的 accept 要写成列表" % (who, pi, bi))
 
     # 注册表外的孤儿页面。改过 slug 之后旧文件会留在目录里，线上就有一个
     # 谁都链不到、却被搜索引擎收录的死页。
