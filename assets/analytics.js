@@ -294,7 +294,7 @@
     bar.setAttribute('role', 'status');
     bar.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99999;' +
       'width:calc(100% - 32px);max-width:340px;box-sizing:border-box;display:flex;align-items:center;gap:10px;' +
-      'background:#26251F;color:#FAF9F6;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.28);' +
+      'background:var(--color-ink);color:var(--color-paper);border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.28);' +
       'padding:12px 14px;font-family:-apple-system,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;' +
       'font-size:14px;line-height:1.5;opacity:0;transition:opacity .3s,transform .3s;';
     var msg = document.createElement('span');
@@ -302,13 +302,13 @@
     msg.textContent = '网站有更新，刷新看看新版本';
     var btn = document.createElement('button');
     btn.textContent = '刷新';
-    btn.style.cssText = 'flex-shrink:0;background:#B5442E;color:#FAF9F6;border:0;border-radius:999px;' +
+    btn.style.cssText = 'flex-shrink:0;background:var(--color-brand);color:var(--color-paper);border:0;border-radius:999px;' +
       'padding:7px 16px;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;';
     btn.addEventListener('click', function () { location.reload(); });
     var x = document.createElement('button');
     x.textContent = '×';
     x.setAttribute('aria-label', '关闭');
-    x.style.cssText = 'flex-shrink:0;background:transparent;color:#A9A296;border:0;font-size:18px;' +
+    x.style.cssText = 'flex-shrink:0;background:transparent;color:var(--color-muted-3);border:0;font-size:18px;' +
       'line-height:1;cursor:pointer;padding:0 2px;font-family:inherit;';
     x.addEventListener('click', function () { bar.parentNode && bar.parentNode.removeChild(bar); });
     bar.appendChild(msg); bar.appendChild(btn); bar.appendChild(x);

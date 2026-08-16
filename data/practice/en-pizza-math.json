@@ -1,0 +1,181 @@
+{
+  "slug": "en-pizza-math",
+  "subject": "english",
+  "topic": "Math · Daily Life",
+  "titleCn": "买大号披萨永远更划算",
+  "grade": "初二至初三",
+  "words_count": 332,
+  "intro": "买披萨的时候，大多数人觉得小号更省钱。这篇文章用初中数学算给你看，大号披萨的面积和性价比比你想的高得多。读的时候留意几组数字怎么比较，中考说明文经常考这种带数据的论证。",
+  "paragraphs": [
+    {
+      "en": "You're at a pizza shop with three friends. The menu shows two sizes: a 20-centimetre pizza for 40 yuan, or a 30-centimetre one for 60 yuan. You [4|assume] the smaller one is a better deal because it costs less. Bad move. You just lost almost half your pizza without [15|realizing] it.",
+      "cn": "你和三个朋友去披萨店。菜单上有两种尺寸，20厘米的卖40块，30厘米的卖60块。你觉得小的更划算，因为便宜嘛。选错了。你刚刚亏掉了将近一半的披萨，自己还不知道。"
+    },
+    {
+      "en": "The [16|trick] is in how circles work. The number on the menu is the [2|diameter], the distance straight across the pizza. But the [9|amount] of pizza you get depends on the area, not the width. And here's where it gets fun. Area grows much faster than diameter.",
+      "cn": "奥妙在圆形的性质里。菜单上标的那个数字是直径，也就是从披萨这边到那边的距离。但你实际吃到的多少取决于面积，跟宽度关系不大。好玩的地方来了，面积增长的速度比直径快得多。"
+    },
+    {
+      "en": "To [1|calculate] the area of a circle, we use the formula π × r², where r is half the diameter. A 20-cm pizza has a radius of 10 cm, so its [6|surface] area is about 314 square centimetres. A 30-cm pizza has a radius of 15 cm and an area of about 707 square centimetres. That is more than [5|twice] the food.",
+      "cn": "要算一个圆的面积，公式是 π × r²，r 是直径的一半。一个20厘米的披萨半径10厘米，面积大约314平方厘米。一个30厘米的披萨半径15厘米，面积大约707平方厘米。大的那张面积是小的两倍还多。"
+    },
+    {
+      "en": "Now [7|compare] the prices. You pay 40 yuan for 314 cm² of pizza, or 60 yuan for 707 cm². The large one gives you 125 percent more food for only 50 percent more money. The [12|actual] cost per bite drops by a third. The [3|value] of the large pizza is far better. Two small pizzas still would not [13|equal] one large, yet they cost 80 yuan.",
+      "cn": "再比一比价格。小披萨40块买314平方厘米，大披萨60块买707平方厘米。多花五成的钱，多拿一倍多的东西。每一口的实际花费降了三分之一。大号披萨的性价比好得多。两张小的加起来面积还不够一张大的，而且要花80块。"
+    },
+    {
+      "en": "Why does everyone get this wrong? It seems [8|obvious] after you do the maths, but our eyes are terrible at judging area. A pizza 50 percent wider does not look that much bigger when you see it on the table. Your brain looks at the diameter and guesses wrong. That guess is never [14|correct].",
+      "cn": "为什么所有人都会算错？看了数字之后好像很明显，可我们的眼睛特别不擅长判断面积。一张宽了一半的披萨摆在桌上，看着并没有大多少。大脑盯着直径猜，每次都猜错。"
+    },
+    {
+      "en": "Next time you order pizza, remember this. The [10|entire] difference comes from a single fact. Area grows with the square of the diameter. Double the width, and you get four times the pizza. Do not [11|waste] your money on two small ones when one big pizza gives you more food for less.",
+      "cn": "下次点披萨的时候记住一件事。所有的差别都归结到一个事实。面积随着直径的平方增长。宽度翻一倍，面积就翻四倍。别把钱浪费在两张小的上面，一张大披萨花更少的钱给你更多的东西。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "calculate", "ipa": "/ˈkælkjuleɪt/", "pos": "v.", "core": false,
+      "cn": "计算",
+      "note": "名词 calculation 计算结果，calculator 计算器。中考完形里 calculate the cost 算费用是常见搭配。",
+      "eg": "To calculate the area of a circle, we use the formula π × r².",
+      "egCn": "要算一个圆的面积，公式是 π × r²。"
+    },
+    {
+      "id": 2, "w": "diameter", "ipa": "/daɪˈæmɪtə(r)/", "pos": "n.", "core": false,
+      "cn": "直径",
+      "note": "数学和科学里的专门用词。dia- 这个前缀表示「穿过」，跟 radius（半径）一起记更好。中考阅读涉及数学或科学话题时可能碰到。",
+      "eg": "The number on the menu is the diameter, the distance straight across the pizza.",
+      "egCn": "菜单上标的那个数字是直径，也就是从披萨这边到那边的距离。"
+    },
+    {
+      "id": 3, "w": "value", "ipa": "/ˈvæljuː/", "pos": "n.", "core": true,
+      "cn": "价值，性价比",
+      "note": "value for money 性价比。作动词表示「重视」，如 value your time 珍惜时间。中考阅读和写作里都是常用词。",
+      "eg": "The value of the large pizza is far better.",
+      "egCn": "大号披萨的性价比好得多。"
+    },
+    {
+      "id": 4, "w": "assume", "ipa": "/əˈsjuːm/", "pos": "v.", "core": true,
+      "cn": "假设，以为",
+      "note": "assume 是「没有证据地以为」，暗示这个想法可能是错的。assume that... 以为……。中考阅读里作者要说某个想法有问题时常用这个词。",
+      "eg": "You assume the smaller one is a better deal because it costs less.",
+      "egCn": "你觉得小的更划算，因为便宜嘛。"
+    },
+    {
+      "id": 5, "w": "twice", "ipa": "/twaɪs/", "pos": "adv.", "core": true,
+      "cn": "两倍，两次",
+      "note": "twice as wide 宽两倍，twice a week 一周两次。一倍 once，两倍 twice，三倍以上用 three/four times。中考选择题爱考 twice as ... as 结构。",
+      "eg": "That is more than twice the food.",
+      "egCn": "大的那张面积是小的两倍还多。"
+    },
+    {
+      "id": 6, "w": "surface", "ipa": "/ˈsɜːfɪs/", "pos": "n.", "core": false,
+      "cn": "表面，面",
+      "note": "surface area 表面积，on the surface 在表面上。这篇里用的是数学含义，但日常英语里 surface 也很常见。",
+      "eg": "A 20-cm pizza has a radius of 10 cm, so its surface area is about 314 square centimetres.",
+      "egCn": "一个20厘米的披萨半径10厘米，面积大约314平方厘米。"
+    },
+    {
+      "id": 7, "w": "compare", "ipa": "/kəmˈpeə(r)/", "pos": "v.", "core": true,
+      "cn": "比较",
+      "note": "compare A with B 把 A 和 B 比较。名词 comparison。compared with/to 跟……相比，写作开头句常用。",
+      "eg": "Now compare the prices.",
+      "egCn": "再比一比价格。"
+    },
+    {
+      "id": 8, "w": "obvious", "ipa": "/ˈɒbviəs/", "pos": "adj.", "core": false,
+      "cn": "明显的",
+      "note": "副词 obviously 是作文加分词。It is obvious that... 显然……，是中考写作的好用句型。",
+      "eg": "It seems obvious after you do the maths.",
+      "egCn": "看了数字之后好像很明显。"
+    },
+    {
+      "id": 9, "w": "amount", "ipa": "/əˈmaʊnt/", "pos": "n.", "core": true,
+      "cn": "数量，总量",
+      "note": "a large/small amount of + 不可数名词。跟 number 的区别是中考语法经典考点，number 后面跟可数名词。",
+      "eg": "The amount of pizza you get depends on the area, not the width.",
+      "egCn": "你实际吃到的多少取决于面积，跟宽度关系不大。"
+    },
+    {
+      "id": 10, "w": "entire", "ipa": "/ɪnˈtaɪə(r)/", "pos": "adj.", "core": true,
+      "cn": "整个的，全部的",
+      "note": "entire = whole，但更正式。the entire class 全班。中考阅读里 entire 比 whole 更常出现在说明文里。",
+      "eg": "The entire difference comes from a single fact.",
+      "egCn": "所有的差别都归结到一个事实。"
+    },
+    {
+      "id": 11, "w": "waste", "ipa": "/weɪst/", "pos": "v. / n.", "core": true,
+      "cn": "浪费",
+      "note": "waste time/money on sth. 把时间或钱浪费在某事上。What a waste! 太浪费了。也可以作名词，food waste 食物浪费。",
+      "eg": "Do not waste your money on two small ones when one big pizza gives you more food for less.",
+      "egCn": "别把钱浪费在两张小的上面，一张大披萨花更少的钱给你更多的东西。"
+    },
+    {
+      "id": 12, "w": "actual", "ipa": "/ˈæktʃuəl/", "pos": "adj.", "core": true,
+      "cn": "实际的，真实的",
+      "note": "副词 actually 口语和写作里都很常用，表示「其实」。actual 是形容词，放在名词前面，如 the actual reason 真正的原因。",
+      "eg": "The actual cost per bite drops by a third.",
+      "egCn": "每一口的实际花费降了三分之一。"
+    },
+    {
+      "id": 13, "w": "equal", "ipa": "/ˈiːkwəl/", "pos": "adj. / v.", "core": true,
+      "cn": "相等的；等于",
+      "note": "be equal to 等于。副词 equally 同样地。名词 equality 平等。数学和社会话题里都会碰到。",
+      "eg": "Two small pizzas still would not equal one large, yet they cost 80 yuan.",
+      "egCn": "两张小的加起来面积还不够一张大的，而且要花80块。"
+    },
+    {
+      "id": 14, "w": "correct", "ipa": "/kəˈrekt/", "pos": "adj. / v.", "core": true,
+      "cn": "正确的；纠正",
+      "note": "correct answer 正确答案。作动词是「纠正」，correct your mistakes 改正错误。反义词 incorrect。",
+      "eg": "That guess is never correct.",
+      "egCn": "每次都猜错。"
+    },
+    {
+      "id": 15, "w": "realize", "ipa": "/ˈrɪəlaɪz/", "pos": "v.", "core": true,
+      "cn": "意识到，认识到",
+      "note": "realize 强调从不知道到知道的转变。I didn't realize it. 我之前没意识到。跟 know 的区别在于 realize 有「恍然大悟」的感觉。",
+      "eg": "You just lost almost half your pizza without realizing it.",
+      "egCn": "你刚刚亏掉了将近一半的披萨，自己还不知道。"
+    },
+    {
+      "id": 16, "w": "trick", "ipa": "/trɪk/", "pos": "n.", "core": false,
+      "cn": "诀窍，把戏",
+      "note": "play a trick on sb. 捉弄某人。the trick is... 诀窍在于……。这篇里用的是「关键所在、奥妙」的意思。",
+      "eg": "The trick is in how circles work.",
+      "egCn": "奥妙在圆形的性质里。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why does the article say choosing the small pizza was a 'bad move'?",
+      "options": [
+        "The small pizza has less cheese and fewer toppings.",
+        "The small pizza has much less food than most people think compared to the large one.",
+        "The small pizza takes longer to make."
+      ],
+      "answer": 1,
+      "why": "文章第一段和第四段用数字说明，大号披萨多花五成的钱就能多拿一倍多的食物。选小号亏在面积上，跟用料和制作时间没有关系。"
+    },
+    {
+      "q": "According to the article, why do people find it hard to compare pizza sizes correctly?",
+      "options": [
+        "Pizza shops do not show the real diameter on the menu.",
+        "Most people have never learned the area formula.",
+        "Our eyes judge by width, so a wider pizza does not look as much bigger as it really is."
+      ],
+      "answer": 2,
+      "why": "第五段说我们的眼睛不擅长判断面积，宽了一半的披萨摆在桌上看着没大多少，大脑根据直径来猜，每次都猜错。菜单确实标了直径，没有藏起来。文章也没说问题出在不会算公式。"
+    },
+    {
+      "q": "If a pizza shop sells a 40-cm pizza, how does its area compare to the 20-cm pizza?",
+      "options": [
+        "Four times the area.",
+        "Three times the area.",
+        "Two times the area."
+      ],
+      "answer": 0,
+      "why": "文章最后一段说了规律，宽度翻一倍面积翻四倍。40厘米是20厘米的两倍宽，(40÷20)² = 4，面积正好是四倍。"
+    }
+  ]
+}

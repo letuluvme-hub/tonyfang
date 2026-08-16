@@ -1,0 +1,109 @@
+/* 方拓工作室 · 全站共享基础样式（唯一真源）
+ *
+ * 与 assets/tokens.css、assets/fonts.css 一起，由 scripts/gen_css.py 内联进每个
+ * 页面的 <style> 块。改完跑：python3 scripts/gen_css.py
+ *
+ * 这份是**所有 46 个页面**都要的：基础样式、语义标签、焦点环、动效偏好、数字对齐。
+ * 版心与断点在 assets/shell.css，只发给用 .shell 外壳的 43 个页面 ——
+ * /cycle/、/glueball/、/ku/ 三个科普页有自己的版心，但无障碍规则一样要有。
+ * （这两份原本是一个文件，结果那三页既没有焦点环也没有动效偏好。）
+ */
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 焦点可见 ─────────────────────────────────────── */
+/* 在这之前全站没有任何 :focus 规则。键盘用户只能靠浏览器默认焦点环，而默认环
+   在铁锈红 CTA（--color-brand）上对比度不足，等于看不出焦点落在哪。
+   全站 650 个 <a> 和 50 个 <button> 都吃这条。
+   用 :focus-visible 而不是 :focus —— 鼠标点击不出环，只有键盘 Tab 才出。
+   不给焦点环加过渡：环若淡入，键盘用户在淡入的那段时间是没有指示的。 */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 深色底上的元素改用纸色环。实测对比度：墨色 #26251F 压在铁锈红 #B5442E 上
+   只有 2.80:1，不过 WCAG 非文本对比度 3:1 那条；换成纸色 #FAF9F6 是 5.21:1。
+   墨色区（--color-ink）上更极端 —— 同色，1.00:1，完全看不见。 */
+[style*="background:var(--color-brand)"]:focus-visible,
+[style*="background:var(--color-ink)"]:focus-visible,
+[style*="background:var(--color-ink)"] a:focus-visible,
+[style*="background:var(--color-ink)"] button:focus-visible,
+#ft-cta-bar-inner a:focus-visible,
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* 上面那组属性选择器只认内联 style 上的深色底。/cycle/、/glueball/、/ku/ 三个
+   科普页是 class 驱动的，深色底写在它们自己的 :root 里，选择器够不着 ——
+   所以给它们的 <html> 标了 data-theme="dark"，整页的焦点环直接换纸色。
+   不改用 currentColor：正文里那些灰字（muted-3 压在纸面上约 2.2:1）会拿到
+   一个同样看不清的环。 */
+
+/* ── 数字对齐 ─────────────────────────────────────── */
+/* 成列的数字要用等宽数形，否则每行宽度不一，竖着看是歪的。
+   只给表格和统计数字加，跑在正文里的数字（「48 小时」「¥100/千字」）保持
+   比例数形更好看。博客列表的日期本来就是 monospace，天然等宽，不用管。 */
+table,
+.nums,
+[data-nums] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── FAQ 展开图标 ─────────────────────────────────── */
+/* 四个服务页的 FAQ 共用这个加号，展开时转 45° 变成叉。
+   旋转必须落在 ::before 上，不能落在 .faq-icon 自己身上。元素一旦 rotate，
+   浏览器算的是整个盒子转过去的外接矩形：原来那版图标是个 11×31 的窄条
+   （31px 来自继承的 1.7 行高），转 45° 外接矩形有 30px 宽，比盒子本身宽出
+   7px，整行的 scrollWidth 跟着涨，逐元素查溢出时一直报这一处。加号本体只有
+   10px 见方，转起来外接 14px，放进 24px 的方框绰绰有余，一点不外溢。
+   开合状态直接从 .faq-item 的 data-open 读，各页 JS 不再写内联 transform，
+   关掉 JS 时首条默认展开的样子也对。 */
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.faq-icon::before {
+  content: "+";
+  display: block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.faq-item[data-open="1"] .faq-icon::before { transform: rotate(45deg); }
+
+/* ── 动效偏好 ─────────────────────────────────────── */
+/* 系统开了「减弱动态效果」就把动画停掉。全站原来只有 /ku/ 和 /glueball/ 两个
+   页面写了这条，其余 44 页没有 —— 首页那个 2.6 秒无限脉动的 CTA 和建站页无限
+   闪烁的光标，前庭敏感的读者关不掉。
+   animation-iteration-count 必须一起设 1：只把 duration 压到 0.01ms 的话，
+   infinite 动画会以每秒十万次的频率空转，比不改还糟。 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

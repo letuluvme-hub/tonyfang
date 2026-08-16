@@ -1,0 +1,97 @@
+{
+  "slug": "math-similar-triangles",
+  "subject": "math",
+  "point": "相似三角形",
+  "weight": "上海中考 23 题证明题必考",
+  "recall": [
+    "判定有三条，两角对应相等的两个三角形相似（最常用）、两边对应成比例且夹角相等、三边对应成比例。第一条最常用。",
+    "写相似式子时字母顺序必须对应。<span class=\"m\">△ABD ∽ △DCE</span> 意味着 <span class=\"m\">A↔D</span>、<span class=\"m\">B↔C</span>、<span class=\"m\">D↔E</span>，比例式一律照这个顺序写，写乱了后面全错。",
+    "A 字型指 <span class=\"m\">DE ∥ BC</span>，<span class=\"m\">D</span> 在 <span class=\"m\">AB</span> 上、<span class=\"m\">E</span> 在 <span class=\"m\">AC</span> 上，则 <span class=\"m\">△ADE ∽ △ABC</span>。对应边是 <span class=\"m\">AD : AB</span>，分母是整条边，不是剩下那段。",
+    "X 字型指 <span class=\"m\">AB ∥ CD</span>，两条线段交于 <span class=\"m\">O</span>，则 <span class=\"m\">△AOB ∽ △COD</span>。",
+    "一线三等角指同一条直线上出现三个相等的角，中间那个角的两边分别与两侧构成一对相似三角形。这是压轴题里出现频率最高的一个模型。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "在 <span class=\"m\">△ABC</span> 中，点 <span class=\"m\">D</span> 在 <span class=\"m\">AB</span> 上，点 <span class=\"m\">E</span> 在 <span class=\"m\">AC</span> 上，且 <span class=\"m\">DE ∥ BC</span>。已知 <span class=\"m\">AD = 2</span>，<span class=\"m\">DB = 3</span>，<span class=\"m\">DE = 4</span>。求 <span class=\"m\">BC</span> 的长。",
+      "hint": "这是 A 字型。写比例式之前先想清楚，跟 <span class=\"m\">DE</span> 对应的是 <span class=\"m\">BC</span>，那么跟 <span class=\"m\">AD</span> 对应的是哪条边？",
+      "steps": [
+        {
+          "do": "由 <span class=\"m\">DE ∥ BC</span> 得 <span class=\"m\">∠ADE = ∠ABC</span>，<span class=\"m\">∠AED = ∠ACB</span>，所以 <span class=\"m\">△ADE ∽ △ABC</span>。",
+          "why": "平行给的是同位角相等，两角对应相等就能判定相似。这一步在证明题里必须写出来，直接说「由平行得相似」要扣步骤分。"
+        },
+        {
+          "do": "<span class=\"m\">AB = AD + DB = 2 + 3 = 5</span>。",
+          "why": "对应边里跟 AD 配对的是整条 AB，不是 DB。这一步单独算出来，就是为了不让自己在写比例式时顺手写成 AD : DB。"
+        },
+        {
+          "do": "由相似得 <span class=\"m\"><span class=\"frac\"><span>AD</span><span>AB</span></span> = <span class=\"frac\"><span>DE</span><span>BC</span></span></span>，即 <span class=\"m\"><span class=\"frac\"><span>2</span><span>5</span></span> = <span class=\"frac\"><span>4</span><span>BC</span></span></span>。",
+          "why": "两个三角形的对应边之比处处相等。写的时候上下都取小三角形在上、大三角形在下，顺序统一就不会串行。"
+        },
+        {
+          "do": "交叉相乘得 <span class=\"m\">2 · BC = 20</span>，<span class=\"m\">BC = 10</span>。",
+          "why": "解比例。"
+        }
+      ],
+      "answer": "<span class=\"m\">BC = 10</span>。",
+      "pitfall": "把比例式写成 <span class=\"m\">AD : DB = DE : BC</span>，也就是 <span class=\"m\">2 : 3 = 4 : BC</span>，算出 <span class=\"m\">BC = 6</span>。<span class=\"m\">AD</span> 和 <span class=\"m\">DB</span> 不在同一个三角形里，构不成对应边。A 字型的分母永远是整条边。",
+      "variant": "同样的图，改成已知 <span class=\"m\">AD = 2</span>、<span class=\"m\">AB = 5</span>、<span class=\"m\">AE = 3</span>，求 <span class=\"m\">EC</span>。（<span class=\"m\">AD : AB = AE : AC</span>，得 <span class=\"m\">AC = 7.5</span>，<span class=\"m\">EC = AC − AE = 4.5</span>。注意问的是 <span class=\"m\">EC</span> 不是 <span class=\"m\">AC</span>，要多减一步。）"
+    },
+    {
+      "level": "中档",
+      "stem": "如图，<span class=\"m\">AB ∥ CD</span>，<span class=\"m\">AC</span> 与 <span class=\"m\">BD</span> 相交于点 <span class=\"m\">O</span>。已知 <span class=\"m\">AB = 4</span>，<span class=\"m\">CD = 6</span>，<span class=\"m\">AO = 3</span>。求 <span class=\"m\">AC</span> 的长。",
+      "hint": "这是 X 字型。<span class=\"m\">AC</span> 被 <span class=\"m\">O</span> 分成两段，题目给的是其中一段，另一段要靠相似求。",
+      "steps": [
+        {
+          "do": "由 <span class=\"m\">AB ∥ CD</span> 得 <span class=\"m\">∠BAO = ∠DCO</span>（内错角），又 <span class=\"m\">∠AOB = ∠COD</span>（对顶角），所以 <span class=\"m\">△AOB ∽ △COD</span>。",
+          "why": "X 字型给的是内错角加对顶角，两组角相等，判定成立。写清楚角的来历是证明题的得分点。"
+        },
+        {
+          "do": "由相似得 <span class=\"m\"><span class=\"frac\"><span>AO</span><span>CO</span></span> = <span class=\"frac\"><span>AB</span><span>CD</span></span> = <span class=\"frac\"><span>4</span><span>6</span></span> = <span class=\"frac\"><span>2</span><span>3</span></span></span>。",
+          "why": "相似比可以从任意一组对应边算出来。这里 AB 和 CD 都是已知的，先把相似比定下来最省事。"
+        },
+        {
+          "do": "由 <span class=\"m\">AO = 3</span> 及 <span class=\"m\"><span class=\"frac\"><span>3</span><span>CO</span></span> = <span class=\"frac\"><span>2</span><span>3</span></span></span> 得 <span class=\"m\">CO = 4.5</span>。",
+          "why": "相似比已知，任意一段都能推另一段。"
+        },
+        {
+          "do": "<span class=\"m\">AC = AO + CO = 3 + 4.5 = 7.5</span>。",
+          "why": "O 在 AC 上，两段相加就是整条。题目问的是 AC，算到 CO 就停会丢分。"
+        }
+      ],
+      "answer": "<span class=\"m\">AC = 7.5</span>。",
+      "pitfall": "相似比写反，得到 <span class=\"m\">CO = 2</span>。定完相似比先粗判一下方向，<span class=\"m\">CD</span> 比 <span class=\"m\">AB</span> 长，所以 <span class=\"m\">CO</span> 也该比 <span class=\"m\">AO</span> 长，算出 <span class=\"m\">CO = 2</span> 一眼就知道反了。这个「先估方向再算」的习惯能挡掉大半的比例题错误。",
+      "variant": "同图，已知 <span class=\"m\">AB = 4</span>、<span class=\"m\">CD = 6</span>、<span class=\"m\">BD = 10</span>，求 <span class=\"m\">BO</span>。（相似比仍是 <span class=\"m\">2 : 3</span>，<span class=\"m\">BO : OD = 2 : 3</span>，<span class=\"m\">BO = 10 × <span class=\"frac\"><span>2</span><span>5</span></span> = 4</span>。已知整条求其中一段，用份数算比列方程快。）"
+    },
+    {
+      "level": "压轴",
+      "stem": "等边三角形 <span class=\"m\">ABC</span> 的边长为 6，点 <span class=\"m\">D</span> 在边 <span class=\"m\">BC</span> 上且 <span class=\"m\">BD = 2</span>，点 <span class=\"m\">E</span> 在边 <span class=\"m\">AC</span> 上，且 <span class=\"m\">∠ADE = 60°</span>。求 <span class=\"m\">CE</span> 的长。",
+      "hint": "<span class=\"m\">∠B</span>、<span class=\"m\">∠ADE</span>、<span class=\"m\">∠C</span> 三个角都等于 <span class=\"m\">60°</span>，而且顶点 <span class=\"m\">B</span>、<span class=\"m\">D</span>、<span class=\"m\">C</span> 在同一条直线上。这就是一线三等角。",
+      "steps": [
+        {
+          "do": "在 <span class=\"m\">△ABD</span> 中，<span class=\"m\">∠BAD + ∠ADB = 180° − ∠B = 120°</span>。",
+          "why": "三角形内角和。把 ∠BAD 用 ∠ADB 表示出来，为下一步找相等的角做准备。"
+        },
+        {
+          "do": "在直线 <span class=\"m\">BC</span> 上，<span class=\"m\">∠ADB + ∠ADE + ∠EDC = 180°</span>，而 <span class=\"m\">∠ADE = 60°</span>，所以 <span class=\"m\">∠ADB + ∠EDC = 120°</span>。",
+          "why": "平角拆成三个角，这是一线三等角模型的核心一步。两个 120° 的式子摆在一起，相等的角就出来了。"
+        },
+        {
+          "do": "两式相减得 <span class=\"m\">∠BAD = ∠EDC</span>。又 <span class=\"m\">∠B = ∠C = 60°</span>，所以 <span class=\"m\">△ABD ∽ △DCE</span>。",
+          "why": "两角对应相等。注意字母顺序，A 对 D、B 对 C、D 对 E，是由「∠BAD = ∠EDC 且 ∠B = ∠C」定下来的，不能凭图上位置乱写。"
+        },
+        {
+          "do": "<span class=\"m\">DC = BC − BD = 6 − 2 = 4</span>。由相似得 <span class=\"m\"><span class=\"frac\"><span>AB</span><span>DC</span></span> = <span class=\"frac\"><span>BD</span><span>CE</span></span></span>，即 <span class=\"m\"><span class=\"frac\"><span>6</span><span>4</span></span> = <span class=\"frac\"><span>2</span><span>CE</span></span></span>。",
+          "why": "按 △ABD ∽ △DCE 的对应关系，AB 配 DC，BD 配 CE。写之前把对应字母竖着对一遍，这一步写对了题就做完了。"
+        },
+        {
+          "do": "交叉相乘得 <span class=\"m\">6 · CE = 8</span>，<span class=\"m\">CE = <span class=\"frac\"><span>4</span><span>3</span></span></span>。",
+          "why": "解比例。"
+        }
+      ],
+      "answer": "<span class=\"m\">CE = <span class=\"frac\"><span>4</span><span>3</span></span></span>。",
+      "pitfall": "对应关系写成 <span class=\"m\">△ABD ∽ △DEC</span>，比例式跟着错。判断对应看的是角，不是图上谁挨着谁。已经证出 <span class=\"m\">∠BAD = ∠EDC</span>，那么 <span class=\"m\">A</span> 就对 <span class=\"m\">D</span>，顺着写下去自然是 <span class=\"m\">B</span> 对 <span class=\"m\">C</span>、<span class=\"m\">D</span> 对 <span class=\"m\">E</span>。另一处是漏算 <span class=\"m\">DC</span>，直接拿 <span class=\"m\">BD</span> 或 <span class=\"m\">BC</span> 去配。",
+      "variant": "把等边三角形换成 <span class=\"m\">AB = AC</span> 的等腰三角形，<span class=\"m\">∠B = ∠C = 50°</span>，条件里的 <span class=\"m\">∠ADE</span> 相应改成 <span class=\"m\">50°</span>，其余不变，结论还成立吗？（成立。上面五步里没有一步用到「60°」这个具体数值，用到的只是三个角相等。把 60° 换成任意角 <span class=\"m\">α</span> 重推一遍，这个模型才算真的会了。）"
+    }
+  ]
+}

@@ -1,2 +1,6 @@
 __pycache__/
 *.pyc
+
+# 字体源文件（可变字库 24 MB，不进仓库）。要重新子集化先按 scripts/gen_fonts.py
+# 顶部的 SOURCE 下载到这里，再跑 python3 scripts/gen_fonts.py
+assets/fonts/src/

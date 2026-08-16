@@ -1,0 +1,149 @@
+{
+  "slug": "en-ai-homework",
+  "subject": "english",
+  "topic": "AI",
+  "titleCn": "当机器替你写作业",
+  "grade": "初二至初三",
+  "words_count": 336,
+  "intro": "一个初二女生用 AI 写作业，成绩飙升，同学都来找她帮忙。然后期中考试来了，手边只有一支笔。realize、depend on、be honest with 这些词完形和写作年年考。",
+  "paragraphs": [
+    {
+      "en": "What if you found a tool that could finish all your homework — perfectly — in under ten seconds? Mia [1|discovered] one on her phone in eighth grade. It answered every question, wrote essays that got full marks, and nobody had a clue. The [2|shortcut] felt like a superpower.",
+      "cn": "要是有一个工具，十秒之内帮你把所有作业做完，还全对呢？Mia 上初二时在手机上就发现了这么一个东西。它能回答所有问题，写出来的作文拿满分，没人看得出来。这条捷径用起来像开了挂。"
+    },
+    {
+      "en": "That week, Mia used the AI to [3|complete] every English exercise. The sentences were smooth and correct. Her teacher, Ms. Chen, gave her full marks and even read one paragraph out loud to the class. Mia felt [4|proud], yet a small voice inside asked whether she really [5|deserved] the praise.",
+      "cn": "那一周，Mia 用 AI 做完了每一道英语练习。句子流畅又正确。陈老师给了满分，还当着全班读了其中一段。Mia 觉得骄傲，可心里有个小声音在问：这份表扬她真的配吗？"
+    },
+    {
+      "en": "Before long, she [6|depended] on the tool for every subject. She typed each question and copied the [7|result] without thinking. Her grades looked better than ever. Her parents were pleased, and her classmates started coming to her for help. She enjoyed the [8|attention].",
+      "cn": "没过多久，每一科她都靠这个工具。打一道题进去，不动脑子就把答案抄过来。成绩好得前所未有。爸妈很高兴，同学也开始来找她帮忙。她很享受这份关注。"
+    },
+    {
+      "en": "The trouble arrived on the day of the midterm exam. Mia sat down with nothing but a pen. The first reading passage was about the [9|environment] — a topic her AI had explained to her just days before. But she could not [10|recall] a single key point. Her mind went blank. Right then she [11|realized] that she had been collecting marks, not [12|knowledge].",
+      "cn": "麻烦出在期中考那天。Mia 坐下来，手边只有一支笔。第一篇阅读讲的是环境问题——几天前 AI 刚帮她解释过这个话题。可现在她一个要点也想不起来，脑子一片空白。就在那一刻她意识到，自己一直在攒分数，不是在攒知识。"
+    },
+    {
+      "en": "When the scores came back, her grade was among the lowest in the class. Mia felt so [13|embarrassed] that she could hardly look at anyone. That evening she decided to be [14|honest] with Ms. Chen. She expected anger. Instead, her teacher simply said, \"A tool can help you practise, but it cannot learn for you.\"",
+      "cn": "成绩出来后，她的分数排到了全班最低的那一档。Mia 尴尬得几乎不敢看任何人。那天晚上她决定跟陈老师说实话。她以为老师会生气，没想到陈老师只说了一句：「工具可以帮你练，但它没法替你学。」"
+    },
+    {
+      "en": "Mia changed her [15|approach] after that talk. She still used AI, but only to check her work after she had tried on her own first. Whenever she got something wrong, she wrote the correct answer three times until she truly understood it. The process was slow, and she had to stay [16|patient]. But within two months her writing improved so much that even she was surprised. On the final exam, her score was not the highest — but every mark belonged to her.",
+      "cn": "那次谈话之后，Mia 改变了方法。她还是会用 AI，但只在自己先做完之后拿来对答案。每次做错，她就把正确答案抄三遍，直到真正弄懂为止。过程很慢，她必须保持耐心。但两个月之内，她的写作进步之大连自己都吃惊。期末考试那天，她的分数不是最高的——但每一分都是她自己的。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "discover", "ipa": "/dɪˈskʌvə(r)/", "pos": "v.", "core": true,
+      "cn": "发现，发觉",
+      "note": "discover 后面直接跟宾语，不加 about。名词 discovery 阅读理解题干里经常出现。完形常考。",
+      "eg": "Mia discovered one on her phone in eighth grade.",
+      "egCn": "Mia 上初二时在手机上发现了这么一个东西。"
+    },
+    {
+      "id": 2, "w": "shortcut", "ipa": "/ˈʃɔːtkʌt/", "pos": "n.", "core": false,
+      "cn": "捷径，近路",
+      "note": "take a shortcut 走捷径，可以指实际的近路，也可以比喻做事图省事。阅读里常用作比喻义。",
+      "eg": "The shortcut felt like a superpower.",
+      "egCn": "这条捷径用起来像开了挂。"
+    },
+    {
+      "id": 3, "w": "complete", "ipa": "/kəmˈpliːt/", "pos": "v. / adj.", "core": true,
+      "cn": "完成；完整的",
+      "note": "作动词「完成」，作形容词「完整的，彻底的」。副词 completely 写作里可以替代 very much，更高级。",
+      "eg": "Mia used the AI to complete every English exercise.",
+      "egCn": "Mia 用 AI 做完了每一道英语练习。"
+    },
+    {
+      "id": 4, "w": "proud", "ipa": "/praʊd/", "pos": "adj.", "core": true,
+      "cn": "自豪的，骄傲的",
+      "note": "be proud of 为……感到自豪，写作高频搭配。名词 pride，take pride in 也常考。",
+      "eg": "Mia felt proud, yet a small voice inside asked whether she deserved the praise.",
+      "egCn": "Mia 觉得骄傲，可心里有个小声音在问她配不配这份表扬。"
+    },
+    {
+      "id": 5, "w": "deserve", "ipa": "/dɪˈzɜːv/", "pos": "v.", "core": false,
+      "cn": "应得，值得",
+      "note": "deserve to do sth. 值得做某事。阅读理解里常出现在考「作者态度」的选项中。",
+      "eg": "She asked whether she really deserved the praise.",
+      "egCn": "她问自己是不是真的配得上这份表扬。"
+    },
+    {
+      "id": 6, "w": "depend", "ipa": "/dɪˈpend/", "pos": "v.", "core": true,
+      "cn": "依靠，取决于",
+      "note": "depend on 是固定搭配，on 不能省。It depends. 视情况而定。完形常考搭配。",
+      "eg": "She depended on the tool for every subject.",
+      "egCn": "每一科她都靠这个工具。"
+    },
+    {
+      "id": 7, "w": "result", "ipa": "/rɪˈzʌlt/", "pos": "n.", "core": true,
+      "cn": "结果，成绩",
+      "note": "as a result 因此，表示因果关系，写作高频搭配。result in 导致，result from 起因于。",
+      "eg": "She copied the result without thinking.",
+      "egCn": "她不动脑子就把答案抄过来。"
+    },
+    {
+      "id": 8, "w": "attention", "ipa": "/əˈtenʃn/", "pos": "n.", "core": true,
+      "cn": "注意，关注",
+      "note": "pay attention to 注意……，to 是介词，后面跟名词或动名词。完形和写作都常用。",
+      "eg": "She enjoyed the attention.",
+      "egCn": "她很享受这份关注。"
+    },
+    {
+      "id": 9, "w": "environment", "ipa": "/ɪnˈvaɪrənmənt/", "pos": "n.", "core": true,
+      "cn": "环境",
+      "note": "中考阅读高频话题词。形容词 environmental，protect the environment 是写作常见表达。拼写较长，注意 -ment 结尾。",
+      "eg": "The reading passage was about the environment.",
+      "egCn": "阅读文章讲的是环境话题。"
+    },
+    {
+      "id": 10, "w": "recall", "ipa": "/rɪˈkɔːl/", "pos": "v.", "core": false,
+      "cn": "回忆，想起",
+      "note": "比 remember 更正式。recall doing sth. 回想起做过某事。阅读理解里用来替换 remember 考同义词辨析。",
+      "eg": "She could not recall a single key point.",
+      "egCn": "她一个要点也想不起来。"
+    },
+    {
+      "id": 11, "w": "realize", "ipa": "/ˈriːəlaɪz/", "pos": "v.", "core": true,
+      "cn": "意识到，认识到",
+      "note": "realize + that 从句，表示突然明白。写作里用来表达「我认识到……」非常好用，比 know 更有转折感。",
+      "eg": "She realized that she had been collecting marks, not knowledge.",
+      "egCn": "她意识到自己一直在攒分数，不是在攒知识。"
+    },
+    {
+      "id": 12, "w": "knowledge", "ipa": "/ˈnɒlɪdʒ/", "pos": "n.", "core": true,
+      "cn": "知识，学问",
+      "note": "不可数名词，不能说 a knowledge 或 knowledges。k 不发音，注意拼写。写作高频词。",
+      "eg": "She had been collecting marks, not knowledge.",
+      "egCn": "她攒的是分数，不是知识。"
+    },
+    {
+      "id": 13, "w": "embarrassed", "ipa": "/ɪmˈbærəst/", "pos": "adj.", "core": false,
+      "cn": "尴尬的，难为情的",
+      "note": "形容人用 embarrassed，形容事用 embarrassing。跟 disappointed / excited 同一类-ed/-ing 考法，语法选择题常考。",
+      "eg": "Mia felt so embarrassed that she could hardly look at anyone.",
+      "egCn": "Mia 尴尬得几乎不敢看任何人。"
+    },
+    {
+      "id": 14, "w": "honest", "ipa": "/ˈɒnɪst/", "pos": "adj.", "core": true,
+      "cn": "诚实的",
+      "note": "h 不发音，前面用 an 不用 a（an honest boy）。to be honest 说实话，口语和写作都常用。",
+      "eg": "She decided to be honest with Ms. Chen.",
+      "egCn": "她决定跟陈老师说实话。"
+    },
+    {
+      "id": 15, "w": "approach", "ipa": "/əˈprəʊtʃ/", "pos": "n. / v.", "core": false,
+      "cn": "方法，途径；接近",
+      "note": "作名词 an approach to doing sth. 做某事的方法，注意 to 后面跟动名词不跟不定式。阅读拓展词。",
+      "eg": "Mia changed her approach after that talk.",
+      "egCn": "那次谈话之后 Mia 改变了方法。"
+    },
+    {
+      "id": 16, "w": "patient", "ipa": "/ˈpeɪʃnt/", "pos": "adj. / n.", "core": true,
+      "cn": "耐心的；病人",
+      "note": "作形容词「耐心的」，作名词「病人」，两个意思都要认。be patient with 对……有耐心。名词 patience。",
+      "eg": "The process was slow, and she had to stay patient.",
+      "egCn": "过程很慢，她必须保持耐心。"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "slug": "en-dream-forget",
+  "subject": "english",
+  "topic": "Psychology · Sleep",
+  "titleCn": "你的梦去哪了",
+  "grade": "初二至初三",
+  "words_count": 340,
+  "intro": "刚做了一个超精彩的梦，坐起来想跟人讲，结果一个字都想不起来了。这篇文章讲的就是这件事。大脑每晚都在做梦，却会在你醒来几分钟内主动把梦擦掉。文章里的 vivid、fade、gradually、brief 这些词在中考阅读和完形里经常碰到，signal、store、release 这几个一词多义的也一起练了。",
+  "paragraphs": [
+    {
+      "en": "You just had the wildest dream. You were flying over your school, your math teacher was a penguin, and you could speak Japanese. You sit up in bed to tell someone about it. And... it's gone. Five seconds ago, the whole thing was [1|vivid] and clear. Now your mind is completely [2|blank]. You cannot even remember if the penguin could talk.",
+      "cn": "你刚做了一个超级离谱的梦。你在学校上空飞，数学老师变成了一只企鹅，你居然会说日语。你从床上坐起来，想赶紧跟人讲。然后……没了。五秒钟前整个画面还清清楚楚的，现在脑子里一片空白。企鹅到底会不会说话，你都想不起来了。"
+    },
+    {
+      "en": "Here is what might surprise you. You dream every night. Everyone does, even people who say they never dream. Your brain goes through several [3|stages] of sleep, and dreaming happens during the deepest one. Most people have four or five dreams a night. Almost none of them [4|remain] in your memory by morning.",
+      "cn": "接下来这个事你可能不知道。你每天晚上都在做梦，所有人都会，那些说自己从不做梦的人也一样。大脑在睡觉时会经过好几个阶段，做梦发生在最深的那个阶段。大多数人一晚上做四五个梦，到了早上几乎全忘光。"
+    },
+    {
+      "en": "So why does this happen? Your brain is not being lazy. During sleep, a [5|chemical] in the brain drops to a very low level. This substance normally [6|signals] the brain to [7|store] new memories. Without it, the dreams you see at night never get saved. Your brain treats them like temporary files it does not need.",
+      "cn": "那为什么会这样？大脑可不是在偷懒。睡觉时，大脑里一种化学物质会降到非常低的水平。这种物质平时负责给大脑发信号，让它把新的记忆存下来。缺了它，你夜里做的梦根本存不住。大脑把它们当作不需要保留的临时文件。"
+    },
+    {
+      "en": "The moment you open your eyes, the brain [8|releases] a rush of that substance and starts recording again. But your dreams are already [9|fading]. Scientists say you have about five minutes. After that, the details [10|gradually] disappear, like writing on a foggy mirror. The window is [11|brief]. If you do not grab the memory right away, it is gone for good.",
+      "cn": "你一睁开眼睛，大脑马上释放出一波那种物质，重新开始记录。可这时候梦已经在消退了。科学家说你大概有五分钟的时间。过了这个窗口，细节就会慢慢消失，就像写在起雾镜子上的字。这个窗口非常短，不赶紧抓住就彻底没了。"
+    },
+    {
+      "en": "Why would the brain throw away its own dreams? One [12|theory] is that dreaming helps sort [13|emotions]. During the night, the brain [14|connects] feelings from the day with random images. Once the sorting is done, those images are no longer useful. Blind people dream too, by the way. Their dreams are built from sounds and touch rather than pictures.",
+      "cn": "大脑为什么要扔掉自己造出来的梦？有一种理论认为，做梦是大脑整理情绪的方式。夜里，大脑会把你白天产生的感受跟随机画面拼在一起。整理完了，那些画面就没用了。顺带一说，盲人也做梦。他们的梦由声音和触觉组成，没有画面。"
+    },
+    {
+      "en": "Want to remember a dream? Keep a notebook next to your bed. The second you become [15|conscious], before you even check your phone, write down whatever you can. Even a few words will do. Your brain is already working to erase the dream, so [16|capture] it while you still can.",
+      "cn": "想记住一个梦？在床头放个本子。醒过来的那一秒，手机都别看，先把能想起来的全写下来。哪怕只有几个词也行。大脑已经在擦除那个梦了，趁还记得，赶紧记下来。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "vivid", "ipa": "/ˈvɪvɪd/", "pos": "adj.", "core": true,
+      "cn": "生动的，鲜明的",
+      "note": "a vivid dream/memory/description 生动的梦/记忆/描写，阅读理解里形容画面感时常见。写作里用 vivid 替代 clear 会更高级。",
+      "eg": "Five seconds ago, the whole thing was vivid and clear.",
+      "egCn": "五秒钟前整个画面还清清楚楚的。"
+    },
+    {
+      "id": 2, "w": "blank", "ipa": "/blæŋk/", "pos": "adj.", "core": true,
+      "cn": "空白的，茫然的",
+      "note": "go blank / mind went blank 脑子一片空白，完形和写作里描写紧张或遗忘时常用。fill in the blank 填空。",
+      "eg": "Now your mind is completely blank.",
+      "egCn": "现在脑子里一片空白。"
+    },
+    {
+      "id": 3, "w": "stage", "ipa": "/steɪdʒ/", "pos": "n.", "core": true,
+      "cn": "阶段；舞台",
+      "note": "一词多义，at this stage 在这个阶段，on stage 在舞台上。阅读理解常考你能不能从上下文判断它取哪个意思。",
+      "eg": "Your brain goes through several stages of sleep.",
+      "egCn": "大脑在睡觉时会经过好几个阶段。"
+    },
+    {
+      "id": 4, "w": "remain", "ipa": "/rɪˈmeɪn/", "pos": "v.", "core": true,
+      "cn": "保持；留下，剩余",
+      "note": "remain + adj. 保持某状态，和 stay 用法接近。remain silent/calm 保持沉默/冷静。完形和阅读里出现频率很高。",
+      "eg": "Almost none of them remain in your memory by morning.",
+      "egCn": "到了早上几乎全忘光。"
+    },
+    {
+      "id": 5, "w": "chemical", "ipa": "/ˈkemɪkl/", "pos": "n. / adj.", "core": false,
+      "cn": "化学物质；化学的",
+      "note": "作名词指化学物质，作形容词指化学的。chemical change 化学变化。科普类阅读里常见，认识就行，不怎么考拼写。",
+      "eg": "During sleep, a chemical in the brain drops to a very low level.",
+      "egCn": "睡觉时，大脑里一种化学物质会降到非常低的水平。"
+    },
+    {
+      "id": 6, "w": "signal", "ipa": "/ˈsɪɡnəl/", "pos": "v. / n.", "core": true,
+      "cn": "发出信号；信号",
+      "note": "作名词 traffic signal 交通信号灯，send a signal 发出信号。作动词 signal sb. to do sth. 示意某人做某事。科普文章高频词。",
+      "eg": "This substance normally signals the brain to store new memories.",
+      "egCn": "这种物质平时负责给大脑发信号，让它把新的记忆存下来。"
+    },
+    {
+      "id": 7, "w": "store", "ipa": "/stɔː(r)/", "pos": "v. / n.", "core": true,
+      "cn": "储存；商店",
+      "note": "一词多义是完形的常考套路。store 作动词指储存，store information/food 存信息/储存食物。别一看到 store 就只想到商店。",
+      "eg": "This substance normally signals the brain to store new memories.",
+      "egCn": "这种物质平时给大脑发信号，让它把新的记忆存下来。"
+    },
+    {
+      "id": 8, "w": "release", "ipa": "/rɪˈliːs/", "pos": "v.", "core": false,
+      "cn": "释放；发布",
+      "note": "release energy/pressure 释放能量/压力，release a movie 上映电影。后面直接跟宾语。高中必修词，中考阅读里偶尔能碰到。",
+      "eg": "The brain releases a rush of that substance and starts recording again.",
+      "egCn": "大脑马上释放出一波那种物质，重新开始记录。"
+    },
+    {
+      "id": 9, "w": "fade", "ipa": "/feɪd/", "pos": "v.", "core": true,
+      "cn": "褪去，逐渐消失",
+      "note": "fade away 渐渐消失，描写记忆、声音、颜色消退时常用。The sound faded away. 声音渐渐消失了。阅读理解里很好认。",
+      "eg": "But your dreams are already fading.",
+      "egCn": "可这时候梦已经在消退了。"
+    },
+    {
+      "id": 10, "w": "gradually", "ipa": "/ˈɡrædʒuəli/", "pos": "adv.", "core": true,
+      "cn": "逐渐地，慢慢地",
+      "note": "中考写作高频副词，比 slowly 更正式。放在动词前面或句首都行。形容词 gradual。拼写注意 -ually 结尾。",
+      "eg": "After that, the details gradually disappear.",
+      "egCn": "过了这个窗口，细节就会慢慢消失。"
+    },
+    {
+      "id": 11, "w": "brief", "ipa": "/briːf/", "pos": "adj.", "core": true,
+      "cn": "简短的，短暂的",
+      "note": "a brief introduction 简短的介绍，in brief 简言之。副词 briefly 也常用。比 short 更书面，写作加分词。",
+      "eg": "The window is brief.",
+      "egCn": "这个窗口非常短。"
+    },
+    {
+      "id": 12, "w": "theory", "ipa": "/ˈθɪəri/", "pos": "n.", "core": false,
+      "cn": "理论，学说",
+      "note": "in theory 理论上，跟 in practice 实际上成对出现。th 发 /θ/，注意跟 the 的 /ð/ 区分。科普类阅读题干里经常冒出来。",
+      "eg": "One theory is that dreaming helps sort emotions.",
+      "egCn": "有一种理论认为，做梦是大脑整理情绪的方式。"
+    },
+    {
+      "id": 13, "w": "emotion", "ipa": "/ɪˈməʊʃn/", "pos": "n.", "core": false,
+      "cn": "情绪，情感",
+      "note": "形容词 emotional 感情上的、激动的。express/control one's emotions 表达/控制情绪。心理健康类阅读的话题词。",
+      "eg": "One theory is that dreaming helps sort emotions.",
+      "egCn": "有一种理论认为，做梦是大脑整理情绪的方式。"
+    },
+    {
+      "id": 14, "w": "connect", "ipa": "/kəˈnekt/", "pos": "v.", "core": true,
+      "cn": "连接，联系",
+      "note": "connect A with/to B 把 A 和 B 联系起来，be connected with 与……有关。名词 connection。完形和阅读里出现频率很高。",
+      "eg": "The brain connects feelings from the day with random images.",
+      "egCn": "大脑会把你白天产生的感受跟随机画面拼在一起。"
+    },
+    {
+      "id": 15, "w": "conscious", "ipa": "/ˈkɒnʃəs/", "pos": "adj.", "core": false,
+      "cn": "有意识的，清醒的",
+      "note": "be conscious of 意识到……。反义词 unconscious 无意识的。这个词中考不太常考，但高中是必修词，早认识不吃亏。",
+      "eg": "The second you become conscious, write down whatever you can.",
+      "egCn": "醒过来的那一秒，先把能想起来的全写下来。"
+    },
+    {
+      "id": 16, "w": "capture", "ipa": "/ˈkæptʃə(r)/", "pos": "v.", "core": true,
+      "cn": "捕捉，捕获",
+      "note": "capture a moment 捕捉一个瞬间，capture attention 吸引注意力。比 catch 更书面，阅读里也常指「记录下来」。",
+      "eg": "Capture it while you still can.",
+      "egCn": "趁还记得，赶紧记下来。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why do people forget their dreams so quickly after waking up?",
+      "options": [
+        "Dreams only last a few seconds, so there is almost nothing to remember.",
+        "A chemical that helps store memories drops to a low level during sleep.",
+        "The brain is too tired in the morning to hold on to anything from the night."
+      ],
+      "answer": 1,
+      "why": "第三段说得很清楚，睡觉时大脑里帮助存储记忆的化学物质降到很低的水平，梦没法被存下来。文中没说梦只持续几秒，也没说大脑太累。"
+    },
+    {
+      "q": "What does the article tell us about blind people and dreams?",
+      "options": [
+        "Blind people do not dream because they cannot see images.",
+        "Blind people dream, and their dreams are made of sounds and touch.",
+        "Blind people remember dreams better because they focus more on feelings."
+      ],
+      "answer": 1,
+      "why": "第五段最后两句说盲人也做梦，他们的梦由声音和触觉组成，没有画面。A 说盲人不做梦，跟原文矛盾。C 说盲人记梦更牢，原文没有提到。"
+    },
+    {
+      "q": "What does the writer suggest you do to remember a dream?",
+      "options": [
+        "Go back to sleep right away and try to continue the dream.",
+        "Wait until breakfast and then tell a friend about it.",
+        "Write it down the moment you wake up, before checking your phone."
+      ],
+      "answer": 2,
+      "why": "最后一段说得很直接，醒过来的那一秒马上写下来，手机都别先看。第四段说窗口只有大约五分钟，等到吃早饭肯定来不及了。回去继续睡原文也没提。"
+    }
+  ]
+}

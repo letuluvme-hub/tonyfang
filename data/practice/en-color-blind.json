@@ -1,0 +1,181 @@
+{
+  "slug": "en-color-blind",
+  "subject": "english",
+  "topic": "Science · Biology",
+  "titleCn": "看不见红色的世界",
+  "grade": "初二至初三",
+  "words_count": 338,
+  "intro": "你同学看到的红色和你看到的一样吗？全班四十个人里，可能有两个男生看不出红和绿的区别，而他们自己都不知道。这篇科普文讲色觉的原理和测试方法，里面 recognize、normal、contain、spread 这些词中考完形和阅读里经常碰到。",
+  "paragraphs": [
+    {
+      "en": "Look at a traffic light. Red on top, green on the bottom. Easy, right? Now imagine both lights look the same muddy yellow. About one in twelve boys sees the world this way, and most of them have no idea until someone [1|mentions] it.",
+      "cn": "看一下红绿灯。上面红，下面绿，很简单吧？现在想象一下，两个灯看起来都是一样的浑黄色。大约每十二个男生里就有一个这么看世界，而且大部分人根本不知道，直到有人提起来。"
+    },
+    {
+      "en": "Colour vision starts at the back of the eye, in a thin layer called the retina. The retina [2|contains] millions of tiny cells shaped like cones. There are three types, and each type [3|reacts] to a different colour of light: red, green, or blue. Your brain reads the [4|signals] from all three types and mixes them into every colour you see.",
+      "cn": "色觉从眼睛后面一层叫视网膜的薄膜开始。视网膜里有几百万个锥形小细胞，分三种，每种对一种颜色的光起反应：红、绿、蓝。大脑读取三种细胞的信号，混合出你看到的所有颜色。"
+    },
+    {
+      "en": "In colour-blind people, one type of cone does not work [5|properly]. The most [6|common] form affects the red or the green cones, so red and green look almost the same. The person can still see other colours just fine. Total colour blindness — seeing only black, white, and grey — is extremely [7|rare].",
+      "cn": "色盲的人有一种锥体细胞工作不正常。最常见的一种影响的是红色或绿色锥体，所以红和绿看起来几乎一样。其他颜色照常能看到。完全色盲只能看到黑白灰，那种情况极其少见。"
+    },
+    {
+      "en": "The [8|condition] passes from parent to child through genes carried on the X chromosome. Boys have only one X, so a single faulty copy is enough. Girls have two, and the healthy copy usually covers for the broken one. That is why colour blindness [9|spreads] mainly among males. In a class of forty students, the [10|chance] of at least two colour-blind boys is surprisingly high.",
+      "cn": "色盲通过 X 染色体上的基因从父母传给孩子。男生只有一条 X，一份坏的就够了。女生有两条，好的那份通常能补上坏的。所以色盲主要在男性中传播。一个四十人的班里，至少出现两个色盲男生的概率高得出乎意料。"
+    },
+    {
+      "en": "In 1917 a Japanese eye doctor named Shinobu Ishihara [11|invented] a simple test. He printed dots of different colours in a circle. People with [12|normal] vision [13|recognize] a number hidden in the dots. Colour-blind people see a different number, or nothing at all. The Ishihara test is still used today because it is cheap, fast, and hard to cheat.",
+      "cn": "1917 年，一位叫石原忍的日本眼科医生发明了一种简单的测试。他在一个圆圈里印满不同颜色的圆点，正常视力的人能认出藏在圆点里的数字，色盲的人看到的是另一个数字，或者什么都看不出。石原色觉测试到今天还在用，因为便宜、快、还很难作弊。"
+    },
+    {
+      "en": "Colour blindness cannot be cured, but it rarely causes serious trouble. Most colour-blind people learn to read traffic lights by [14|position] — red is always on top. Phone and computer screens now offer colour-blind [15|modes] that shift problem colours into safe ones. The [16|purpose] is not to \"fix\" anyone's eyes, but to make sure the information still gets through.",
+      "cn": "色盲治不了，但也很少真正造成大麻烦。大多数色盲的人学会了靠位置读红绿灯：红灯永远在上面。手机和电脑屏幕现在都有色盲模式，把容易混淆的颜色换成安全的。这些模式的目的是确保信息照样传得到。"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "mention", "ipa": "/ˈmenʃn/", "pos": "v. / n.", "core": true,
+      "cn": "提到，提及",
+      "note": "mention 后面直接跟宾语，不加 about。Don't mention it. 是「不客气」的口语说法。",
+      "eg": "Most of them have no idea until someone mentions it.",
+      "egCn": "大部分人根本不知道，直到有人提起来。"
+    },
+    {
+      "id": 2, "w": "contain", "ipa": "/kənˈteɪn/", "pos": "v.", "core": true,
+      "cn": "包含，容纳",
+      "note": "contain 不用被动语态。The box contains five books. 不说 is contained by。名词 container 容器。",
+      "eg": "The retina contains millions of tiny cells shaped like cones.",
+      "egCn": "视网膜里有几百万个锥形小细胞。"
+    },
+    {
+      "id": 3, "w": "react", "ipa": "/riˈækt/", "pos": "v.", "core": false,
+      "cn": "反应，作出反应",
+      "note": "react to sth. 对某事作出反应。名词 reaction。化学和日常两个语境都能用。",
+      "eg": "Each type reacts to a different colour of light.",
+      "egCn": "每种对一种颜色的光起反应。"
+    },
+    {
+      "id": 4, "w": "signal", "ipa": "/ˈsɪɡnəl/", "pos": "n. / v.", "core": true,
+      "cn": "信号；发信号",
+      "note": "traffic signal 交通信号灯。send/receive a signal 发出/接收信号。",
+      "eg": "Your brain reads the signals from all three types.",
+      "egCn": "大脑读取三种细胞的信号。"
+    },
+    {
+      "id": 5, "w": "properly", "ipa": "/ˈprɒpəli/", "pos": "adv.", "core": true,
+      "cn": "正确地，适当地",
+      "note": "形容词 proper 合适的，恰当的。写作里用来替代 correctly 显得更自然。",
+      "eg": "One type of cone does not work properly.",
+      "egCn": "有一种锥体细胞工作不正常。"
+    },
+    {
+      "id": 6, "w": "common", "ipa": "/ˈkɒmən/", "pos": "adj.", "core": true,
+      "cn": "常见的，普通的",
+      "note": "It is common for sb. to do sth. 某人做某事是常见的。in common 共同的。",
+      "eg": "The most common form affects the red or the green cones.",
+      "egCn": "最常见的一种影响的是红色或绿色锥体。"
+    },
+    {
+      "id": 7, "w": "rare", "ipa": "/reə(r)/", "pos": "adj.", "core": true,
+      "cn": "罕见的，稀有的",
+      "note": "rare 和 common 是一对反义词。rarely 副词，几乎不。",
+      "eg": "Total colour blindness is extremely rare.",
+      "egCn": "完全色盲极其少见。"
+    },
+    {
+      "id": 8, "w": "condition", "ipa": "/kənˈdɪʃn/", "pos": "n.", "core": true,
+      "cn": "状况，条件；疾病",
+      "note": "in good/bad condition 状态好/差。作医学用语指「病症」。on condition that 条件是……。",
+      "eg": "The condition passes from parent to child through genes.",
+      "egCn": "这种病症通过基因从父母传给孩子。"
+    },
+    {
+      "id": 9, "w": "spread", "ipa": "/spred/", "pos": "v.", "core": true,
+      "cn": "传播，展开",
+      "note": "过去式和过去分词都是 spread，不变形。spread news/disease 传播消息/疾病。",
+      "eg": "Colour blindness spreads mainly among males.",
+      "egCn": "色盲主要在男性中传播。"
+    },
+    {
+      "id": 10, "w": "chance", "ipa": "/tʃɑːns/", "pos": "n.", "core": true,
+      "cn": "机会；可能性",
+      "note": "by chance 偶然。take a chance 冒险。chance of doing sth. 做某事的可能性。",
+      "eg": "The chance of at least two colour-blind boys is surprisingly high.",
+      "egCn": "至少出现两个色盲男生的概率高得出乎意料。"
+    },
+    {
+      "id": 11, "w": "invent", "ipa": "/ɪnˈvent/", "pos": "v.", "core": true,
+      "cn": "发明，创造",
+      "note": "invent 是从无到有地发明，discover 是发现已有的。名词 invention，inventor 发明家。",
+      "eg": "A Japanese eye doctor named Shinobu Ishihara invented a simple test.",
+      "egCn": "一位叫石原忍的日本眼科医生发明了一种简单的测试。"
+    },
+    {
+      "id": 12, "w": "normal", "ipa": "/ˈnɔːml/", "pos": "adj.", "core": true,
+      "cn": "正常的，平常的",
+      "note": "副词 normally 通常。It is normal to do sth. 做某事是正常的。",
+      "eg": "People with normal vision recognize a number hidden in the dots.",
+      "egCn": "正常视力的人能认出藏在圆点里的数字。"
+    },
+    {
+      "id": 13, "w": "recognize", "ipa": "/ˈrekəɡnaɪz/", "pos": "v.", "core": true,
+      "cn": "认出，识别",
+      "note": "recognize sb./sth. 认出某人/某物。be recognized as 被公认为。",
+      "eg": "People with normal vision recognize a number hidden in the dots.",
+      "egCn": "正常视力的人能认出藏在圆点里的数字。"
+    },
+    {
+      "id": 14, "w": "position", "ipa": "/pəˈzɪʃn/", "pos": "n.", "core": true,
+      "cn": "位置，职位",
+      "note": "in position 就位。in a good position to do sth. 处于有利位置做某事。",
+      "eg": "Most colour-blind people learn to read traffic lights by position.",
+      "egCn": "大多数色盲的人学会了靠位置读红绿灯。"
+    },
+    {
+      "id": 15, "w": "mode", "ipa": "/məʊd/", "pos": "n.", "core": false,
+      "cn": "模式，方式",
+      "note": "dark mode 暗色模式，flight mode 飞行模式。科技类阅读常见。",
+      "eg": "Phone and computer screens now offer colour-blind modes.",
+      "egCn": "手机和电脑屏幕现在都有色盲模式。"
+    },
+    {
+      "id": 16, "w": "purpose", "ipa": "/ˈpɜːpəs/", "pos": "n.", "core": true,
+      "cn": "目的，用途",
+      "note": "on purpose 故意地。for the purpose of 为了……的目的。",
+      "eg": "The purpose is not to fix anyone's eyes, but to make sure the information still gets through.",
+      "egCn": "目的不是治谁的眼睛，而是确保信息照样传得到。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why is colour blindness much more common in boys than in girls?",
+      "options": [
+        "Because boys use their eyes more than girls do.",
+        "Because boys have only one X chromosome, so one faulty copy is enough.",
+        "Because the gene for colour vision is carried on the Y chromosome."
+      ],
+      "answer": 1,
+      "why": "第四段说男生只有一条 X，一份坏的就够了，女生有两条 X，好的能补上坏的。跟用眼多少无关，基因也不在 Y 染色体上。"
+    },
+    {
+      "q": "What happens when a colour-blind person takes the Ishihara test?",
+      "options": [
+        "They see a completely blank circle with no dots.",
+        "They see a different number from what normal-vision people see, or nothing at all.",
+        "They see the same number but in a different colour."
+      ],
+      "answer": 1,
+      "why": "第五段说色盲的人看到的是另一个数字或者什么都看不出来。圆圈里的圆点他们能看见，只是颜色分不清。"
+    },
+    {
+      "q": "According to the passage, what is the purpose of colour-blind modes on screens?",
+      "options": [
+        "To cure colour blindness over time.",
+        "To make sure colour-blind users can still get the information.",
+        "To make the screen easier to read in bright sunlight."
+      ],
+      "answer": 1,
+      "why": "最后一段末句说 The purpose is not to fix anyone's eyes, but to make sure the information still gets through。目的是让信息传到，不是治色盲，也跟阳光无关。"
+    }
+  ]
+}

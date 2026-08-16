@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
 <title>数学例题精练：几何 — 方拓工作室</title>
-<meta name="description" content="八道上海中考难度的几何例题，涵盖三角形全等与相似、四边形性质、圆的计算与切线、坐标几何。每题附完整解题步骤，可折叠查看。">
+<meta name="description" content="八道上海中考难度的几何例题，涵盖三角形全等与相似、四边形性质、圆的计算与切线、坐标几何。每题配图并附完整解题步骤，可折叠查看。">
 <meta name="keywords" content="中考数学,几何,三角形全等,三角形相似,四边形,平行四边形,菱形,圆,切线,坐标几何,初中数学">
 <meta property="og:title" content="数学例题精练：几何 — 方拓工作室">
-<meta property="og:description" content="八道上海中考难度的几何例题，涵盖三角形全等与相似、四边形性质、圆的计算与切线、坐标几何。每题附完整解题步骤，可折叠查看。">
+<meta property="og:description" content="八道上海中考难度的几何例题，涵盖三角形全等与相似、四边形性质、圆的计算与切线、坐标几何。每题配图并附完整解题步骤，可折叠查看。">
 <meta property="og:type" content="article">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
-<link rel="canonical" href="https://fangtuo.top/math/geometry/">
+<link rel="canonical" href="https://fangtuo.top/blog/math-practice-geometry">
 <meta property="og:url" content="https://fangtuo.top/blog/math-practice-geometry">
 <meta property="og:site_name" content="方拓个人工作室">
 <meta property="og:locale" content="zh_CN">
@@ -21,15 +21,212 @@
 <meta name="theme-color" content="#FAF9F6">
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"数学例题精练：几何","description":"八道上海中考难度的几何例题，涵盖三角形全等与相似、四边形性质、圆的计算与切线、坐标几何。每题附完整解题步骤，可折叠查看。","datePublished":"2026-08-12","dateModified":"2026-08-12","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/math-practice-geometry","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"数学例题精练：几何","description":"八道上海中考难度的几何例题，涵盖三角形全等与相似、四边形性质、圆的计算与切线、坐标几何。每题配图并附完整解题步骤，可折叠查看。","datePublished":"2026-08-12","dateModified":"2026-08-12","inLanguage":"zh-CN","mainEntityOfPage":"https://fangtuo.top/blog/math-practice-geometry","image":"https://fangtuo.top/assets/og-cover.png","author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"}}</script>
+<noscript></noscript>
 <style>
-html{scroll-behavior:smooth;}
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+  --color-thesis-muted:    #5A6B7E;  /* 论文相关的次要说明文字 */
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还在收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 动效 ─────────────────────────────────────── */
+  /* 具名缓动，别再直接写 ease —— 浏览器默认的 ease 两头都慢，UI 状态变化用
+     指数型 ease-out 更跟手。overshoot / bounce 一律不用。 */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 150ms;
+  --dur-base:  250ms;
+  --dur-long:  400ms;
+
+  /* ── 版心宽度（见 assets/base.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/noto-serif-sc-core.16dd0703.woff2') format('woff2-variations');
+  unicode-range: U+27-29,U+2B,U+2D-39,U+3D,U+3F,U+41-50,U+52-59,U+5F,U+61-69,U+6B-70,U+72-77,U+79-7A,U+A5,U+B7,U+2013-2014,U+2190,U+2460-2469,U+3000-3002,U+3008-3011,U+3014-3015,U+4E00-4E01,U+4E03,U+4E07,U+4E09-4E0B,U+4E0D-4E0E,U+4E13,U+4E16,U+4E18,U+4E1A,U+4E1C-4E1D,U+4E22,U+4E24-4E25,U+4E2A,U+4E2D,U+4E39-4E3B,U+4E3D,U+4E48-4E49,U+4E4B,U+4E4E,U+4E5D,U+4E5F-4E61,U+4E66,U+4E70-4E71,U+4E86,U+4E88,U+4E8B-4E8C,U+4E8E,U+4E91-4E92,U+4E94,U+4EA4,U+4EA7,U+4EAD-4EAE,U+4EB5,U+4EBA,U+4EC0,U+4ECA,U+4ECE,U+4ED6,U+4ED9,U+4EE3,U+4EE5,U+4EF6-4EF7,U+4EFB,U+4EFD,U+4F0D,U+4F17-4F18,U+4F1A,U+4F20,U+4F38,U+4F3C,U+4F46,U+4F4D-4F4F,U+4F53,U+4F55,U+4F59,U+4F5C,U+4F60,U+4F7F,U+4F8B,U+4F8D,U+4F9B,U+4FA7,U+4FDD,U+4FDF,U+4FE1,U+4FEF,U+500D,U+5019,U+501F,U+5021,U+503A,U+503C,U+503E,U+5047,U+505A,U+505C,U+5065,U+507F,U+50CF,U+5112,U+5143,U+5148-5149,U+514D,U+5165,U+5168,U+516B-516D,U+5171,U+5173-5174,U+5176-5178,U+517C,U+5185,U+518D,U+5199,U+51A0,U+51A4,U+51B0,U+51B2-51B3,U+51B5,U+51C0,U+51C6,U+51D1,U+51E0,U+51ED,U+51F8,U+51FA,U+51FD,U+5206-5207,U+5212,U+5217-521B,U+521D,U+5224,U+522B,U+5230,U+5236,U+523B,U+5242,U+524D,U+5265,U+5269,U+529B,U+529E-52A1,U+52A8,U+52B2-52B3,U+5316,U+533A,U+5341,U+5343,U+5347,U+534A,U+534E,U+5352,U+5355,U+5357,U+5361,U+5370,U+5373-5374,U+5377,U+5386,U+538B,U+539A,U+539F,U+53BB,U+53C1-53C2,U+53C8,U+53CA-53CD,U+53D1,U+53D6,U+53D8-53D9,U+53E3-53E5,U+53E9-53EB,U+53EF-53F1,U+53F3,U+53F7,U+5403-5404,U+5408,U+540C-540E,U+5411,U+5417,U+541B,U+542C,U+5438,U+543E,U+544A,U+5468,U+5473,U+547D,U+5484,U+548C,U+54A8,U+54C1,U+54CD,U+54EA,U+5510,U+558A,U+55DC,U+561B,U+5668,U+566B,U+56DB,U+56DE,U+56E0,U+56E2,U+56F4,U+56FA,U+56FD-56FE,U+5706,U+5708,U+5723,U+5728,U+5730,U+573A,U+5750-5751,U+5757,U+575A,U+578B,U+57CE,U+57DF,U+57FA,U+5806,U+586B,U+5883,U+58F3,U+58F9,U+5904,U+5907,U+590D,U+5916,U+591A,U+591C,U+591F,U+5927,U+5929-592A,U+5931,U+5934,U+5949,U+594F,U+5957,U+597D,U+5982,U+5996,U+59CB,U+5A92,U+5AE1,U+5B50,U+5B54,U+5B57,U+5B63,U+5B66,U+5B69,U+5B81,U+5B88-5B89,U+5B8B-5B8C,U+5B98,U+5B9A,U+5B9C-5B9E,U+5BA1,U+5BA4,U+5BB6,U+5BB9,U+5BBD,U+5BCC,U+5BD2,U+5BF8-5BF9,U+5BFC,U+5C0A,U+5C0F,U+5C11,U+5C1D,U+5C31,U+5C38,U+5C3A,U+5C3E-5C40,U+5C42,U+5C48,U+5C4A,U+5C4F,U+5C5E,U+5C65,U+5C71,U+5D07,U+5D29,U+5DE5-5DE6,U+5DEE,U+5DF1,U+5E02,U+5E08,U+5E18,U+5E26,U+5E2E,U+5E38,U+5E72-5E74,U+5E7C,U+5E7F,U+5E8F-5E90,U+5E93-5E95,U+5E9F,U+5EA6,U+5EF6,U+5EFA,U+5F00,U+5F0F,U+5F17,U+5F1F-5F20,U+5F3A,U+5F52-5F53,U+5F55,U+5F62,U+5F71,U+5F80,U+5F84,U+5F88,U+5F8A-5F8B,U+5F97-5F98,U+5FAA,U+5FB7,U+5FC3,U+5FC5-5FC6,U+5FD8,U+5FF5,U+5FFD,U+6001,U+600E,U+6015,U+601D,U+6020,U+6027,U+602A,U+603B,U+6052,U+606D,U+606F-6070,U+60A3,U+60A6,U+60C5,U+60DF,U+60EF,U+60F3,U+6108,U+610F,U+611A,U+611F,U+613F,U+6155,U+6162,U+61C2,U+6210-6211,U+6216,U+6240,U+624B,U+624D-624E,U+6252-6253,U+6263,U+6267,U+6276,U+6279,U+627E,U+6280,U+6284,U+628A,U+6293,U+6295,U+62A0,U+62A2,U+62A5,U+62C6,U+62C9,U+62D3,U+62D6,U+62E9,U+62FC,U+62FF,U+6307,U+6309,U+6311,U+6362,U+636E,U+6389,U+6392,U+63A2,U+63A5,U+63A7-63A8,U+63D0,U+63D2,U+63F4,U+641E,U+642C-642D,U+6458,U+6478,U+64CD,U+6512,U+6536,U+6539,U+653E,U+6545,U+6548,U+6559,U+655B,U+6562,U+6566,U+6570,U+6574,U+6587,U+6597,U+6599,U+65AD,U+65AF-65B0,U+65B9,U+65C1,U+65E0,U+65E2,U+65E5-65E6,U+65E8,U+65F6,U+660E,U+6613,U+662F,U+664B,U+665A,U+666E-666F,U+6691,U+66AE,U+66F2,U+66F4,U+66FF-6700,U+6708-6709,U+671B,U+671F,U+6728,U+672A-672C,U+672F,U+673A,U+6742,U+6746,U+674E,U+6750,U+6760-6761,U+6765,U+6768,U+677E-677F,U+6784,U+6789,U+6790,U+679C-679D,U+67B6,U+67D3,U+67E5,U+6807,U+680F,U+6821,U+6837-6838,U+683C,U+6848,U+6863,U+68AF-68B0,U+68C0,U+690D,U+695A,U+697C,U+6982,U+69DB,U+6A21,U+6B21,U+6B23,U+6B3E,U+6B63,U+6B65,U+6B67,U+6B7B,U+6BB5,U+6BCF,U+6BD4-6BD5,U+6C14,U+6C27,U+6C34,U+6C42,U+6C47,U+6C5F,U+6CA1,U+6CD5,U+6CE5,U+6D0B,U+6D17,U+6D1B,U+6D1E,U+6D3B,U+6D3E,U+6D41,U+6D4B,U+6D4F,U+6D53,U+6D66,U+6D6E,U+6D77,U+6D88,U+6D9F,U+6DB2,U+6DE4,U+6DF1,U+6E05,U+6E0A,U+6E23,U+6E38,U+6E83,U+6E90,U+6EB6,U+6ED1,U+6EE1,U+6EE4,U+6F0F,U+6FC2,U+6FEF,U+706F,U+7075,U+70AB,U+70B9,U+70ED,U+7109,U+7126,U+7167,U+7194,U+719F,U+7206,U+722C,U+7231,U+724C-724D,U+7261,U+7269,U+72EC,U+732E,U+7387,U+738B,U+73A9,U+73AF-73B0,U+73ED,U+7406,U+7434,U+751A,U+751F,U+7528,U+7535,U+753B,U+754C,U+7559,U+7565,U+7591,U+75D5,U+767D-767E,U+7684,U+76AE,U+76CA,U+76D0-76D2,U+76D8,U+76EE-76EF,U+76F2,U+76F4,U+76F8,U+7701,U+770B,U+771F,U+773C,U+7740,U+77AC,U+77E3,U+77E5,U+77ED,U+7801,U+7814,U+781A,U+7834,U+7840,U+7855,U+786E,U+78B0-78B1,U+793A,U+793C,U+793E,U+79B9,U+79CB,U+79CD,U+79D1-79D2,U+7A00,U+7A0B,U+7A0D,U+7A33,U+7A3F,U+7A76,U+7A7A,U+7A81,U+7ACB,U+7AD9,U+7ADE,U+7AE0,U+7AF9,U+7AFF,U+7B11,U+7B14,U+7B28,U+7B2C,U+7B49,U+7B54,U+7B56,U+7B7E,U+7B80,U+7B97,U+7BA1,U+7BC7,U+7C7B,U+7C97,U+7CBE,U+7CFB,U+7D20,U+7D2F,U+7EA2,U+7EA6-7EA7,U+7EAF,U+7EBF,U+7EC3-7EC4,U+7EC6-7EC7,U+7ECF,U+7ED3,U+7ED9,U+7EDF,U+7EF3-7EF4,U+7EFC-7EFD,U+7EFF,U+7F29,U+7F3A,U+7F51,U+7F57,U+7F6E,U+7FA4,U+7FFB,U+8001,U+8003,U+8005,U+800C,U+8033,U+804A,U+8054,U+805A,U+8086,U+80B2,U+80CC,U+80DC,U+80F6,U+80FD,U+811A,U+8131,U+817F,U+81C2,U+81EA,U+81F3-81F4,U+822A,U+8272,U+827A,U+8282,U+82B1,U+82D4,U+82F1,U+8303,U+8349,U+83B2,U+83B7,U+83CA,U+83F1,U+843D,U+845B,U+84DD,U+8513,U+8543,U+85CF,U+864E,U+866B,U+8679,U+867D,U+8700,U+8822,U+8840,U+884C,U+8861,U+8865,U+8868,U+88AB,U+88C5,U+897F,U+8981,U+89C1-89C2,U+89C4,U+89C6,U+89C8-89C9,U+89D2,U+89E3,U+8A00,U+8BA1-8BA2,U+8BA4,U+8BA9,U+8BAD-8BAE,U+8BB0,U+8BB2,U+8BBA,U+8BBF,U+8BC1,U+8BC4,U+8BC6,U+8BCD,U+8BD1,U+8BD5,U+8BDD,U+8BE2,U+8BE5,U+8BED,U+8BEF,U+8BF1,U+8BF4,U+8BF7-8BF8,U+8BFB,U+8BFE,U+8C01,U+8C03,U+8C08,U+8C13,U+8D1F,U+8D23-8D24,U+8D26-8D28,U+8D2B,U+8D30,U+8D35,U+8D39,U+8D4B,U+8D5B,U+8D70,U+8D77,U+8D8A-8D8B,U+8DB3,U+8DD1,U+8DDD,U+8DDF,U+8DE8,U+8DEF,U+8DF3,U+8DF5,U+8E29,U+8EAB,U+8F6C,U+8F6E,U+8F74,U+8F85,U+8F9E,U+8FB9,U+8FBE,U+8FC1,U+8FC7,U+8FD0-8FD1,U+8FD8-8FD9,U+8FDB-8FDC,U+8FDE,U+8FF0,U+8FFD,U+9001,U+9009,U+900F-9010,U+901A,U+901F,U+9038,U+903E,U+9047,U+904D,U+9053,U+90A3,U+90CA,U+90D1,U+90E8,U+90FD,U+914D,U+9178,U+9192,U+91C7,U+91CA,U+91CC-91CD,U+91CF,U+91D1,U+9488,U+949F,U+94B1,U+94C1,U+94ED,U+94FE,U+9519,U+9521,U+955C,U+957F,U+95E8,U+95EE,U+95F4,U+95FB,U+9605,U+961F,U+9633,U+9636,U+963B,U+9644,U+9646,U+9648,U+964B,U+964D,U+9676,U+9686,U+9690,U+9694,U+969C,U+96BE,U+96C6,U+96F6,U+9700,U+9707,U+9752,U+9760,U+9762,U+9875-9876,U+987A,U+9884,U+9890,U+9898,U+989D,U+98CE,U+98DF,U+9996,U+9999,U+99A8,U+9A6C,U+9A8C,U+9AA8,U+9AD8,U+9C7C,U+9C9C,U+9E3F,U+9EC4,U+9ED8,U+9F99,U+FF01,U+FF03-FF06,U+FF08-FF20,U+FF3B,U+FF3D,U+FF3F,U+FF5B-FF5E;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/noto-serif-sc-ext.c62b30c8.woff2') format('woff2-variations');
+  unicode-range: U+21-23,U+25-26,U+2A,U+2C,U+3A-3C,U+3E,U+40,U+5A-5B,U+5D,U+6A,U+71,U+78,U+7B-7E,U+B0,U+B2,U+D7,U+F1,U+101,U+12B,U+3C8,U+1E45,U+1E47,U+1E6D,U+207A-207B,U+2191-2193,U+2212,U+2248,U+2500,U+25CB,U+25CF,U+2713,U+2717,U+4E14,U+4E45,U+4E50,U+4E89,U+4E8F,U+4E9B,U+4EAB-4EAC,U+4EBF,U+4ECB,U+4ECD,U+4ED3,U+4EEA,U+4EEC,U+4F01,U+4F24,U+4F2A,U+4F30,U+4F5B,U+4F73,U+4F9D,U+4FBF,U+4FD7,U+4FEE,U+5012,U+504F,U+5077,U+50A8,U+513F,U+514B,U+5151,U+517B,U+5192,U+51B7,U+51E1,U+51FB,U+5229,U+5237-5238,U+523A,U+5267,U+526F,U+52BF,U+52C7,U+5305,U+5317,U+533B,U+5356,U+535A,U+5360,U+5366,U+5371,U+538C,U+53C9,U+53D7,U+53E0,U+53F2,U+53F8,U+5410,U+5426,U+542B,U+542F,U+5435,U+5439,U+543B,U+5458,U+54AF,U+552E-552F,U+559C,U+55D4,U+5654,U+56F0,U+5747,U+574F,U+5768,U+57CB,U+5802,U+58A8,U+58EB,U+58F0,U+592E,U+5938,U+5947,U+5973,U+5999,U+59FF,U+5B58,U+5B64,U+5B83,U+5B87,U+5B8F,U+5B97,U+5B99,U+5BA3,U+5BB3,U+5BC6,U+5BDF,U+5C1A,U+5C3D,U+5C45,U+5DE8,U+5DF2,U+5DF4,U+5E01,U+5E03,U+5E0C,U+5E45,U+5E55,U+5E76,U+5E97,U+5F02,U+5F15,U+5F26,U+5F31,U+5F39,U+5F69,U+5F7B-5F7C,U+5F81,U+5F85,U+5FAE,U+5FD7,U+5FE7,U+5FEB,U+6028,U+604B,U+6050,U+6068,U+6084,U+60AC,U+60B2,U+60D5,U+60E8,U+614C,U+614E,U+6167,U+618E,U+620F,U+6212,U+6218,U+622A,U+6237,U+623F,U+626B,U+6270,U+627F,U+6297-6298,U+629B,U+62AC,U+62B1,U+62B5,U+62C5,U+62CE,U+62D0,U+62E8,U+62EC,U+6301-6302,U+6321,U+6323-6325,U+635F,U+63CF,U+63ED,U+6446,U+6491,U+649E,U+64CE,U+652F,U+653F,U+6577,U+65A5,U+65CB,U+65E7,U+663E,U+667E,U+6682,U+66B4,U+66FC,U+670D,U+6740,U+6743,U+675F,U+676F,U+6781,U+67D0,U+67F4,U+6839,U+6846,U+684C,U+6876,U+69C3,U+6A2A,U+6B22,U+6B62,U+6B64,U+6B6A,U+6B8B,U+6BCD,U+6BD2,U+6C38,U+6CAB,U+6CBB,U+6CBF,U+6CE1-6CE2,U+6CE8,U+6CFC,U+6D45,U+6D4E,U+6D51,U+6D6A,U+6D85,U+6DA6,U+6DA8,U+6DE1,U+6DEB,U+6DF7,U+6E29,U+6E32,U+6E34,U+6EA2,U+6EDA,U+6EDE,U+706B,U+706D,U+70BD,U+70C8,U+70DF,U+70E7,U+7136,U+7184,U+71D5,U+7236,U+7247,U+7259,U+725B,U+7279,U+72B6,U+72E0,U+730E,U+731B-731C,U+7403,U+7529,U+7531,U+7537,U+7597,U+75BC,U+75C5,U+75C7,U+75D2,U+75DB,U+75F4,U+7686,U+76C8,U+76DB,U+7709,U+776C,U+7897,U+78C1,U+78E8,U+795E,U+7968,U+7985,U+79BB,U+79EF-79F0,U+79FB,U+7A7F,U+7A84,U+7A97,U+7AEF,U+7B52,U+7C38,U+7C92,U+7C98,U+7D22,U+7D27,U+7E41,U+7EAA,U+7EB3,U+7EB5,U+7EB9,U+7EC8,U+7ECD,U+7ED5,U+7EDD-7EDE,U+7EE7,U+7EEA,U+7EED,U+7EF7,U+7F18,U+7F1A,U+7F1D,U+7F20,U+7F8E,U+806A,U+8087,U+8089,U+80A1,U+80AF,U+80C0,U+8109,U+8138,U+8206,U+8212,U+82CF,U+82D7,U+82E6,U+8361,U+8363,U+836F,U+8377,U+840D,U+8574,U+8584,U+8651,U+865A,U+878D,U+884D,U+8870,U+88C1-88C2,U+89E6,U+8B66,U+8BA8,U+8BC9-8BCA,U+8C0B,U+8C0E,U+8C1B,U+8C28,U+8C31,U+8C61,U+8D22,U+8D2A,U+8D2C-8D2D,U+8D34,U+8D44,U+8D5A,U+8D5D,U+8D62,U+8D76,U+8D85,U+8DA3,U+8DCC,U+8E0F,U+8EB2,U+8F2A,U+8F66,U+8F7B,U+8F7D,U+8F83,U+8F90,U+8F93,U+8FDD,U+8FEB,U+8FF9,U+9000,U+9006,U+9012,U+9020,U+903C,U+907F,U+90AA,U+949E,U+94A9,U+9501,U+952E,U+95ED,U+95F8,U+9614,U+9634,U+963F-9640,U+9645,U+9650,U+9662,U+9664,U+9669,U+968F,U+96F7,U+9709,U+9759,U+975E,U+9879,U+9886,U+989C,U+98A0,U+98D8-98D9,U+996D,U+997F,U+9988,U+9A82,U+9E3D;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 焦点可见 ─────────────────────────────────────── */
+/* 在这之前全站没有任何 :focus 规则。键盘用户只能靠浏览器默认焦点环，而默认环
+   在铁锈红 CTA（--color-brand）上对比度不足，等于看不出焦点落在哪。
+   全站 650 个 <a> 和 50 个 <button> 都吃这条。
+   用 :focus-visible 而不是 :focus —— 鼠标点击不出环，只有键盘 Tab 才出。
+   不给焦点环加过渡：环若淡入，键盘用户在淡入的那段时间是没有指示的。 */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 深色底上的元素改用纸色环。实测对比度：墨色 #26251F 压在铁锈红 #B5442E 上
+   只有 2.80:1，不过 WCAG 非文本对比度 3:1 那条；换成纸色 #FAF9F6 是 5.21:1。
+   墨色区（--color-ink）上更极端 —— 同色，1.00:1，完全看不见。 */
+[style*="background:var(--color-brand)"]:focus-visible,
+[style*="background:var(--color-ink)"]:focus-visible,
+[style*="background:var(--color-ink)"] a:focus-visible,
+[style*="background:var(--color-ink)"] button:focus-visible,
+#ft-cta-bar-inner a:focus-visible,
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* 上面那组属性选择器只认内联 style 上的深色底。/cycle/、/glueball/、/ku/ 三个
+   科普页是 class 驱动的，深色底写在它们自己的 :root 里，选择器够不着 ——
+   所以给它们的 <html> 标了 data-theme="dark"，整页的焦点环直接换纸色。
+   不改用 currentColor：正文里那些灰字（muted-3 压在纸面上约 2.2:1）会拿到
+   一个同样看不清的环。 */
+
+/* ── 数字对齐 ─────────────────────────────────────── */
+/* 成列的数字要用等宽数形，否则每行宽度不一，竖着看是歪的。
+   只给表格和统计数字加，跑在正文里的数字（「48 小时」「¥100/千字」）保持
+   比例数形更好看。博客列表的日期本来就是 monospace，天然等宽，不用管。 */
+table,
+.nums,
+[data-nums] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── FAQ 展开图标 ─────────────────────────────────── */
+/* 四个服务页的 FAQ 共用这个加号，展开时转 45° 变成叉。
+   旋转必须落在 ::before 上，不能落在 .faq-icon 自己身上。元素一旦 rotate，
+   浏览器算的是整个盒子转过去的外接矩形：原来那版图标是个 11×31 的窄条
+   （31px 来自继承的 1.7 行高），转 45° 外接矩形有 30px 宽，比盒子本身宽出
+   7px，整行的 scrollWidth 跟着涨，逐元素查溢出时一直报这一处。加号本体只有
+   10px 见方，转起来外接 14px，放进 24px 的方框绰绰有余，一点不外溢。
+   开合状态直接从 .faq-item 的 data-open 读，各页 JS 不再写内联 transform，
+   关掉 JS 时首条默认展开的样子也对。 */
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.faq-icon::before {
+  content: "+";
+  display: block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.faq-item[data-open="1"] .faq-icon::before { transform: rotate(45deg); }
+
+/* ── 动效偏好 ─────────────────────────────────────── */
+/* 系统开了「减弱动态效果」就把动画停掉。全站原来只有 /ku/ 和 /glueball/ 两个
+   页面写了这条，其余 44 页没有 —— 首页那个 2.6 秒无限脉动的 CTA 和建站页无限
+   闪烁的光标，前庭敏感的读者关不掉。
+   animation-iteration-count 必须一起设 1：只把 duration 压到 0.01ms 的话，
+   infinite 动画会以每秒十万次的频率空转，比不改还糟。 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* css:end */
 body{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 a{color:#26251F;text-decoration:none;}
 a:hover{color:#B5442E;}
-@media(min-width:480px){body{padding:0;}body>div:first-of-type{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}
 </style>
 </head>
 <body>
@@ -49,8 +246,7 @@ a:hover{color:#B5442E;}
     <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">数学例题精练：几何</h1>
     <div style="font-size:12px;color:#A9A296;margin-bottom:22px;">方拓 · 2026 年 8 月 12 日</div>
 
-<div class="ft-upgraded" style="background:#F5EDE2;border:1px solid #E4D8C4;border-radius:10px;padding:13px 15px;margin:0 0 18px;font-size:13.5px;line-height:1.75;color:#4A473F;">这一篇已经升级成<b>可在线作答的练习页</b>：能对答案、做错自动进错题本。<a href="/math/geometry/" style="color:#B5442E;font-weight:700;">去做这一组题 →</a></div>
-<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">下面 8 道几何例题覆盖三角形、四边形、圆和坐标几何，难度对标上海中考。每道题都附有完整的解题过程，点击即可展开查看。<b>建议先自己在草稿纸上做一遍，再对照解析</b>。由于没有配图，题目中对图形做了详细的文字描述，请根据描述画出草图再做题。</p>
+<p style="margin:0 0 15px;font-size:15px;color:#3F3D36;">下面 8 道几何例题覆盖三角形、四边形、圆和坐标几何，难度对标上海中考。每道题都附有完整的解题过程，点击即可展开查看。<b>建议先自己在草稿纸上做一遍，再对照解析</b>。每道题都配了图形，先看图理解题目条件。</p>
 
 <div style="height:1px;background:#ECE8DF;margin:24px 0;"></div>
 
@@ -59,6 +255,21 @@ a:hover{color:#B5442E;}
 <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
 <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 1</div>
 <div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">在 Rt△ABC 中，∠BAC = 90°（A 为直角顶点），BC 为斜边。取 BC 的中点 D，连结 AD。已知 BC = 10。<br><br>（1）求 AD 的长。<br>（2）若 ∠B = 30°，求 AC 和 AB 的长。</div>
+</div>
+<div style="margin:14px 0 2px;background:#FAF9F6;border:1px solid #F0EDE4;border-radius:8px;padding:12px 8px 6px;text-align:center;">
+<svg viewBox="0 0 240 150" style="width:100%;max-width:270px;height:auto;" role="img" aria-label="Rt△ABC，∠A 为直角，D 为斜边 BC 的中点，连结 AD">
+<polygon points="20,120 220,120 170,33" fill="#FAF3E8" stroke="#3F3D36" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="170" y1="33" x2="120" y2="120" stroke="#B5442E" stroke-width="1.5"/>
+<path d="M162.2 37.5 L166.7 45.3 L174.5 40.8" fill="none" stroke="#3F3D36" stroke-width="1.2"/>
+<path d="M54 120 A34 34 0 0 0 49.4 102.9" fill="none" stroke="#3F3D36" stroke-width="1"/>
+<circle cx="120" cy="120" r="2.5" fill="#B5442E"/>
+<text x="66" y="112" font-size="11" fill="#A8763E" text-anchor="middle">30°</text>
+<text x="170" y="25" font-size="13" fill="#3F3D36" text-anchor="middle">A</text>
+<text x="15" y="135" font-size="13" fill="#3F3D36" text-anchor="middle">B</text>
+<text x="226" y="135" font-size="13" fill="#3F3D36" text-anchor="middle">C</text>
+<text x="120" y="137" font-size="13" fill="#3F3D36" text-anchor="middle">D</text>
+</svg>
+<div style="font-family:monospace;font-size:10.5px;color:#B0A99B;letter-spacing:1px;margin-top:4px;">图 · 例题 1</div>
 </div>
 <details style="margin:0 0 20px;">
 <summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
@@ -83,6 +294,22 @@ AB = √(BC² - AC²) = √(100 - 25) = √75 = <b>5√3</b><br><br>
 <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
 <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 2</div>
 <div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">在 △ABC 中，∠BAC = 90°（A 为直角顶点）。从 A 向斜边 BC 作垂线段 AD，垂足为 D（即 AD ⊥ BC，D 在 BC 上）。已知 BD = 4，DC = 9。<br><br>（1）求 AD 的长。<br>（2）求 AB 和 AC 的长。</div>
+</div>
+<div style="margin:14px 0 2px;background:#FAF9F6;border:1px solid #F0EDE4;border-radius:8px;padding:12px 8px 6px;text-align:center;">
+<svg viewBox="0 0 250 152" style="width:100%;max-width:275px;height:auto;" role="img" aria-label="Rt△ABC，∠A 为直角，AD 是斜边 BC 上的高，BD=4，DC=9">
+<polygon points="20,130 228,130 84,34" fill="#FAF3E8" stroke="#3F3D36" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="84" y1="34" x2="84" y2="130" stroke="#B5442E" stroke-width="1.5"/>
+<path d="M84 122 L76 122 L76 130" fill="none" stroke="#3F3D36" stroke-width="1.2"/>
+<path d="M79 41.5 L86.5 46.5 L91.5 39" fill="none" stroke="#3F3D36" stroke-width="1.2"/>
+<circle cx="84" cy="130" r="2.5" fill="#B5442E"/>
+<text x="84" y="26" font-size="13" fill="#3F3D36" text-anchor="middle">A</text>
+<text x="15" y="144" font-size="13" fill="#3F3D36" text-anchor="middle">B</text>
+<text x="228" y="144" font-size="13" fill="#3F3D36" text-anchor="middle">C</text>
+<text x="84" y="146" font-size="13" fill="#3F3D36" text-anchor="middle">D</text>
+<text x="50" y="145" font-size="11" fill="#A8763E" text-anchor="middle">4</text>
+<text x="156" y="145" font-size="11" fill="#A8763E" text-anchor="middle">9</text>
+</svg>
+<div style="font-family:monospace;font-size:10.5px;color:#B0A99B;letter-spacing:1px;margin-top:4px;">图 · 例题 2</div>
 </div>
 <details style="margin:0 0 20px;">
 <summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
@@ -121,6 +348,22 @@ AC = √(AD² + DC²) = √(36 + 81) = √117 = <b>3√13</b><br><br>
 <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 3</div>
 <div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">在平行四边形 ABCD 中，AB ∥ DC，AD ∥ BC。E 是 BC 边的中点（即 BE = EC）。连结 AE 并将其延长，延长线与 DC 的延长线（从 D 经过 C 继续向外延伸的方向）相交于点 F。<br><br>（1）求证：△ABE ≅ △FCE。<br>（2）求证：DF = 2CD。</div>
 </div>
+<div style="margin:14px 0 2px;background:#FAF9F6;border:1px solid #F0EDE4;border-radius:8px;padding:12px 8px 6px;text-align:center;">
+<svg viewBox="0 0 250 120" style="width:100%;max-width:275px;height:auto;" role="img" aria-label="平行四边形 ABCD，E 为 BC 中点，AE 的延长线交 DC 的延长线于点 F">
+<polygon points="41,20 145,20 119,98 15,98" fill="#FAF3E8" stroke="#3F3D36" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="119" y1="98" x2="223" y2="98" stroke="#8B8578" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="41" y1="20" x2="223" y2="98" stroke="#B5442E" stroke-width="1.5"/>
+<circle cx="132" cy="59" r="2.5" fill="#B5442E"/>
+<circle cx="223" cy="98" r="2.5" fill="#3F3D36"/>
+<text x="41" y="13" font-size="13" fill="#3F3D36" text-anchor="middle">A</text>
+<text x="145" y="13" font-size="13" fill="#3F3D36" text-anchor="middle">B</text>
+<text x="112" y="112" font-size="13" fill="#3F3D36" text-anchor="middle">C</text>
+<text x="11" y="112" font-size="13" fill="#3F3D36" text-anchor="middle">D</text>
+<text x="142" y="56" font-size="13" fill="#3F3D36" text-anchor="start">E</text>
+<text x="223" y="112" font-size="13" fill="#3F3D36" text-anchor="middle">F</text>
+</svg>
+<div style="font-family:monospace;font-size:10.5px;color:#B0A99B;letter-spacing:1px;margin-top:4px;">图 · 例题 3</div>
+</div>
 <details style="margin:0 0 20px;">
 <summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
 <div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
@@ -158,6 +401,23 @@ AC = √(AD² + DC²) = √(36 + 81) = √117 = <b>3√13</b><br><br>
 <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 4</div>
 <div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">在菱形 ABCD 中（四边相等），两条对角线 AC 和 BD 相交于点 O。已知 AC = 16，BD = 12。<br><br>（1）求菱形的边长。<br>（2）求菱形的面积。<br>（3）求对角线交点 O 到边 AB 的距离。</div>
 </div>
+<div style="margin:14px 0 2px;background:#FAF9F6;border:1px solid #F0EDE4;border-radius:8px;padding:12px 8px 6px;text-align:center;">
+<svg viewBox="0 0 260 160" style="width:100%;max-width:280px;height:auto;" role="img" aria-label="菱形 ABCD，对角线 AC 与 BD 交于点 O，O 到边 AB 的距离为 h">
+<polygon points="30,80 130,140 230,80 130,20" fill="#FAF3E8" stroke="#3F3D36" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="30" y1="80" x2="230" y2="80" stroke="#8B8578" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="130" y1="20" x2="130" y2="140" stroke="#8B8578" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M138 80 L138 72 L130 72" fill="none" stroke="#3F3D36" stroke-width="1.2"/>
+<line x1="130" y1="80" x2="103.5" y2="124" stroke="#B5442E" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="130" cy="80" r="2.5" fill="#3F3D36"/>
+<text x="16" y="84" font-size="13" fill="#3F3D36" text-anchor="middle">A</text>
+<text x="130" y="155" font-size="13" fill="#3F3D36" text-anchor="middle">B</text>
+<text x="244" y="84" font-size="13" fill="#3F3D36" text-anchor="middle">C</text>
+<text x="130" y="13" font-size="13" fill="#3F3D36" text-anchor="middle">D</text>
+<text x="139" y="94" font-size="13" fill="#3F3D36" text-anchor="start">O</text>
+<text x="112" y="98" font-size="11" fill="#B5442E" text-anchor="middle">h</text>
+</svg>
+<div style="font-family:monospace;font-size:10.5px;color:#B0A99B;letter-spacing:1px;margin-top:4px;">图 · 例题 4</div>
+</div>
 <details style="margin:0 0 20px;">
 <summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
 <div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
@@ -194,6 +454,25 @@ h = 24/5 = <b>4.8</b><br><br>
 <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 5</div>
 <div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">在⊙O 中，AB 是一条直径，长度为 10（即半径 r = 5）。C 是⊙O 上异于 A、B 的一点，且 ∠ABC = 30°。<br><br>（1）求圆心角 ∠AOC 的度数。<br>（2）求弦 AC 的长。<br>（3）求弧 AC（较短的那段弧）的长度（结果用 π 表示）。</div>
 </div>
+<div style="margin:14px 0 2px;background:#FAF9F6;border:1px solid #F0EDE4;border-radius:8px;padding:12px 8px 6px;text-align:center;">
+<svg viewBox="0 0 260 190" style="width:100%;max-width:280px;height:auto;" role="img" aria-label="⊙O 中 AB 为直径，C 在圆上，∠ABC=30°，弧 AC 加粗标出">
+<circle cx="130" cy="95" r="80" fill="none" stroke="#3F3D36" stroke-width="1.5"/>
+<line x1="50" y1="95" x2="210" y2="95" stroke="#3F3D36" stroke-width="1.3"/>
+<line x1="50" y1="95" x2="90" y2="25.7" stroke="#3F3D36" stroke-width="1.3"/>
+<line x1="210" y1="95" x2="90" y2="25.7" stroke="#3F3D36" stroke-width="1.3"/>
+<line x1="130" y1="95" x2="90" y2="25.7" stroke="#B5442E" stroke-width="1.5"/>
+<path d="M50 95 A80 80 0 0 1 90 25.7" fill="none" stroke="#B5442E" stroke-width="3"/>
+<path d="M180 95 A30 30 0 0 1 184 80" fill="none" stroke="#3F3D36" stroke-width="1"/>
+<circle cx="130" cy="95" r="2.5" fill="#3F3D36"/>
+<circle cx="90" cy="25.7" r="2.5" fill="#3F3D36"/>
+<text x="170" y="86" font-size="11" fill="#A8763E" text-anchor="middle">30°</text>
+<text x="40" y="100" font-size="13" fill="#3F3D36" text-anchor="middle">A</text>
+<text x="220" y="100" font-size="13" fill="#3F3D36" text-anchor="middle">B</text>
+<text x="87" y="16" font-size="13" fill="#3F3D36" text-anchor="middle">C</text>
+<text x="133" y="110" font-size="13" fill="#3F3D36" text-anchor="start">O</text>
+</svg>
+<div style="font-family:monospace;font-size:10.5px;color:#B0A99B;letter-spacing:1px;margin-top:4px;">图 · 例题 5</div>
+</div>
 <details style="margin:0 0 20px;">
 <summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
 <div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
@@ -223,6 +502,27 @@ AC = AB × sin∠B = 10 × sin30° = 10 × (1/2) = <b>5</b><br><br>
 <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
 <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 6</div>
 <div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">从⊙O 外一点 P 向⊙O 引切线 PA（A 为切点），再引割线 PBC（直线从 P 穿过圆的内部，分别交⊙O 于 B、C 两点，B 在 P 与 C 之间）。已知 PB = 4，BC = 5，⊙O 的半径 r = 8。<br><br>（1）求 PA 的长。<br>（2）求 PO 的长。</div>
+</div>
+<div style="margin:14px 0 2px;background:#FAF9F6;border:1px solid #F0EDE4;border-radius:8px;padding:12px 8px 6px;text-align:center;">
+<svg viewBox="0 0 260 200" style="width:100%;max-width:280px;height:auto;" role="img" aria-label="圆外一点 P 引切线 PA（A 为切点）和割线 PBC，连结 OA、OP">
+<circle cx="130" cy="95" r="88" fill="none" stroke="#3F3D36" stroke-width="1.5"/>
+<line x1="20" y1="95" x2="60" y2="42" stroke="#3F3D36" stroke-width="1.3"/>
+<line x1="130" y1="95" x2="60" y2="42" stroke="#B5442E" stroke-width="1.3" stroke-dasharray="4 3"/>
+<line x1="20" y1="95" x2="84" y2="170" stroke="#3F3D36" stroke-width="1.3"/>
+<line x1="20" y1="95" x2="130" y2="95" stroke="#8B8578" stroke-width="1.2" stroke-dasharray="4 3"/>
+<path d="M55.2 48.4 L61.6 53.2 L66.4 46.8" fill="none" stroke="#3F3D36" stroke-width="1.2"/>
+<circle cx="20" cy="95" r="2.5" fill="#3F3D36"/>
+<circle cx="60" cy="42" r="2.5" fill="#B5442E"/>
+<circle cx="49" cy="128" r="2.5" fill="#3F3D36"/>
+<circle cx="84" cy="170" r="2.5" fill="#3F3D36"/>
+<circle cx="130" cy="95" r="2.5" fill="#3F3D36"/>
+<text x="13" y="88" font-size="13" fill="#3F3D36" text-anchor="middle">P</text>
+<text x="52" y="34" font-size="13" fill="#3F3D36" text-anchor="middle">A</text>
+<text x="38" y="134" font-size="13" fill="#3F3D36" text-anchor="middle">B</text>
+<text x="80" y="186" font-size="13" fill="#3F3D36" text-anchor="middle">C</text>
+<text x="138" y="90" font-size="13" fill="#3F3D36" text-anchor="start">O</text>
+</svg>
+<div style="font-family:monospace;font-size:10.5px;color:#B0A99B;letter-spacing:1px;margin-top:4px;">图 · 例题 6</div>
 </div>
 <details style="margin:0 0 20px;">
 <summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
@@ -255,6 +555,27 @@ PO = <b>10</b><br><br>
 <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 7</div>
 <div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">在平面直角坐标系 xOy 中，点 A 的坐标为 (0, 6)（在 y 轴正半轴上），点 B 的坐标为 (8, 0)（在 x 轴正半轴上），O 为坐标原点。<br><br>（1）求线段 AB 的长度。<br>（2）求 △AOB 的面积。<br>（3）求 AB 中点 M 的坐标和 OM 的长度。</div>
 </div>
+<div style="margin:14px 0 2px;background:#FAF9F6;border:1px solid #F0EDE4;border-radius:8px;padding:12px 8px 6px;text-align:center;">
+<svg viewBox="0 0 240 180" style="width:100%;max-width:265px;height:auto;" role="img" aria-label="坐标系中 A(0,6)、B(8,0)，M 为 AB 中点，连结 OM">
+<polygon points="40,150 40,42 184,150" fill="#FAF3E8" stroke="none"/>
+<line x1="14" y1="150" x2="224" y2="150" stroke="#3F3D36" stroke-width="1.3"/>
+<path d="M230 150 L221 145.5 L221 154.5 Z" fill="#3F3D36"/>
+<line x1="40" y1="172" x2="40" y2="24" stroke="#3F3D36" stroke-width="1.3"/>
+<path d="M40 18 L35.5 27 L44.5 27 Z" fill="#3F3D36"/>
+<line x1="40" y1="42" x2="184" y2="150" stroke="#3F3D36" stroke-width="1.5"/>
+<line x1="40" y1="150" x2="112" y2="96" stroke="#B5442E" stroke-width="1.5"/>
+<circle cx="40" cy="42" r="2.5" fill="#3F3D36"/>
+<circle cx="184" cy="150" r="2.5" fill="#3F3D36"/>
+<circle cx="112" cy="96" r="2.5" fill="#B5442E"/>
+<text x="48" y="40" font-size="12" fill="#3F3D36" text-anchor="start">A(0, 6)</text>
+<text x="184" y="166" font-size="12" fill="#3F3D36" text-anchor="middle">B(8, 0)</text>
+<text x="120" y="90" font-size="12" fill="#3F3D36" text-anchor="start">M</text>
+<text x="30" y="164" font-size="12" fill="#3F3D36" text-anchor="middle">O</text>
+<text x="228" y="142" font-size="12" fill="#3F3D36" text-anchor="middle">x</text>
+<text x="50" y="26" font-size="12" fill="#3F3D36" text-anchor="middle">y</text>
+</svg>
+<div style="font-family:monospace;font-size:10.5px;color:#B0A99B;letter-spacing:1px;margin-top:4px;">图 · 例题 7</div>
+</div>
 <details style="margin:0 0 20px;">
 <summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
 <div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:8px;font-size:13.5px;color:#4A473F;line-height:1.9;">
@@ -286,6 +607,21 @@ OM = √(4² + 3²) = √(16 + 9) = √25 = <b>5</b><br><br>
 <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:16px;margin:0 0 10px;">
 <div style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;margin-bottom:8px;">例题 8</div>
 <div style="font-size:14.5px;color:#3F3D36;line-height:1.85;">在 Rt△ABC 中，∠ACB = 90°（C 为直角顶点），AC = 6，BC = 8。以 AC 为直径作⊙O（圆心 O 是 AC 的中点），⊙O 与斜边 AB 交于一点 D（D 不同于 A，D 在 A、B 之间）。<br><br>（1）求⊙O 的半径和 AB 的长。<br>（2）求 AD 的长。<br>（3）求证：BC 是⊙O 的切线。</div>
+</div>
+<div style="margin:14px 0 2px;background:#FAF9F6;border:1px solid #F0EDE4;border-radius:8px;padding:12px 8px 6px;text-align:center;">
+<svg viewBox="0 0 260 170" style="width:100%;max-width:280px;height:auto;" role="img" aria-label="Rt△ABC，∠C 为直角，以 AC 为直径作⊙O，圆与斜边 AB 交于点 D">
+<polygon points="80,48 216,150 80,150" fill="#FAF3E8" stroke="#3F3D36" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="80" cy="99" r="51" fill="none" stroke="#B5442E" stroke-width="1.5"/>
+<path d="M80 138 L92 138 L92 150" fill="none" stroke="#3F3D36" stroke-width="1.2"/>
+<circle cx="80" cy="99" r="2.5" fill="#3F3D36"/>
+<circle cx="129" cy="85" r="2.5" fill="#B5442E"/>
+<text x="80" y="40" font-size="13" fill="#3F3D36" text-anchor="middle">A</text>
+<text x="226" y="160" font-size="13" fill="#3F3D36" text-anchor="middle">B</text>
+<text x="70" y="163" font-size="13" fill="#3F3D36" text-anchor="middle">C</text>
+<text x="70" y="103" font-size="13" fill="#3F3D36" text-anchor="end">O</text>
+<text x="138" y="79" font-size="13" fill="#3F3D36" text-anchor="start">D</text>
+</svg>
+<div style="font-family:monospace;font-size:10.5px;color:#B0A99B;letter-spacing:1px;margin-top:4px;">图 · 例题 8</div>
 </div>
 <details style="margin:0 0 20px;">
 <summary style="font-size:14px;color:#A8763E;font-weight:700;cursor:pointer;padding:8px 0;">点击查看解题过程 ▾</summary>
