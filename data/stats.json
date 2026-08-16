@@ -111,15 +111,18 @@
   },
   "2026-08-15": {
    "pv": 6
+  },
+  "2026-08-16": {
+   "pv": 2
   }
  },
  "devices": {
-  "d": 39,
+  "d": 41,
   "m": 64
  },
- "lastPoll": 1786780056,
+ "lastPoll": 1786836327,
  "pages": {
-  "/": 167,
+  "/": 168,
   "/blog/": 12,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
@@ -137,7 +140,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 5,
   "/blog/zhongkao-2026-chinese-review": 1,
-  "/blog/zhongkao-2026-crosssubject-questions": 6,
+  "/blog/zhongkao-2026-crosssubject-questions": 7,
   "/blog/zhongkao-2026-english-review": 1,
   "/blog/zhongkao-2026-math-questions": 4,
   "/blog/zhongkao-2026-math-review": 5,
@@ -171,10 +174,10 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "ANztgw3i58bt"
+  "MCAY1MOaPn6A"
  ],
  "sources": {
-  "direct": 170,
+  "direct": 172,
   "internal": 96,
   "search:Bing": 10,
   "search:Google": 1,
@@ -185,7 +188,7 @@
   "article_read": 23,
   "blog_click": 42,
   "cta_click": 5,
-  "pv": 284,
+  "pv": 286,
   "scroll_50": 55,
   "scroll_90": 23,
   "service_click": 12,
@@ -193,10 +196,10 @@
   "wechat_copy": 1,
   "wechat_view": 62
  },
- "updatedAt": "2026-08-16 02:49",
+ "updatedAt": "2026-08-16 09:58",
  "visits": {
-  "new": 46,
+  "new": 48,
   "ret": 57,
-  "total": 103
+  "total": 105
  }
 }
