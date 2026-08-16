@@ -91,7 +91,24 @@
       ],
       "answer": "电源电压 <span class=\"m\">6 V</span>，<span class=\"m\">R<sub>2</sub> = 30 Ω</span>。",
       "pitfall": "算 <span class=\"m\">R<sub>2</sub></span> 时用干路电流 <span class=\"m\">0.5 A</span>，得到 <span class=\"m\">12 Ω</span>。欧姆定律的三个量必须来自同一段电路，写式子前在草稿上标一句「这是 R₂ 这条支路的」。另一处是把两个状态的电流直接相减当成 <span class=\"m\">R<sub>2</sub></span> 的电流却不说明理由，考试里要写出「因为电源电压不变所以 <span class=\"m\">I<sub>1</sub></span> 不变」这一句才给分。",
-      "variant": "把电流表改接在 <span class=\"m\">R<sub>1</sub></span> 支路上，其余不变，两次读数会是多少？（两次都是 <span class=\"m\">0.3 A</span>。这时候电流表读不出 <span class=\"m\">R<sub>2</sub></span> 的任何信息，题目也就无解了。电表接在哪里决定了能测出什么，压轴题改的常常就是这一处。）"
+      "variant": "把电流表改接在 <span class=\"m\">R<sub>1</sub></span> 支路上，其余不变，两次读数会是多少？（两次都是 <span class=\"m\">0.3 A</span>。这时候电流表读不出 <span class=\"m\">R<sub>2</sub></span> 的任何信息，题目也就无解了。电表接在哪里决定了能测出什么，压轴题改的常常就是这一处。）",
+      "check": [
+        {
+          "label": "电源电压",
+          "accept": [
+            "6",
+            "6V"
+          ]
+        },
+        {
+          "label": "R2",
+          "accept": [
+            "30",
+            "30Ω"
+          ]
+        }
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
     }
   ]
 }

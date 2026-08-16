@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -597,6 +656,13 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">在 <span class="m">△ABC</span> 中，点 <span class="m">D</span> 在 <span class="m">AB</span> 上，点 <span class="m">E</span> 在 <span class="m">AC</span> 上，且 <span class="m">DE ∥ BC</span>。已知 <span class="m">AD = 2</span>，<span class="m">DB = 3</span>，<span class="m">DE = 4</span>。求 <span class="m">BC</span> 的长。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。这是 A 字型。写比例式之前先想清楚，跟 <span class="m">DE</span> 对应的是 <span class="m">BC</span>，那么跟 <span class="m">AD</span> 对应的是哪条边？</div>
+      <div class="pcheck" data-check="sol1" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">BC</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="BC" data-accept='["10"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol1" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol1">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">由 <span class="m">DE ∥ BC</span> 得 <span class="m">∠ADE = ∠ABC</span>，<span class="m">∠AED = ∠ACB</span>，所以 <span class="m">△ADE ∽ △ABC</span>。</div><div class="step-why">平行给的是同位角相等，两角对应相等就能判定相似。这一步在证明题里必须写出来，直接说「由平行得相似」要扣步骤分。</div></div></div>
@@ -618,6 +684,13 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">如图，<span class="m">AB ∥ CD</span>，<span class="m">AC</span> 与 <span class="m">BD</span> 相交于点 <span class="m">O</span>。已知 <span class="m">AB = 4</span>，<span class="m">CD = 6</span>，<span class="m">AO = 3</span>。求 <span class="m">AC</span> 的长。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。这是 X 字型。<span class="m">AC</span> 被 <span class="m">O</span> 分成两段，题目给的是其中一段，另一段要靠相似求。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">AC</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="AC" data-accept='["7.5", "15/2"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">由 <span class="m">AB ∥ CD</span> 得 <span class="m">∠BAO = ∠DCO</span>（内错角），又 <span class="m">∠AOB = ∠COD</span>（对顶角），所以 <span class="m">△AOB ∽ △COD</span>。</div><div class="step-why">X 字型给的是内错角加对顶角，两组角相等，判定成立。写清楚角的来历是证明题的得分点。</div></div></div>
@@ -639,6 +712,13 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">等边三角形 <span class="m">ABC</span> 的边长为 6，点 <span class="m">D</span> 在边 <span class="m">BC</span> 上且 <span class="m">BD = 2</span>，点 <span class="m">E</span> 在边 <span class="m">AC</span> 上，且 <span class="m">∠ADE = 60°</span>。求 <span class="m">CE</span> 的长。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。<span class="m">∠B</span>、<span class="m">∠ADE</span>、<span class="m">∠C</span> 三个角都等于 <span class="m">60°</span>，而且顶点 <span class="m">B</span>、<span class="m">D</span>、<span class="m">C</span> 在同一条直线上。这就是一线三等角。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">CE</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="CE" data-accept='["4/3"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol3">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">在 <span class="m">△ABD</span> 中，<span class="m">∠BAD + ∠ADB = 180° − ∠B = 120°</span>。</div><div class="step-why">三角形内角和。把 ∠BAD 用 ∠ADB 表示出来，为下一步找相等的角做准备。</div></div></div>

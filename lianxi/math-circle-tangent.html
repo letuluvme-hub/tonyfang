@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -595,6 +654,13 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">如图，<span class="m">PA</span> 是 <span class="m">⊙O</span> 的切线，<span class="m">A</span> 为切点，连接 <span class="m">PO</span> 交 <span class="m">⊙O</span> 于点 <span class="m">B</span>。若 <span class="m">PA = 8</span>，<span class="m">OA = 6</span>，求 <span class="m">PB</span> 的长。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。切线垂直于过切点的半径，构造直角三角形后用勾股定理。注意最后问的是 <span class="m">PB</span>，不是 <span class="m">OP</span>。</div>
+      <div class="pcheck" data-check="sol1" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">PB</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="PB" data-accept='["4"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol1" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol1">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">由切线性质得 <span class="m">OA ⊥ PA</span>，即 <span class="m">∠OAP = 90°</span>，<span class="m">△OAP</span> 是直角三角形。</div><div class="step-why">切线垂直于过切点的半径——这是切线题的起手式，几乎每道题都要写。证明题里必须明确写出这一步，不写要扣步骤分。</div></div></div>
@@ -615,6 +681,14 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">如图，<span class="m">PA</span>、<span class="m">PB</span> 分别是 <span class="m">⊙O</span> 的切线，切点分别为 <span class="m">A</span>、<span class="m">B</span>，<span class="m">∠APB = 60°</span>，<span class="m">PA = 4√3</span>。求 <span class="m">⊙O</span> 的半径及 <span class="m">△PAB</span> 的面积。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。用切线长定理得 <span class="m">PA = PB</span> 和 <span class="m">OP</span> 平分 <span class="m">∠APB</span>，在 <span class="m">Rt△OAP</span> 中用三角比求半径。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">半径 r</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="半径 r" data-accept='["4"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">S△PAB</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="S△PAB" data-accept='["12√3", "12倍√3"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">由切线长定理得 <span class="m">PA = PB = 4√3</span>，且 <span class="m">OP</span> 平分 <span class="m">∠APB</span>。</div><div class="step-why">从圆外一点引两条切线，切线长相等、连心线平分夹角，这两条结论同时用。考试时写切线长定理要把这两条都列出来，后面的角平分线马上就要用。</div></div></div>
@@ -636,6 +710,14 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">如图，<span class="m">AB</span> 是 <span class="m">⊙O</span> 的直径，点 <span class="m">C</span> 在 <span class="m">⊙O</span> 上，过点 <span class="m">C</span> 作 <span class="m">⊙O</span> 的切线 <span class="m">CD</span>，交 <span class="m">BA</span> 的延长线于点 <span class="m">D</span>。若 <span class="m">AB = 10</span>，<span class="m">∠D = 30°</span>，求 <span class="m">BC</span> 和 <span class="m">CD</span> 的长。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。切线 <span class="m">⊥</span> 半径构造 <span class="m">Rt△OCD</span>，直径所对的圆周角 <span class="m">= 90°</span> 构造 <span class="m">Rt△ABC</span>。两个直角三角形各管一半，关键是搞清楚 <span class="m">∠BOC</span> 和 <span class="m">∠COD</span> 的关系。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">BC</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="BC" data-accept='["5√3", "5倍√3"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">CD</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="CD" data-accept='["5√3", "5倍√3"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol3">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">由切线性质得 <span class="m">OC ⊥ CD</span>，即 <span class="m">∠OCD = 90°</span>。</div><div class="step-why"><span class="m">CD</span> 是切线，<span class="m">OC</span> 是过切点的半径，切线垂直于半径——老规矩，先把直角标出来。</div></div></div>

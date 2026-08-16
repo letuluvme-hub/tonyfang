@@ -31,7 +31,17 @@
       ],
       "answer": "<span class=\"m\">F = 9 N</span>",
       "pitfall": "把力臂和杠杆长度搞混。力臂是支点到力的作用线的垂直距离，只有力的方向和杠杆垂直时，力臂才等于支点到作用点的距离。这道题力竖直、杠杆水平，正好相等；换成斜着施力的题就不一样了。",
-      "variant": "如果物体 A 的位置改到距支点 <span class=\"m\">0.4 m</span> 处，力 <span class=\"m\">F</span> 多大？（<span class=\"m\">6 × 0.4 = F × 0.2</span>，<span class=\"m\">F = 12 N</span>。物体离支点越远，同样的力臂压不住，F 就得更大。）"
+      "variant": "如果物体 A 的位置改到距支点 <span class=\"m\">0.4 m</span> 处，力 <span class=\"m\">F</span> 多大？（<span class=\"m\">6 × 0.4 = F × 0.2</span>，<span class=\"m\">F = 12 N</span>。物体离支点越远，同样的力臂压不住，F 就得更大。）",
+      "check": [
+        {
+          "label": "F",
+          "accept": [
+            "9",
+            "9N"
+          ]
+        }
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
     },
     {
       "level": "中档",
@@ -53,7 +63,32 @@
       ],
       "answer": "（1）<span class=\"m\">F = 220 N</span>（2）<span class=\"m\">s = 6 m</span>（3）<span class=\"m\">η ≈ 90.9%</span>",
       "pitfall": "算效率时把分子写成 <span class=\"m\">(G + G<sub>动</sub>) × h</span>。有用功只管物体，动滑轮是机械本身的一部分，提升它的功属于额外功，不能算进有用功里。",
-      "variant": "如果考虑绳与滑轮间的摩擦力为 <span class=\"m\">10 N</span>，拉力和效率怎么变？（拉力增大到 <span class=\"m\">F = 220 + 10 = 230 N</span>，效率降低到 <span class=\"m\">η = <span class=\"frac\"><span>1200</span><span>230 × 6</span></span> ≈ 87.0%</span>。摩擦做的功全变成额外功，拉力变大、效率变低。）"
+      "variant": "如果考虑绳与滑轮间的摩擦力为 <span class=\"m\">10 N</span>，拉力和效率怎么变？（拉力增大到 <span class=\"m\">F = 220 + 10 = 230 N</span>，效率降低到 <span class=\"m\">η = <span class=\"frac\"><span>1200</span><span>230 × 6</span></span> ≈ 87.0%</span>。摩擦做的功全变成额外功，拉力变大、效率变低。）",
+      "check": [
+        {
+          "label": "拉力 F",
+          "accept": [
+            "220",
+            "220N"
+          ]
+        },
+        {
+          "label": "自由端移动距离 s",
+          "accept": [
+            "6",
+            "6m"
+          ]
+        },
+        {
+          "label": "机械效率 η",
+          "accept": [
+            "90.9%",
+            "90.9",
+            "0.909"
+          ]
+        }
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
     },
     {
       "level": "压轴",
@@ -75,7 +110,17 @@
       ],
       "answer": "<span class=\"m\">F = 12 N</span>",
       "pitfall": "忘了物体浸入水中后受浮力，直接用重力 <span class=\"m\">8 N</span> 代入杠杆平衡条件，算出 <span class=\"m\">F = 32 N</span>。水中挂重物的题，绳子的拉力永远要先减掉浮力再往杠杆公式里代。",
-      "variant": "如果物体只浸入一半体积，<span class=\"m\">F</span> 多大？（<span class=\"m\">F<sub>浮</sub> = 1.0 × 10³ × 10 × 2.5 × 10⁻⁴ = 2.5 N</span>，拉力 <span class=\"m\">T = 8 − 2.5 = 5.5 N</span>，<span class=\"m\">F = 5.5 × 0.4 / 0.1 = 22 N</span>。浸入越深浮力越大，A 端拉力越小，F 也越小。）"
+      "variant": "如果物体只浸入一半体积，<span class=\"m\">F</span> 多大？（<span class=\"m\">F<sub>浮</sub> = 1.0 × 10³ × 10 × 2.5 × 10⁻⁴ = 2.5 N</span>，拉力 <span class=\"m\">T = 8 − 2.5 = 5.5 N</span>，<span class=\"m\">F = 5.5 × 0.4 / 0.1 = 22 N</span>。浸入越深浮力越大，A 端拉力越小，F 也越小。）",
+      "check": [
+        {
+          "label": "F",
+          "accept": [
+            "12",
+            "12N"
+          ]
+        }
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
     }
   ]
 }

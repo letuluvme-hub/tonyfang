@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -596,6 +655,14 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">已知抛物线 <span class="m">y = −x² + 4x</span>。点 <span class="m">P</span> 在这条抛物线上，横坐标为 <span class="m">x</span>（<span class="m">0 &lt; x &lt; 4</span>），过 <span class="m">P</span> 作 <span class="m">PQ ⊥ x</span> 轴，垂足为 <span class="m">Q</span>。求线段 <span class="m">PQ</span> 长度的最大值。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。先把 <span class="m">P</span> 的坐标写出来。<span class="m">PQ</span> 是竖直线段，它的长度跟 <span class="m">P</span> 的哪个坐标有关？</div>
+      <div class="pcheck" data-check="sol1" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">PQ 最大值</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="PQ 最大值" data-accept='["4"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">此时 x</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="此时 x" data-accept='["2"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol1" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol1">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">设 <span class="m">P(x, −x² + 4x)</span>。</div><div class="step-why">点在抛物线上，纵坐标就由横坐标决定，两个未知量立刻变成一个。</div></div></div>
@@ -617,6 +684,14 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">抛物线 <span class="m">y = −x² + 2x + 3</span> 与 <span class="m">x</span> 轴交于 <span class="m">A(−1, 0)</span>、<span class="m">B(3, 0)</span> 两点，与 <span class="m">y</span> 轴交于点 <span class="m">C</span>。点 <span class="m">P</span> 是第一象限内抛物线上的一个动点，过 <span class="m">P</span> 作 <span class="m">PD ⊥ x</span> 轴，交直线 <span class="m">BC</span> 于点 <span class="m">D</span>。求线段 <span class="m">PD</span> 长度的最大值。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。<span class="m">PD</span> 是一条竖直线段，两个端点的横坐标相同。想拿到它的长度，还缺直线 <span class="m">BC</span> 的解析式。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">PD 最大值</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="PD 最大值" data-accept='["9/4", "2.25"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">此时 x</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="此时 x" data-accept='["3/2", "1.5"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">令 <span class="m">x = 0</span> 得 <span class="m">C(0, 3)</span>。设直线 <span class="m">BC</span> 为 <span class="m">y = kx + b</span>，代入 <span class="m">B(3, 0)</span> 和 <span class="m">C(0, 3)</span> 解得 <span class="m">y = −x + 3</span>。</div><div class="step-why">D 在直线 BC 上，不先求出这条直线就写不出 D 的纵坐标。</div></div></div>
@@ -638,6 +713,15 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">条件同上题，抛物线 <span class="m">y = −x² + 2x + 3</span>，<span class="m">B(3, 0)</span>，<span class="m">C(0, 3)</span>，<span class="m">P</span> 是第一象限抛物线上的动点。求 <span class="m">△PBC</span> 面积的最大值，并求出此时点 <span class="m">P</span> 的坐标。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。<span class="m">BC</span> 是斜的，底和高都不好直接量。上一题刚求过的 <span class="m">PD</span> 在这里能派上用场。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">面积最大值</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="面积最大值" data-accept='["27/8", "3.375"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">此时 P 的横坐标</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="此时 P 的横坐标" data-accept='["3/2", "1.5"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">此时 P 的纵坐标</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="此时 P 的纵坐标" data-accept='["15/4", "3.75"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写最简形式，分数写成 3/2 这样</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol3">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">过 <span class="m">P</span> 作 <span class="m">PD ⊥ x</span> 轴交 <span class="m">BC</span> 于 <span class="m">D</span>，用 <span class="m">PD</span> 把 <span class="m">△PBC</span> 拆成 <span class="m">△PDC</span> 和 <span class="m">△PDB</span>。</div><div class="step-why">BC 不平行于坐标轴，直接算底和高要用点到直线距离，初中范围内绕。拆成两个共底 PD 的三角形，高就变成两段水平距离。</div></div></div>

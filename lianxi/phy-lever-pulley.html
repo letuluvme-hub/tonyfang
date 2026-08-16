@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -597,6 +656,13 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">一根均匀杠杆，支点 O 在中点。左端挂一个重 <span class="m">6 N</span> 的物体 A，距支点 <span class="m">0.3 m</span>。要使杠杆水平平衡，在右端距支点 <span class="m">0.2 m</span> 处应施加多大的竖直向下的力 <span class="m">F</span>？</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。杠杆平衡条件只有一个公式，把已知的三个量代进去解第四个。</div>
+      <div class="pcheck" data-check="sol1" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">F</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="F" data-accept='["9", "9N"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol1" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol1">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">列杠杆平衡条件 <span class="m">F<sub>1</sub> × L<sub>1</sub> = F<sub>2</sub> × L<sub>2</sub></span></div><div class="step-why">杠杆的计算题都从这一条开始，四个量知道三个就能解。</div></div></div>
@@ -617,6 +683,15 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">用一个滑轮组将重 <span class="m">600 N</span> 的物体匀速提升 <span class="m">2 m</span>。滑轮组由一个定滑轮和一个动滑轮组成，动滑轮重 <span class="m">60 N</span>，绕绳方式使得有 <span class="m">3</span> 段绳子承担动滑轮。不计绳重和摩擦，求：（1）绳子自由端的拉力 <span class="m">F</span>（2）绳子自由端移动的距离 <span class="m">s</span>（3）滑轮组的机械效率 <span class="m">η</span></div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。三个小问分别对应滑轮组的三个基本公式。先数清绳子段数 n，后面全靠它。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">拉力 F</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="拉力 F" data-accept='["220", "220N"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">自由端移动距离 s</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="自由端移动距离 s" data-accept='["6", "6m"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">机械效率 η</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="机械效率 η" data-accept='["90.9%", "90.9", "0.909"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">与动滑轮相连的绳子段数 <span class="m">n = 3</span>。拉力 <span class="m">F = <span class="frac"><span>G + G<sub>动</sub></span><span>n</span></span> = <span class="frac"><span>600 + 60</span><span>3</span></span> = 220 N</span></div><div class="step-why">拉力要承担物体和动滑轮两份重力，三段绳子一起分担，每段分到三分之一。</div></div></div>
@@ -637,6 +712,13 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">一根轻质杠杆 OA，O 为支点，A 端挂一个体积为 <span class="m">500 cm³</span>、重 <span class="m">8 N</span> 的物体。<span class="m">OB = 0.1 m</span>，<span class="m">OA = 0.4 m</span>，在 B 点施加竖直向下的力 <span class="m">F</span> 使杠杆水平平衡。现将 A 端的物体浸没在水中（物体不碰容器底），求此时 <span class="m">F</span> 的大小。（<span class="m">g = 10 N/kg</span>，<span class="m">ρ<sub>水</sub> = 1.0 × 10³ kg/m³</span>）</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。物体泡在水里受浮力，浮力向上，绳子拉杠杆的力就不再等于物体重力了。先算浮力，再算绳子实际拉了多少。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">F</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="F" data-accept='["12", "12N"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol3">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">物体浸没，<span class="m">V<sub>排</sub> = V<sub>物</sub> = 500 cm³ = 5 × 10⁻⁴ m³</span>。浮力 <span class="m">F<sub>浮</sub> = ρ<sub>水</sub> g V<sub>排</sub> = 1.0 × 10³ × 10 × 5 × 10⁻⁴ = 5 N</span></div><div class="step-why">物体密度 1600 kg/m³，比水大，沉得下去，排开体积等于物体本身体积。</div></div></div>
