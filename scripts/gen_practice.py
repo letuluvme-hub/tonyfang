@@ -603,6 +603,13 @@ def render_stem(it):
         out.append('        <span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">%s</span>' % esc(p["level"]))
         out.append("      </div>")
         out.append('      <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">%s</div>' % p["stem"])
+        # 几何、光路、装置图：题干下面直接给图，读者不用照着文字自己画。
+        # 数据里只放 <svg>，图框和图注由这里统一出，改样式只改一处。
+        if p.get("diagram"):
+            out.append('      <div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:8px;padding:12px 8px 6px;text-align:center;margin-bottom:12px;">')
+            out.append("        %s" % p["diagram"])
+            out.append('        <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-5);letter-spacing:1px;margin-top:4px;">图 · 例 %d</div>' % pi)
+            out.append("      </div>")
         out.append('      <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。%s</div>' % p["hint"])
         out.append('      <button type="button" class="pbtn" data-sol="%s" hidden style="display:block;width:100%%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>' % sid)
 
