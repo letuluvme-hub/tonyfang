@@ -113,21 +113,27 @@
    "pv": 6
   },
   "2026-08-16": {
-   "pv": 2
+   "answer_reveal": 4,
+   "cta_click": 2,
+   "pv": 26,
+   "scroll_50": 10,
+   "scroll_90": 6,
+   "wechat_view": 6
   }
  },
  "devices": {
-  "d": 41,
+  "d": 46,
   "m": 64
  },
- "lastPoll": 1786836327,
+ "lastPoll": 1786883998,
  "pages": {
-  "/": 168,
+  "/": 173,
   "/blog/": 12,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
   "/blog/math-careless-mistakes": 1,
+  "/blog/math-practice-similarity": 1,
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 1,
   "/blog/shanghai-sixiao-overview": 4,
@@ -138,7 +144,7 @@
   "/blog/thesis-proposal-rejections": 2,
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 5,
+  "/blog/zhongkao-2026-chemistry-questions": 6,
   "/blog/zhongkao-2026-chinese-review": 1,
   "/blog/zhongkao-2026-crosssubject-questions": 7,
   "/blog/zhongkao-2026-english-review": 1,
@@ -150,15 +156,20 @@
   "/lianxi/en-esports-captain": 2,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 1,
-  "/lianxi/math-circle-tangent": 1,
-  "/lianxi/math-congruent-tri": 1,
-  "/lianxi/math-quadratic-max": 1,
-  "/lianxi/math-similar-triangles": 1,
+  "/lianxi/math-circle-tangent": 4,
+  "/lianxi/math-congruent-tri": 2,
+  "/lianxi/math-quadratic-max": 3,
+  "/lianxi/math-similar-triangles": 3,
   "/lianxi/phy-heat-capacity": 1,
   "/lianxi/phy-sound-mirror": 1,
   "/lianxi/wenyan-yangzhen": 1,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 1,
+  "/math/": 5,
+  "/math/diagnostic/": 1,
+  "/math/radicals/": 1,
+  "/math/review/": 1,
+  "/math/statistics/": 1,
   "/research": 2,
   "/thesis": 13,
   "/tutoring": 15,
@@ -167,39 +178,40 @@
  },
  "referrers": {
   "bing.com": 3,
-  "cn.bing.com": 6,
-  "fangtuo.top": 96,
+  "cn.bing.com": 7,
+  "fangtuo.top": 114,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "MCAY1MOaPn6A"
+  "Q3iJqFxOPIll",
+  "mn1nIlHw7ZQe"
  ],
  "sources": {
-  "direct": 172,
-  "internal": 96,
-  "search:Bing": 10,
+  "direct": 177,
+  "internal": 114,
+  "search:Bing": 11,
   "search:Google": 1,
   "social:微信": 7
  },
  "totals": {
-  "answer_reveal": 1,
+  "answer_reveal": 5,
   "article_read": 23,
   "blog_click": 42,
-  "cta_click": 5,
-  "pv": 286,
-  "scroll_50": 55,
-  "scroll_90": 23,
+  "cta_click": 7,
+  "pv": 310,
+  "scroll_50": 65,
+  "scroll_90": 29,
   "service_click": 12,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 62
+  "wechat_view": 68
  },
- "updatedAt": "2026-08-16 15:01",
+ "updatedAt": "2026-08-16 21:02",
  "visits": {
-  "new": 48,
-  "ret": 57,
-  "total": 105
+  "new": 51,
+  "ret": 59,
+  "total": 110
  }
 }
