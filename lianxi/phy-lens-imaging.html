@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -624,6 +683,13 @@ table,
         <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-5);letter-spacing:1px;margin-top:4px;">图 · 例 2</div>
       </div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。蜡烛在靠近透镜，物距是在增大还是减小？搞清方向再套口诀。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">等大实像时的像距 v</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="等大实像时的像距 v" data-accept='["20", "20cm"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">蜡烛向透镜靠近，物距 <span class="m">u</span> 在<b>减小</b>。</div><div class="step-why">这道题的第一个坑就在这里。口诀「物远像近像变小」的主语是「物」离透镜的远近。蜡烛靠近透镜 = 物距减小 = 方向跟口诀<b>相反</b>。很多同学一看到口诀就直接套「像变小」，忘了判断方向。</div></div></div>

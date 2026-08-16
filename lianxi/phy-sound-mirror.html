@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -601,6 +660,14 @@ table,
         <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-5);letter-spacing:1px;margin-top:4px;">图 · 例 1</div>
       </div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。这 <span class="m">2 s</span> 里声音走了几趟？先回答这个问题再列式。</div>
+      <div class="pcheck" data-check="sol1" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">第 1 问距离</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="第 1 问距离" data-accept='["340", "340m"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">海底深度</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="海底深度" data-accept='["3000", "3000m"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol1" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol1">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do"><span class="m">2 s</span> 内声音从小明到山崖、再从山崖返回，走了<b>两倍距离</b>。声音走过的总路程：<span class="m">s总 = vt = 340 m/s × 2 s = 680 m</span>。</div><div class="step-why">先把「声音走的总路程」和「要求的距离」区分开，是这类题不出错的关键动作。总路程是 <span class="m">vt</span>，要求的距离只是它的一半。</div></div></div>
@@ -625,6 +692,15 @@ table,
         <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-5);letter-spacing:1px;margin-top:4px;">图 · 例 2</div>
       </div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。题目给的 <span class="m">30°</span> 是跟镜面的夹角。入射角的定义里，参照物是哪条线？</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">入射角</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="入射角" data-accept='["60°", "60", "60度"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">反射光线与入射光线夹角</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="反射光线与入射光线夹角" data-accept='["120°", "120", "120度"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">增大 10° 后的夹角</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="增大 10° 后的夹角" data-accept='["140°", "140", "140度"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">入射角是入射光线与<b>法线</b>的夹角。法线垂直于镜面，所以入射角 <span class="m">= 90° - 30° = 60°</span>。由反射定律，反射角 <span class="m">=</span> 入射角 <span class="m">= 60°</span>。</div><div class="step-why">「与镜面成 <span class="m">30°</span>」几乎是这类题的标配出法，就是在考「入射角认法线」。拿到角度先问一句：这是跟镜面的夹角还是跟法线的夹角？差一个 <span class="m">90° -</span>，后面全错。</div></div></div>
@@ -649,6 +725,15 @@ table,
         <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-5);letter-spacing:1px;margin-top:4px;">图 · 例 3</div>
       </div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。每一问都回到平面镜成像的四个特点上：等大、等距、连线垂直、虚像。用哪条，先对号。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">像高</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="像高" data-accept='["1.6", "1.6m"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">人与像相距</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="人与像相距" data-accept='["4", "4m"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">走近后相距</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="走近后相距" data-accept='["2", "2m"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol3">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">像与物等大，像高 <span class="m">1.6 m</span>。像到镜面的距离等于人到镜面的距离 <span class="m">2 m</span>，所以人与像相距 <span class="m">2 + 2 = 4 m</span>。</div><div class="step-why">「人与像的距离」是人到镜面、像到镜面两段的<b>和</b>，等于人镜距离的两倍。问的是「与像相距」还是「与镜相距」，审题时圈出来——两个问法都常出。</div></div></div>

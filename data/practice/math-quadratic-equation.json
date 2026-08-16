@@ -1,0 +1,97 @@
+{
+  "slug": "math-quadratic-equation",
+  "subject": "math",
+  "point": "一元二次方程",
+  "weight": "上海中考 21 题前后常考，也是二次函数题的计算底子",
+  "recall": [
+    "四种解法各有各的适用场合。缺一次项用直接开平方，能十字相乘就因式分解，二次项系数是 1 且一次项系数是偶数配方最快，实在看不出来才上公式法 <span class=\"m\">x = <span class=\"frac\"><span>−b ± √(b² − 4ac)</span><span>2a</span></span></span>。上海卷的计算题八成能因式分解，先花十秒试十字相乘，试不出来再套公式。",
+    "判别式 <span class=\"m\">Δ = b² − 4ac</span> 管的是根的个数。<span class=\"m\">Δ > 0</span> 两个不相等的实数根，<span class=\"m\">Δ = 0</span> 两个相等的实数根，<span class=\"m\">Δ < 0</span> 没有实数根。题目说「有两个不相等的实数根」就是 <span class=\"m\">Δ > 0</span>，说「有实数根」是 <span class=\"m\">Δ ≥ 0</span>，两种说法差一个等号，答案的区间端点跟着差一个点。",
+    "韦达定理把两根的和与积直接写出来，<span class=\"m\">x₁ + x₂ = −<span class=\"frac\"><span>b</span><span>a</span></span></span>，<span class=\"m\">x₁ · x₂ = <span class=\"frac\"><span>c</span><span>a</span></span></span>。求 <span class=\"m\">x₁² + x₂²</span> 和 <span class=\"m\"><span class=\"frac\"><span>1</span><span>x₁</span></span> + <span class=\"frac\"><span>1</span><span>x₂</span></span></span> 这类式子不用把根解出来，配方成和与积就行，<span class=\"m\">x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂</span>。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "解方程 <span class=\"m\">2x² − 7x + 3 = 0</span>。",
+      "hint": "先算 <span class=\"m\">Δ</span> 心里有个数，再试十字相乘。二次项系数不是 1，十字相乘要把 2 拆成 <span class=\"m\">1 × 2</span>，试两种搭配。",
+      "steps": [
+        {
+          "do": "<span class=\"m\">a = 2</span>，<span class=\"m\">b = −7</span>，<span class=\"m\">c = 3</span>，<span class=\"m\">Δ = (−7)² − 4 × 2 × 3 = 49 − 24 = 25</span>。",
+          "why": "先算判别式有两个好处。一是知道有两个不相等的实数根，二是 <span class=\"m\">25</span> 是完全平方数，说明这题一定能因式分解，可以放心去试十字相乘。"
+        },
+        {
+          "do": "十字相乘。左列拆 <span class=\"m\">2 = 1 × 2</span>，右列拆 <span class=\"m\">3 = (−1) × (−3)</span>，交叉相乘得 <span class=\"m\">1 × (−3) + 2 × (−1) = −5</span>，不是 <span class=\"m\">−7</span>，换一种搭配 <span class=\"m\">1 × (−1) + 2 × (−3) = −7</span>，对上了。",
+          "why": "常数项是正的、一次项是负的，两个因数同为负。拆法只有两种搭配，试错成本很低，比直接套公式快。"
+        },
+        {
+          "do": "写成 <span class=\"m\">(x − 3)(2x − 1) = 0</span>，所以 <span class=\"m\">x − 3 = 0</span> 或 <span class=\"m\">2x − 1 = 0</span>。",
+          "why": "两个数相乘等于零，至少有一个是零。这一步要把两个因式都单独列出来，跳过去直接写答案，考试要扣步骤分。"
+        },
+        {
+          "do": "解得 <span class=\"m\">x₁ = 3</span>，<span class=\"m\">x₂ = <span class=\"frac\"><span>1</span><span>2</span></span></span>。",
+          "why": "代回原方程验一遍，<span class=\"m\">x = 3</span> 时 <span class=\"m\">18 − 21 + 3 = 0</span>，<span class=\"m\">x = <span class=\"frac\"><span>1</span><span>2</span></span></span> 时 <span class=\"m\"><span class=\"frac\"><span>1</span><span>2</span></span> − <span class=\"frac\"><span>7</span><span>2</span></span> + 3 = 0</span>，两个都对。"
+        }
+      ],
+      "answer": "<span class=\"m\">x₁ = 3</span>，<span class=\"m\">x₂ = <span class=\"frac\"><span>1</span><span>2</span></span></span>。",
+      "pitfall": "十字相乘写出 <span class=\"m\">(x − 3)(2x − 1)</span> 之后，第二个根容易顺手写成 <span class=\"m\">1</span>。<span class=\"m\">2x − 1 = 0</span> 解出来是 <span class=\"m\"><span class=\"frac\"><span>1</span><span>2</span></span></span>，二次项系数不是 1 的时候这一步最容易丢分。另外两个根要写成 <span class=\"m\">x₁</span>、<span class=\"m\">x₂</span> 的形式，写成 <span class=\"m\">x = 3</span> 一个数会被判漏解。",
+      "variant": "解方程 <span class=\"m\">3x² + 5x − 2 = 0</span>。（<span class=\"m\">Δ = 25 + 24 = 49</span>，十字相乘得 <span class=\"m\">(3x − 1)(x + 2) = 0</span>，<span class=\"m\">x₁ = <span class=\"frac\"><span>1</span><span>3</span></span></span>，<span class=\"m\">x₂ = −2</span>。同样注意第一个根不是 1。）",
+      "check": [
+        {"label": "x₁（较大的根）", "accept": ["3"]},
+        {"label": "x₂（较小的根）", "accept": ["1/2", "0.5"]}
+      ],
+      "checkTip": "两个根分开填，分数写成 1/2 这样"
+    },
+    {
+      "level": "中档",
+      "stem": "已知关于 <span class=\"m\">x</span> 的方程 <span class=\"m\">x² − 2x + m = 0</span> 有两个不相等的实数根，求 <span class=\"m\">m</span> 的取值范围。",
+      "hint": "「两个不相等的实数根」翻译成 <span class=\"m\">Δ > 0</span>。列出不等式之后注意除以负数要变号。",
+      "steps": [
+        {
+          "do": "<span class=\"m\">a = 1</span>，<span class=\"m\">b = −2</span>，<span class=\"m\">c = m</span>，<span class=\"m\">Δ = (−2)² − 4 × 1 × m = 4 − 4m</span>。",
+          "why": "把 <span class=\"m\">m</span> 当成普通的 <span class=\"m\">c</span> 代进判别式就行。这里 <span class=\"m\">a = 1</span> 已经确定不为零，不用再讨论方程是不是二次的。"
+        },
+        {
+          "do": "两个不相等的实数根，所以 <span class=\"m\">Δ > 0</span>，即 <span class=\"m\">4 − 4m > 0</span>。",
+          "why": "这一句是整道题的翻译动作。三种说法对应三个符号，「不相等」配 <span class=\"m\">></span>，「相等」配 <span class=\"m\">=</span>，「有实数根」把两种都包含进去配 <span class=\"m\">≥</span>。"
+        },
+        {
+          "do": "移项得 <span class=\"m\">−4m > −4</span>，两边同除以 <span class=\"m\">−4</span>，不等号变向，<span class=\"m\">m < 1</span>。",
+          "why": "同除负数变号是这道题唯一的坑。想不清就换个走法，把 <span class=\"m\">4m</span> 移到右边写成 <span class=\"m\">4 > 4m</span>，再两边除以正的 4 得 <span class=\"m\">1 > m</span>，不用变号。"
+        }
+      ],
+      "answer": "<span class=\"m\">m < 1</span>。",
+      "pitfall": "式子全对，最后一步除以 <span class=\"m\">−4</span> 忘了变号，写成 <span class=\"m\">m > 1</span>。怕变号出错就用上面那个绕开的走法。还有一种情况要留心，题目如果写的是「关于 <span class=\"m\">x</span> 的方程 <span class=\"m\">kx² − 2x + 1 = 0</span> 有两个不相等的实数根」，那就要先写 <span class=\"m\">k ≠ 0</span>，再算 <span class=\"m\">Δ > 0</span>，两个条件取交集。",
+      "variant": "若关于 <span class=\"m\">x</span> 的方程 <span class=\"m\">x² + 4x + k = 0</span> 有两个相等的实数根，求 <span class=\"m\">k</span> 的值。（<span class=\"m\">Δ = 16 − 4k = 0</span>，解得 <span class=\"m\">k = 4</span>。这次是等号，答案是一个数不是一个范围。）",
+      "check": [
+        {"label": "m 的取值范围", "accept": ["m<1", "m＜1", "<1"]}
+      ],
+      "checkTip": "范围写成 m<1 这样"
+    },
+    {
+      "level": "压轴",
+      "stem": "已知 <span class=\"m\">x₁</span>、<span class=\"m\">x₂</span> 是方程 <span class=\"m\">x² − 5x + 3 = 0</span> 的两个根，求 <span class=\"m\">x₁² + x₂²</span> 和 <span class=\"m\"><span class=\"frac\"><span>1</span><span>x₁</span></span> + <span class=\"frac\"><span>1</span><span>x₂</span></span></span> 的值。",
+      "hint": "别去解这个方程，它的根带根号，算下去很脏。用韦达定理拿到两根的和与积，再把要求的式子配成和与积。",
+      "steps": [
+        {
+          "do": "由韦达定理，<span class=\"m\">x₁ + x₂ = −<span class=\"frac\"><span>b</span><span>a</span></span> = 5</span>，<span class=\"m\">x₁ · x₂ = <span class=\"frac\"><span>c</span><span>a</span></span> = 3</span>。",
+          "why": "先确认这个方程真的有两个实数根，<span class=\"m\">Δ = 25 − 12 = 13 > 0</span>，韦达定理才能用。这一步在压轴题里偶尔会单独设问，平时就养成习惯。"
+        },
+        {
+          "do": "<span class=\"m\">x₁² + x₂² = (x₁ + x₂)² − 2x₁x₂ = 5² − 2 × 3 = 25 − 6 = 19</span>。",
+          "why": "完全平方公式展开是 <span class=\"m\">(x₁ + x₂)² = x₁² + 2x₁x₂ + x₂²</span>，把中间那项减掉就剩平方和。这个变形要记熟，韦达定理的题一大半都用它。"
+        },
+        {
+          "do": "<span class=\"m\"><span class=\"frac\"><span>1</span><span>x₁</span></span> + <span class=\"frac\"><span>1</span><span>x₂</span></span> = <span class=\"frac\"><span>x₁ + x₂</span><span>x₁x₂</span></span> = <span class=\"frac\"><span>5</span><span>3</span></span></span>。",
+          "why": "两个分数通分，分子正好是两根之和，分母正好是两根之积。倒数和这类式子的通法就是先通分，通分之后和与积自然出现。"
+        }
+      ],
+      "answer": "<span class=\"m\">x₁² + x₂² = 19</span>，<span class=\"m\"><span class=\"frac\"><span>1</span><span>x₁</span></span> + <span class=\"frac\"><span>1</span><span>x₂</span></span> = <span class=\"frac\"><span>5</span><span>3</span></span></span>。",
+      "pitfall": "两处高频错误。一是把 <span class=\"m\">x₁ + x₂</span> 的符号写反，公式是 <span class=\"m\">−<span class=\"frac\"><span>b</span><span>a</span></span></span>，这题 <span class=\"m\">b = −5</span>，负负得正是 <span class=\"m\">5</span> 不是 <span class=\"m\">−5</span>。二是变形公式记成 <span class=\"m\">(x₁ + x₂)² − x₁x₂</span>，漏掉那个 2，答案就成了 <span class=\"m\">22</span>。",
+      "variant": "同一个方程，求 <span class=\"m\">(x₁ − x₂)²</span> 的值。（<span class=\"m\">(x₁ − x₂)² = (x₁ + x₂)² − 4x₁x₂ = 25 − 12 = 13</span>，正好等于 <span class=\"m\">Δ</span>。这不是巧合，<span class=\"m\">(x₁ − x₂)²</span> 恒等于 <span class=\"m\"><span class=\"frac\"><span>Δ</span><span>a²</span></span></span>。）",
+      "check": [
+        {"label": "x₁² + x₂²", "accept": ["19"]},
+        {"label": "1/x₁ + 1/x₂", "accept": ["5/3"]}
+      ],
+      "checkTip": "分数写成 5/3 这样"
+    }
+  ]
+}

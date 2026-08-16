@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -597,6 +656,16 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">一只白炽灯泡的铭牌上标有「<span class="m">220 V 40 W</span>」。（1）这两个数据分别表示什么？（2）灯泡正常发光时的电流是多少？（3）灯泡正常发光时的电阻是多少？</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。「正常发光」四个字是钥匙——它告诉你此刻的电压和功率就是铭牌上那两个数。</div>
+      <div class="pcheck" data-check="sol1" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">额定电压</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="额定电压" data-accept='["220", "220V"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">额定功率</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="额定功率" data-accept='["40", "40W"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">正常发光时电流 I</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="正常发光时电流 I" data-accept='["0.18", "0.18A"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">正常发光时电阻 R</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="正常发光时电阻 R" data-accept='["1210", "1210Ω"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol1" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol1">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">「<span class="m">220 V</span>」是额定电压，「<span class="m">40 W</span>」是额定功率：在 <span class="m">220 V</span> 电压下工作时，灯泡每秒消耗 <span class="m">40 J</span> 的电能。</div><div class="step-why">解释铭牌是送分问，但要说到「额定」两个字。题目里出现「正常发光」「正常工作」，就是在说实际电压 = 额定电压，铭牌数据可以直接当已知量用。</div></div></div>
@@ -617,6 +686,14 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">一只小灯泡标有「<span class="m">6 V 3 W</span>」，设灯丝电阻不变。（1）小灯泡的电阻是多少？（2）把它接到 <span class="m">3 V</span> 的电源上，实际功率是多少？（3）此时灯泡的亮度和正常发光时比有什么变化？为什么？</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。电阻不变是桥：先用额定值把电阻求出来，再带着这个电阻去实际电压那边算。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">电阻 R</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="电阻 R" data-accept='["12", "12Ω"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">实际功率 P实</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="实际功率 P实" data-accept='["0.75", "0.75W"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">用额定值求电阻：<span class="m">R = U额² / P额 = (6 V)² / 3 W = 12 Ω</span>。</div><div class="step-why">「设电阻不变」这句话就是解题路线图：电阻是连接「额定状态」和「实际状态」的<b>不变量</b>。先在额定那边把它求出来，它就成了实际那边的已知条件。</div></div></div>
@@ -637,6 +714,15 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">一只电热水壶铭牌标有「<span class="m">220 V 1100 W</span>」。在额定电压下工作，把 <span class="m">1 kg</span> 初温为 <span class="m">20 ℃</span> 的水加热到 <span class="m">90 ℃</span>，用时 <span class="m">5</span> 分钟。<span class="m">c水 = 4.2 × 10³ J/(kg·℃)</span>。（1）这段时间水壶消耗的电能是多少？（2）水吸收的热量是多少？（3）水壶烧水的效率是多少？</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。电的一条线（<span class="m">W = Pt</span>）、热的一条线（<span class="m">Q = cmΔt</span>）分开算，最后用效率把两条线接起来。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">消耗电能 W</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="消耗电能 W" data-accept='["3.3×10⁵", "3.3*10^5", "3.3e5", "330000"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">水吸收热量 Q吸</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="水吸收热量 Q吸" data-accept='["2.94×10⁵", "2.94*10^5", "2.94e5", "294000"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">效率 η</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="效率 η" data-accept='["89.1%", "89.1", "0.891"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol3">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">先换单位：<span class="m">t = 5 min = 300 s</span>。消耗的电能 <span class="m">W = Pt = 1100 W × 300 s = 3.3 × 10⁵ J</span>。</div><div class="step-why">结果要用 J，功率和时间就必须配成 W 和 s。「分钟忘换秒」是这类题第一大失分点——动笔算之前先把时间换掉，别打算「最后再补」。</div></div></div>

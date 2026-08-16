@@ -36,7 +36,16 @@
       ],
       "answer": "<span class=\"m\">BC = 10</span>。",
       "pitfall": "把比例式写成 <span class=\"m\">AD : DB = DE : BC</span>，也就是 <span class=\"m\">2 : 3 = 4 : BC</span>，算出 <span class=\"m\">BC = 6</span>。<span class=\"m\">AD</span> 和 <span class=\"m\">DB</span> 不在同一个三角形里，构不成对应边。A 字型的分母永远是整条边。",
-      "variant": "同样的图，改成已知 <span class=\"m\">AD = 2</span>、<span class=\"m\">AB = 5</span>、<span class=\"m\">AE = 3</span>，求 <span class=\"m\">EC</span>。（<span class=\"m\">AD : AB = AE : AC</span>，得 <span class=\"m\">AC = 7.5</span>，<span class=\"m\">EC = AC − AE = 4.5</span>。注意问的是 <span class=\"m\">EC</span> 不是 <span class=\"m\">AC</span>，要多减一步。）"
+      "variant": "同样的图，改成已知 <span class=\"m\">AD = 2</span>、<span class=\"m\">AB = 5</span>、<span class=\"m\">AE = 3</span>，求 <span class=\"m\">EC</span>。（<span class=\"m\">AD : AB = AE : AC</span>，得 <span class=\"m\">AC = 7.5</span>，<span class=\"m\">EC = AC − AE = 4.5</span>。注意问的是 <span class=\"m\">EC</span> 不是 <span class=\"m\">AC</span>，要多减一步。）",
+      "check": [
+        {
+          "label": "BC",
+          "accept": [
+            "10"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     },
     {
       "level": "中档",
@@ -63,7 +72,17 @@
       ],
       "answer": "<span class=\"m\">AC = 7.5</span>。",
       "pitfall": "相似比写反，得到 <span class=\"m\">CO = 2</span>。定完相似比先粗判一下方向，<span class=\"m\">CD</span> 比 <span class=\"m\">AB</span> 长，所以 <span class=\"m\">CO</span> 也该比 <span class=\"m\">AO</span> 长，算出 <span class=\"m\">CO = 2</span> 一眼就知道反了。这个「先估方向再算」的习惯能挡掉大半的比例题错误。",
-      "variant": "同图，已知 <span class=\"m\">AB = 4</span>、<span class=\"m\">CD = 6</span>、<span class=\"m\">BD = 10</span>，求 <span class=\"m\">BO</span>。（相似比仍是 <span class=\"m\">2 : 3</span>，<span class=\"m\">BO : OD = 2 : 3</span>，<span class=\"m\">BO = 10 × <span class=\"frac\"><span>2</span><span>5</span></span> = 4</span>。已知整条求其中一段，用份数算比列方程快。）"
+      "variant": "同图，已知 <span class=\"m\">AB = 4</span>、<span class=\"m\">CD = 6</span>、<span class=\"m\">BD = 10</span>，求 <span class=\"m\">BO</span>。（相似比仍是 <span class=\"m\">2 : 3</span>，<span class=\"m\">BO : OD = 2 : 3</span>，<span class=\"m\">BO = 10 × <span class=\"frac\"><span>2</span><span>5</span></span> = 4</span>。已知整条求其中一段，用份数算比列方程快。）",
+      "check": [
+        {
+          "label": "AC",
+          "accept": [
+            "7.5",
+            "15/2"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     },
     {
       "level": "压轴",
@@ -94,7 +113,16 @@
       ],
       "answer": "<span class=\"m\">CE = <span class=\"frac\"><span>4</span><span>3</span></span></span>。",
       "pitfall": "对应关系写成 <span class=\"m\">△ABD ∽ △DEC</span>，比例式跟着错。判断对应看的是角，不是图上谁挨着谁。已经证出 <span class=\"m\">∠BAD = ∠EDC</span>，那么 <span class=\"m\">A</span> 就对 <span class=\"m\">D</span>，顺着写下去自然是 <span class=\"m\">B</span> 对 <span class=\"m\">C</span>、<span class=\"m\">D</span> 对 <span class=\"m\">E</span>。另一处是漏算 <span class=\"m\">DC</span>，直接拿 <span class=\"m\">BD</span> 或 <span class=\"m\">BC</span> 去配。",
-      "variant": "把等边三角形换成 <span class=\"m\">AB = AC</span> 的等腰三角形，<span class=\"m\">∠B = ∠C = 50°</span>，条件里的 <span class=\"m\">∠ADE</span> 相应改成 <span class=\"m\">50°</span>，其余不变，结论还成立吗？（成立。上面五步里没有一步用到「60°」这个具体数值，用到的只是三个角相等。把 60° 换成任意角 <span class=\"m\">α</span> 重推一遍，这个模型才算真的会了。）"
+      "variant": "把等边三角形换成 <span class=\"m\">AB = AC</span> 的等腰三角形，<span class=\"m\">∠B = ∠C = 50°</span>，条件里的 <span class=\"m\">∠ADE</span> 相应改成 <span class=\"m\">50°</span>，其余不变，结论还成立吗？（成立。上面五步里没有一步用到「60°」这个具体数值，用到的只是三个角相等。把 60° 换成任意角 <span class=\"m\">α</span> 重推一遍，这个模型才算真的会了。）",
+      "check": [
+        {
+          "label": "CE",
+          "accept": [
+            "4/3"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     }
   ]
 }

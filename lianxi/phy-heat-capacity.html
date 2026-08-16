@@ -549,6 +549,65 @@ table,
   border-color: var(--color-tutoring-border);
   font-weight: 700;
 }
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
 /* css:end */
 .sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
   position:relative;padding-left:18px;line-height:1.45;}
@@ -597,6 +656,14 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">把 <span class="m">2 kg</span> 的水从 <span class="m">20 ℃</span> 加热到 <span class="m">70 ℃</span>。已知 <span class="m">c水 = 4.2 × 10³ J/(kg·℃)</span>。（1）水吸收了多少热量？（2）如果同样质量的煤油（<span class="m">c煤油 = 2.1 × 10³ J/(kg·℃)</span>）吸收同样多的热量，温度会升高多少摄氏度？</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。写公式前先把 <span class="m">Δt</span> 单独算出来写在旁边，再代入。</div>
+      <div class="pcheck" data-check="sol1" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">Q吸</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Q吸" data-accept='["4.2×10⁵", "4.2*10^5", "4.2e5", "420000"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">煤油升温</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="煤油升温" data-accept='["100", "100℃", "100度"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol1" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol1">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">先算温度变化量：<span class="m">Δt = 70 ℃ - 20 ℃ = 50 ℃</span>。</div><div class="step-why">把 <span class="m">Δt</span> 单独算出来再代公式，是避开「代成末温」这个坑最稳的办法。直接把 <span class="m">70</span> 代进公式的人，每年都有一批。</div></div></div>
@@ -617,6 +684,14 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">用两个完全相同的加热器，分别给质量相同、初温都是 <span class="m">20 ℃</span> 的水和液体 A 加热。加热 <span class="m">10</span> 分钟后，水升温到 <span class="m">40 ℃</span>，液体 A 升温到 <span class="m">60 ℃</span>。不计热量损失，<span class="m">c水 = 4.2 × 10³ J/(kg·℃)</span>。（1）这段时间内水和液体 A 吸收的热量之比是多少？（2）液体 A 的比热容是多少？</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。「完全相同的加热器、加热相同时间」这句话在告诉你什么？先把它翻译成一个等量关系。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">热量之比</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="热量之比" data-accept='["1:1", "1"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">c_A</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="c_A" data-accept='["2.1×10³", "2.1*10^3", "2.1e3", "2100"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol2">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">完全相同的加热器加热相同的时间，放出的热量相同，所以水和液体 A 吸收的热量之比是 <span class="m">1 : 1</span>。</div><div class="step-why">这是本题的题眼。实验题里「相同酒精灯加热相同时间」「相同电加热器通电相同时间」都是同一句暗语：<b>吸热相同</b>。它把「热量」这个没直接告诉你的量变成了已知条件。</div></div></div>
@@ -637,6 +712,14 @@ table,
       </div>
       <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">把 <span class="m">1 kg</span> 温度为 <span class="m">90 ℃</span> 的热水倒入 <span class="m">2 kg</span> 温度为 <span class="m">30 ℃</span> 的冷水中混合。<span class="m">c水 = 4.2 × 10³ J/(kg·℃)</span>。（1）不计热量损失，求混合后的水温。（2）混合过程中热水放出了多少热量？（3）实际操作中测得混合后的水温只有 <span class="m">48 ℃</span>，比计算值低，请解释原因。</div>
       <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。设混合后温度为 <span class="m">t</span>，热水降温放热、冷水升温吸热，两边的 <span class="m">Δt</span> 各算各的。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">混合后水温</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="混合后水温" data-accept='["50", "50℃", "50度"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">热水放出 Q放</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="热水放出 Q放" data-accept='["1.68×10⁵", "1.68*10^5", "1.68e5", "168000"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
       <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
       <div class="solution" id="sol3">
         <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">设混合后水温为 <span class="m">t</span>。不计损失时，热水放出的热量全部被冷水吸收：<span class="m">Q放 = Q吸</span>，即 <span class="m">c × 1 kg × (90 - t) = c × 2 kg × (t - 30)</span>。</div><div class="step-why">热平衡问题的固定框架：<b>谁温度高谁放热，谁温度低谁吸热，放出的等于吸收的</b>。两边的 <span class="m">Δt</span> 必须各自用「自己的初温和共同的末温」来算——热水那边是 <span class="m">90 - t</span>，冷水那边是 <span class="m">t - 30</span>，方向相反。</div></div></div>

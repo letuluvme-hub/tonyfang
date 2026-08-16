@@ -6,6 +6,7 @@
  *   1. 点正文里的生词，底部抬起释义卡
  *   2. 生词表「盖住释义」自测，盖住状态下点单行可临时揭开
  *   3. 例题的解答默认收起，点了才展开
+ *   3.5 例题先填答案再判，判完自动展开解答（判不了的题没有填空）
  *   4. 英语文章的段落中文对照按需展开
  *
  * zhongkao 页只有第 0 件事用得上，其余几个 init 在找不到对应元素时自己返回。
@@ -270,6 +271,111 @@
     });
   }
 
+  /* ── 3.5 例题答题：填了才判，判完才展开解答 ─────────── */
+
+  /* 答案归一化。同一个答案读者能写出好几种样子，这里把无关的差别抹平：
+     全角写成半角、去掉所有空格、根号和 π 的几种写法统一、单位和「答：」去掉。
+     抹不平的写法差异（比如 12√3 和 12倍根号3）走数据里的 accept 列表。 */
+  function normAnswer(s) {
+    if (s == null) { return ''; }
+    s = String(s).replace(/[！-～]/g, function (c) {
+      return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+    });
+    s = s.replace(/\s+/g, '')
+      .replace(/^答[:：]?/, '')
+      .replace(/[。．.]+$/, '')
+      .replace(/[，、；;]/g, ',')
+      .replace(/[−–—]/g, '-')
+      .replace(/[×✕]/g, '*')
+      .replace(/[÷]/g, '/')
+      .replace(/根号|sqrt/gi, '√')
+      .replace(/派|pi/gi, 'π')
+      .replace(/度$/, '°')
+      .toLowerCase();
+    /* 「r=4」和「4」算同一个答案：等号右边才是要判的量 */
+    if (s.indexOf('=') > -1 && s.split('=').length === 2) {
+      var rhs = s.split('=')[1];
+      if (rhs) { return rhs; }
+    }
+    return s;
+  }
+
+  function hitAnswer(input, accept) {
+    var v = normAnswer(input);
+    if (!v) { return false; }
+    for (var i = 0; i < accept.length; i++) {
+      if (normAnswer(accept[i]) === v) { return true; }
+    }
+    return false;
+  }
+
+  function initCheck() {
+    Array.prototype.forEach.call(document.querySelectorAll('.pcheck'), function (box) {
+      box.hidden = false;                       // 没有 JS 就不显示填空，解答本来就是摊开的
+      var blanks = box.querySelectorAll('.pblank');
+      var go = box.querySelector('[data-check-go]');
+      var out = box.querySelector('.pcheck-out');
+      var sid = box.getAttribute('data-check');
+      var sol = document.getElementById(sid);
+      var solBtn = document.querySelector('[data-sol="' + sid + '"]');
+      if (!go || !blanks.length) { return; }
+
+      function judge() {
+        var right = 0;
+        Array.prototype.forEach.call(blanks, function (b) {
+          var inp = b.querySelector('.pblank-in');
+          var mk = b.querySelector('.pblank-mk');
+          var accept = [];
+          try { accept = JSON.parse(inp.getAttribute('data-accept') || '[]'); } catch (e) {}
+          var ok = hitAnswer(inp.value, accept);
+          if (ok) { right++; }
+          b.classList.remove('ok', 'no');
+          b.classList.add(ok ? 'ok' : 'no');
+          mk.textContent = ok ? '✓' : '✗';
+          inp.disabled = true;
+        });
+        go.disabled = true;
+        go.hidden = true;
+
+        var all = blanks.length;
+        var std = [];
+        Array.prototype.forEach.call(blanks, function (b) {
+          var inp = b.querySelector('.pblank-in');
+          var lb = b.querySelector('.pblank-lb').textContent;
+          var accept = [];
+          try { accept = JSON.parse(inp.getAttribute('data-accept') || '[]'); } catch (e) {}
+          if (!b.classList.contains('ok')) {
+            std.push(lb + ' ' + (accept[0] || ''));
+          }
+        });
+        out.hidden = false;
+        out.innerHTML = right === all
+          ? '<span class="ok">' + (all > 1 ? all + ' 问全对' : '答对了') + '</span>　解答已经展开，对一遍步骤，看有没有走弯路。'
+          : '<span class="no">对 ' + right + ' / ' + all + '</span>　正确答案：<span class="std">' +
+            std.join('；') + '</span>　解答已经展开，重点看错的那一问。';
+
+        /* 判完直接把解答摊开，不用再点一次 */
+        if (sol) {
+          sol.hidden = false;
+          if (solBtn) {
+            solBtn.textContent = '收起解答';
+            solBtn.classList.add('primary');
+            solBtn.setAttribute('aria-expanded', 'true');
+          }
+        }
+        markDone();
+        trackOnce('problem_check', slug + (right === all ? ':right' : ':wrong'));
+      }
+
+      go.addEventListener('click', judge);
+      Array.prototype.forEach.call(blanks, function (b) {
+        b.querySelector('.pblank-in').addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); judge(); }
+        });
+      });
+    });
+  }
+
   /* ── 4. 段落中文对照 / 变式 ─────────────────────── */
 
   function initToggles() {
@@ -330,6 +436,7 @@
     initGloss();
     initMask();
     initSolutions();
+    initCheck();
     initToggles();
     initQuiz();
     /* 要等 initToggles 把该收的都收起来之后再看哪些该展开 */

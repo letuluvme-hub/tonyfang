@@ -1,0 +1,104 @@
+{
+  "slug": "math-statistics",
+  "subject": "math",
+  "point": "统计与概率",
+  "weight": "上海中考 18 题前后的选择填空，加一道概率解答题",
+  "recall": [
+    "三个代表数各说各的事。平均数把所有数据摊平，容易被极端值拽走；中位数是排序之后正中间那个，数据个数是偶数时取中间两个的平均；众数是出现次数最多的，可以有好几个，也可以一个都没有。求中位数之前必须先排序，题目给的数据经常是乱序的。",
+    "方差 <span class=\"m\">s² = <span class=\"frac\"><span>1</span><span>n</span></span>[(x₁ − x̄)² + (x₂ − x̄)² + … + (xₙ − x̄)²]</span>，量的是数据离平均数有多远。方差越小越稳定，比较两组数据谁更稳就是比方差。算之前先把平均数求准，平均数错了后面全错。",
+    "两步事件求概率用列表法或树状图，把所有等可能的结果一个不落地列出来，再数符合条件的有几个。放回和不放回差别很大，不放回时第二次的总数要减一。「不放回」三个字是这类题唯一的分水岭，读题时先把它圈出来。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "一组数据为 <span class=\"m\">3</span>、<span class=\"m\">7</span>、<span class=\"m\">4</span>、<span class=\"m\">4</span>、<span class=\"m\">9</span>、<span class=\"m\">5</span>。求这组数据的平均数、中位数和众数。",
+      "hint": "先排序再找中位数。这组有 6 个数，是偶数，中位数要取中间两个的平均。",
+      "steps": [
+        {
+          "do": "平均数 <span class=\"m\">x̄ = <span class=\"frac\"><span>3 + 7 + 4 + 4 + 9 + 5</span><span>6</span></span> = <span class=\"frac\"><span>32</span><span>6</span></span> = <span class=\"frac\"><span>16</span><span>3</span></span></span>。",
+          "why": "平均数不用排序，直接加起来除以个数。除不尽就保留分数，中考里写成 <span class=\"m\"><span class=\"frac\"><span>16</span><span>3</span></span></span> 比写 <span class=\"m\">5.33</span> 稳妥，除非题目要求取近似。"
+        },
+        {
+          "do": "把数据从小到大排成 <span class=\"m\">3</span>、<span class=\"m\">4</span>、<span class=\"m\">4</span>、<span class=\"m\">5</span>、<span class=\"m\">7</span>、<span class=\"m\">9</span>。共 6 个数，中间两个是第 3 个和第 4 个，即 <span class=\"m\">4</span> 和 <span class=\"m\">5</span>。",
+          "why": "排序这一步不能省。原始数据里正中间的两个是 <span class=\"m\">4</span> 和 <span class=\"m\">9</span>，不排序直接取会算成 <span class=\"m\">6.5</span>。"
+        },
+        {
+          "do": "中位数 <span class=\"m\">= <span class=\"frac\"><span>4 + 5</span><span>2</span></span> = 4.5</span>。数据中 <span class=\"m\">4</span> 出现两次，其余各出现一次，所以众数是 <span class=\"m\">4</span>。",
+          "why": "偶数个取中间两个的平均，奇数个直接取正中间那一个。众数只看出现次数，跟大小没关系。"
+        }
+      ],
+      "answer": "平均数 <span class=\"m\"><span class=\"frac\"><span>16</span><span>3</span></span></span>，中位数 <span class=\"m\">4.5</span>，众数 <span class=\"m\">4</span>。",
+      "pitfall": "不排序就找中位数是这一节最高频的错。还有一个是众数写成出现的次数，众数是那个数本身，这题是 <span class=\"m\">4</span> 不是 <span class=\"m\">2</span>。数据里如果有两个数都出现两次，众数就有两个，都要写上。",
+      "variant": "把数据里的 <span class=\"m\">9</span> 改成 <span class=\"m\">99</span>，三个量各有什么变化。（平均数从 <span class=\"m\"><span class=\"frac\"><span>16</span><span>3</span></span></span> 涨到 <span class=\"m\"><span class=\"frac\"><span>61</span><span>3</span></span></span>，中位数和众数都不变。这正是中位数比平均数抗极端值的地方。）",
+      "check": [
+        {"label": "平均数", "accept": ["16/3"]},
+        {"label": "中位数", "accept": ["4.5", "9/2"]},
+        {"label": "众数", "accept": ["4"]}
+      ],
+      "checkTip": "分数写成 16/3 这样"
+    },
+    {
+      "level": "中档",
+      "stem": "甲、乙两名射手各射靶 5 次，环数分别为甲 <span class=\"m\">7</span>、<span class=\"m\">8</span>、<span class=\"m\">9</span>、<span class=\"m\">8</span>、<span class=\"m\">8</span>，乙 <span class=\"m\">10</span>、<span class=\"m\">6</span>、<span class=\"m\">9</span>、<span class=\"m\">7</span>、<span class=\"m\">8</span>。求两人成绩的方差，并判断谁更稳定。",
+      "hint": "先分别求平均数。两人的平均数正好相等，这时候只能靠方差分高下。",
+      "steps": [
+        {
+          "do": "<span class=\"m\">x̄甲 = <span class=\"frac\"><span>7 + 8 + 9 + 8 + 8</span><span>5</span></span> = 8</span>，<span class=\"m\">x̄乙 = <span class=\"frac\"><span>10 + 6 + 9 + 7 + 8</span><span>5</span></span> = 8</span>。",
+          "why": "平均数一样，说明两人的总体水平相当。题目问谁更稳定，考的就是方差。如果平均数不一样，那先比平均数再比方差。"
+        },
+        {
+          "do": "<span class=\"m\">s²甲 = <span class=\"frac\"><span>1</span><span>5</span></span>[(7−8)² + (8−8)² + (9−8)² + (8−8)² + (8−8)²] = <span class=\"frac\"><span>1 + 0 + 1 + 0 + 0</span><span>5</span></span> = 0.4</span>。",
+          "why": "每个数据减平均数再平方，最后除以个数。平方是为了让偏大和偏小都算成正的偏离，不然正负会抵消掉。"
+        },
+        {
+          "do": "<span class=\"m\">s²乙 = <span class=\"frac\"><span>1</span><span>5</span></span>[(10−8)² + (6−8)² + (9−8)² + (7−8)² + (8−8)²] = <span class=\"frac\"><span>4 + 4 + 1 + 1 + 0</span><span>5</span></span> = 2</span>。",
+          "why": "乙的数据摊得更开，平方和自然更大。算到这里可以估一下，乙有 <span class=\"m\">10</span> 和 <span class=\"m\">6</span> 两个离 8 很远的数，方差肯定大过甲。"
+        },
+        {
+          "do": "<span class=\"m\">s²甲 = 0.4 < s²乙 = 2</span>，所以甲更稳定。",
+          "why": "方差小意味着数据都挤在平均数附近。结论要写完整，光写两个方差不下判断，比较题会扣分。"
+        }
+      ],
+      "answer": "<span class=\"m\">s²甲 = 0.4</span>，<span class=\"m\">s²乙 = 2</span>，甲更稳定。",
+      "pitfall": "算平方和时漏项或者算错单个平方，是这道题唯一的失分来源。做完花十秒把平方一个个复核一遍。另外别把方差和标准差搞混，方差是平方和的平均，标准差还要再开一次方，题目问哪个就答哪个。",
+      "variant": "如果甲第一次的 <span class=\"m\">7</span> 环改成 <span class=\"m\">9</span> 环，甲的方差变成多少。（平均数变成 <span class=\"m\">8.4</span>，<span class=\"m\">s²甲 = <span class=\"frac\"><span>0.36 + 0.16 + 0.36 + 0.16 + 0.16</span><span>5</span></span> = 0.24</span>，比原来更稳。）",
+      "check": [
+        {"label": "甲的方差", "accept": ["0.4", "2/5"]},
+        {"label": "乙的方差", "accept": ["2"]},
+        {"label": "谁更稳定", "accept": ["甲", "甲更稳定"]}
+      ],
+      "checkTip": "第三空填甲或乙"
+    },
+    {
+      "level": "压轴",
+      "stem": "袋中有 <span class=\"m\">3</span> 个红球和 <span class=\"m\">2</span> 个白球，除颜色外完全相同。从袋中不放回地连续摸两次，求两次都摸到红球的概率，以及两次颜色不同的概率。",
+      "hint": "题目写的是不放回，第二次摸的时候袋里只剩 4 个球了。可以按分步相乘算，也可以画树状图把 20 种结果全列出来数。",
+      "steps": [
+        {
+          "do": "第一次摸到红球的概率是 <span class=\"m\"><span class=\"frac\"><span>3</span><span>5</span></span></span>。",
+          "why": "袋里 5 个球，红球 3 个，每个球被摸到的机会相同。这一步和放回不放回没关系，区别在第二次。"
+        },
+        {
+          "do": "第一次摸走一个红球后，袋里剩 4 个球，其中红球 2 个。第二次再摸到红球的概率是 <span class=\"m\"><span class=\"frac\"><span>2</span><span>4</span></span> = <span class=\"frac\"><span>1</span><span>2</span></span></span>。",
+          "why": "不放回的意思就是总数和红球数都少了一个。这里最容易错的是分母仍然写 5，那算的是放回的情形。"
+        },
+        {
+          "do": "两次都是红球的概率 <span class=\"m\">P = <span class=\"frac\"><span>3</span><span>5</span></span> × <span class=\"frac\"><span>1</span><span>2</span></span> = <span class=\"frac\"><span>3</span><span>10</span></span></span>。",
+          "why": "分步完成的事件，概率相乘。也可以数结果，5 个球有序摸两个共 <span class=\"m\">5 × 4 = 20</span> 种，两次都红的有 <span class=\"m\">3 × 2 = 6</span> 种，<span class=\"m\"><span class=\"frac\"><span>6</span><span>20</span></span> = <span class=\"frac\"><span>3</span><span>10</span></span></span>，两种算法对得上。"
+        },
+        {
+          "do": "颜色不同分红白和白红两种走法。<span class=\"m\">P = <span class=\"frac\"><span>3</span><span>5</span></span> × <span class=\"frac\"><span>2</span><span>4</span></span> + <span class=\"frac\"><span>2</span><span>5</span></span> × <span class=\"frac\"><span>3</span><span>4</span></span> = <span class=\"frac\"><span>3</span><span>10</span></span> + <span class=\"frac\"><span>3</span><span>10</span></span> = <span class=\"frac\"><span>3</span><span>5</span></span></span>。",
+          "why": "两种走法互不重叠，概率相加。漏掉白红那一支是这一问的高频错，画树状图就不容易漏。"
+        }
+      ],
+      "answer": "两次都是红球的概率为 <span class=\"m\"><span class=\"frac\"><span>3</span><span>10</span></span></span>，两次颜色不同的概率为 <span class=\"m\"><span class=\"frac\"><span>3</span><span>5</span></span></span>。",
+      "pitfall": "按放回算成 <span class=\"m\"><span class=\"frac\"><span>3</span><span>5</span></span> × <span class=\"frac\"><span>3</span><span>5</span></span> = <span class=\"frac\"><span>9</span><span>25</span></span></span> 是最常见的错。第二问只算红白一种走法、漏掉白红，也很常见。稳妥的办法是画树状图，第一层三红两白，第二层在剩下的 4 个里分，把 20 条路径摆出来数，比心算可靠。",
+      "variant": "如果改成有放回地摸两次，这两问的答案各是多少。（有放回时两次都是 5 个球里挑，两次都红为 <span class=\"m\"><span class=\"frac\"><span>3</span><span>5</span></span> × <span class=\"frac\"><span>3</span><span>5</span></span> = <span class=\"frac\"><span>9</span><span>25</span></span></span>，颜色不同为 <span class=\"m\">2 × <span class=\"frac\"><span>3</span><span>5</span></span> × <span class=\"frac\"><span>2</span><span>5</span></span> = <span class=\"frac\"><span>12</span><span>25</span></span></span>。）",
+      "check": [
+        {"label": "两次都是红球", "accept": ["3/10", "0.3"]},
+        {"label": "两次颜色不同", "accept": ["3/5", "0.6"]}
+      ],
+      "checkTip": "分数写成 3/10 这样"
+    }
+  ]
+}

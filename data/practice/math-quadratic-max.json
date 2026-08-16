@@ -35,7 +35,22 @@
       ],
       "answer": "<span class=\"m\">PQ</span> 的最大值是 <span class=\"m\">4</span>，此时 <span class=\"m\">x = 2</span>，即 <span class=\"m\">P(2, 4)</span>。",
       "pitfall": "两处。一是把 <span class=\"m\">PQ</span> 写成 <span class=\"m\">y</span> 却不管正负，题目范围若含 <span class=\"m\">y &lt; 0</span> 的部分就会算错；二是配完方直接写答案，不检验 <span class=\"m\">x = 2</span> 在不在题目给的范围里。这两步在压轴题里都是踩分点。",
-      "variant": "把范围改成 <span class=\"m\">3 ≤ x &lt; 4</span>，<span class=\"m\">PQ</span> 的最大值是多少？（顶点 <span class=\"m\">x = 2</span> 已经不在范围里，函数在这段上单调递减，最大值在左端点 <span class=\"m\">x = 3</span> 处取到，等于 <span class=\"m\">3</span>。这就是上面说的检验为什么不能省。）"
+      "variant": "把范围改成 <span class=\"m\">3 ≤ x &lt; 4</span>，<span class=\"m\">PQ</span> 的最大值是多少？（顶点 <span class=\"m\">x = 2</span> 已经不在范围里，函数在这段上单调递减，最大值在左端点 <span class=\"m\">x = 3</span> 处取到，等于 <span class=\"m\">3</span>。这就是上面说的检验为什么不能省。）",
+      "check": [
+        {
+          "label": "PQ 最大值",
+          "accept": [
+            "4"
+          ]
+        },
+        {
+          "label": "此时 x",
+          "accept": [
+            "2"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     },
     {
       "level": "中档",
@@ -62,7 +77,24 @@
       ],
       "answer": "<span class=\"m\">PD</span> 的最大值是 <span class=\"m\"><span class=\"frac\"><span>9</span><span>4</span></span></span>，此时 <span class=\"m\">x = <span class=\"frac\"><span>3</span><span>2</span></span></span>。",
       "pitfall": "把 <span class=\"m\">PD</span> 写成 <span class=\"m\">y<sub>D</sub> − y<sub>P</sub></span>。判断谁减谁要看这一段里哪条图像在上方，不确定就随手代一个 <span class=\"m\">x</span>（比如 <span class=\"m\">x = 1</span>）算一下两个纵坐标，几秒钟的事。",
-      "variant": "把 <span class=\"m\">P</span> 的范围改到第二象限（<span class=\"m\">−1 &lt; x &lt; 0</span>），<span class=\"m\">PD</span> 还能取到最大值吗？（这段里 <span class=\"m\">−x² + 3x &lt; 0</span>，说明抛物线在直线下方，PD 要写成 <span class=\"m\">x² − 3x</span>，函数单调递减，最大值在左端点附近，取不到。这道变式练的就是「谁减谁」。）"
+      "variant": "把 <span class=\"m\">P</span> 的范围改到第二象限（<span class=\"m\">−1 &lt; x &lt; 0</span>），<span class=\"m\">PD</span> 还能取到最大值吗？（这段里 <span class=\"m\">−x² + 3x &lt; 0</span>，说明抛物线在直线下方，PD 要写成 <span class=\"m\">x² − 3x</span>，函数单调递减，最大值在左端点附近，取不到。这道变式练的就是「谁减谁」。）",
+      "check": [
+        {
+          "label": "PD 最大值",
+          "accept": [
+            "9/4",
+            "2.25"
+          ]
+        },
+        {
+          "label": "此时 x",
+          "accept": [
+            "3/2",
+            "1.5"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     },
     {
       "level": "压轴",
@@ -89,7 +121,31 @@
       ],
       "answer": "<span class=\"m\">△PBC</span> 面积的最大值是 <span class=\"m\"><span class=\"frac\"><span>27</span><span>8</span></span></span>，此时 <span class=\"m\">P(<span class=\"frac\"><span>3</span><span>2</span></span>, <span class=\"frac\"><span>15</span><span>4</span></span>)</span>。",
       "pitfall": "水平宽算成 <span class=\"m\">|x<sub>P</sub> − x<sub>B</sub>|</span> 或别的组合。水平宽永远是那条斜边两个端点的横坐标之差，跟动点无关，认准这一点这类题就不会绕进去。另一处是求完最大面积忘了回代求 <span class=\"m\">P</span> 的坐标。",
-      "variant": "同样这条抛物线，把 <span class=\"m\">C</span> 换成 <span class=\"m\">A(−1, 0)</span>，求 <span class=\"m\">△PAB</span> 面积的最大值。（<span class=\"m\">AB</span> 在 <span class=\"m\">x</span> 轴上，底 <span class=\"m\">= 4</span> 是定值，高就是 <span class=\"m\">y<sub>P</sub></span>，最大值在抛物线顶点 <span class=\"m\">(1, 4)</span> 处取到，<span class=\"m\">S = 8</span>。底平行于坐标轴时根本不用铅垂高，先看清楚再选方法。）"
+      "variant": "同样这条抛物线，把 <span class=\"m\">C</span> 换成 <span class=\"m\">A(−1, 0)</span>，求 <span class=\"m\">△PAB</span> 面积的最大值。（<span class=\"m\">AB</span> 在 <span class=\"m\">x</span> 轴上，底 <span class=\"m\">= 4</span> 是定值，高就是 <span class=\"m\">y<sub>P</sub></span>，最大值在抛物线顶点 <span class=\"m\">(1, 4)</span> 处取到，<span class=\"m\">S = 8</span>。底平行于坐标轴时根本不用铅垂高，先看清楚再选方法。）",
+      "check": [
+        {
+          "label": "面积最大值",
+          "accept": [
+            "27/8",
+            "3.375"
+          ]
+        },
+        {
+          "label": "此时 P 的横坐标",
+          "accept": [
+            "3/2",
+            "1.5"
+          ]
+        },
+        {
+          "label": "此时 P 的纵坐标",
+          "accept": [
+            "15/4",
+            "3.75"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     }
   ]
 }

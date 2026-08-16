@@ -30,7 +30,16 @@
       ],
       "answer": "<span class=\"m\">PB = 4</span>。",
       "pitfall": "最常见的错误是算出 <span class=\"m\">OP = 10</span> 就直接当答案交了，漏掉最后一步减半径。另外也有同学把 <span class=\"m\">OA</span> 和 <span class=\"m\">PA</span> 搞反，拿 <span class=\"m\">PA</span> 当半径——谁是半径看清楚，<span class=\"m\">O</span> 是圆心，<span class=\"m\">OA</span> 才是半径。",
-      "variant": "若已知 <span class=\"m\">PB = 4</span>、<span class=\"m\">OA = 6</span>，求 <span class=\"m\">PA</span> 的长。（先求 <span class=\"m\">OP = PB + OB = 4 + 6 = 10</span>，再在 <span class=\"m\">Rt△OAP</span> 中用勾股定理 <span class=\"m\">PA = √(OP² − OA²) = √(100 − 36) = 8</span>。注意这次 <span class=\"m\">PA</span> 是直角边不是斜边。）"
+      "variant": "若已知 <span class=\"m\">PB = 4</span>、<span class=\"m\">OA = 6</span>，求 <span class=\"m\">PA</span> 的长。（先求 <span class=\"m\">OP = PB + OB = 4 + 6 = 10</span>，再在 <span class=\"m\">Rt△OAP</span> 中用勾股定理 <span class=\"m\">PA = √(OP² − OA²) = √(100 − 36) = 8</span>。注意这次 <span class=\"m\">PA</span> 是直角边不是斜边。）",
+      "check": [
+        {
+          "label": "PB",
+          "accept": [
+            "4"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     },
     {
       "level": "中档",
@@ -57,7 +66,23 @@
       ],
       "answer": "半径 <span class=\"m\">r = 4</span>，<span class=\"m\">S<sub>△PAB</sub> = 12√3</span>。",
       "pitfall": "两处高频错误。一是 <span class=\"m\">tan 30°</span> 和 <span class=\"m\">tan 60°</span> 记反——<span class=\"m\">tan 30° = <span class=\"frac\"><span>√3</span><span>3</span></span></span>，<span class=\"m\">tan 60° = √3</span>，记反了半径就算成 <span class=\"m\">12</span>。二是 <span class=\"m\">(4√3)² = 48</span> 算成 <span class=\"m\">(4√3)² = 16</span>，漏乘了 <span class=\"m\">(√3)² = 3</span>。",
-      "variant": "若 <span class=\"m\">∠APB = 90°</span>，<span class=\"m\">PA = 5</span>，求劣弧 <span class=\"m\">AB</span> 的长。（<span class=\"m\">∠APO = 45°</span>，半径 <span class=\"m\">OA = PA · tan 45° = 5</span>，圆心角 <span class=\"m\">∠AOB = 360° − 2 · 90° − 90° = 90°</span>... 不对，用四边形内角和：<span class=\"m\">∠AOB = 360° − 90° − 90° − 90° = 90°</span>，弧长 <span class=\"m\">l = <span class=\"frac\"><span>90 · π · 5</span><span>180</span></span> = <span class=\"frac\"><span>5π</span><span>2</span></span></span>。）"
+      "variant": "若 <span class=\"m\">∠APB = 90°</span>，<span class=\"m\">PA = 5</span>，求劣弧 <span class=\"m\">AB</span> 的长。（<span class=\"m\">∠APO = 45°</span>，半径 <span class=\"m\">OA = PA · tan 45° = 5</span>，圆心角 <span class=\"m\">∠AOB = 360° − 2 · 90° − 90° = 90°</span>... 不对，用四边形内角和：<span class=\"m\">∠AOB = 360° − 90° − 90° − 90° = 90°</span>，弧长 <span class=\"m\">l = <span class=\"frac\"><span>90 · π · 5</span><span>180</span></span> = <span class=\"frac\"><span>5π</span><span>2</span></span></span>。）",
+      "check": [
+        {
+          "label": "半径 r",
+          "accept": [
+            "4"
+          ]
+        },
+        {
+          "label": "S△PAB",
+          "accept": [
+            "12√3",
+            "12倍√3"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     },
     {
       "level": "压轴",
@@ -96,7 +121,24 @@
       ],
       "answer": "<span class=\"m\">BC = 5√3</span>，<span class=\"m\">CD = 5√3</span>。",
       "pitfall": "最大的坑在第三步：<span class=\"m\">∠BOC</span> 与 <span class=\"m\">∠COD</span> 是互补关系（不是相等）。<span class=\"m\">D</span> 在 <span class=\"m\">BA</span> 的延长线上意味着 <span class=\"m\">O</span> 在 <span class=\"m\">B</span> 与 <span class=\"m\">D</span> 之间，<span class=\"m\">OB</span> 和 <span class=\"m\">OD</span> 方向相反。另外别把圆心角和圆周角搞混，<span class=\"m\">∠BAC</span> 是圆周角，是圆心角的一半，不是相等。",
-      "variant": "若改为 <span class=\"m\">CD</span> 交 <span class=\"m\">AB</span> 的延长线于 <span class=\"m\">D</span>（<span class=\"m\">D</span> 在 <span class=\"m\">B</span> 侧），其余条件不变，求 <span class=\"m\">BC</span> 和 <span class=\"m\">CD</span>。（此时 <span class=\"m\">A</span>、<span class=\"m\">O</span>、<span class=\"m\">B</span>、<span class=\"m\">D</span> 共线且 <span class=\"m\">B</span> 在 <span class=\"m\">O</span> 与 <span class=\"m\">D</span> 之间，<span class=\"m\">∠BOC = ∠COD = 60°</span>——注意这次是相等不是互补！<span class=\"m\">∠BAC = 30°</span>，<span class=\"m\">BC = 5</span>，<span class=\"m\">CD = 5√3</span>。对比两道题体会延长线方向如何影响角度关系。）"
+      "variant": "若改为 <span class=\"m\">CD</span> 交 <span class=\"m\">AB</span> 的延长线于 <span class=\"m\">D</span>（<span class=\"m\">D</span> 在 <span class=\"m\">B</span> 侧），其余条件不变，求 <span class=\"m\">BC</span> 和 <span class=\"m\">CD</span>。（此时 <span class=\"m\">A</span>、<span class=\"m\">O</span>、<span class=\"m\">B</span>、<span class=\"m\">D</span> 共线且 <span class=\"m\">B</span> 在 <span class=\"m\">O</span> 与 <span class=\"m\">D</span> 之间，<span class=\"m\">∠BOC = ∠COD = 60°</span>——注意这次是相等不是互补！<span class=\"m\">∠BAC = 30°</span>，<span class=\"m\">BC = 5</span>，<span class=\"m\">CD = 5√3</span>。对比两道题体会延长线方向如何影响角度关系。）",
+      "check": [
+        {
+          "label": "BC",
+          "accept": [
+            "5√3",
+            "5倍√3"
+          ]
+        },
+        {
+          "label": "CD",
+          "accept": [
+            "5√3",
+            "5倍√3"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
     }
   ]
 }
