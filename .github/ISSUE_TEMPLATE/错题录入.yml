@@ -1,0 +1,112 @@
+name: 错题录入
+description: 收到试卷后，一道错题填一次；提交后自动进学生的错题页并重新部署
+title: "[错题] "
+labels: ["错题录入"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        手机上填完提交即可，不用碰代码。机器人会把这道题写进学生的错题页，
+        重新生成页面并部署，然后在这条 issue 下回复学生页链接。
+        **一道题填一次**；解析和点评可以先空着，之后编辑 `data/students/<编号>.json` 补。
+
+  - type: input
+    id: student
+    attributes:
+      label: 学生编号
+      description: 对应 data/students/ 下的文件名，比如 demo。写错会在评论里提示。
+      placeholder: demo
+    validations:
+      required: true
+
+  - type: input
+    id: paper
+    attributes:
+      label: 来自哪张卷子
+      description: 写「日期 + 卷名」，同一张卷子的题请写成完全一样的名字，页面按它分组。
+      placeholder: 2026-09-14 校内月考
+    validations:
+      required: true
+
+  - type: dropdown
+    id: module
+    attributes:
+      label: 考纲模块
+      options:
+        - 数与运算
+        - 方程与代数
+        - 函数与分析
+        - 图形与几何
+        - 数据整理与概率统计
+    validations:
+      required: true
+
+  - type: input
+    id: tags
+    attributes:
+      label: 知识点
+      description: 逗号分隔。图谱按这个聚合，写法要和以前一致（比如一直写「二次函数」就别改成「二次函数最值」）。
+      placeholder: 二次函数, 最值
+    validations:
+      required: true
+
+  - type: dropdown
+    id: cause
+    attributes:
+      label: 错因
+      description: 图谱的第二个维度——同样是做错，概念不清要重学，计算失误要改习惯。
+      options:
+        - concept（概念不清）
+        - method（方法没选对）
+        - calc（计算失误）
+        - reading（审题）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: 难度
+      options:
+        - 1（基础）
+        - 2（中档）
+        - 3（压轴）
+      default: 1
+    validations:
+      required: true
+
+  - type: textarea
+    id: stem
+    attributes:
+      label: 题干
+      description: 照着卷子打一遍。可以用 x²、√、△、∠ 这些符号。
+    validations:
+      required: true
+
+  - type: input
+    id: answer
+    attributes:
+      label: 正确答案
+      placeholder: y = x² - 2x - 3
+    validations:
+      required: true
+
+  - type: textarea
+    id: analysis
+    attributes:
+      label: 解题步骤
+      description: 一行一步，会按行拆成分步解析。可以先空着。
+      placeholder: |
+        【看到两个零点先用交点式】设 y = a(x + 1)(x - 3)
+        【用第三点定 a】代入 C(0, -3)：-3 = -3a，∴ a = 1
+        ∴ y = x² - 2x - 3
+    validations:
+      required: false
+
+  - type: textarea
+    id: comment
+    attributes:
+      label: 给孩子的点评
+      description: 这道题他到底错在哪、下次怎么避免。这是家长最看重的部分。
+    validations:
+      required: false

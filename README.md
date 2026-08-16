@@ -95,6 +95,51 @@ python3 scripts/gen_student.py demo     # 只生成一个
 
 `data/students/demo.json` 是样板数据（虚构学生），用来看产品形态，可随时删。
 
+### 错题录入：线上表单，不用本地表格
+
+收到试卷后**在手机上填 GitHub issue 表单**即可，不用碰代码、不用维护本地表格：
+
+```
+Issues → New issue → 「错题录入」/「本周重练」→ 填完提交
+        ↓ .github/workflows/student-intake.yml 自动做完剩下的
+   写进 data/students/<编号>.json → 重新生成 /s/<token>/ → 推生产分支
+        ↓ Cloudflare Pages 自动部署
+   机器人在 issue 下回复学生页链接并关闭 issue
+```
+
+两张表单（`.github/ISSUE_TEMPLATE/`）：
+
+| 表单 | 用在周节律的哪一步 | 写进哪里 |
+|---|---|---|
+| 错题录入 | 周日收卷后，一道错题填一次 | `wrong[]` 追加一条，`papers[]` 顺带维护 |
+| 本周重练 | 周三派任务，选 3~5 道 | `week.assigned` / `week.note` |
+
+校验不过（学生编号不存在、错题编号找不到、一次派超过 6 道）时机器人会回复原因、
+**不关闭 issue**——直接编辑那条 issue 再提交就会重新触发。解析逻辑在
+`scripts/apply_intake.py`，可本地跑：
+
+```bash
+python3 scripts/apply_intake.py 错题录入 /tmp/body.md
+```
+
+两个部署前提，缺一个链路就不通：
+
+1. **工作流文件要在默认分支上**——issue 事件用的是默认分支的工作流版本
+2. **数据和页面写到生产分支**（工作流里的 `BRANCH`），因为线上是从生产分支构建的
+
+工作流只处理带 `错题录入` / `本周重练` 标签、且**作者是仓库主人**的 issue，其它一概不动。
+
+### 可分享的单文件 demo
+
+```bash
+python3 scripts/gen_demo.py     # → demo/index.html
+```
+
+把整个 App（首页 / 知识点 / 诊断卷 / 错题本 / 错题管家示例）打包成一个自包含 HTML：
+题库、样板学生、二维码全部内联，**不发任何外部请求**（不外链字体——托管方的 CSP 会拦掉
+导致静默降级）。用途是发给家长和学生试用，也可以直接扔到任何静态托管。
+改了题库重跑一次即可，数据和判分逻辑与线上多页版同源。
+
 ### 新增埋点事件
 
 `q_answer`（每次判定，label=`topic:难度:对错`）、`topic_done`、`diag_start`、`diag_done`。
