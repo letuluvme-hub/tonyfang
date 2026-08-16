@@ -1,0 +1,36 @@
+name: 本周重练
+description: 周三派任务用；选几道错题作为本周重练，提交后自动更新学生页顶部
+title: "[重练] "
+labels: ["本周重练"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        周节律里的「周三派任务」这一步。选 3~5 道就够——任务要小到不可能失败。
+        提交后学生页顶部的「本周重练」会换成这几道，机器人回复链接，把链接发给孩子即可。
+
+  - type: input
+    id: student
+    attributes:
+      label: 学生编号
+      placeholder: demo
+    validations:
+      required: true
+
+  - type: input
+    id: ids
+    attributes:
+      label: 这周练哪几道
+      description: 填错题编号，逗号分隔（编号在学生页每道题的左上角，形如 w-0009）。
+      placeholder: w-0009, w-0011, w-0014
+    validations:
+      required: true
+
+  - type: textarea
+    id: note
+    attributes:
+      label: 给孩子的一句话
+      description: 说清楚这周练什么、周五怎么交。
+      placeholder: 这周三道全是二次函数最值。周五发给我做的过程，我看步骤不看答案。
+    validations:
+      required: false

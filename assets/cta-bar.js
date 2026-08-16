@@ -29,8 +29,12 @@
   var m;
   var path = location.pathname;
   // 线上是无后缀的 clean URL（/tutoring），本地预览可能带 .html，两种都认
-  var key = (path.match(/(?:^|\/)(tutoring|thesis|website|research)(?:\.html)?$/) || [])[1];
+  var key = (path.match(/(?:^|\/)(tutoring|thesis|website|research|zhongkao)(?:\.html)?$/) || [])[1];
+  // 中考干货合集页（海报扫码承接页）用辅导的文案
+  if (key === 'zhongkao') { key = 'tutoring'; }
   if (key) { m = msgs[key]; }
+  // 练习页（/lianxi/）承接的是中考辅导的读者，跟干货合集页同一套文案
+  else if (path.indexOf('/lianxi/') !== -1) { m = msgs.tutoring; }
   else if (path.indexOf('/blog/') !== -1) {
     // 博客按文章分类兜底到对应服务的文案
     if (/junior-high|zhongkao/.test(path)) { m = msgs.tutoring; }
@@ -38,22 +42,28 @@
     else if (/website/.test(path)) { m = msgs.website; }
     else if (/xiaohongshu|data/.test(path)) { m = msgs.research; }
     else { m = { t: '有类似的问题？', s: '聊 30 分钟，不花钱' }; }
-  } else { m = { t: '先聊清楚再谈钱', s: '咨询免费 · 不合适不接单' }; }
+  }
+  // 首页主推中考辅导，悬浮条跟着 hero 的口径走
+  else if (path === '/' || /(^|\/)index\.html$/.test(path)) { m = msgs.tutoring; }
+  else { m = { t: '先聊清楚再谈钱', s: '咨询免费 · 不合适不接单' }; }
 
   var bar = document.createElement('div');
   bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9990;transform:translateY(110%);transition:transform .3s ease;';
   var inner = document.createElement('div');
-  inner.style.cssText = 'max-width:375px;margin:0 auto;display:flex;align-items:center;gap:12px;' +
-    'background:rgba(38,37,31,0.97);padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom));' +
+  // 宽度与左右内边距由 base.css 的 #ft-cta-bar-inner 按断点给（跟随正文列）。
+  // 这里不写死，否则内联样式会压过样式表，宽屏下悬浮条会卡在手机宽度。
+  inner.id = 'ft-cta-bar-inner';
+  inner.style.cssText = 'margin:0 auto;display:flex;align-items:center;gap:12px;' +
+    'background:rgba(38,37,31,0.97);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom));' +
     'box-shadow:0 -6px 24px rgba(38,37,31,0.25);' +
-    "font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;";
+    "font-family:var(--font-body);";
   var txt = document.createElement('div');
-  txt.style.cssText = 'flex:1;min-width:0;color:#FAF9F6;line-height:1.45;';
+  txt.style.cssText = 'flex:1;min-width:0;color:var(--color-paper);line-height:1.45;';
   var t1 = document.createElement('div');
   t1.style.cssText = 'font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
   t1.textContent = m.t;
   var t2 = document.createElement('div');
-  t2.style.cssText = 'font-size:11.5px;color:#A9A296;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
+  t2.style.cssText = 'font-size:11.5px;color:var(--color-muted-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;';
   t2.textContent = m.s;
   txt.appendChild(t1); txt.appendChild(t2);
   var btn = document.createElement('a');
@@ -62,7 +72,7 @@
   // 「加微信」是个高承诺动作（要把陌生人放进通讯录）。改成先强调「免费」这个
   // 低门槛动作，加微信只是顺带的手段——和导航栏、首屏按钮的说法保持一致。
   btn.textContent = '免费咨询';
-  btn.style.cssText = 'flex-shrink:0;background:#B5442E;color:#FAF9F6;font-size:14.5px;font-weight:700;' +
+  btn.style.cssText = 'flex-shrink:0;background:var(--color-brand);color:var(--color-paper);font-size:14.5px;font-weight:700;' +
     'letter-spacing:1px;padding:11px 20px;border-radius:999px;text-decoration:none;';
   inner.appendChild(txt); inner.appendChild(btn);
   bar.appendChild(inner);

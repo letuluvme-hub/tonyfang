@@ -1,0 +1,114 @@
+{
+  "slug": "phy-dynamic-circuit",
+  "subject": "physics",
+  "point": "欧姆定律与动态电路",
+  "weight": "上海中考电学计算与选择必考",
+  "recall": [
+    "欧姆定律 <span class=\"m\">I = <span class=\"frac\"><span>U</span><span>R</span></span></span>。用它之前先想清楚这三个量是不是<b>同一段电路</b>的，串起来乱用是电学最大的错源。",
+    "串联时电流处处相等，<span class=\"m\">U = U<sub>1</sub> + U<sub>2</sub></span>，<span class=\"m\">R = R<sub>1</sub> + R<sub>2</sub></span>，电压按电阻分配。",
+    "并联时各支路电压都等于电源电压，<span class=\"m\">I = I<sub>1</sub> + I<sub>2</sub></span>，总电阻比任何一条支路都小。",
+    "电流表串在被测支路里，电压表并在被测元件两端。判断电路是串是并，先把电压表<b>看作断路</b>、电流表<b>看作导线</b>，再看剩下的元件怎么连。",
+    "动态电路的判断顺序是固定的，<b>判串并 → 总电阻怎么变 → 总电流怎么变 → 回到局部看各表</b>。四步走完再答，凭感觉猜对一半都不到。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "定值电阻 <span class=\"m\">R<sub>1</sub> = 10 Ω</span> 与滑动变阻器 <span class=\"m\">R<sub>2</sub></span> 串联接在电压恒为 <span class=\"m\">6 V</span> 的电源上。电流表测电路中的电流，电压表 <span class=\"m\">V<sub>1</sub></span> 测 <span class=\"m\">R<sub>1</sub></span> 两端电压，电压表 <span class=\"m\">V<sub>2</sub></span> 测 <span class=\"m\">R<sub>2</sub></span> 两端电压。当滑片移动使 <span class=\"m\">R<sub>2</sub></span> 的阻值<b>增大</b>时，三个电表的示数各如何变化？",
+      "hint": "按四步顺序走。先确定是串联，再问总电阻往哪边变。",
+      "steps": [
+        {
+          "do": "两个电阻串联，总电阻 <span class=\"m\">R = R<sub>1</sub> + R<sub>2</sub></span>。<span class=\"m\">R<sub>2</sub></span> 增大，所以 <span class=\"m\">R</span> <b>增大</b>。",
+          "why": "第一步和第二步。串联的总电阻就是相加，哪一个变大总的就变大。"
+        },
+        {
+          "do": "电源电压 <span class=\"m\">U = 6 V</span> 不变，由 <span class=\"m\">I = U / R</span> 得电流 <span class=\"m\">I</span> <b>减小</b>，电流表示数减小。",
+          "why": "第三步。这里的 U 和 R 都是整个电路的，配套用没问题。电源电压恒定是题目给的前提，缺了这一条这一步就不成立。"
+        },
+        {
+          "do": "<span class=\"m\">R<sub>1</sub></span> 是定值，<span class=\"m\">U<sub>1</sub> = I R<sub>1</sub></span>，<span class=\"m\">I</span> 减小所以 <span class=\"m\">U<sub>1</sub></span> <b>减小</b>，<span class=\"m\">V<sub>1</sub></span> 示数减小。",
+          "why": "第四步回到局部。定值电阻两端的电压永远跟着电流走，这是串联动态题里最稳的一个判断。"
+        },
+        {
+          "do": "由 <span class=\"m\">U<sub>2</sub> = U − U<sub>1</sub></span>，<span class=\"m\">U</span> 不变而 <span class=\"m\">U<sub>1</sub></span> 减小，所以 <span class=\"m\">U<sub>2</sub></span> <b>增大</b>，<span class=\"m\">V<sub>2</sub></span> 示数增大。",
+          "why": "用总电压减去已判断的那一段，比直接用 U₂ = I R₂ 靠谱。后者是「减小的电流乘增大的电阻」，两个方向打架，判断不出来。"
+        }
+      ],
+      "answer": "电流表示数<b>减小</b>，<span class=\"m\">V<sub>1</sub></span> 示数<b>减小</b>，<span class=\"m\">V<sub>2</sub></span> 示数<b>增大</b>。",
+      "pitfall": "判断 <span class=\"m\">U<sub>2</sub></span> 时用 <span class=\"m\">U<sub>2</sub> = I R<sub>2</sub></span>，电流在减、电阻在增，结果卡住或者瞎猜。遇到两个因素反向的乘积，一律换成「总量减去另一部分」来判断。",
+      "variant": "同一个电路，改成滑片移动使 <span class=\"m\">R<sub>2</sub></span> 阻值<b>减小</b>，三个表怎么变？（总电阻减小，电流增大，<span class=\"m\">V<sub>1</sub></span> 增大，<span class=\"m\">V<sub>2</sub></span> 减小。方向全部反过来，四步顺序一步都不用改。）"
+    },
+    {
+      "level": "中档",
+      "stem": "定值电阻 <span class=\"m\">R<sub>1</sub></span> 与滑动变阻器 <span class=\"m\">R<sub>2</sub></span> <b>并联</b>后接在电压恒定的电源上。电流表 <span class=\"m\">A</span> 接在干路，电流表 <span class=\"m\">A<sub>1</sub></span> 接在 <span class=\"m\">R<sub>1</sub></span> 支路，电压表接在电源两端。当 <span class=\"m\">R<sub>2</sub></span> 的阻值增大时，三个电表的示数各如何变化？",
+      "hint": "并联的关键在于各支路电压都等于电源电压。<span class=\"m\">R<sub>1</sub></span> 这条支路的电压变了吗？",
+      "steps": [
+        {
+          "do": "电压表接在电源两端，电源电压恒定，所以电压表示数<b>不变</b>。",
+          "why": "先解决最简单的那个。电源电压恒定是题目条件，跟电阻怎么变没有关系。"
+        },
+        {
+          "do": "并联时 <span class=\"m\">R<sub>1</sub></span> 两端电压等于电源电压，不变；<span class=\"m\">R<sub>1</sub></span> 又是定值，由 <span class=\"m\">I<sub>1</sub> = U / R<sub>1</sub></span> 得 <span class=\"m\">I<sub>1</sub></span> <b>不变</b>，<span class=\"m\">A<sub>1</sub></span> 示数不变。",
+          "why": "这是并联电路最重要的性质，也是它跟串联最大的区别。一条支路的变化影响不到另一条支路。"
+        },
+        {
+          "do": "<span class=\"m\">R<sub>2</sub></span> 两端电压也不变，阻值增大，由 <span class=\"m\">I<sub>2</sub> = U / R<sub>2</sub></span> 得 <span class=\"m\">I<sub>2</sub></span> <b>减小</b>。",
+          "why": "同样用支路电压恒定这一条。这里 U 不变 R 增大，方向明确，可以直接用欧姆定律判断。"
+        },
+        {
+          "do": "干路电流 <span class=\"m\">I = I<sub>1</sub> + I<sub>2</sub></span>，一个不变一个减小，所以 <span class=\"m\">I</span> <b>减小</b>，电流表 <span class=\"m\">A</span> 示数减小。",
+          "why": "并联的干路电流是各支路之和。这一步也印证了总电阻在增大，跟「并联中任一支路电阻增大则总电阻增大」是一回事。"
+        }
+      ],
+      "answer": "电压表示数<b>不变</b>，<span class=\"m\">A<sub>1</sub></span> 示数<b>不变</b>，干路电流表 <span class=\"m\">A</span> 示数<b>减小</b>。",
+      "pitfall": "把串联的习惯带进并联，认为 <span class=\"m\">R<sub>2</sub></span> 变了 <span class=\"m\">R<sub>1</sub></span> 的电流也跟着变。做题时先在图上确认电压表接的是哪一段，接在电源两端和接在某条支路两端，在并联里读数一样，一旦改成串联就完全不同。",
+      "variant": "把干路上再串一个定值电阻 <span class=\"m\">R<sub>0</sub></span>，其余不变，<span class=\"m\">R<sub>2</sub></span> 增大时 <span class=\"m\">A<sub>1</sub></span> 还不变吗？（会变大。<span class=\"m\">R<sub>2</sub></span> 增大使干路电流减小，<span class=\"m\">R<sub>0</sub></span> 上分掉的电压变小，并联部分两端电压反而升高，所以 <span class=\"m\">I<sub>1</sub></span> 增大。混联一出现，「支路互不影响」这条就不成立了。）"
+    },
+    {
+      "level": "压轴",
+      "stem": "电源电压恒定。定值电阻 <span class=\"m\">R<sub>1</sub> = 20 Ω</span> 与 <span class=\"m\">R<sub>2</sub></span> 通过开关 <span class=\"m\">S<sub>1</sub></span>、<span class=\"m\">S<sub>2</sub></span> 接入电路。只闭合 <span class=\"m\">S<sub>1</sub></span> 时电路中只有 <span class=\"m\">R<sub>1</sub></span> 工作，电流表示数为 <span class=\"m\">0.3 A</span>；<span class=\"m\">S<sub>1</sub></span>、<span class=\"m\">S<sub>2</sub></span> 都闭合时 <span class=\"m\">R<sub>1</sub></span> 与 <span class=\"m\">R<sub>2</sub></span> 并联，电流表（接在干路）示数为 <span class=\"m\">0.5 A</span>。求电源电压和 <span class=\"m\">R<sub>2</sub></span> 的阻值。",
+      "hint": "两种开关状态给了两个方程。先用哪一个能直接算出电源电压？",
+      "steps": [
+        {
+          "do": "只闭合 <span class=\"m\">S<sub>1</sub></span> 时电路中只有 <span class=\"m\">R<sub>1</sub></span>，它两端的电压就是电源电压，<span class=\"m\">U = I<sub>1</sub> R<sub>1</sub> = 0.3 × 20 = 6 V</span>。",
+          "why": "只有一个用电器的时候，它两端电压等于电源电压。两种状态里先挑简单的那个算，这是多状态电路题的通用做法。"
+        },
+        {
+          "do": "电源电压恒定，所以两个开关都闭合时电源电压仍是 <span class=\"m\">6 V</span>。",
+          "why": "「电源电压恒定」这五个字是把两种状态连起来的桥。题目不给这句，两个状态就没法互相借用数据。"
+        },
+        {
+          "do": "并联时 <span class=\"m\">R<sub>1</sub></span> 两端电压仍为 <span class=\"m\">6 V</span>，所以 <span class=\"m\">I<sub>1</sub> = 6 / 20 = 0.3 A</span> 保持不变。",
+          "why": "并联支路互不影响，R₁ 的电流跟单独接入时一模一样。这一步是解开第二问的关键。"
+        },
+        {
+          "do": "干路 <span class=\"m\">I = I<sub>1</sub> + I<sub>2</sub></span>，得 <span class=\"m\">I<sub>2</sub> = 0.5 − 0.3 = 0.2 A</span>。",
+          "why": "并联分流。干路电流减去已知支路，剩下的就是另一条。"
+        },
+        {
+          "do": "<span class=\"m\">R<sub>2</sub> = <span class=\"frac\"><span>U</span><span>I<sub>2</sub></span></span> = <span class=\"frac\"><span>6</span><span>0.2</span></span> = 30 Ω</span>。",
+          "why": "用 R₂ 自己那条支路的电压和电流。这里的 6 V 是支路电压，0.2 A 是支路电流，同一段电路，可以配套用。"
+        }
+      ],
+      "answer": "电源电压 <span class=\"m\">6 V</span>，<span class=\"m\">R<sub>2</sub> = 30 Ω</span>。",
+      "pitfall": "算 <span class=\"m\">R<sub>2</sub></span> 时用干路电流 <span class=\"m\">0.5 A</span>，得到 <span class=\"m\">12 Ω</span>。欧姆定律的三个量必须来自同一段电路，写式子前在草稿上标一句「这是 R₂ 这条支路的」。另一处是把两个状态的电流直接相减当成 <span class=\"m\">R<sub>2</sub></span> 的电流却不说明理由，考试里要写出「因为电源电压不变所以 <span class=\"m\">I<sub>1</sub></span> 不变」这一句才给分。",
+      "variant": "把电流表改接在 <span class=\"m\">R<sub>1</sub></span> 支路上，其余不变，两次读数会是多少？（两次都是 <span class=\"m\">0.3 A</span>。这时候电流表读不出 <span class=\"m\">R<sub>2</sub></span> 的任何信息，题目也就无解了。电表接在哪里决定了能测出什么，压轴题改的常常就是这一处。）",
+      "check": [
+        {
+          "label": "电源电压",
+          "accept": [
+            "6",
+            "6V"
+          ]
+        },
+        {
+          "label": "R2",
+          "accept": [
+            "30",
+            "30Ω"
+          ]
+        }
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
+    }
+  ]
+}

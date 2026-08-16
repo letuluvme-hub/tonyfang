@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<title>简单机械：杠杆画力臂和滑轮组数绳子 — 方拓工作室</title>
+<meta name="description" content="杠杆平衡条件、三种杠杆分类、定滑轮和动滑轮的区别、滑轮组绳子段数和机械效率的算法。三道题从杠杆平衡基础算力，到滑轮组求拉力和效率，再到杠杆加浮力的综合压轴。">
+<meta name="keywords" content="简单机械,简单机械例题,中考物理,简单机械解题方法,上海中考">
+<meta property="og:title" content="简单机械：杠杆画力臂和滑轮组数绳子 — 方拓工作室">
+<meta property="og:description" content="杠杆平衡条件、三种杠杆分类、定滑轮和动滑轮的区别、滑轮组绳子段数和机械效率的算法。三道题从杠杆平衡基础算力，到滑轮组求拉力和效率，再到杠杆加浮力的综合压轴。">
+<meta property="og:type" content="article">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://fangtuo.top/lianxi/phy-lever-pulley">
+<meta property="og:url" content="https://fangtuo.top/lianxi/phy-lever-pulley">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://fangtuo.top/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#FAF9F6">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"简单机械：杠杆画力臂和滑轮组数绳子","description":"杠杆平衡条件、三种杠杆分类、定滑轮和动滑轮的区别、滑轮组绳子段数和机械效率的算法。三道题从杠杆平衡基础算力，到滑轮组求拉力和效率，再到杠杆加浮力的综合压轴。","url":"https://fangtuo.top/lianxi/phy-lever-pulley","inLanguage":"zh-CN","datePublished":"2026-08-13","dateModified":"2026-08-13","educationalLevel":"初中 · 上海中考","isAccessibleForFree":true,"author":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"publisher":{"@type":"Person","name":"方拓","url":"https://fangtuo.top/"},"learningResourceType":"例题与解答","teaches":"简单机械","hasPart":[{"@type":"Question","name":"例 1（基础）","text":"一根均匀杠杆，支点 O 在中点。左端挂一个重 6 N 的物体 A，距支点 0.3 m。要使杠杆水平平衡，在右端距支点 0.2 m 处应施加多大的竖直向下的力 F？","acceptedAnswer":{"@type":"Answer","text":"F = 9 N"}},{"@type":"Question","name":"例 2（中档）","text":"用一个滑轮组将重 600 N 的物体匀速提升 2 m。滑轮组由一个定滑轮和一个动滑轮组成，动滑轮重 60 N，绕绳方式使得有 3 段绳子承担动滑轮。不计绳重和摩擦，求：（1）绳子自由端的拉力 F（2）绳子自由端移动的距离 s（3）滑轮组的机械效率 η","acceptedAnswer":{"@type":"Answer","text":"（1）F = 220 N（2）s = 6 m（3）η ≈ 90.9%"}},{"@type":"Question","name":"例 3（压轴）","text":"一根轻质杠杆 OA，O 为支点，A 端挂一个体积为 500 cm³、重 8 N 的物体。OB = 0.1 m，OA = 0.4 m，在 B 点施加竖直向下的力 F 使杠杆水平平衡。现将 A 端的物体浸没在水中（物体不碰容器底），求此时 F 的大小。（g = 10 N/kg，ρ水 = 1.0 × 10³ kg/m³）","acceptedAnswer":{"@type":"Answer","text":"F = 12 N"}}]}</script>
+<style>
+/* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+  --color-thesis-muted:    #5A6B7E;  /* 论文相关的次要说明文字 */
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还在收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 动效 ─────────────────────────────────────── */
+  /* 具名缓动，别再直接写 ease —— 浏览器默认的 ease 两头都慢，UI 状态变化用
+     指数型 ease-out 更跟手。overshoot / bounce 一律不用。 */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 150ms;
+  --dur-base:  250ms;
+  --dur-long:  400ms;
+
+  /* ── 版心宽度（见 assets/base.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/noto-serif-sc-core.16dd0703.woff2') format('woff2-variations');
+  unicode-range: U+27-29,U+2B,U+2D-39,U+3D,U+3F,U+41-50,U+52-59,U+5F,U+61-69,U+6B-70,U+72-77,U+79-7A,U+A5,U+B7,U+2013-2014,U+2190,U+2460-2469,U+3000-3002,U+3008-3011,U+3014-3015,U+4E00-4E01,U+4E03,U+4E07,U+4E09-4E0B,U+4E0D-4E0E,U+4E13,U+4E16,U+4E18,U+4E1A,U+4E1C-4E1D,U+4E22,U+4E24-4E25,U+4E2A,U+4E2D,U+4E39-4E3B,U+4E3D,U+4E48-4E49,U+4E4B,U+4E4E,U+4E5D,U+4E5F-4E61,U+4E66,U+4E70-4E71,U+4E86,U+4E88,U+4E8B-4E8C,U+4E8E,U+4E91-4E92,U+4E94,U+4EA4,U+4EA7,U+4EAD-4EAE,U+4EB5,U+4EBA,U+4EC0,U+4ECA,U+4ECE,U+4ED6,U+4ED9,U+4EE3,U+4EE5,U+4EF6-4EF7,U+4EFB,U+4EFD,U+4F0D,U+4F17-4F18,U+4F1A,U+4F20,U+4F38,U+4F3C,U+4F46,U+4F4D-4F4F,U+4F53,U+4F55,U+4F59,U+4F5C,U+4F60,U+4F7F,U+4F8B,U+4F8D,U+4F9B,U+4FA7,U+4FDD,U+4FDF,U+4FE1,U+4FEF,U+500D,U+5019,U+501F,U+5021,U+503A,U+503C,U+503E,U+5047,U+505A,U+505C,U+5065,U+507F,U+50CF,U+5112,U+5143,U+5148-5149,U+514D,U+5165,U+5168,U+516B-516D,U+5171,U+5173-5174,U+5176-5178,U+517C,U+5185,U+518D,U+5199,U+51A0,U+51A4,U+51B0,U+51B2-51B3,U+51B5,U+51C0,U+51C6,U+51D1,U+51E0,U+51ED,U+51F8,U+51FA,U+51FD,U+5206-5207,U+5212,U+5217-521B,U+521D,U+5224,U+522B,U+5230,U+5236,U+523B,U+5242,U+524D,U+5265,U+5269,U+529B,U+529E-52A1,U+52A8,U+52B2-52B3,U+5316,U+533A,U+5341,U+5343,U+5347,U+534A,U+534E,U+5352,U+5355,U+5357,U+5361,U+5370,U+5373-5374,U+5377,U+5386,U+538B,U+539A,U+539F,U+53BB,U+53C1-53C2,U+53C8,U+53CA-53CD,U+53D1,U+53D6,U+53D8-53D9,U+53E3-53E5,U+53E9-53EB,U+53EF-53F1,U+53F3,U+53F7,U+5403-5404,U+5408,U+540C-540E,U+5411,U+5417,U+541B,U+542C,U+5438,U+543E,U+544A,U+5468,U+5473,U+547D,U+5484,U+548C,U+54A8,U+54C1,U+54CD,U+54EA,U+5510,U+558A,U+55DC,U+561B,U+5668,U+566B,U+56DB,U+56DE,U+56E0,U+56E2,U+56F4,U+56FA,U+56FD-56FE,U+5706,U+5708,U+5723,U+5728,U+5730,U+573A,U+5750-5751,U+5757,U+575A,U+578B,U+57CE,U+57DF,U+57FA,U+5806,U+586B,U+5883,U+58F3,U+58F9,U+5904,U+5907,U+590D,U+5916,U+591A,U+591C,U+591F,U+5927,U+5929-592A,U+5931,U+5934,U+5949,U+594F,U+5957,U+597D,U+5982,U+5996,U+59CB,U+5A92,U+5AE1,U+5B50,U+5B54,U+5B57,U+5B63,U+5B66,U+5B69,U+5B81,U+5B88-5B89,U+5B8B-5B8C,U+5B98,U+5B9A,U+5B9C-5B9E,U+5BA1,U+5BA4,U+5BB6,U+5BB9,U+5BBD,U+5BCC,U+5BD2,U+5BF8-5BF9,U+5BFC,U+5C0A,U+5C0F,U+5C11,U+5C1D,U+5C31,U+5C38,U+5C3A,U+5C3E-5C40,U+5C42,U+5C48,U+5C4A,U+5C4F,U+5C5E,U+5C65,U+5C71,U+5D07,U+5D29,U+5DE5-5DE6,U+5DEE,U+5DF1,U+5E02,U+5E08,U+5E18,U+5E26,U+5E2E,U+5E38,U+5E72-5E74,U+5E7C,U+5E7F,U+5E8F-5E90,U+5E93-5E95,U+5E9F,U+5EA6,U+5EF6,U+5EFA,U+5F00,U+5F0F,U+5F17,U+5F1F-5F20,U+5F3A,U+5F52-5F53,U+5F55,U+5F62,U+5F71,U+5F80,U+5F84,U+5F88,U+5F8A-5F8B,U+5F97-5F98,U+5FAA,U+5FB7,U+5FC3,U+5FC5-5FC6,U+5FD8,U+5FF5,U+5FFD,U+6001,U+600E,U+6015,U+601D,U+6020,U+6027,U+602A,U+603B,U+6052,U+606D,U+606F-6070,U+60A3,U+60A6,U+60C5,U+60DF,U+60EF,U+60F3,U+6108,U+610F,U+611A,U+611F,U+613F,U+6155,U+6162,U+61C2,U+6210-6211,U+6216,U+6240,U+624B,U+624D-624E,U+6252-6253,U+6263,U+6267,U+6276,U+6279,U+627E,U+6280,U+6284,U+628A,U+6293,U+6295,U+62A0,U+62A2,U+62A5,U+62C6,U+62C9,U+62D3,U+62D6,U+62E9,U+62FC,U+62FF,U+6307,U+6309,U+6311,U+6362,U+636E,U+6389,U+6392,U+63A2,U+63A5,U+63A7-63A8,U+63D0,U+63D2,U+63F4,U+641E,U+642C-642D,U+6458,U+6478,U+64CD,U+6512,U+6536,U+6539,U+653E,U+6545,U+6548,U+6559,U+655B,U+6562,U+6566,U+6570,U+6574,U+6587,U+6597,U+6599,U+65AD,U+65AF-65B0,U+65B9,U+65C1,U+65E0,U+65E2,U+65E5-65E6,U+65E8,U+65F6,U+660E,U+6613,U+662F,U+664B,U+665A,U+666E-666F,U+6691,U+66AE,U+66F2,U+66F4,U+66FF-6700,U+6708-6709,U+671B,U+671F,U+6728,U+672A-672C,U+672F,U+673A,U+6742,U+6746,U+674E,U+6750,U+6760-6761,U+6765,U+6768,U+677E-677F,U+6784,U+6789,U+6790,U+679C-679D,U+67B6,U+67D3,U+67E5,U+6807,U+680F,U+6821,U+6837-6838,U+683C,U+6848,U+6863,U+68AF-68B0,U+68C0,U+690D,U+695A,U+697C,U+6982,U+69DB,U+6A21,U+6B21,U+6B23,U+6B3E,U+6B63,U+6B65,U+6B67,U+6B7B,U+6BB5,U+6BCF,U+6BD4-6BD5,U+6C14,U+6C27,U+6C34,U+6C42,U+6C47,U+6C5F,U+6CA1,U+6CD5,U+6CE5,U+6D0B,U+6D17,U+6D1B,U+6D1E,U+6D3B,U+6D3E,U+6D41,U+6D4B,U+6D4F,U+6D53,U+6D66,U+6D6E,U+6D77,U+6D88,U+6D9F,U+6DB2,U+6DE4,U+6DF1,U+6E05,U+6E0A,U+6E23,U+6E38,U+6E83,U+6E90,U+6EB6,U+6ED1,U+6EE1,U+6EE4,U+6F0F,U+6FC2,U+6FEF,U+706F,U+7075,U+70AB,U+70B9,U+70ED,U+7109,U+7126,U+7167,U+7194,U+719F,U+7206,U+722C,U+7231,U+724C-724D,U+7261,U+7269,U+72EC,U+732E,U+7387,U+738B,U+73A9,U+73AF-73B0,U+73ED,U+7406,U+7434,U+751A,U+751F,U+7528,U+7535,U+753B,U+754C,U+7559,U+7565,U+7591,U+75D5,U+767D-767E,U+7684,U+76AE,U+76CA,U+76D0-76D2,U+76D8,U+76EE-76EF,U+76F2,U+76F4,U+76F8,U+7701,U+770B,U+771F,U+773C,U+7740,U+77AC,U+77E3,U+77E5,U+77ED,U+7801,U+7814,U+781A,U+7834,U+7840,U+7855,U+786E,U+78B0-78B1,U+793A,U+793C,U+793E,U+79B9,U+79CB,U+79CD,U+79D1-79D2,U+7A00,U+7A0B,U+7A0D,U+7A33,U+7A3F,U+7A76,U+7A7A,U+7A81,U+7ACB,U+7AD9,U+7ADE,U+7AE0,U+7AF9,U+7AFF,U+7B11,U+7B14,U+7B28,U+7B2C,U+7B49,U+7B54,U+7B56,U+7B7E,U+7B80,U+7B97,U+7BA1,U+7BC7,U+7C7B,U+7C97,U+7CBE,U+7CFB,U+7D20,U+7D2F,U+7EA2,U+7EA6-7EA7,U+7EAF,U+7EBF,U+7EC3-7EC4,U+7EC6-7EC7,U+7ECF,U+7ED3,U+7ED9,U+7EDF,U+7EF3-7EF4,U+7EFC-7EFD,U+7EFF,U+7F29,U+7F3A,U+7F51,U+7F57,U+7F6E,U+7FA4,U+7FFB,U+8001,U+8003,U+8005,U+800C,U+8033,U+804A,U+8054,U+805A,U+8086,U+80B2,U+80CC,U+80DC,U+80F6,U+80FD,U+811A,U+8131,U+817F,U+81C2,U+81EA,U+81F3-81F4,U+822A,U+8272,U+827A,U+8282,U+82B1,U+82D4,U+82F1,U+8303,U+8349,U+83B2,U+83B7,U+83CA,U+83F1,U+843D,U+845B,U+84DD,U+8513,U+8543,U+85CF,U+864E,U+866B,U+8679,U+867D,U+8700,U+8822,U+8840,U+884C,U+8861,U+8865,U+8868,U+88AB,U+88C5,U+897F,U+8981,U+89C1-89C2,U+89C4,U+89C6,U+89C8-89C9,U+89D2,U+89E3,U+8A00,U+8BA1-8BA2,U+8BA4,U+8BA9,U+8BAD-8BAE,U+8BB0,U+8BB2,U+8BBA,U+8BBF,U+8BC1,U+8BC4,U+8BC6,U+8BCD,U+8BD1,U+8BD5,U+8BDD,U+8BE2,U+8BE5,U+8BED,U+8BEF,U+8BF1,U+8BF4,U+8BF7-8BF8,U+8BFB,U+8BFE,U+8C01,U+8C03,U+8C08,U+8C13,U+8D1F,U+8D23-8D24,U+8D26-8D28,U+8D2B,U+8D30,U+8D35,U+8D39,U+8D4B,U+8D5B,U+8D70,U+8D77,U+8D8A-8D8B,U+8DB3,U+8DD1,U+8DDD,U+8DDF,U+8DE8,U+8DEF,U+8DF3,U+8DF5,U+8E29,U+8EAB,U+8F6C,U+8F6E,U+8F74,U+8F85,U+8F9E,U+8FB9,U+8FBE,U+8FC1,U+8FC7,U+8FD0-8FD1,U+8FD8-8FD9,U+8FDB-8FDC,U+8FDE,U+8FF0,U+8FFD,U+9001,U+9009,U+900F-9010,U+901A,U+901F,U+9038,U+903E,U+9047,U+904D,U+9053,U+90A3,U+90CA,U+90D1,U+90E8,U+90FD,U+914D,U+9178,U+9192,U+91C7,U+91CA,U+91CC-91CD,U+91CF,U+91D1,U+9488,U+949F,U+94B1,U+94C1,U+94ED,U+94FE,U+9519,U+9521,U+955C,U+957F,U+95E8,U+95EE,U+95F4,U+95FB,U+9605,U+961F,U+9633,U+9636,U+963B,U+9644,U+9646,U+9648,U+964B,U+964D,U+9676,U+9686,U+9690,U+9694,U+969C,U+96BE,U+96C6,U+96F6,U+9700,U+9707,U+9752,U+9760,U+9762,U+9875-9876,U+987A,U+9884,U+9890,U+9898,U+989D,U+98CE,U+98DF,U+9996,U+9999,U+99A8,U+9A6C,U+9A8C,U+9AA8,U+9AD8,U+9C7C,U+9C9C,U+9E3F,U+9EC4,U+9ED8,U+9F99,U+FF01,U+FF03-FF06,U+FF08-FF20,U+FF3B,U+FF3D,U+FF3F,U+FF5B-FF5E;
+}
+@font-face {
+  font-family: 'Noto Serif SC';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/assets/fonts/noto-serif-sc-ext.c62b30c8.woff2') format('woff2-variations');
+  unicode-range: U+21-23,U+25-26,U+2A,U+2C,U+3A-3C,U+3E,U+40,U+5A-5B,U+5D,U+6A,U+71,U+78,U+7B-7E,U+B0,U+B2,U+D7,U+F1,U+101,U+12B,U+3C8,U+1E45,U+1E47,U+1E6D,U+207A-207B,U+2191-2193,U+2212,U+2248,U+2500,U+25CB,U+25CF,U+2713,U+2717,U+4E14,U+4E45,U+4E50,U+4E89,U+4E8F,U+4E9B,U+4EAB-4EAC,U+4EBF,U+4ECB,U+4ECD,U+4ED3,U+4EEA,U+4EEC,U+4F01,U+4F24,U+4F2A,U+4F30,U+4F5B,U+4F73,U+4F9D,U+4FBF,U+4FD7,U+4FEE,U+5012,U+504F,U+5077,U+50A8,U+513F,U+514B,U+5151,U+517B,U+5192,U+51B7,U+51E1,U+51FB,U+5229,U+5237-5238,U+523A,U+5267,U+526F,U+52BF,U+52C7,U+5305,U+5317,U+533B,U+5356,U+535A,U+5360,U+5366,U+5371,U+538C,U+53C9,U+53D7,U+53E0,U+53F2,U+53F8,U+5410,U+5426,U+542B,U+542F,U+5435,U+5439,U+543B,U+5458,U+54AF,U+552E-552F,U+559C,U+55D4,U+5654,U+56F0,U+5747,U+574F,U+5768,U+57CB,U+5802,U+58A8,U+58EB,U+58F0,U+592E,U+5938,U+5947,U+5973,U+5999,U+59FF,U+5B58,U+5B64,U+5B83,U+5B87,U+5B8F,U+5B97,U+5B99,U+5BA3,U+5BB3,U+5BC6,U+5BDF,U+5C1A,U+5C3D,U+5C45,U+5DE8,U+5DF2,U+5DF4,U+5E01,U+5E03,U+5E0C,U+5E45,U+5E55,U+5E76,U+5E97,U+5F02,U+5F15,U+5F26,U+5F31,U+5F39,U+5F69,U+5F7B-5F7C,U+5F81,U+5F85,U+5FAE,U+5FD7,U+5FE7,U+5FEB,U+6028,U+604B,U+6050,U+6068,U+6084,U+60AC,U+60B2,U+60D5,U+60E8,U+614C,U+614E,U+6167,U+618E,U+620F,U+6212,U+6218,U+622A,U+6237,U+623F,U+626B,U+6270,U+627F,U+6297-6298,U+629B,U+62AC,U+62B1,U+62B5,U+62C5,U+62CE,U+62D0,U+62E8,U+62EC,U+6301-6302,U+6321,U+6323-6325,U+635F,U+63CF,U+63ED,U+6446,U+6491,U+649E,U+64CE,U+652F,U+653F,U+6577,U+65A5,U+65CB,U+65E7,U+663E,U+667E,U+6682,U+66B4,U+66FC,U+670D,U+6740,U+6743,U+675F,U+676F,U+6781,U+67D0,U+67F4,U+6839,U+6846,U+684C,U+6876,U+69C3,U+6A2A,U+6B22,U+6B62,U+6B64,U+6B6A,U+6B8B,U+6BCD,U+6BD2,U+6C38,U+6CAB,U+6CBB,U+6CBF,U+6CE1-6CE2,U+6CE8,U+6CFC,U+6D45,U+6D4E,U+6D51,U+6D6A,U+6D85,U+6DA6,U+6DA8,U+6DE1,U+6DEB,U+6DF7,U+6E29,U+6E32,U+6E34,U+6EA2,U+6EDA,U+6EDE,U+706B,U+706D,U+70BD,U+70C8,U+70DF,U+70E7,U+7136,U+7184,U+71D5,U+7236,U+7247,U+7259,U+725B,U+7279,U+72B6,U+72E0,U+730E,U+731B-731C,U+7403,U+7529,U+7531,U+7537,U+7597,U+75BC,U+75C5,U+75C7,U+75D2,U+75DB,U+75F4,U+7686,U+76C8,U+76DB,U+7709,U+776C,U+7897,U+78C1,U+78E8,U+795E,U+7968,U+7985,U+79BB,U+79EF-79F0,U+79FB,U+7A7F,U+7A84,U+7A97,U+7AEF,U+7B52,U+7C38,U+7C92,U+7C98,U+7D22,U+7D27,U+7E41,U+7EAA,U+7EB3,U+7EB5,U+7EB9,U+7EC8,U+7ECD,U+7ED5,U+7EDD-7EDE,U+7EE7,U+7EEA,U+7EED,U+7EF7,U+7F18,U+7F1A,U+7F1D,U+7F20,U+7F8E,U+806A,U+8087,U+8089,U+80A1,U+80AF,U+80C0,U+8109,U+8138,U+8206,U+8212,U+82CF,U+82D7,U+82E6,U+8361,U+8363,U+836F,U+8377,U+840D,U+8574,U+8584,U+8651,U+865A,U+878D,U+884D,U+8870,U+88C1-88C2,U+89E6,U+8B66,U+8BA8,U+8BC9-8BCA,U+8C0B,U+8C0E,U+8C1B,U+8C28,U+8C31,U+8C61,U+8D22,U+8D2A,U+8D2C-8D2D,U+8D34,U+8D44,U+8D5A,U+8D5D,U+8D62,U+8D76,U+8D85,U+8DA3,U+8DCC,U+8E0F,U+8EB2,U+8F2A,U+8F66,U+8F7B,U+8F7D,U+8F83,U+8F90,U+8F93,U+8FDD,U+8FEB,U+8FF9,U+9000,U+9006,U+9012,U+9020,U+903C,U+907F,U+90AA,U+949E,U+94A9,U+9501,U+952E,U+95ED,U+95F8,U+9614,U+9634,U+963F-9640,U+9645,U+9650,U+9662,U+9664,U+9669,U+968F,U+96F7,U+9709,U+9759,U+975E,U+9879,U+9886,U+989C,U+98A0,U+98D8-98D9,U+996D,U+997F,U+9988,U+9A82,U+9E3D;
+}
+/* ── 基础 ─────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--color-canvas);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
+header, nav, main, section, article, aside, footer { display: block; }
+
+a { color: var(--color-ink); text-decoration: none; }
+a:hover { color: var(--color-brand); }
+
+/* ── 焦点可见 ─────────────────────────────────────── */
+/* 在这之前全站没有任何 :focus 规则。键盘用户只能靠浏览器默认焦点环，而默认环
+   在铁锈红 CTA（--color-brand）上对比度不足，等于看不出焦点落在哪。
+   全站 650 个 <a> 和 50 个 <button> 都吃这条。
+   用 :focus-visible 而不是 :focus —— 鼠标点击不出环，只有键盘 Tab 才出。
+   不给焦点环加过渡：环若淡入，键盘用户在淡入的那段时间是没有指示的。 */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* 深色底上的元素改用纸色环。实测对比度：墨色 #26251F 压在铁锈红 #B5442E 上
+   只有 2.80:1，不过 WCAG 非文本对比度 3:1 那条；换成纸色 #FAF9F6 是 5.21:1。
+   墨色区（--color-ink）上更极端 —— 同色，1.00:1，完全看不见。 */
+[style*="background:var(--color-brand)"]:focus-visible,
+[style*="background:var(--color-ink)"]:focus-visible,
+[style*="background:var(--color-ink)"] a:focus-visible,
+[style*="background:var(--color-ink)"] button:focus-visible,
+#ft-cta-bar-inner a:focus-visible,
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-paper);
+}
+
+/* 上面那组属性选择器只认内联 style 上的深色底。/cycle/、/glueball/、/ku/ 三个
+   科普页是 class 驱动的，深色底写在它们自己的 :root 里，选择器够不着 ——
+   所以给它们的 <html> 标了 data-theme="dark"，整页的焦点环直接换纸色。
+   不改用 currentColor：正文里那些灰字（muted-3 压在纸面上约 2.2:1）会拿到
+   一个同样看不清的环。 */
+
+/* ── 数字对齐 ─────────────────────────────────────── */
+/* 成列的数字要用等宽数形，否则每行宽度不一，竖着看是歪的。
+   只给表格和统计数字加，跑在正文里的数字（「48 小时」「¥100/千字」）保持
+   比例数形更好看。博客列表的日期本来就是 monospace，天然等宽，不用管。 */
+table,
+.nums,
+[data-nums] {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── FAQ 展开图标 ─────────────────────────────────── */
+/* 四个服务页的 FAQ 共用这个加号，展开时转 45° 变成叉。
+   旋转必须落在 ::before 上，不能落在 .faq-icon 自己身上。元素一旦 rotate，
+   浏览器算的是整个盒子转过去的外接矩形：原来那版图标是个 11×31 的窄条
+   （31px 来自继承的 1.7 行高），转 45° 外接矩形有 30px 宽，比盒子本身宽出
+   7px，整行的 scrollWidth 跟着涨，逐元素查溢出时一直报这一处。加号本体只有
+   10px 见方，转起来外接 14px，放进 24px 的方框绰绰有余，一点不外溢。
+   开合状态直接从 .faq-item 的 data-open 读，各页 JS 不再写内联 transform，
+   关掉 JS 时首条默认展开的样子也对。 */
+.faq-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.faq-icon::before {
+  content: "+";
+  display: block;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.faq-item[data-open="1"] .faq-icon::before { transform: rotate(45deg); }
+
+/* ── 动效偏好 ─────────────────────────────────────── */
+/* 系统开了「减弱动态效果」就把动画停掉。全站原来只有 /ku/ 和 /glueball/ 两个
+   页面写了这条，其余 44 页没有 —— 首页那个 2.6 秒无限脉动的 CTA 和建站页无限
+   闪烁的光标，前庭敏感的读者关不掉。
+   animation-iteration-count 必须一起设 1：只把 duration 压到 0.01ms 的话，
+   infinite 动画会以每秒十万次的频率空转，比不改还糟。 */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* ── 版心 ─────────────────────────────────────────── */
+/* 移动优先：375px 单列。宽度写在这里而不是内联 style 上，桌面断点才能干净地接管。 */
+.shell {
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ── 站内导航条 ───────────────────────────────────── */
+/* 四个主页面的 header 下面各挂一条，四项固定：边读边练 / 中考干货 / 一对一辅导 /
+   实操笔记。三个中考页面原来各自指来指去，读者不知道全站到底有几个去处，这一条
+   是把去处一次摊开。
+   当前页那项写成 <span aria-current="page">，不做成链接 —— 点了不动的链接会让人
+   以为页面卡住了。
+   四项合计 324px，375px 的版心（去掉左右各 22px 还剩 331px）刚好排得下；320px 排
+   不下，所以留了横向滚动。不用 flex-wrap，换行之后导航条会长成两行的方块，和
+   header 挤在一起分不清主次。滚动条不藏，窄屏是唯一露出它的场合，正好当提示。 */
+.sitenav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* 药丸内边距 10px 而不是更宽松的 13px，是为了让四项在 375px 下正好排得下
+   （四项合计 324px，版心去掉左右各 22px 还剩 331px）。再宽一点第四项就要被切一半。 */
+.sitenav > * {
+  flex-shrink: 0;
+  font-size: 13px;
+  line-height: 1;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.sitenav > [aria-current="page"] {
+  background: var(--color-tutoring-tint);
+  border-color: var(--color-tutoring-border);
+  color: var(--color-tutoring);
+  font-weight: 700;
+}
+
+/* 底部悬浮咨询条（cta-bar.js 注入）跟随正文列宽度。同样只在这里定宽 ——
+   JS 那边不写 max-width / 左右 padding，否则内联样式会压过断点。
+   box-sizing 必须是 border-box：默认的 content-box 会把左右内边距加在 max-width
+   之外，悬浮条就比正文列宽出两个 padding（旧版宽 32px，只是窄屏被视口裁掉没露出来）。 */
+#ft-cta-bar-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* ≥480px：仍是手机宽度，但给这张「纸」加上投影，和灰底分开 */
+@media (min-width: 480px) {
+  body { padding: 0; }
+  .shell {
+    min-height: 100vh;
+    box-shadow: 0 12px 48px rgba(38, 37, 31, 0.14);
+  }
+}
+
+/* ≥768px：平板与小笔记本。原来这一档是空的，375px 一路顶到 900px，
+   iPad 竖屏（768）和多数分屏窗口都落在这个区间里，是最该补的一档。 */
+@media (min-width: 768px) {
+  .shell { max-width: var(--shell-w-tablet); }
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: 34px !important;
+    padding-right: 34px !important;
+  }
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-tablet);
+    padding-left: 34px;
+    padding-right: 34px;
+  }
+}
+
+/* ≥900px：桌面。正文列 640px，中文约 33 字/行。 */
+@media (min-width: 900px) {
+  .shell {
+    max-width: var(--shell-w-desktop);
+    box-shadow: 0 0 0 1px rgba(38, 37, 31, 0.07),
+                0 24px 64px rgba(38, 37, 31, 0.16);
+  }
+
+  /* 区块左右留白 22px → 48px。用属性选择器只命中内边距含 22px 的直接子区块，
+     避开 404 页 logo（margin-bottom:22px）、首页数据行（30px）这类误伤。 */
+  .shell > [style*="padding"][style*="22px"],
+  #menu-panel {
+    padding-left: var(--shell-pad-wide) !important;
+    padding-right: var(--shell-pad-wide) !important;
+  }
+
+  /* 底部悬浮咨询条与正文列同宽（配合 cta-bar.js 的 #ft-cta-bar-inner） */
+  #ft-cta-bar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+    padding-left: var(--shell-pad-wide);
+    padding-right: var(--shell-pad-wide);
+  }
+
+  /* 桌面没有「长按识别」，隔着屏幕拿手机扫，二维码放大一档更好扫。
+     图、外层定宽容器、加载失败的占位块内联尺寸都是 132px，一并放大。 */
+  #wechat [style*="132px"] { width: 160px !important; }
+  #wechat [style*="height:132px"] { height: 160px !important; }
+}
+/* ── 正文里的生词 ─────────────────────────────────── */
+/* 用 button 而不是 span：键盘 Tab 得到，读屏会念出「按钮」，
+   而且能吃上 base.css 里已有的 :focus-visible 焦点环。
+   button 的浏览器默认样式要全部清掉，否则正文里会冒出一个个小方块。 */
+.w {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  border-bottom: 1px dashed var(--color-tutoring);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.w:hover { color: var(--color-tutoring); }
+
+/* 已经点开过的词换成实线，读者一眼看得出自己查过哪些 */
+.w.seen { border-bottom-style: solid; }
+
+/* 当前正在看的那个词高亮，从底部卡片抬眼回正文时能找回位置 */
+.w.on {
+  background: var(--color-tutoring-tint);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px var(--color-tutoring-tint);
+}
+
+/* ── 释义卡（底部抬起）───────────────────────────── */
+/* 做成贴底的卡片而不是浮在单词旁边的气泡：气泡要算位置，靠近视口边缘还得翻
+   面，手机上十有八九会被裁掉一半。贴底不用算，长文里点最后一行的词也一样稳。
+   z-index 压过 cta-bar.js 的悬浮条（9990），卡片开着的时候把它盖住。 */
+#gloss {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9995;
+  transform: translateY(110%);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+#gloss.on { transform: translateY(0); }
+
+#gloss-inner {
+  box-sizing: border-box;
+  max-width: var(--shell-w-mobile);
+  margin: 0 auto;
+  background: var(--color-paper);
+  border-top: 2px solid var(--color-tutoring);
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -8px 32px rgba(38, 37, 31, 0.22);
+  padding: 16px 22px calc(18px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 768px) {
+  #gloss-inner { max-width: var(--shell-w-tablet); padding-left: 34px; padding-right: 34px; }
+}
+
+@media (min-width: 900px) {
+  #gloss-inner { max-width: var(--shell-w-desktop); padding-left: var(--shell-pad-wide); padding-right: var(--shell-pad-wide); }
+}
+
+/* ── 生词表 ───────────────────────────────────────── */
+/* 表格而不是卡片列表：读者要竖着扫一列中文释义，表格天然对齐。
+   在 375px 里塞五列会挤，所以拆成每词一行的块，靠边框分组。 */
+.vocab { border-top: 1px solid var(--color-rule); }
+
+.vocab-row {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.vocab-w {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-ink);
+  word-break: break-word;
+}
+
+.vocab-ipa {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-muted-3);
+  margin-left: 6px;
+}
+
+.vocab-tag {
+  font-size: 10.5px;
+  font-family: var(--font-mono);
+  border-radius: 4px;
+  padding: 1px 6px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.vocab-tag.core { color: var(--color-tutoring); background: var(--color-tutoring-tint); }
+.vocab-tag.ext { color: var(--color-muted); background: var(--color-paper-2); }
+
+/* 盖住释义做自测。用 visibility 而不是 display：留着原来的行高，
+   盖住前后表格不跳动，读者视线不用重新找行。 */
+.vocab.masked .vocab-cn > span { visibility: hidden; }
+
+.vocab.masked .vocab-cn {
+  background: repeating-linear-gradient(
+    90deg, var(--color-paper-2), var(--color-paper-2) 8px,
+    var(--color-border) 8px, var(--color-border) 9px);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* 盖住状态下点单行临时揭开，想不起来的那个词不用整表还原 */
+.vocab.masked .vocab-cn.peek { background: none; }
+.vocab.masked .vocab-cn.peek > span { visibility: visible; }
+
+/* ── 例题：解答块 ─────────────────────────────────── */
+/* 默认收起，读者不点就看不到答案。这是整个数理页面的核心动作，
+   对应站内《错题整理》《难题与压轴》讲的「先独立做再对答案」。
+   用 hidden 属性 + [hidden] 兜底：老 Safari 对 hidden 的默认样式不可靠，
+   而且页面里有 display:flex 的子块会把 hidden 顶掉。 */
+.solution[hidden] { display: none !important; }
+
+.step {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 9px 0;
+  border-top: 1px solid var(--color-rule);
+}
+
+.step-n {
+  flex-shrink: 0;
+  width: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-tutoring);
+  padding-top: 2px;
+}
+
+.step-do { font-size: 14.5px; color: var(--color-ink-2); margin-bottom: 3px; }
+.step-why { font-size: 13px; color: var(--color-muted); }
+
+/* ── 数学式子 ─────────────────────────────────────── */
+/* 不引 MathJax / KaTeX：全站零外部 JS 依赖这条不破，而且一个公式库
+   比整个站的 JS 加起来还大。中考范围的式子用 sup/sub 加 Unicode 够写。 */
+/* 不加 white-space: nowrap。加了短式子确实不会断，但长式子
+   （PD = y_P − y_D = (−x²+2x+3) − (−x+3) = −x²+3x）在 375px 下直接顶出版心，
+   右边一截看不见也滚不到 —— 试过一版，例 2 第三步的结果整段被切掉。
+   现在让它跟着空格换行，作者在运算符两侧留了空格，断点就落在运算符处。
+   真需要整行不断的长式子写成 .m-block，那个有自己的横向滚动。 */
+.m {
+  font-family: var(--font-mono);
+  font-size: 0.96em;
+  overflow-wrap: break-word;
+}
+
+/* 长式子在 375px 下会顶破版心，给它自己的横向滚动，别让整页横滚 */
+.m-block {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  background: var(--color-paper-2);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+/* 分数。上下两行加一条横线，比写成 a/b 好读，尤其嵌套的时候 */
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  vertical-align: middle;
+  text-align: center;
+  font-size: 0.85em;
+  line-height: 1.25;
+  margin: 0 2px;
+}
+
+.frac > span:first-child { border-bottom: 1px solid currentColor; padding: 0 3px; }
+.frac > span:last-child { padding: 0 3px; }
+
+/* ── 通用小按钮 ───────────────────────────────────── */
+.pbtn {
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  background: var(--color-paper-2);
+  color: var(--color-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pbtn:hover { color: var(--color-tutoring); border-color: var(--color-tutoring-border); }
+
+/* 跟 .solution[hidden] 一个道理，而且这里更要紧：按钮上写着 display:block 的内联
+   样式，内联样式压过 [hidden] 的 UA 规则，关掉 JS 时按钮照样显示。读者点它没有
+   任何反应（展开是 JS 做的），而这时解答本来就是摊开的，那个按钮纯属误导。 */
+.pbtn[hidden] { display: none !important; }
+
+.pbtn.primary {
+  background: var(--color-tutoring-tint);
+  color: var(--color-tutoring);
+  border-color: var(--color-tutoring-border);
+  font-weight: 700;
+}
+
+/* ── 答题：把结果填进来再判 ─────────────────────────────
+   之前数理化的题只有「看解答」一个动作，读者自己看完自己认对错。
+   现在先填答案再判，判完才展开解答。判不了的题（证明、实验现象描述）
+   不给填空，保持原来的展开方式。 */
+
+.pcheck {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 13px 14px;
+  margin-bottom: 12px;
+}
+
+.pcheck[hidden] { display: none !important; }
+
+.pcheck-hd {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--color-tutoring);
+  margin-bottom: 10px;
+}
+
+.pblank { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+.pblank-lb {
+  flex: 0 0 auto;
+  max-width: 42%;
+  font-size: 13.5px;
+  color: var(--color-ink-3);
+  line-height: 1.4;
+}
+.pblank-in {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.pblank-in:focus { outline: 2px solid var(--color-tutoring-border); outline-offset: 1px; }
+.pblank-mk { flex: 0 0 auto; width: 18px; font-size: 15px; text-align: center; }
+
+/* 判过之后：对的收绿，错的收红，两种状态都要在浅色和深色下看得清 */
+.pblank.ok .pblank-in { border-color: var(--color-ok); }
+.pblank.ok .pblank-mk { color: var(--color-ok); }
+.pblank.no .pblank-in { border-color: var(--color-brand); }
+.pblank.no .pblank-mk { color: var(--color-brand); }
+
+.pcheck-out { font-size: 13px; line-height: 1.75; margin-top: 10px; }
+.pcheck-out[hidden] { display: none !important; }
+.pcheck-out .ok { color: var(--color-ok); font-weight: 700; }
+.pcheck-out .no { color: var(--color-brand); font-weight: 700; }
+.pcheck-out .std { color: var(--color-muted); }
+.pcheck-tip { font-size: 12px; color: var(--color-muted); margin-top: 8px; }
+/* css:end */
+.sec-h{font-family:var(--font-display);font-size:19px;font-weight:900;margin:0 0 10px;
+  position:relative;padding-left:18px;line-height:1.45;}
+.sec-h::before{content:"";position:absolute;left:0;top:0.62em;width:11px;height:2px;
+  background:var(--color-tutoring);}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
+
+  <main>
+  <article style="padding:24px 22px 8px;">
+    <nav style="font-size:12.5px;color:var(--color-muted-2);line-height:1.9;"><a href="/" style="color:var(--color-muted-2);">首页</a><span style="color:var(--color-border-6);margin:0 5px;">›</span><a href="/#lianxi" style="color:var(--color-muted-2);">边读边练</a><span style="color:var(--color-border-6);margin:0 5px;">›</span><a href="/#lianxi-physics" style="color:var(--color-tutoring);">物理</a><span style="color:var(--color-border-6);margin:0 5px;">›</span><span style="color:var(--color-muted-3);">简单机械</span></nav>
+    <h1 style="margin:16px 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;line-height:1.4;font-weight:900;">简单机械：杠杆画力臂和滑轮组数绳子</h1>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:18px;">
+      <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">题量 3 道</span>
+      <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">分量 上海中考力学必考，杠杆画力臂和滑轮组绳子段数是两个年年出的点</span>
+      <span id="done-badge" hidden style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-paper);background:var(--color-ok);border-radius:4px;padding:2px 8px;">✓ 已练</span>
+    </div>
+    <div style="background:var(--color-paper-2);border-radius:12px;padding:14px 16px;margin:0 0 20px;">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:9px;">怎么用这一页</div>
+      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:6px;"><span style="flex-shrink:0;font-family:var(--font-mono);font-size:11.5px;color:var(--color-tutoring);padding-top:2px;">1</span><span style="font-size:13.5px;color:var(--color-ink-3);">先看「开做之前」里的几条，想不起来的翻回课本，别带着漏洞往下做。</span></div>
+      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:6px;"><span style="flex-shrink:0;font-family:var(--font-mono);font-size:11.5px;color:var(--color-tutoring);padding-top:2px;">2</span><span style="font-size:13.5px;color:var(--color-ink-3);">每道题先自己动笔算，草稿纸上写完再点「看解答」。看着答案想「我也会」是最骗人的感觉。</span></div>
+      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:6px;"><span style="flex-shrink:0;font-family:var(--font-mono);font-size:11.5px;color:var(--color-tutoring);padding-top:2px;">3</span><span style="font-size:13.5px;color:var(--color-ink-3);">对完答案看「容易错在哪」，再做一遍下面的变式，能独立做出来才算过。</span></div>
+    </div>
+    <div style="background:var(--color-tutoring-tint);border-left:3px solid var(--color-tutoring);border-radius:0 8px 8px 0;padding:12px 14px;margin:0 0 24px;">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:8px;">开做之前，这几条要能直接说出来</div>
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;"><span style="color:var(--color-tutoring);flex-shrink:0;">·</span><span style="font-size:13.5px;color:var(--color-ink-3);">杠杆平衡条件 <span class="m">F<sub>1</sub> × L<sub>1</sub> = F<sub>2</sub> × L<sub>2</sub></span>。力臂是从支点到力的作用线的垂直距离，不是从支点到力的作用点的距离。画力臂三步，找支点、延长力的作用线、从支点向作用线做垂线。</span></div>
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;"><span style="color:var(--color-tutoring);flex-shrink:0;">·</span><span style="font-size:13.5px;color:var(--color-ink-3);">杠杆分三种。省力杠杆动力臂大于阻力臂，省力费距离；费力杠杆动力臂小于阻力臂，费力省距离；等臂杠杆两边一样长，天平就是。</span></div>
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;"><span style="color:var(--color-tutoring);flex-shrink:0;">·</span><span style="font-size:13.5px;color:var(--color-ink-3);">定滑轮固定不动，只改变力的方向，不省力也不省距离。动滑轮随物体一起动，不计摩擦和滑轮重时省一半力，费一倍距离。</span></div>
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;"><span style="color:var(--color-tutoring);flex-shrink:0;">·</span><span style="font-size:13.5px;color:var(--color-ink-3);">滑轮组先数与动滑轮相连的绳子段数 <span class="m">n</span>，拉力 <span class="m">F = <span class="frac"><span>G + G<sub>动</sub></span><span>n</span></span></span>，绳子自由端移动距离 <span class="m">s = n × h</span>。</span></div>
+      <div style="display:flex;gap:8px;align-items:flex-start;margin-bottom:5px;"><span style="color:var(--color-tutoring);flex-shrink:0;">·</span><span style="font-size:13.5px;color:var(--color-ink-3);">机械效率 <span class="m">η = <span class="frac"><span>W<sub>有</sub></span><span>W<sub>总</sub></span></span> = <span class="frac"><span>Gh</span><span>Fs</span></span></span>。有用功是把物体提升的那部分，额外功包括提升动滑轮和克服摩擦。</span></div>
+    </div>
+    <div style="border-top:2px solid var(--color-ink);padding-top:14px;margin-top:26px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+        <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;">例 1</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">基础</span>
+      </div>
+      <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">一根均匀杠杆，支点 O 在中点。左端挂一个重 <span class="m">6 N</span> 的物体 A，距支点 <span class="m">0.3 m</span>。要使杠杆水平平衡，在右端距支点 <span class="m">0.2 m</span> 处应施加多大的竖直向下的力 <span class="m">F</span>？</div>
+      <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。杠杆平衡条件只有一个公式，把已知的三个量代进去解第四个。</div>
+      <div class="pcheck" data-check="sol1" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">F</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="F" data-accept='["9", "9N"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
+      <button type="button" class="pbtn" data-sol="sol1" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
+      <div class="solution" id="sol1">
+        <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">列杠杆平衡条件 <span class="m">F<sub>1</sub> × L<sub>1</sub> = F<sub>2</sub> × L<sub>2</sub></span></div><div class="step-why">杠杆的计算题都从这一条开始，四个量知道三个就能解。</div></div></div>
+        <div class="step"><span class="step-n">2</span><div style="flex:1;min-width:0;"><div class="step-do">左边物体 A 的重力 <span class="m">F<sub>1</sub> = 6 N</span>，力臂 <span class="m">L<sub>1</sub> = 0.3 m</span>；右边的力 <span class="m">F</span> 待求，力臂 <span class="m">L<sub>2</sub> = 0.2 m</span>。代入得 <span class="m">6 × 0.3 = F × 0.2</span></div><div class="step-why">这里力都是竖直方向的，杠杆水平放着，所以水平距离就是力臂，题目给的数直接用。</div></div></div>
+        <div class="step"><span class="step-n">3</span><div style="flex:1;min-width:0;"><div class="step-do"><span class="m">1.8 = 0.2F</span>，解得 <span class="m">F = 9 N</span></div><div class="step-why">纯算术，注意别把左右两边的力臂代反。</div></div></div>
+        <div style="background:var(--color-tutoring-tint);border-radius:8px;padding:11px 13px;margin:12px 0 0;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">答案</span><div style="font-size:14.5px;color:var(--color-ink);margin-top:4px;"><span class="m">F = 9 N</span></div></div>
+        <div style="border:1px solid var(--color-border);border-radius:8px;padding:11px 13px;margin-top:10px;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-brand);letter-spacing:2px;">容易错在哪</span><div style="font-size:13.5px;color:var(--color-ink-3);margin-top:4px;">把力臂和杠杆长度搞混。力臂是支点到力的作用线的垂直距离，只有力的方向和杠杆垂直时，力臂才等于支点到作用点的距离。这道题力竖直、杠杆水平，正好相等；换成斜着施力的题就不一样了。</div></div>
+        <div style="margin-top:10px;">
+          <button type="button" class="pbtn" data-toggle="var1" data-ev="variant_open" data-on="收起变式" hidden style="font-size:12px;">再做一道变式</button>
+          <div id="var1" style="font-size:13.5px;color:var(--color-ink-3);background:var(--color-paper-2);border-radius:8px;padding:11px 13px;margin-top:8px;">如果物体 A 的位置改到距支点 <span class="m">0.4 m</span> 处，力 <span class="m">F</span> 多大？（<span class="m">6 × 0.4 = F × 0.2</span>，<span class="m">F = 12 N</span>。物体离支点越远，同样的力臂压不住，F 就得更大。）</div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:2px solid var(--color-ink);padding-top:14px;margin-top:26px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+        <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;">例 2</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">中档</span>
+      </div>
+      <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">用一个滑轮组将重 <span class="m">600 N</span> 的物体匀速提升 <span class="m">2 m</span>。滑轮组由一个定滑轮和一个动滑轮组成，动滑轮重 <span class="m">60 N</span>，绕绳方式使得有 <span class="m">3</span> 段绳子承担动滑轮。不计绳重和摩擦，求：（1）绳子自由端的拉力 <span class="m">F</span>（2）绳子自由端移动的距离 <span class="m">s</span>（3）滑轮组的机械效率 <span class="m">η</span></div>
+      <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。三个小问分别对应滑轮组的三个基本公式。先数清绳子段数 n，后面全靠它。</div>
+      <div class="pcheck" data-check="sol2" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">拉力 F</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="拉力 F" data-accept='["220", "220N"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">自由端移动距离 s</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="自由端移动距离 s" data-accept='["6", "6m"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <div class="pblank"><span class="pblank-lb">机械效率 η</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="机械效率 η" data-accept='["90.9%", "90.9", "0.909"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
+      <button type="button" class="pbtn" data-sol="sol2" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
+      <div class="solution" id="sol2">
+        <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">与动滑轮相连的绳子段数 <span class="m">n = 3</span>。拉力 <span class="m">F = <span class="frac"><span>G + G<sub>动</sub></span><span>n</span></span> = <span class="frac"><span>600 + 60</span><span>3</span></span> = 220 N</span></div><div class="step-why">拉力要承担物体和动滑轮两份重力，三段绳子一起分担，每段分到三分之一。</div></div></div>
+        <div class="step"><span class="step-n">2</span><div style="flex:1;min-width:0;"><div class="step-do">绳子自由端移动距离 <span class="m">s = n × h = 3 × 2 = 6 m</span></div><div class="step-why">物体升高 2 m，三段绳子每段都得缩短 2 m，自由端总共要拉出 6 m。</div></div></div>
+        <div class="step"><span class="step-n">3</span><div style="flex:1;min-width:0;"><div class="step-do">机械效率 <span class="m">η = <span class="frac"><span>W<sub>有</sub></span><span>W<sub>总</sub></span></span> = <span class="frac"><span>Gh</span><span>Fs</span></span> = <span class="frac"><span>600 × 2</span><span>220 × 6</span></span> = <span class="frac"><span>1200</span><span>1320</span></span> ≈ 90.9%</span></div><div class="step-why">有用功只算把物体提上去的那部分 <span class="m">Gh</span>，总功是手拉绳子做的 <span class="m">Fs</span>。差出来的 120 J 花在提动滑轮上了。</div></div></div>
+        <div style="background:var(--color-tutoring-tint);border-radius:8px;padding:11px 13px;margin:12px 0 0;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">答案</span><div style="font-size:14.5px;color:var(--color-ink);margin-top:4px;">（1）<span class="m">F = 220 N</span>（2）<span class="m">s = 6 m</span>（3）<span class="m">η ≈ 90.9%</span></div></div>
+        <div style="border:1px solid var(--color-border);border-radius:8px;padding:11px 13px;margin-top:10px;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-brand);letter-spacing:2px;">容易错在哪</span><div style="font-size:13.5px;color:var(--color-ink-3);margin-top:4px;">算效率时把分子写成 <span class="m">(G + G<sub>动</sub>) × h</span>。有用功只管物体，动滑轮是机械本身的一部分，提升它的功属于额外功，不能算进有用功里。</div></div>
+        <div style="margin-top:10px;">
+          <button type="button" class="pbtn" data-toggle="var2" data-ev="variant_open" data-on="收起变式" hidden style="font-size:12px;">再做一道变式</button>
+          <div id="var2" style="font-size:13.5px;color:var(--color-ink-3);background:var(--color-paper-2);border-radius:8px;padding:11px 13px;margin-top:8px;">如果考虑绳与滑轮间的摩擦力为 <span class="m">10 N</span>，拉力和效率怎么变？（拉力增大到 <span class="m">F = 220 + 10 = 230 N</span>，效率降低到 <span class="m">η = <span class="frac"><span>1200</span><span>230 × 6</span></span> ≈ 87.0%</span>。摩擦做的功全变成额外功，拉力变大、效率变低。）</div>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:2px solid var(--color-ink);padding-top:14px;margin-top:26px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+        <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:900;">例 3</span>
+        <span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border-radius:4px;padding:2px 8px;">压轴</span>
+      </div>
+      <div style="font-size:15px;line-height:1.75;color:var(--color-ink-2);margin-bottom:12px;">一根轻质杠杆 OA，O 为支点，A 端挂一个体积为 <span class="m">500 cm³</span>、重 <span class="m">8 N</span> 的物体。<span class="m">OB = 0.1 m</span>，<span class="m">OA = 0.4 m</span>，在 B 点施加竖直向下的力 <span class="m">F</span> 使杠杆水平平衡。现将 A 端的物体浸没在水中（物体不碰容器底），求此时 <span class="m">F</span> 的大小。（<span class="m">g = 10 N/kg</span>，<span class="m">ρ<sub>水</sub> = 1.0 × 10³ kg/m³</span>）</div>
+      <div style="background:var(--color-paper-2);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--color-muted);margin-bottom:12px;">先想三分钟。物体泡在水里受浮力，浮力向上，绳子拉杠杆的力就不再等于物体重力了。先算浮力，再算绳子实际拉了多少。</div>
+      <div class="pcheck" data-check="sol3" hidden>
+        <div class="pcheck-hd">先自己算，把结果填进来</div>
+        <div class="pblank"><span class="pblank-lb">F</span><input class="pblank-in" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="F" data-accept='["12", "12N"]'><span class="pblank-mk" aria-hidden="true"></span></div>
+        <button type="button" class="pbtn primary" data-check-go style="display:block;width:100%;padding:10px 0;">对答案</button>
+        <div class="pcheck-out" hidden></div>
+        <div class="pcheck-tip">写数值就行，单位可写可不写</div>
+      </div>
+      <button type="button" class="pbtn" data-sol="sol3" hidden style="display:block;width:100%;margin-bottom:12px;padding:10px 0;">我做完了，看解答</button>
+      <div class="solution" id="sol3">
+        <div class="step"><span class="step-n">1</span><div style="flex:1;min-width:0;"><div class="step-do">物体浸没，<span class="m">V<sub>排</sub> = V<sub>物</sub> = 500 cm³ = 5 × 10⁻⁴ m³</span>。浮力 <span class="m">F<sub>浮</sub> = ρ<sub>水</sub> g V<sub>排</sub> = 1.0 × 10³ × 10 × 5 × 10⁻⁴ = 5 N</span></div><div class="step-why">物体密度 1600 kg/m³，比水大，沉得下去，排开体积等于物体本身体积。</div></div></div>
+        <div class="step"><span class="step-n">2</span><div style="flex:1;min-width:0;"><div class="step-do">物体在水中对杠杆 A 端的拉力 <span class="m">T = G − F<sub>浮</sub> = 8 − 5 = 3 N</span></div><div class="step-why">物体同时被绳子拉着和水托着，绳子只需要补上重力和浮力的差额。</div></div></div>
+        <div class="step"><span class="step-n">3</span><div style="flex:1;min-width:0;"><div class="step-do">杠杆平衡 <span class="m">F × OB = T × OA</span>，即 <span class="m">F × 0.1 = 3 × 0.4</span>，解得 <span class="m">F = 12 N</span></div><div class="step-why">如果物体不在水里，<span class="m">F = 8 × 0.4 / 0.1 = 32 N</span>。浮力把 A 端的拉力从 8 N 减到 3 N，F 也从 32 N 降到 12 N。</div></div></div>
+        <div style="background:var(--color-tutoring-tint);border-radius:8px;padding:11px 13px;margin:12px 0 0;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;">答案</span><div style="font-size:14.5px;color:var(--color-ink);margin-top:4px;"><span class="m">F = 12 N</span></div></div>
+        <div style="border:1px solid var(--color-border);border-radius:8px;padding:11px 13px;margin-top:10px;"><span style="font-family:var(--font-mono);font-size:11px;color:var(--color-brand);letter-spacing:2px;">容易错在哪</span><div style="font-size:13.5px;color:var(--color-ink-3);margin-top:4px;">忘了物体浸入水中后受浮力，直接用重力 <span class="m">8 N</span> 代入杠杆平衡条件，算出 <span class="m">F = 32 N</span>。水中挂重物的题，绳子的拉力永远要先减掉浮力再往杠杆公式里代。</div></div>
+        <div style="margin-top:10px;">
+          <button type="button" class="pbtn" data-toggle="var3" data-ev="variant_open" data-on="收起变式" hidden style="font-size:12px;">再做一道变式</button>
+          <div id="var3" style="font-size:13.5px;color:var(--color-ink-3);background:var(--color-paper-2);border-radius:8px;padding:11px 13px;margin-top:8px;">如果物体只浸入一半体积，<span class="m">F</span> 多大？（<span class="m">F<sub>浮</sub> = 1.0 × 10³ × 10 × 2.5 × 10⁻⁴ = 2.5 N</span>，拉力 <span class="m">T = 8 − 2.5 = 5.5 N</span>，<span class="m">F = 5.5 × 0.4 / 0.1 = 22 N</span>。浸入越深浮力越大，A 端拉力越小，F 也越小。）</div>
+        </div>
+      </div>
+    </div>
+    <div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:16px 18px;margin:28px 0 12px;">
+      <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);letter-spacing:2px;margin-bottom:10px;">物理例题 · 共 7 篇</div>
+      <a href="/lianxi/phy-pressure-buoyancy" style="display:flex;gap:10px;align-items:baseline;padding:8px 0;"><span class="seq-n" data-slug="phy-pressure-buoyancy" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span><span style="flex:1;font-size:14px;color:var(--color-ink-3);">压强与浮力</span><span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>
+      <a href="/lianxi/phy-dynamic-circuit" style="display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--color-paper-3);"><span class="seq-n" data-slug="phy-dynamic-circuit" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span><span style="flex:1;font-size:14px;color:var(--color-ink-3);">动态电路</span><span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>
+      <a href="/lianxi/phy-lens-imaging" style="display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--color-paper-3);"><span class="seq-n" data-slug="phy-lens-imaging" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">3</span><span style="flex:1;font-size:14px;color:var(--color-ink-3);">凸透镜成像</span><span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>
+      <div style="display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--color-paper-3);"><span class="seq-n" data-slug="phy-lever-pulley" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring);color:var(--color-paper);font-family:var(--font-mono);font-size:11px;">4</span><span style="flex:1;font-size:14px;font-weight:700;color:var(--color-ink);">杠杆与滑轮</span><span style="flex-shrink:0;font-size:11.5px;color:var(--color-muted-3);">当前</span></div>
+      <a href="/lianxi/phy-heat-capacity" style="display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--color-paper-3);"><span class="seq-n" data-slug="phy-heat-capacity" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">5</span><span style="flex:1;font-size:14px;color:var(--color-ink-3);">比热容与物态变化</span><span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>
+      <a href="/lianxi/phy-electric-power" style="display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--color-paper-3);"><span class="seq-n" data-slug="phy-electric-power" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">6</span><span style="flex:1;font-size:14px;color:var(--color-ink-3);">电功率与电能</span><span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>
+      <a href="/lianxi/phy-sound-mirror" style="display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--color-paper-3);"><span class="seq-n" data-slug="phy-sound-mirror" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">7</span><span style="flex:1;font-size:14px;color:var(--color-ink-3);">声与平面镜</span><span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span></a>
+    </div>
+    <div id="pn-nav" style="display:flex;gap:10px;margin:0 0 6px;">
+      <a href="/lianxi/phy-lens-imaging" style="flex:1;min-width:0;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;text-align:left;"><span style="display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);margin-bottom:3px;">← 上一篇</span><span style="display:block;font-size:13.5px;font-weight:600;color:var(--color-ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">凸透镜成像</span></a>
+      <a href="/lianxi/phy-heat-capacity" style="flex:1;min-width:0;background:var(--color-paper-2);border-radius:10px;padding:12px 14px;text-align:right;"><span style="display:block;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);margin-bottom:3px;">下一篇 →</span><span style="display:block;font-size:13.5px;font-weight:600;color:var(--color-ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">比热容与物态变化</span></a>
+    </div>
+  </article>
+
+  <div style="padding:24px 22px 6px;">
+    <div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:14px;padding:22px 20px;text-align:center;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin-bottom:6px;">这类题总是卡在同一步？</div>
+      <div style="font-size:13px;color:var(--color-tutoring-deep);margin-bottom:16px;">卡点大多不在这个知识点本身。带上你的草稿纸来，我看你怎么想的，比看答案有用。</div>
+      <a href="#wechat" data-cta="price" style="display:block;padding:13px 0;background:var(--color-brand);color:var(--color-paper);font-size:15.5px;font-weight:700;letter-spacing:2px;border-radius:10px;">先做免费学情诊断</a>
+      <div style="font-size:12.5px;color:var(--color-muted-2);margin-top:12px;">更多练习材料在<a href="/#lianxi" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">首页的练习区</a></div>
+    </div>
+  </div>
+
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
+    <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:170px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
+    <div style="position:relative;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">练下来还是卡，就来问我。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注「辅导」</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:var(--color-border-6);">15900858511@163.com</div>
+    </div>
+  </div>
+  </main>
+
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/zhongkao" style="color:var(--color-muted);">中考干货</a>
+      <a href="/tutoring" style="color:var(--color-muted);">辅导介绍</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+    </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+
+<script>
+(function () {
+  document.querySelectorAll('.copy-wx').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = '15900858511';
+      function done() { b.textContent = '已复制'; setTimeout(function () { b.textContent = '复制'; }, 1500); }
+      function fallback() {
+        var i = document.createElement('input');
+        i.value = t; i.setAttribute('readonly', ''); document.body.appendChild(i); i.select(); i.setSelectionRange(0, t.length);
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(i);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).then(done, fallback);
+      } else { fallback(); }
+    });
+  });
+})();
+</script>
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+<script src="../assets/cta-bar.js" defer></script>
+<script src="../assets/practice.js" defer></script>
+</body>
+</html>

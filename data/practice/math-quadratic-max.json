@@ -1,0 +1,148 @@
+{
+  "slug": "math-quadratic-max",
+  "subject": "math",
+  "point": "二次函数",
+  "weight": "上海中考 24 / 25 题高频",
+  "recall": [
+    "顶点式 <span class=\"m\">y = a(x − h)² + k</span> 的顶点是 <span class=\"m\">(h, k)</span>。<span class=\"m\">a &lt; 0</span> 开口向下，顶点处取最大值；<span class=\"m\">a &gt; 0</span> 开口向上，顶点处取最小值。",
+    "一般式 <span class=\"m\">y = ax² + bx + c</span> 的顶点横坐标是 <span class=\"m\">x = −b / (2a)</span>，配方和这个公式算出来必须一致，对不上就是配方错了。",
+    "抛物线上的动点可以设成 <span class=\"m\">(x, ax² + bx + c)</span>，这样整道题只剩一个自变量。这一步是所有动点最值题的起手式。",
+    "三角形有一边不平行于坐标轴时，面积用铅垂高 × 水平宽 ÷ 2。铅垂高是那条竖直线段，水平宽是另外两点横坐标之差的绝对值。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "已知抛物线 <span class=\"m\">y = −x² + 4x</span>。点 <span class=\"m\">P</span> 在这条抛物线上，横坐标为 <span class=\"m\">x</span>（<span class=\"m\">0 &lt; x &lt; 4</span>），过 <span class=\"m\">P</span> 作 <span class=\"m\">PQ ⊥ x</span> 轴，垂足为 <span class=\"m\">Q</span>。求线段 <span class=\"m\">PQ</span> 长度的最大值。",
+      "hint": "先把 <span class=\"m\">P</span> 的坐标写出来。<span class=\"m\">PQ</span> 是竖直线段，它的长度跟 <span class=\"m\">P</span> 的哪个坐标有关？",
+      "steps": [
+        {
+          "do": "设 <span class=\"m\">P(x, −x² + 4x)</span>。",
+          "why": "点在抛物线上，纵坐标就由横坐标决定，两个未知量立刻变成一个。"
+        },
+        {
+          "do": "<span class=\"m\">PQ ⊥ x</span> 轴，所以 <span class=\"m\">PQ</span> 的长度等于 <span class=\"m\">P</span> 到 <span class=\"m\">x</span> 轴的距离，即 <span class=\"m\">|y<sub>P</sub>|</span>。当 <span class=\"m\">0 &lt; x &lt; 4</span> 时 <span class=\"m\">−x² + 4x &gt; 0</span>，去掉绝对值得 <span class=\"m\">PQ = −x² + 4x</span>。",
+          "why": "竖直线段的长度是两端纵坐标之差。这里下端在 x 轴上，纵坐标为 0，所以直接就是 P 的纵坐标。先确认这段范围里 y 是正的，绝对值才能安全去掉。"
+        },
+        {
+          "do": "配方得 <span class=\"m\">PQ = −(x² − 4x) = −(x − 2)² + 4</span>。",
+          "why": "配成顶点式，最值和取值点一眼就看出来，比套公式再回代少一步出错机会。"
+        },
+        {
+          "do": "二次项系数是 <span class=\"m\">−1 &lt; 0</span>，开口向下，在 <span class=\"m\">x = 2</span> 处取最大值 4。<span class=\"m\">x = 2</span> 落在 <span class=\"m\">0 &lt; x &lt; 4</span> 内。",
+          "why": "顶点在不在给定范围里必须检验。落在范围外的话，最值就要取在端点上，答案完全不同。"
+        }
+      ],
+      "answer": "<span class=\"m\">PQ</span> 的最大值是 <span class=\"m\">4</span>，此时 <span class=\"m\">x = 2</span>，即 <span class=\"m\">P(2, 4)</span>。",
+      "pitfall": "两处。一是把 <span class=\"m\">PQ</span> 写成 <span class=\"m\">y</span> 却不管正负，题目范围若含 <span class=\"m\">y &lt; 0</span> 的部分就会算错；二是配完方直接写答案，不检验 <span class=\"m\">x = 2</span> 在不在题目给的范围里。这两步在压轴题里都是踩分点。",
+      "variant": "把范围改成 <span class=\"m\">3 ≤ x &lt; 4</span>，<span class=\"m\">PQ</span> 的最大值是多少？（顶点 <span class=\"m\">x = 2</span> 已经不在范围里，函数在这段上单调递减，最大值在左端点 <span class=\"m\">x = 3</span> 处取到，等于 <span class=\"m\">3</span>。这就是上面说的检验为什么不能省。）",
+      "check": [
+        {
+          "label": "PQ 最大值",
+          "accept": [
+            "4"
+          ]
+        },
+        {
+          "label": "此时 x",
+          "accept": [
+            "2"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
+    },
+    {
+      "level": "中档",
+      "stem": "抛物线 <span class=\"m\">y = −x² + 2x + 3</span> 与 <span class=\"m\">x</span> 轴交于 <span class=\"m\">A(−1, 0)</span>、<span class=\"m\">B(3, 0)</span> 两点，与 <span class=\"m\">y</span> 轴交于点 <span class=\"m\">C</span>。点 <span class=\"m\">P</span> 是第一象限内抛物线上的一个动点，过 <span class=\"m\">P</span> 作 <span class=\"m\">PD ⊥ x</span> 轴，交直线 <span class=\"m\">BC</span> 于点 <span class=\"m\">D</span>。求线段 <span class=\"m\">PD</span> 长度的最大值。",
+      "hint": "<span class=\"m\">PD</span> 是一条竖直线段，两个端点的横坐标相同。想拿到它的长度，还缺直线 <span class=\"m\">BC</span> 的解析式。",
+      "steps": [
+        {
+          "do": "令 <span class=\"m\">x = 0</span> 得 <span class=\"m\">C(0, 3)</span>。设直线 <span class=\"m\">BC</span> 为 <span class=\"m\">y = kx + b</span>，代入 <span class=\"m\">B(3, 0)</span> 和 <span class=\"m\">C(0, 3)</span> 解得 <span class=\"m\">y = −x + 3</span>。",
+          "why": "D 在直线 BC 上，不先求出这条直线就写不出 D 的纵坐标。"
+        },
+        {
+          "do": "设 <span class=\"m\">P(x, −x² + 2x + 3)</span>，则 <span class=\"m\">D(x, −x + 3)</span>，其中 <span class=\"m\">0 &lt; x &lt; 3</span>。",
+          "why": "PD 垂直于 x 轴，说明 D 和 P 横坐标相同，把这个 x 代进直线解析式就得到 D。P 在第一象限的抛物线上，横坐标范围就是 0 到 3。"
+        },
+        {
+          "do": "<span class=\"m\">PD = y<sub>P</sub> − y<sub>D</sub> = (−x² + 2x + 3) − (−x + 3) = −x² + 3x</span>。",
+          "why": "这一段里抛物线在直线上方，所以是 P 减 D。顺序反了会得到负数，是这道题最常见的低级错误。"
+        },
+        {
+          "do": "配方得 <span class=\"m\">PD = −(x − <span class=\"frac\"><span>3</span><span>2</span></span>)² + <span class=\"frac\"><span>9</span><span>4</span></span></span>。顶点 <span class=\"m\">x = <span class=\"frac\"><span>3</span><span>2</span></span></span> 在 <span class=\"m\">0 &lt; x &lt; 3</span> 内。",
+          "why": "老套路，配方加检验范围。这里顶点正好在区间中点，因为 PD 的表达式恰好是两个交点横坐标 0 和 3 的中点位置取到最大。"
+        }
+      ],
+      "answer": "<span class=\"m\">PD</span> 的最大值是 <span class=\"m\"><span class=\"frac\"><span>9</span><span>4</span></span></span>，此时 <span class=\"m\">x = <span class=\"frac\"><span>3</span><span>2</span></span></span>。",
+      "pitfall": "把 <span class=\"m\">PD</span> 写成 <span class=\"m\">y<sub>D</sub> − y<sub>P</sub></span>。判断谁减谁要看这一段里哪条图像在上方，不确定就随手代一个 <span class=\"m\">x</span>（比如 <span class=\"m\">x = 1</span>）算一下两个纵坐标，几秒钟的事。",
+      "variant": "把 <span class=\"m\">P</span> 的范围改到第二象限（<span class=\"m\">−1 &lt; x &lt; 0</span>），<span class=\"m\">PD</span> 还能取到最大值吗？（这段里 <span class=\"m\">−x² + 3x &lt; 0</span>，说明抛物线在直线下方，PD 要写成 <span class=\"m\">x² − 3x</span>，函数单调递减，最大值在左端点附近，取不到。这道变式练的就是「谁减谁」。）",
+      "check": [
+        {
+          "label": "PD 最大值",
+          "accept": [
+            "9/4",
+            "2.25"
+          ]
+        },
+        {
+          "label": "此时 x",
+          "accept": [
+            "3/2",
+            "1.5"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
+    },
+    {
+      "level": "压轴",
+      "stem": "条件同上题，抛物线 <span class=\"m\">y = −x² + 2x + 3</span>，<span class=\"m\">B(3, 0)</span>，<span class=\"m\">C(0, 3)</span>，<span class=\"m\">P</span> 是第一象限抛物线上的动点。求 <span class=\"m\">△PBC</span> 面积的最大值，并求出此时点 <span class=\"m\">P</span> 的坐标。",
+      "hint": "<span class=\"m\">BC</span> 是斜的，底和高都不好直接量。上一题刚求过的 <span class=\"m\">PD</span> 在这里能派上用场。",
+      "steps": [
+        {
+          "do": "过 <span class=\"m\">P</span> 作 <span class=\"m\">PD ⊥ x</span> 轴交 <span class=\"m\">BC</span> 于 <span class=\"m\">D</span>，用 <span class=\"m\">PD</span> 把 <span class=\"m\">△PBC</span> 拆成 <span class=\"m\">△PDC</span> 和 <span class=\"m\">△PDB</span>。",
+          "why": "BC 不平行于坐标轴，直接算底和高要用点到直线距离，初中范围内绕。拆成两个共底 PD 的三角形，高就变成两段水平距离。"
+        },
+        {
+          "do": "两个三角形以 <span class=\"m\">PD</span> 为公共底，对应的高分别是 <span class=\"m\">x<sub>P</sub> − x<sub>C</sub></span> 和 <span class=\"m\">x<sub>B</sub> − x<sub>P</sub></span>，加起来正好是 <span class=\"m\">x<sub>B</sub> − x<sub>C</sub> = 3</span>。所以 <span class=\"m\">S = <span class=\"frac\"><span>1</span><span>2</span></span> · PD · 3</span>。",
+          "why": "这就是铅垂高 × 水平宽 ÷ 2。水平宽只跟 B、C 两点有关，是个定值 3，跟 P 在哪儿无关。到这一步，求面积最大就变成了求 PD 最大。"
+        },
+        {
+          "do": "由上题 <span class=\"m\">PD = −x² + 3x</span>，代入得 <span class=\"m\">S = <span class=\"frac\"><span>3</span><span>2</span></span>(−x² + 3x) = −<span class=\"frac\"><span>3</span><span>2</span></span>(x − <span class=\"frac\"><span>3</span><span>2</span></span>)² + <span class=\"frac\"><span>27</span><span>8</span></span></span>。",
+          "why": "系数是正的常数，不影响取最大值的位置，所以最大点还是 <span class=\"m\">x = 3/2</span>。看懂这一点，这类题就不用重新配方了。"
+        },
+        {
+          "do": "<span class=\"m\">x = <span class=\"frac\"><span>3</span><span>2</span></span></span> 时，<span class=\"m\">y<sub>P</sub> = −(<span class=\"frac\"><span>3</span><span>2</span></span>)² + 2 · <span class=\"frac\"><span>3</span><span>2</span></span> + 3 = <span class=\"frac\"><span>15</span><span>4</span></span></span>。",
+          "why": "题目要坐标，算完面积别忘了回代求纵坐标。只写面积不写点的坐标，这一问要扣分。"
+        }
+      ],
+      "answer": "<span class=\"m\">△PBC</span> 面积的最大值是 <span class=\"m\"><span class=\"frac\"><span>27</span><span>8</span></span></span>，此时 <span class=\"m\">P(<span class=\"frac\"><span>3</span><span>2</span></span>, <span class=\"frac\"><span>15</span><span>4</span></span>)</span>。",
+      "pitfall": "水平宽算成 <span class=\"m\">|x<sub>P</sub> − x<sub>B</sub>|</span> 或别的组合。水平宽永远是那条斜边两个端点的横坐标之差，跟动点无关，认准这一点这类题就不会绕进去。另一处是求完最大面积忘了回代求 <span class=\"m\">P</span> 的坐标。",
+      "variant": "同样这条抛物线，把 <span class=\"m\">C</span> 换成 <span class=\"m\">A(−1, 0)</span>，求 <span class=\"m\">△PAB</span> 面积的最大值。（<span class=\"m\">AB</span> 在 <span class=\"m\">x</span> 轴上，底 <span class=\"m\">= 4</span> 是定值，高就是 <span class=\"m\">y<sub>P</sub></span>，最大值在抛物线顶点 <span class=\"m\">(1, 4)</span> 处取到，<span class=\"m\">S = 8</span>。底平行于坐标轴时根本不用铅垂高，先看清楚再选方法。）",
+      "check": [
+        {
+          "label": "面积最大值",
+          "accept": [
+            "27/8",
+            "3.375"
+          ]
+        },
+        {
+          "label": "此时 P 的横坐标",
+          "accept": [
+            "3/2",
+            "1.5"
+          ]
+        },
+        {
+          "label": "此时 P 的纵坐标",
+          "accept": [
+            "15/4",
+            "3.75"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
+    }
+  ]
+}

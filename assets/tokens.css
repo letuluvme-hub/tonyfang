@@ -1,0 +1,104 @@
+/* 方拓工作室 · 设计 token（唯一真源）
+ *
+ * 这份文件不直接外链，而是由 scripts/gen_css.py 内联进每个页面的 <style> 块，
+ * 位置在 css:start / css:end 两个标记之间。改完这里跑一次脚本：
+ *
+ *   python3 scripts/gen_css.py
+ *
+ * 为什么内联而不是外链：全站页面用的是内联 style 属性，每个颜色都写成
+ * var(--color-*)。token 若走外链，一旦请求被卡住（国内访问 Cloudflare 偶发），
+ * 所有颜色变量同时失效，整页退化成白底黑字的无样式文档。内联进 <style> 就没有
+ * 这个失败模式，代价只有每页约 1.4 KB。布局与断点（assets/base.css）和字体
+ * @font-face（assets/fonts.css）同样由那个脚本内联进来，走的是同一套机制。
+ *
+ * 命名约定：语义在前，深浅在后。paper 系是纸面，ink 系是字，rule/border 是线，
+ * 四项服务各有主色与两档配色。
+ *
+ * 关于近似色：ink-3 / muted-*、border-2 / border-3 这些梯级里有几组肉眼几乎
+ * 分不出的邻近值（例如 #A9A296 与 #ACA598、#E0DCD1 与 #DDD8CC）。这次迁移
+ * 是 1:1 换名，不做合并 —— 合并会改变渲染结果，那样就分不清是迁移出了 bug
+ * 还是本来就该这样。收敛留到下一轮，标了「可并」的几条是候选。
+ */
+:root {
+  /* ── 纸面与底色 ───────────────────────────────── */
+  --color-canvas:      #E5E2DA;  /* 正文卡片外的页面底色 */
+  --color-paper:       #FAF9F6;  /* 正文纸面，全站最常用 */
+  --color-paper-2:     #F3F1EA;  /* 浅色区块、药丸底 */
+  --color-paper-3:     #F0EDE4;  /* 首屏「拓」水印，最浅一档 */
+  --color-paper-warm:  #FCFBF7;  /* 博客系列卡 */
+  --color-white:       #FFFFFF;
+
+  /* ── 线与描边（由浅到深）───────────────────────── */
+  --color-rule:        #ECE8DF;  /* 发丝分隔线，全站第二常用 */
+  --color-border:      #E6E2D8;
+  --color-border-2:    #E0DCD1;
+  --color-border-3:    #DDD8CC;  /* 可并入 border-2 */
+  --color-border-4:    #DAD5C8;
+  --color-border-5:    #D8D2C4;  /* 可并入 border-4 */
+  --color-border-6:    #CFCABD;
+  --color-border-7:    #C4BFB3;
+
+  /* ── 字色（由深到浅）──────────────────────────── */
+  --color-ink:         #26251F;  /* 标题 */
+  --color-ink-2:       #3F3D36;  /* 正文 */
+  --color-ink-3:       #4A473F;
+  --color-muted:       #6E6A62;  /* 次要说明 */
+  --color-muted-2:     #8B8578;
+  --color-muted-3:     #A9A296;
+  --color-muted-4:     #ACA598;  /* 可并入 muted-3 */
+  --color-muted-5:     #B0A99B;  /* 日期、元信息 */
+
+  /* ── 品牌 ─────────────────────────────────────── */
+  --color-brand:       #B5442E;  /* 铁锈红：logo、主 CTA、链接 hover */
+
+  /* ── 拓基 · 初中辅导（棕金）────────────────────── */
+  --color-tutoring:        #A8763E;
+  --color-tutoring-tint:   #F5EDE2;
+  --color-tutoring-border: #DCC9AE;
+  --color-tutoring-chip:   #E6DCC8;
+  --color-tutoring-deep:   #87745C;
+
+  /* ── 拓题 · 论文指导（蓝）──────────────────────── */
+  --color-thesis:          #3D5A80;
+  --color-thesis-tint:     #E8EDF3;
+  --color-thesis-border:   #C3CFDD;
+  --color-thesis-border-2: #C9D7E6;
+  --color-thesis-muted:    #5A6B7E;  /* 论文相关的次要说明文字 */
+
+  /* ── 拓站 · 网站开发（绿）──────────────────────── */
+  --color-website:         #4A7A6B;
+  --color-website-tint:    #E7F0EC;
+  --color-website-border:  #DCE8E2;
+  --color-website-border-2:#C5D6CE;
+
+  /* ── 拓市 · 数据调研（紫）──────────────────────── */
+  --color-research:        #7A5C8A;
+  --color-research-tint:   #EFEAF3;
+  --color-research-border: #D3C6DC;
+  --color-research-border-2:#D5C8DE;
+
+  /* ── 状态 ─────────────────────────────────────── */
+  --color-ok:          #4A9B6E;  /* 首屏「本周还在收」前的绿点 */
+
+  /* ── 排版 ─────────────────────────────────────── */
+  --font-display: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+  --font-body:    -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* ── 动效 ─────────────────────────────────────── */
+  /* 具名缓动，别再直接写 ease —— 浏览器默认的 ease 两头都慢，UI 状态变化用
+     指数型 ease-out 更跟手。overshoot / bounce 一律不用。 */
+  --ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 150ms;
+  --dur-base:  250ms;
+  --dur-long:  400ms;
+
+  /* ── 版心宽度（见 assets/base.css 的断点）──────── */
+  --shell-w-mobile:  375px;
+  --shell-w-tablet:  560px;
+  --shell-w-desktop: 640px;
+  --shell-pad:       22px;   /* 各区块左右内边距，桌面放大到 48px */
+  --shell-pad-wide:  48px;
+}

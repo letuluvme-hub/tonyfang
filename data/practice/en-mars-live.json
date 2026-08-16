@@ -1,0 +1,181 @@
+{
+  "slug": "en-mars-live",
+  "subject": "english",
+  "topic": "Space · Future",
+  "titleCn": "你愿意搬去火星吗",
+  "grade": "初二至初三",
+  "words_count": 335,
+  "intro": "这篇假设你赢了一张火星单程票，从重力、大气、通讯延迟到日常生存，逐项体验移民火星到底是什么感觉。文章里的词汇以中考科普阅读常见词为主，atmosphere、survive、communicate、distance 这些在完形和阅读里都算老面孔。读完想想，如果真让你去，你愿意吗？",
+  "paragraphs": [
+    {
+      "en": "Imagine this: you win a one-way ticket to Mars. Free house. Free food. Free everything. The catch? You can never come back. The sky is a dusty orange, a day is forty minutes longer than on Earth, and your nearest neighbour lives in a metal pod fifty metres away. Would you go?",
+      "cn": "想象一下，你赢了一张火星单程票。房子免费，吃饭免费，什么都免费。条件呢？你永远回不来了。天是灰扑扑的橘色，一天比地球长四十分钟，最近的邻居住在五十米外一个铁皮舱里。你去吗？"
+    },
+    {
+      "en": "Let's start with your body. The [1|gravity] on Mars is only thirty-eight per cent of Earth's, so your [2|weight] drops fast. A fifty-kilogram student would weigh just nineteen kilograms there. Sounds fun — until your muscles slowly grow weaker from having less work to do. And you cannot just go outside. The [3|surface] is freezing, the thin [4|atmosphere] holds almost no [5|oxygen], and you need a full spacesuit every time you step out the door.",
+      "cn": "先说身体。火星的重力只有地球的百分之三十八，你的体重会一下子降下来。一个五十公斤的学生在那里只有十九公斤。听着挺好玩，可你的肌肉会因为用不上劲慢慢变弱。至于出门，想都别想。火星地表极冷，经常零下六十度以下，稀薄的大气层里几乎没有氧气，每次出门都得穿上整套太空服。"
+    },
+    {
+      "en": "Daily life is a list of things you cannot take for granted. Water comes from melting underground ice. Food is grown under artificial lights. All [6|supplies] — medicine, tools, spare parts — arrive by rocket, and the next rocket may be months away. To [7|survive] here, you fix what breaks and waste nothing.",
+      "cn": "日常生活里全是你没法想当然的事。水要靠融化地下的冰来取，食物在密封房间的人造灯光下种。药品、工具、零件，每一批物资都靠火箭送来，下一班火箭可能要等好几个月。在火星上活下去，坏了的东西你得自己修，什么都不能浪费。"
+    },
+    {
+      "en": "Miss your family? You can still [8|communicate] with them, but there is a [9|delay]. The [10|distance] between the two planets is so great that a message takes four to twenty-four minutes each way. A simple 'How are you?' becomes a fifty-minute wait. Holidays and birthdays — you face them with a small group of [11|settlers] inside a metal building. It gets [12|lonely].",
+      "cn": "想家人了？你还是能跟他们联系，但会有延迟。两颗星球之间的距离太远，一条消息传到地球要四到二十四分钟，对方回复还得等同样的时间。一句「你好吗」前后加起来要等五十分钟。节日也好，难过的时候也好，陪你一起过的就是金属房子里那一小群定居者。会很孤独。"
+    },
+    {
+      "en": "Living conditions on Mars are [13|extreme] by any standard. Dust storms can last for weeks. Radiation from space is strong because the planet has no magnetic field. Yet more than a hundred thousand people once [14|volunteered] for a one-way trip when a company made the offer. Scientists believe that a [15|colony] on Mars could protect human life if something terrible happened to Earth.",
+      "cn": "火星的生存条件按任何标准来看都算极端。沙尘暴能刮上好几个星期，太空辐射很强，因为火星没有磁场挡住它。可是，曾经有一家公司提出单程移民计划的时候，十几万人报了名。科学家认为，如果地球发生了重大灾难，火星上的殖民地也许能帮助保住人类的延续。"
+    },
+    {
+      "en": "So here is the question again. Free house, free food, orange sky, no return flight. The only thing you need to bring is your [16|imagination] — and maybe a lot of patience. Would you go?",
+      "cn": "那么问题又回来了。免费的房子、免费的饭、橘色的天、没有回程航班。你唯一需要带的是想象力，也许还有很多很多耐心。你去吗？"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "gravity", "ipa": "/ˈɡrævəti/", "pos": "n.", "core": true,
+      "cn": "重力，引力",
+      "note": "物理和地理题都可能遇到。on Mars / on Earth 前面用介词 on，不用 in。",
+      "eg": "The gravity on Mars is only thirty-eight per cent of Earth's.",
+      "egCn": "火星的重力只有地球的百分之三十八。"
+    },
+    {
+      "id": 2, "w": "weight", "ipa": "/weɪt/", "pos": "n.", "core": true,
+      "cn": "重量，体重",
+      "note": "lose / gain weight 减重/增重，写作和阅读都常见。注意跟 wait 同音，拼写别混。",
+      "eg": "On Mars, your weight drops fast.",
+      "egCn": "在火星上，你的体重会很快降下来。"
+    },
+    {
+      "id": 3, "w": "surface", "ipa": "/ˈsɜːfɪs/", "pos": "n.", "core": true,
+      "cn": "表面，地面",
+      "note": "on the surface 在表面上，也可以比喻「表面上看来」。the surface of the moon / the earth 是科普文章常见搭配。",
+      "eg": "The surface is freezing.",
+      "egCn": "火星地表极冷。"
+    },
+    {
+      "id": 4, "w": "atmosphere", "ipa": "/ˈætməsfɪə(r)/", "pos": "n.", "core": true,
+      "cn": "大气层；气氛",
+      "note": "科普文里指「大气层」，日常英语里也指「气氛、氛围」，两个意思都要认。拼写较长，注意 -sphere 的部分。",
+      "eg": "The thin atmosphere holds almost no oxygen.",
+      "egCn": "稀薄的大气层里几乎没有氧气。"
+    },
+    {
+      "id": 5, "w": "oxygen", "ipa": "/ˈɒksɪdʒən/", "pos": "n.", "core": true,
+      "cn": "氧气",
+      "note": "不可数名词。跟化学课的 O₂ 是同一个词。阅读理解的科普文章里出现频率很高。",
+      "eg": "The thin atmosphere holds almost no oxygen.",
+      "egCn": "稀薄的大气层里几乎没有氧气。"
+    },
+    {
+      "id": 6, "w": "supply", "ipa": "/səˈplaɪ/", "pos": "n. / v.", "core": true,
+      "cn": "供给，供应；提供",
+      "note": "作名词时常用复数 supplies 指「物资、补给」。supply sb. with sth. 或 supply sth. to sb. 两种搭配都对。",
+      "eg": "All supplies arrive by rocket, and the next rocket may be months away.",
+      "egCn": "所有物资都靠火箭送来，下一班火箭可能要等好几个月。"
+    },
+    {
+      "id": 7, "w": "survive", "ipa": "/səˈvaɪv/", "pos": "v.", "core": true,
+      "cn": "幸存，生存，活下来",
+      "note": "survive 直接跟宾语，不加介词（survive the accident，不说 survive from）。名词 survival，survivor 指幸存者。",
+      "eg": "To survive here, you fix what breaks and waste nothing.",
+      "egCn": "在这里活下去，坏了的东西得自己修，什么都不能浪费。"
+    },
+    {
+      "id": 8, "w": "communicate", "ipa": "/kəˈmjuːnɪkeɪt/", "pos": "v.", "core": true,
+      "cn": "交流，沟通",
+      "note": "communicate with sb. 跟某人交流，with 不能省。名词 communication 也是中考词。",
+      "eg": "You can still communicate with your family, but there is a delay.",
+      "egCn": "你还是能跟家人联系，但会有延迟。"
+    },
+    {
+      "id": 9, "w": "delay", "ipa": "/dɪˈleɪ/", "pos": "n. / v.", "core": false,
+      "cn": "延迟，耽搁",
+      "note": "without delay 立刻、马上。be delayed 被延误，交通和天气类阅读常见。",
+      "eg": "You can still communicate with them, but there is a delay.",
+      "egCn": "你还是能跟他们联系，但会有延迟。"
+    },
+    {
+      "id": 10, "w": "distance", "ipa": "/ˈdɪstəns/", "pos": "n.", "core": true,
+      "cn": "距离",
+      "note": "in the distance 在远处，a long / short distance 远距离/短距离。完形常考搭配。",
+      "eg": "The distance between the two planets is so great that a message takes minutes each way.",
+      "egCn": "两颗星球之间的距离太远，一条消息单程就要好几分钟。"
+    },
+    {
+      "id": 11, "w": "settler", "ipa": "/ˈsetlə(r)/", "pos": "n.", "core": false,
+      "cn": "定居者，移民者",
+      "note": "动词 settle 定居，settle down 安顿下来。settler 在历史和科幻话题里都会出现。",
+      "eg": "You face holidays with a small group of settlers inside a metal building.",
+      "egCn": "陪你过节的就是金属房子里那一小群定居者。"
+    },
+    {
+      "id": 12, "w": "lonely", "ipa": "/ˈləʊnli/", "pos": "adj.", "core": true,
+      "cn": "孤独的，寂寞的",
+      "note": "lonely 强调内心的孤独感，alone 只是一个人待着。feel lonely 感到孤独。两词的区别是中考选择题常考点。",
+      "eg": "It gets lonely.",
+      "egCn": "会很孤独。"
+    },
+    {
+      "id": 13, "w": "extreme", "ipa": "/ɪkˈstriːm/", "pos": "adj.", "core": false,
+      "cn": "极端的，极度的",
+      "note": "extreme weather / sports / conditions 极端天气/极限运动/极端条件。副词 extremely 可以替代 very，写作里用更高级。",
+      "eg": "Living conditions on Mars are extreme by any standard.",
+      "egCn": "火星的生存条件按任何标准来看都算极端。"
+    },
+    {
+      "id": 14, "w": "volunteer", "ipa": "/ˌvɒlənˈtɪə(r)/", "pos": "n. / v.", "core": true,
+      "cn": "志愿者；自愿做",
+      "note": "volunteer to do sth. 自愿做某事，volunteer for sth. 自愿参加某事。中考作文「志愿活动」话题常用。",
+      "eg": "More than a hundred thousand people once volunteered for a one-way trip.",
+      "egCn": "十几万人曾经报名参加了单程旅行。"
+    },
+    {
+      "id": 15, "w": "colony", "ipa": "/ˈkɒləni/", "pos": "n.", "core": false,
+      "cn": "殖民地；群落",
+      "note": "历史话题指殖民地，生物课上也指动植物的群落。形容词 colonial。",
+      "eg": "Scientists believe that a colony on Mars could protect human life.",
+      "egCn": "科学家认为火星上的殖民地也许能保住人类。"
+    },
+    {
+      "id": 16, "w": "imagination", "ipa": "/ɪˌmædʒɪˈneɪʃn/", "pos": "n.", "core": false,
+      "cn": "想象力",
+      "note": "动词 imagine，形容词 imaginary（虚构的）和 imaginative（富有想象力的）。use your imagination 发挥想象力。",
+      "eg": "The only thing you need to bring is your imagination.",
+      "egCn": "你唯一需要带的是想象力。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "Why would your muscles grow weaker on Mars?",
+      "options": [
+        "Because the weaker gravity gives your muscles less work to do.",
+        "Because the spacesuit is too heavy to move in.",
+        "Because there is not enough food on Mars."
+      ],
+      "answer": 0,
+      "why": "第二段说火星重力只有地球的百分之三十八，肌肉因为用不上劲慢慢变弱。文中没说缺食物，也没说太空服太重。"
+    },
+    {
+      "q": "Why does a simple conversation with someone on Earth take so long?",
+      "options": [
+        "Because people on Earth are too busy to reply quickly.",
+        "Because the phone signal on Mars is very weak.",
+        "Because of the huge distance, each message takes minutes to travel between the two planets."
+      ],
+      "answer": 2,
+      "why": "第四段说两颗星球距离太远，一条消息单程就要四到二十四分钟。跟对方忙不忙和信号强不强没有关系。"
+    },
+    {
+      "q": "According to the article, why do some people still want to go to Mars?",
+      "options": [
+        "They want to be famous as the first people on another planet.",
+        "A Mars colony could help protect human life if disaster struck Earth.",
+        "Free housing and food make Mars a cheaper place to live."
+      ],
+      "answer": 1,
+      "why": "第五段说科学家认为火星殖民地也许能在地球遭遇重大灾难时保住人类。文中没提到出名，免费的房子和食物只是开头的假设场景。"
+    }
+  ]
+}

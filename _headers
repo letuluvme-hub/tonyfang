@@ -5,3 +5,41 @@
 # 后者兜住"页面已打开、期间又发布了新版本"的情况。
 /*
   Cache-Control: public, max-age=0, must-revalidate
+
+# 字体子集的文件名带内容哈希（gen_fonts.py 生成），内容一变文件名就变，所以可以
+# 放心给一年缓存 + immutable，不必每次访问都回源校验 —— 几百 KB 的中文字库不该
+# 跟 HTML 一样每次 revalidate。旧哈希的文件由 gen_fonts.py 自动删除。
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 仓库文件不是网站内容。robots.txt 已经禁止抓取，这里再加一层 noindex ——
+# robots.txt 只管「别来抓」，从别处发现了 URL 照样可能被收录；X-Robots-Tag 才是
+# 「别收录」。两条一起才挡得住。
+/README.md
+  X-Robots-Tag: noindex, nofollow
+
+/CLAUDE.md
+  X-Robots-Tag: noindex, nofollow
+
+/design.md
+  X-Robots-Tag: noindex, nofollow
+
+/skills-lock.json
+  X-Robots-Tag: noindex, nofollow
+
+/scripts/*
+  X-Robots-Tag: noindex, nofollow
+
+# stats.json / practice.json 是数据源，不是页面。noindex 只影响收录，
+# 不影响 stats.html 正常 fetch 它。
+/data/*
+  X-Robots-Tag: noindex, nofollow
+
+/.agents/*
+  X-Robots-Tag: noindex, nofollow
+
+/.claude/*
+  X-Robots-Tag: noindex, nofollow
+
+/.github/*
+  X-Robots-Tag: noindex, nofollow

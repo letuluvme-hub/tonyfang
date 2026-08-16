@@ -1,0 +1,131 @@
+{
+  "slug": "phy-pressure-buoyancy",
+  "subject": "physics",
+  "point": "压强与浮力",
+  "weight": "上海中考压轴计算常考",
+  "recall": [
+    "液体压强 <span class=\"m\">p = ρgh</span>，这里的 <span class=\"m\">h</span> 是从液面到该点的<b>深度</b>，跟容器形状和液体总量都没关系。",
+    "阿基米德原理 <span class=\"m\">F<sub>浮</sub> = ρ<sub>液</sub> g V<sub>排</sub></span>。<span class=\"m\">V<sub>排</sub></span> 是排开液体的体积，物体全部浸没时才等于物体体积。",
+    "漂浮和悬浮时 <span class=\"m\">F<sub>浮</sub> = G<sub>物</sub></span>；下沉时 <span class=\"m\">F<sub>浮</sub> &lt; G<sub>物</sub></span>，容器底还要承受物体的部分压力。",
+    "判断液面和压强变化要按这条链走，<b>体积怎么变 → 液面深度怎么变 → 压强怎么变</b>。跳过中间一环去猜结论，是这类题失分最集中的地方。",
+    "薄壁柱形容器里，液面上升的高度 <span class=\"m\">Δh = <span class=\"frac\"><span>ΔV</span><span>S</span></span></span>，<span class=\"m\">S</span> 是容器底面积。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "一块冰漂浮在盛水的杯子里。等冰全部熔化成水之后，杯中水面的高度是升高、降低还是不变？说明理由。",
+      "hint": "冰漂着的时候，它排开了多少水？化成水之后，这些水又占多大体积？把这两个体积算出来比一比。",
+      "steps": [
+        {
+          "do": "冰漂浮，所以 <span class=\"m\">F<sub>浮</sub> = G<sub>冰</sub></span>，即 <span class=\"m\">ρ<sub>水</sub> g V<sub>排</sub> = m<sub>冰</sub> g</span>。",
+          "why": "漂浮的唯一有用信息就是浮力等于重力。所有这类题都从这一句开始。"
+        },
+        {
+          "do": "解得 <span class=\"m\">V<sub>排</sub> = <span class=\"frac\"><span>m<sub>冰</sub></span><span>ρ<sub>水</sub></span></span></span>。",
+          "why": "把「排开水的体积」用冰的质量表示出来，接下来才能跟熔化后的水作比较。"
+        },
+        {
+          "do": "冰熔化成水，质量不变，<span class=\"m\">m<sub>水</sub> = m<sub>冰</sub></span>，所以这些水的体积 <span class=\"m\">V<sub>水</sub> = <span class=\"frac\"><span>m<sub>冰</sub></span><span>ρ<sub>水</sub></span></span></span>。",
+          "why": "熔化是状态变化，质量守恒。密度和体积都变了，质量这条线是唯一没断的。"
+        },
+        {
+          "do": "两式相等，<span class=\"m\">V<sub>水</sub> = V<sub>排</sub></span>。熔化后的水正好填满冰原先排开的那块空间，水面不变。",
+          "why": "把结论落回体积的比较上。这道题的全部内容就是这一个等式。"
+        }
+      ],
+      "answer": "水面高度<b>不变</b>。冰熔化成水后的体积，恰好等于冰漂浮时排开水的体积。",
+      "pitfall": "凭「冰化了体积变小，所以水面下降」直接下结论。体积确实变小了，但变小的是<b>冰那部分</b>的体积，而露出水面的那一块本来就没占水的位置。判断液面必须比较熔化后的水体积和原先的排开体积，不能比冰的前后体积。",
+      "variant": "如果杯里装的是盐水，冰块（纯水冰）熔化后液面怎么变？（<span class=\"m\">ρ<sub>盐水</sub> &gt; ρ<sub>水</sub></span>，由 <span class=\"m\">V<sub>排</sub> = m / ρ<sub>盐水</sub></span> 得排开体积更小，而熔化出的水体积仍是 <span class=\"m\">m / ρ<sub>水</sub></span>，更大，所以液面<b>升高</b>。同一条链走一遍，换个密度结论就变，这就是为什么不能背结论。）"
+    },
+    {
+      "level": "中档",
+      "stem": "薄壁柱形容器的底面积 <span class=\"m\">S = 200 cm²</span>，内装深 <span class=\"m\">20 cm</span> 的水。现将一个边长 <span class=\"m\">10 cm</span>、密度 <span class=\"m\">0.6 × 10³ kg/m³</span> 的正方体木块轻轻放入水中。（<span class=\"m\">g</span> 取 <span class=\"m\">10 N/kg</span>）求：（1）木块静止后浸入水中的深度；（2）水对容器底部的压强增加了多少。",
+      "hint": "木块密度比水小，静止后是什么状态？第二问别去算总压强再相减，直接算液面上升了多少更快。",
+      "steps": [
+        {
+          "do": "<span class=\"m\">ρ<sub>木</sub> = 0.6 × 10³ kg/m³ &lt; ρ<sub>水</sub></span>，木块<b>漂浮</b>，因此 <span class=\"m\">F<sub>浮</sub> = G<sub>木</sub></span>。",
+          "why": "先判状态。漂浮、悬浮还是沉底，决定了下面用哪个等式，判错了后面全废。"
+        },
+        {
+          "do": "设浸入深度为 <span class=\"m\">h</span>，由 <span class=\"m\">ρ<sub>水</sub> g · S<sub>木</sub> h = ρ<sub>木</sub> g · S<sub>木</sub> · L</span>（<span class=\"m\">L = 10 cm</span> 为棱长）约去 <span class=\"m\">g</span> 和底面积 <span class=\"m\">S<sub>木</sub></span>，得 <span class=\"m\">h = <span class=\"frac\"><span>ρ<sub>木</sub></span><span>ρ<sub>水</sub></span></span> L = 0.6 × 10 = 6 cm</span>。",
+          "why": "正方体上下都是平的，排开体积等于底面积乘浸入深度。两边的底面积能约掉，所以浸入深度只跟密度比有关，这个结论正方体题里反复用得上。"
+        },
+        {
+          "do": "<span class=\"m\">V<sub>排</sub> = S<sub>木</sub> h = 100 × 6 = 600 cm³</span>。液面上升 <span class=\"m\">Δh = <span class=\"frac\"><span>V<sub>排</sub></span><span>S</span></span> = <span class=\"frac\"><span>600</span><span>200</span></span> = 3 cm</span>。",
+          "why": "木块挤进水里，等于往容器里多放了 600 cm³ 的东西，水只能往上让。注意分母是<b>容器</b>底面积 200，不是木块的 100。"
+        },
+        {
+          "do": "<span class=\"m\">Δp = ρ<sub>水</sub> g Δh = 1000 × 10 × 0.03 = 300 Pa</span>。",
+          "why": "压强的变化只由深度的变化决定。代入前把 3 cm 换成 0.03 m，单位不统一是这一步最常见的错。"
+        }
+      ],
+      "answer": "（1）浸入深度 <span class=\"m\">6 cm</span>；（2）容器底压强增加 <span class=\"m\">300 Pa</span>。",
+      "pitfall": "第二问用木块底面积算液面上升，得到 <span class=\"m\">Δh = 6 cm</span>。水是在整个容器里上升的，被挤开的体积摊在容器底面积上，分母永远是容器的 <span class=\"m\">S</span>。另一处是忘了检验水会不会溢出，本题水深 20 cm 加 3 cm 仍在容器内，写答案前扫一眼。",
+      "variant": "把容器底面积改成 <span class=\"m\">120 cm²</span>，其余不变，压强增加多少？（<span class=\"m\">Δh = 600 / 120 = 5 cm</span>，<span class=\"m\">Δp = 500 Pa</span>。容器越细，同样一块木头引起的压强变化越大。）",
+      "check": [
+        {
+          "label": "浸入深度",
+          "accept": [
+            "6",
+            "6cm"
+          ]
+        },
+        {
+          "label": "容器底压强增加",
+          "accept": [
+            "300",
+            "300Pa"
+          ]
+        }
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
+    },
+    {
+      "level": "压轴",
+      "stem": "接上题（容器底面积 <span class=\"m\">200 cm²</span>，水深 <span class=\"m\">20 cm</span>，边长 <span class=\"m\">10 cm</span>、密度 <span class=\"m\">0.6 × 10³ kg/m³</span> 的正方体木块已漂浮）。现用手将木块<b>缓慢下压</b>，直到它恰好完全浸没在水中（未接触容器底）。求：（1）此时手对木块的压力；（2）与木块漂浮时相比，水对容器底的压强又增加了多少。",
+      "hint": "完全浸没之后 <span class=\"m\">V<sub>排</sub></span> 就固定了。第二问问的是「又增加」，比较的是浸没状态和漂浮状态，不是和没放木块时比。",
+      "steps": [
+        {
+          "do": "完全浸没时 <span class=\"m\">V<sub>排</sub> = V<sub>木</sub> = 10³ cm³ = 1 × 10⁻³ m³</span>，<span class=\"m\">F<sub>浮</sub> = ρ<sub>水</sub> g V<sub>排</sub> = 1000 × 10 × 10⁻³ = 10 N</span>。",
+          "why": "浸没是浮力的上限状态，排开体积等于物体体积，不用再讨论。"
+        },
+        {
+          "do": "<span class=\"m\">G<sub>木</sub> = ρ<sub>木</sub> g V<sub>木</sub> = 0.6 × 10³ × 10 × 10⁻³ = 6 N</span>。",
+          "why": "重力从头到尾没变过，用密度和体积直接算。"
+        },
+        {
+          "do": "木块静止，受浮力向上、重力向下、手的压力向下，三力平衡，<span class=\"m\">F<sub>手</sub> = F<sub>浮</sub> − G<sub>木</sub> = 10 − 6 = 4 N</span>。",
+          "why": "受力分析要把三个力都画出来再列式。缓慢下压意味着可以当作静止处理，加速度为零。"
+        },
+        {
+          "do": "漂浮时 <span class=\"m\">V<sub>排1</sub> = 600 cm³</span>，浸没时 <span class=\"m\">V<sub>排2</sub> = 1000 cm³</span>，多排开 <span class=\"m\">400 cm³</span>。液面再上升 <span class=\"m\">Δh = 400 / 200 = 2 cm</span>。",
+          "why": "问的是「又增加」，所以取两个状态排开体积的差。直接用 1000 去算会把漂浮时已经算过的那 300 Pa 重复计一次。"
+        },
+        {
+          "do": "<span class=\"m\">Δp = ρ<sub>水</sub> g Δh = 1000 × 10 × 0.02 = 200 Pa</span>。",
+          "why": "还是那条链的最后一环。"
+        }
+      ],
+      "answer": "（1）手的压力 <span class=\"m\">4 N</span>；（2）压强又增加 <span class=\"m\">200 Pa</span>（相对未放木块时共增加 <span class=\"m\">500 Pa</span>）。",
+      "pitfall": "第二问把「又增加」读成「一共增加」，用 <span class=\"m\">1000 cm³</span> 算出 <span class=\"m\">500 Pa</span> 当答案。压轴题的问法常在这里做文章，动笔前先圈出「又」「共」「比……多」这类字眼。另一处是受力分析漏掉手的压力方向，写成 <span class=\"m\">G + F<sub>手</sub> = F<sub>浮</sub></span> 之外的组合。",
+      "variant": "如果继续下压直到木块<b>刚好接触容器底但对底面无压力</b>，手的压力还是 4 N 吗？（还是 4 N。只要完全浸没且不受容器底的支持力，浮力和重力都没变，手的压力就不变。继续往下按到木块压住容器底，容器底才开始提供支持力，手的压力才会随之减小。）",
+      "check": [
+        {
+          "label": "手对木块的压力",
+          "accept": [
+            "4",
+            "4N"
+          ]
+        },
+        {
+          "label": "压强又增加",
+          "accept": [
+            "200",
+            "200Pa"
+          ]
+        }
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
+    }
+  ]
+}

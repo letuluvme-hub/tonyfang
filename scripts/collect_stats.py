@@ -29,7 +29,17 @@ CST = timezone(timedelta(hours=8))
 KNOWN = {"pv", "cta_click", "wechat_view", "wechat_copy", "article_read",
          "service_click", "blog_click",
          "wechat_open", "tel_click", "qr_press", "share_click",
-         "scroll_50", "scroll_90"}
+         "scroll_50", "scroll_90",
+         # 练习页（/lianxi/）的使用信号，由 assets/practice.js 上报。
+         # 这几个比 pv 更能说明材料有没有真的被用起来：点开生词、盖住释义
+         # 自测、展开解答、做小题，都是读者动了手才会有的事件。
+         "word_tap", "gloss_hide", "answer_reveal", "variant_open", "quiz_submit",
+         # 例题填答案后判对错（assets/practice.js 的 initCheck），
+         # label 是 slug:right / slug:wrong。比 answer_reveal 更进一步：
+         # answer_reveal 只说明读者点开了解答，这个说明他真的动手写了答案。
+         "problem_check",
+         # 英语朗读（assets/tts.js），label 区分 passage / sentence / vocab / vocab_example
+         "tts_play"}
 
 # 老版本 analytics.js 不带 s 字段（浏览器缓存里可能还留着），这里按 referrer 兜底判一次，
 # 规则与 assets/analytics.js 保持一致。

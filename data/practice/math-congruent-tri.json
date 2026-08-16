@@ -1,0 +1,125 @@
+{
+  "slug": "math-congruent-tri",
+  "subject": "math",
+  "point": "全等三角形",
+  "weight": "上海中考几何证明的基本功，年年考",
+  "recall": [
+    "判定全等有五条路。三组边全等用 SSS。有两组边就看夹角，用 SAS。有两组角就看夹边或对边，分别是 ASA 和 AAS。直角三角形多一个 HL（斜边加一条直角边）。SAS 要求角必须是两边的夹角，放到别处就变成 SSA，不能用。",
+    "全等三角形对应边相等、对应角相等。写 <span class=\"m\">△ABC ≅ △DEF</span> 表示 A 对 D、B 对 E、C 对 F，顶点按位置一一对应。顺序写错，后面取的对应边对应角全跟着错。",
+    "常见辅助线有延长线段、连接两点构造公共边、沿对称轴翻折。四边形的题，第一步一般是连对角线拆成两个三角形。",
+    "有公共边找公共边，有公共角找公共角。<span class=\"m\">AD = AD</span> 和 <span class=\"m\">∠BAC = ∠BAC</span> 都是直接可用的条件，证明里必须写出来，不写就缺条件。",
+    "SSA（两边加一个非夹角）不是合法的判定方法。考试里碰到两边一角，先看那个角在不在两边中间再动手。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "在 <span class=\"m\">△ABC</span> 中，D 是 BC 的中点，<span class=\"m\">AD ⊥ BC</span>。求证 <span class=\"m\">AB = AC</span>。",
+      "hint": "D 是中点给了一组等边，垂直给了一组等角，还差一个条件，在图上找找两个三角形共用了什么。",
+      "steps": [
+        {
+          "do": "在 <span class=\"m\">△ADB</span> 和 <span class=\"m\">△ADC</span> 中",
+          "why": "要证 <span class=\"m\">AB = AC</span>，先把它们分到两个三角形里对比"
+        },
+        {
+          "do": "<span class=\"m\">BD = DC</span>（D 是 BC 中点）",
+          "why": "中点定义，直接用"
+        },
+        {
+          "do": "<span class=\"m\">∠ADB = ∠ADC = 90°</span>（<span class=\"m\">AD ⊥ BC</span>）",
+          "why": "垂直给了两个直角，正好是 SAS 里的夹角"
+        },
+        {
+          "do": "<span class=\"m\">AD = AD</span>（公共边）",
+          "why": "同一条线段，两个三角形共用。这步很多人觉得多余就不写，考试会扣分"
+        },
+        {
+          "do": "∴ <span class=\"m\">△ADB ≅ △ADC</span>（SAS）",
+          "why": "两边夹一角都对应相等，满足 SAS"
+        },
+        {
+          "do": "∴ <span class=\"m\">AB = AC</span>（全等三角形对应边相等）",
+          "why": "全等之后直接取对应边"
+        }
+      ],
+      "answer": "由 SAS 得 <span class=\"m\">△ADB ≅ △ADC</span>，所以 <span class=\"m\">AB = AC</span>。",
+      "pitfall": "最常见的失分点是漏写 <span class=\"m\">AD = AD</span>（公共边）。三个条件只写两个，SAS 判定不成立，整题零分。公共边再「显然」也要写在卷子上。",
+      "variant": "把「D 是 BC 中点」换成「AD 是 <span class=\"m\">∠BAC</span> 的角平分线」，<span class=\"m\">AD ⊥ BC</span> 不变。改用 ASA 证全等。<span class=\"m\">∠BAD = ∠CAD</span>（角平分线），<span class=\"m\">AD = AD</span>（公共边），<span class=\"m\">∠ADB = ∠ADC = 90°</span>（垂直），得 <span class=\"m\">△ADB ≅ △ADC</span>，所以 <span class=\"m\">AB = AC</span>。"
+    },
+    {
+      "level": "中档",
+      "stem": "在四边形 ABCD 中，<span class=\"m\">AB = CD</span>，<span class=\"m\">AB ∥ CD</span>。求证 <span class=\"m\">AD = BC</span>。",
+      "hint": "四边形没法直接用全等判定。先连一条对角线把它拆成两个三角形，再看平行线能给你什么角。",
+      "steps": [
+        {
+          "do": "连接 AC",
+          "why": "四边形拆成 <span class=\"m\">△ABC</span> 和 <span class=\"m\">△CDA</span>，才能套全等判定"
+        },
+        {
+          "do": "在 <span class=\"m\">△ABC</span> 和 <span class=\"m\">△CDA</span> 中",
+          "why": "准备逐条列对应关系"
+        },
+        {
+          "do": "<span class=\"m\">AB = CD</span>（已知）",
+          "why": "题目直接给的等边"
+        },
+        {
+          "do": "<span class=\"m\">∠BAC = ∠DCA</span>（<span class=\"m\">AB ∥ CD</span>，内错角相等）",
+          "why": "AC 是截线，AB 和 CD 是两条平行线，截出来的内错角相等。这个角恰好夹在 AB 和 AC 之间，是 SAS 需要的夹角"
+        },
+        {
+          "do": "<span class=\"m\">AC = CA</span>（公共边）",
+          "why": "对角线被两个三角形共用"
+        },
+        {
+          "do": "∴ <span class=\"m\">△ABC ≅ △CDA</span>（SAS）",
+          "why": "<span class=\"m\">AB = CD</span>，夹角 <span class=\"m\">∠BAC = ∠DCA</span>，<span class=\"m\">AC = CA</span>，满足 SAS"
+        },
+        {
+          "do": "∴ <span class=\"m\">BC = DA</span>，即 <span class=\"m\">AD = BC</span>",
+          "why": "全等之后取对应边 BC 和 DA"
+        }
+      ],
+      "answer": "连 AC，由 SAS 得 <span class=\"m\">△ABC ≅ △CDA</span>，所以 <span class=\"m\">AD = BC</span>。",
+      "pitfall": "容易把 <span class=\"m\">∠ABC</span> 和 <span class=\"m\">∠CDA</span> 当成已知相等的角去凑全等。这两个角目前并不知道相等，用它们就变成了 SSA，证明无效。正确做法是找平行线给出的内错角 <span class=\"m\">∠BAC = ∠DCA</span>，这个角才是两边的夹角。",
+      "variant": "条件改为 <span class=\"m\">AD = BC</span>、<span class=\"m\">AD ∥ BC</span>，求证 <span class=\"m\">AB = CD</span>。思路一样，连 AC，用 SAS 证 <span class=\"m\">△DAC ≅ △BCA</span>，取对应边得 <span class=\"m\">CD = AB</span>。"
+    },
+    {
+      "level": "压轴",
+      "stem": "在 <span class=\"m\">△ABC</span> 中，<span class=\"m\">∠BAC = 90°</span>，<span class=\"m\">AB = AC</span>。过 A 作直线 <span class=\"m\">l</span>，B、C 在 <span class=\"m\">l</span> 两侧。从 B 作 <span class=\"m\">BD ⊥ l</span> 于 D，从 C 作 <span class=\"m\">CE ⊥ l</span> 于 E。求证 <span class=\"m\">△ABD ≅ △CAE</span>。",
+      "hint": "两个直角已经有了，等腰直角三角形给了一组等边，还缺一个等角。试试在直角三角形里用「两锐角互余」来凑。",
+      "steps": [
+        {
+          "do": "在 <span class=\"m\">△ABD</span> 和 <span class=\"m\">△CAE</span> 中",
+          "why": "框定要对比的两个直角三角形"
+        },
+        {
+          "do": "<span class=\"m\">∠ADB = ∠AEC = 90°</span>（<span class=\"m\">BD ⊥ l</span>，<span class=\"m\">CE ⊥ l</span>）",
+          "why": "垂直作出的直角，一人一个"
+        },
+        {
+          "do": "<span class=\"m\">AB = CA</span>（已知）",
+          "why": "等腰直角三角形两腰相等"
+        },
+        {
+          "do": "在 Rt<span class=\"m\">△ABD</span> 中，<span class=\"m\">∠ABD + ∠BAD = 90°</span>",
+          "why": "直角三角形两个锐角互余，这是基本事实"
+        },
+        {
+          "do": "又 <span class=\"m\">∠BAD + ∠CAE = ∠BAC = 90°</span>",
+          "why": "直线 <span class=\"m\">l</span> 把 <span class=\"m\">∠BAC</span> 这个直角切成了 <span class=\"m\">∠BAD</span> 和 <span class=\"m\">∠CAE</span> 两块，加起来还是 90°"
+        },
+        {
+          "do": "∴ <span class=\"m\">∠ABD = ∠CAE</span>",
+          "why": "两个式子都等于 90°，减掉公共的 <span class=\"m\">∠BAD</span>，剩下的相等"
+        },
+        {
+          "do": "∴ <span class=\"m\">△ABD ≅ △CAE</span>（AAS）",
+          "why": "<span class=\"m\">∠ADB = ∠AEC = 90°</span>，<span class=\"m\">∠ABD = ∠CAE</span>，<span class=\"m\">AB = CA</span>，两组角加一组对应边，满足 AAS"
+        }
+      ],
+      "answer": "由互余关系得 <span class=\"m\">∠ABD = ∠CAE</span>，加上 <span class=\"m\">∠ADB = ∠AEC = 90°</span> 和 <span class=\"m\">AB = CA</span>，由 AAS 得 <span class=\"m\">△ABD ≅ △CAE</span>。",
+      "pitfall": "这题的突破口在角，不在边。<span class=\"m\">∠BAC = 90°</span> 要用在「互余凑等角」上，得出 <span class=\"m\">∠ABD = ∠CAE</span>，然后 AAS 收掉。如果一开始就盯着等边找 SAS，会卡住，因为第二组等边要证完全等才拿得到。",
+      "variant": "证完全等后取对应边，得 <span class=\"m\">BD = AE</span>、<span class=\"m\">AD = CE</span>。若直线 <span class=\"m\">l</span> 恰好平分 <span class=\"m\">∠BAC</span>（即 <span class=\"m\">∠BAD = ∠CAE = 45°</span>），此时两个直角三角形各自也是等腰直角三角形，<span class=\"m\">AD = BD</span> 且 <span class=\"m\">AE = CE</span>，代入得 <span class=\"m\">BD = AE = AD = CE</span>，四段全等。"
+    }
+  ]
+}

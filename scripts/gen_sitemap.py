@@ -8,7 +8,7 @@
     python3 scripts/gen_sitemap.py
 
 博客文章不在这里列，从 data/posts.json 读——注册表是文章的唯一出处，
-少一处手工同步就少一次漏更新。通常直接跑 scripts/gen_blog.py 即可，它会调本脚本。
+少一处手工同步就少一次漏更新。动过博客直接跑 scripts/gen_blog.py，它会调本脚本。
 
 URL 用无后缀 clean URL，与站点实际路由（.html 会 308 跳到无后缀）保持一致。
 """
@@ -25,6 +25,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = [
     ("index.html", "/", "weekly", "1.0"),
     ("tutoring.html", "/tutoring", "monthly", "0.9"),
+    ("zhongkao.html", "/zhongkao", "weekly", "0.8"),
     ("thesis.html", "/thesis", "monthly", "0.9"),
     ("website.html", "/website", "monthly", "0.9"),
     ("research.html", "/research", "monthly", "0.9"),
@@ -33,10 +34,20 @@ PAGES = [
 
 
 def blog_pages():
-    """博客文章来自 data/posts.json，新增文章不用再改本文件。"""
+    """博客文章读 data/posts.json，新增文章不用再改本文件。"""
     reg = json.loads(io.open(os.path.join(ROOT, "data/posts.json"), encoding="utf-8").read())
-    posts = sorted(reg["posts"], key=lambda p: (p["date"], -p.get("seriesIndex", 0)), reverse=True)
-    return [("blog/%s.html" % p["slug"], "/blog/%s" % p["slug"], "monthly", "0.7") for p in posts]
+    return [("blog/%s.html" % p["slug"], "/blog/%s" % p["slug"], "monthly", "0.7")
+            for p in reg["posts"]]
+
+
+def practice_pages():
+    """练习材料读 data/practice.json，同样不用改本文件。改完跑 gen_practice.py。"""
+    path = os.path.join(ROOT, "data/practice.json")
+    if not os.path.exists(path):
+        return []
+    reg = json.loads(io.open(path, encoding="utf-8").read())
+    return [("lianxi/%s.html" % i["slug"], "/lianxi/%s" % i["slug"], "monthly", "0.7")
+            for i in reg["items"]]
 
 
 def lastmod(path):
@@ -60,7 +71,7 @@ def main():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     missing = []
-    for src, url, freq, prio in PAGES + blog_pages():
+    for src, url, freq, prio in PAGES + blog_pages() + practice_pages():
         if not os.path.exists(os.path.join(ROOT, src)):
             missing.append(src)
             continue

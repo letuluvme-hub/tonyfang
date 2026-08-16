@@ -49,68 +49,157 @@
    "pv": 2
   },
   "2026-08-06": {
-   "article_read": 2,
-   "blog_click": 5,
-   "pv": 17,
-   "scroll_50": 8,
-   "scroll_90": 5,
-   "service_click": 2,
+   "article_read": 9,
+   "blog_click": 17,
+   "pv": 38,
+   "scroll_50": 21,
+   "scroll_90": 8,
+   "service_click": 3,
    "share_click": 1,
+   "wechat_view": 14
+  },
+  "2026-08-07": {
+   "article_read": 8,
+   "blog_click": 16,
+   "pv": 29,
+   "scroll_50": 13,
+   "scroll_90": 5,
+   "service_click": 1,
+   "wechat_view": 5
+  },
+  "2026-08-08": {
+   "article_read": 3,
+   "blog_click": 2,
+   "pv": 12,
+   "scroll_50": 6,
+   "scroll_90": 1,
+   "service_click": 1,
+   "wechat_view": 2
+  },
+  "2026-08-09": {
+   "pv": 4
+  },
+  "2026-08-10": {
+   "blog_click": 1,
+   "cta_click": 1,
+   "pv": 28,
+   "scroll_50": 9,
+   "scroll_90": 6,
+   "service_click": 3,
    "wechat_view": 6
+  },
+  "2026-08-11": {
+   "answer_reveal": 1,
+   "pv": 7,
+   "scroll_50": 3
+  },
+  "2026-08-12": {
+   "pv": 5,
+   "scroll_50": 2,
+   "scroll_90": 2,
+   "wechat_view": 2
+  },
+  "2026-08-13": {
+   "pv": 3
+  },
+  "2026-08-14": {
+   "blog_click": 1,
+   "pv": 16,
+   "scroll_50": 1,
+   "scroll_90": 1,
+   "wechat_view": 3
+  },
+  "2026-08-15": {
+   "pv": 6
+  },
+  "2026-08-16": {
+   "pv": 2
   }
  },
  "devices": {
-  "d": 5,
-  "m": 8
+  "d": 41,
+  "m": 64
  },
- "lastPoll": 1785951312,
+ "lastPoll": 1786836327,
  "pages": {
-  "/": 122,
-  "/blog/": 1,
+  "/": 168,
+  "/blog/": 12,
+  "/blog/english-vocab-forgetting": 1,
+  "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
-  "/blog/shanghai-zhongkao-fudan-fuzhong": 1,
+  "/blog/math-careless-mistakes": 1,
+  "/blog/shanghai-bada-jingang": 1,
+  "/blog/shanghai-fenxiao-wuhu": 1,
+  "/blog/shanghai-sixiao-overview": 4,
+  "/blog/shanghai-zhongkao-2026-zhenti": 4,
+  "/blog/shanghai-zhongkao-fudan-fuzhong": 2,
   "/blog/thesis-blind-review-checklist": 1,
   "/blog/thesis-literature-review": 1,
   "/blog/thesis-proposal-rejections": 2,
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-topic-data": 1,
-  "/research": 1,
-  "/thesis": 9,
-  "/tutoring": 6,
-  "/website": 5
+  "/blog/zhongkao-2026-chemistry-questions": 5,
+  "/blog/zhongkao-2026-chinese-review": 1,
+  "/blog/zhongkao-2026-crosssubject-questions": 7,
+  "/blog/zhongkao-2026-english-review": 1,
+  "/blog/zhongkao-2026-math-questions": 4,
+  "/blog/zhongkao-2026-math-review": 5,
+  "/blog/zhongkao-2026-physics-questions": 4,
+  "/blog/zhongkao-2026-science-questions": 1,
+  "/blog/zhongkao-2026-science-review": 2,
+  "/lianxi/en-esports-captain": 2,
+  "/lianxi/en-running-shoes": 1,
+  "/lianxi/en-short-video": 1,
+  "/lianxi/math-circle-tangent": 1,
+  "/lianxi/math-congruent-tri": 1,
+  "/lianxi/math-quadratic-max": 1,
+  "/lianxi/math-similar-triangles": 1,
+  "/lianxi/phy-heat-capacity": 1,
+  "/lianxi/phy-sound-mirror": 1,
+  "/lianxi/wenyan-yangzhen": 1,
+  "/lianxi/yuedu-tiepihe": 2,
+  "/lianxi/zuowen-dierci": 1,
+  "/research": 2,
+  "/thesis": 13,
+  "/tutoring": 15,
+  "/website": 5,
+  "/zhongkao": 4
  },
  "referrers": {
-  "bing.com": 1,
-  "fangtuo.top": 33,
-  "weixin110.qq.com": 2,
+  "bing.com": 3,
+  "cn.bing.com": 6,
+  "fangtuo.top": 96,
+  "weixin110.qq.com": 6,
+  "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "0jnoSE315pOW"
+  "MCAY1MOaPn6A"
  ],
  "sources": {
-  "direct": 116,
-  "internal": 33,
-  "search:Bing": 1,
+  "direct": 172,
+  "internal": 96,
+  "search:Bing": 10,
   "search:Google": 1,
-  "social:微信": 2
+  "social:微信": 7
  },
  "totals": {
-  "article_read": 5,
-  "blog_click": 10,
-  "cta_click": 4,
-  "pv": 153,
-  "scroll_50": 8,
-  "scroll_90": 5,
-  "service_click": 6,
+  "answer_reveal": 1,
+  "article_read": 23,
+  "blog_click": 42,
+  "cta_click": 5,
+  "pv": 286,
+  "scroll_50": 55,
+  "scroll_90": 23,
+  "service_click": 12,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 36
+  "wechat_view": 62
  },
- "updatedAt": "2026-08-06 03:57",
+ "updatedAt": "2026-08-16 15:01",
  "visits": {
-  "new": 4,
-  "ret": 9,
-  "total": 13
+  "new": 48,
+  "ret": 57,
+  "total": 105
  }
 }

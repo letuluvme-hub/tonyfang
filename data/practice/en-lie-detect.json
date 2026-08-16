@@ -1,0 +1,181 @@
+{
+  "slug": "en-lie-detect",
+  "subject": "english",
+  "topic": "Psychology",
+  "titleCn": "你真的能看出谁在撒谎吗",
+  "grade": "初二至初三",
+  "words_count": 333,
+  "intro": "这篇科普短文讲的是测谎。人们以为不敢对视、坐立不安的人就是在说谎，可研究发现普通人识破谎言的概率跟扔硬币差不多，连警察和法官都好不了多少。文章词汇以中考高频词为主，behavior、observe、judge、confident 这些词在阅读理解和完形里经常碰到。",
+  "paragraphs": [
+    {
+      "en": "People think liars avoid eye [1|contact]. People think liars act [2|nervous], touch their nose, look to the left. People are wrong. The biggest study on lie detection ever done tested over fifteen thousand people. Most of them scored about the same as flipping a coin. Your eyes are not lie detectors. They never were.",
+      "cn": "人们觉得说谎的人会躲开目光。人们觉得说谎的人会坐立不安，摸鼻子，眼睛往左瞟。这些全是错的。有史以来规模最大的一项测谎研究测试了一万五千多人，大多数人的得分跟扔硬币差不多。你的眼睛当不了测谎仪。"
+    },
+    {
+      "en": "Try this at home. Ask a friend to tell you two true things and one lie. You will probably feel quite [3|confident] about your answer. But studies show that ordinary people [4|detect] lies correctly only about fifty-four percent of the time. That is barely better than guessing.",
+      "cn": "回家可以试试。让一个朋友跟你说两件真事、一件假话。你多半会觉得自己很有把握。可研究表明，普通人识破谎言的正确率只有大约百分之五十四，比瞎猜强不了多少。"
+    },
+    {
+      "en": "So why are we so bad at this? Because our [5|beliefs] about lying do not match reality. We [6|assume] that a dishonest person will look away, fidget, or speak in a shaky voice. In fact, the real [7|behavior] of liars often looks perfectly normal. They know what you expect to see, and they give you exactly that.",
+      "cn": "那我们为什么这么差？因为我们对说谎的想象跟现实不符。我们想当然地认为，说谎的人会把目光移开、坐立不安，或者声音发抖。可说谎者的真实表现往往看起来完全正常。他们清楚你期待看到什么，就照着演给你看。"
+    },
+    {
+      "en": "In 2006, psychologist Charles Bond reviewed over two hundred studies on this topic. He found that trained professionals, including police officers and [8|judges], were only slightly more [9|accurate] than ordinary people. Even when they carefully [10|observed] a suspect's face and body language, they still missed most lies. The [11|evidence] was clear. No amount of experience could turn someone into a reliable lie detector.",
+      "cn": "2006年，心理学家Charles Bond回顾了两百多项相关研究，发现受过训练的专业人士，包括警察和法官，准确率也只比普通人高一点点。就算他们仔细观察嫌疑人的面部和肢体语言，大多数谎言还是漏掉了。证据摆在面前，经验再多也不能把一个人变成靠谱的测谎仪。"
+    },
+    {
+      "en": "If watching the body does not work, what does? Scientists say the best [12|clues] come from words, not faces. A liar's story often lacks small details. Their facial [13|expression] may look a little too [14|natural], as if rehearsed. And asking unexpected questions helps, because making up answers on the spot takes longer than telling the truth.",
+      "cn": "既然看身体没用，什么管用呢？科学家说，最有用的线索来自语言，不来自面孔。说谎者的故事往往缺少小细节。他们的面部表情可能看起来自然得有点过头，像排练过的。问出乎意料的问题也有帮助，因为当场编答案比讲真话需要更长的时间。"
+    },
+    {
+      "en": "Here is the uncomfortable part. Studies found that the people who [15|trust] their own judgment most are often the worst at catching lies. They feel so sure of themselves that they stop checking. So next time someone looks you in the eye and sounds perfectly [16|honest], ask yourself one question. Am I being fooled right now?",
+      "cn": "最让人不舒服的一点来了。研究发现，越相信自己判断力的人，反而越容易被骗。他们太确定自己是对的，连质疑一下都省了。所以下次有人看着你的眼睛，听上去无比真诚，问自己一个问题。我现在是不是正在被骗？"
+    }
+  ],
+  "words": [
+    {
+      "id": 1, "w": "contact", "ipa": "/ˈkɒntækt/", "pos": "n.", "core": true,
+      "cn": "接触；联系",
+      "note": "eye contact 目光接触，make/keep contact 建立/保持联系。中考阅读和写作里常见搭配。",
+      "eg": "People think liars avoid eye contact.",
+      "egCn": "人们觉得说谎的人会躲开目光。"
+    },
+    {
+      "id": 2, "w": "nervous", "ipa": "/ˈnɜːvəs/", "pos": "adj.", "core": true,
+      "cn": "紧张的，不安的",
+      "note": "be/feel nervous about sth. 对某事感到紧张，是写作描写考试心情的常用搭配。",
+      "eg": "People think liars act nervous, touch their nose, look to the left.",
+      "egCn": "人们觉得说谎的人会坐立不安，摸鼻子，眼睛往左瞟。"
+    },
+    {
+      "id": 3, "w": "confident", "ipa": "/ˈkɒnfɪdənt/", "pos": "adj.", "core": true,
+      "cn": "自信的，有把握的",
+      "note": "be confident about/of sth. 对某事有把握。名词 confidence，写作里 gain confidence 增强信心很好用。",
+      "eg": "You will probably feel quite confident about your answer.",
+      "egCn": "你多半会觉得自己很有把握。"
+    },
+    {
+      "id": 4, "w": "detect", "ipa": "/dɪˈtekt/", "pos": "v.", "core": false,
+      "cn": "发现，察觉",
+      "note": "比 find 更正式，常出现在科学和医学语境里。名词 detection，detective 侦探就是从这个词来的。",
+      "eg": "Ordinary people detect lies correctly only about fifty-four percent of the time.",
+      "egCn": "普通人识破谎言的正确率只有大约百分之五十四。"
+    },
+    {
+      "id": 5, "w": "belief", "ipa": "/bɪˈliːf/", "pos": "n.", "core": false,
+      "cn": "信念，看法",
+      "note": "动词 believe 是中考必背词，名词 belief 拼写去掉 -ve 换成 -f，注意区分。复数 beliefs。",
+      "eg": "Our beliefs about lying do not match reality.",
+      "egCn": "我们对说谎的想象跟现实不符。"
+    },
+    {
+      "id": 6, "w": "assume", "ipa": "/əˈsjuːm/", "pos": "v.", "core": false,
+      "cn": "假设，想当然地认为",
+      "note": "assume + that 从句，表示没有根据的猜测。阅读理解里常出现在考作者态度的选项中。",
+      "eg": "We assume that a dishonest person will look away, fidget, or speak in a shaky voice.",
+      "egCn": "我们想当然地认为说谎的人会把目光移开、坐立不安，或者声音发抖。"
+    },
+    {
+      "id": 7, "w": "behavior", "ipa": "/bɪˈheɪvjə(r)/", "pos": "n.", "core": true,
+      "cn": "行为，表现",
+      "note": "英式拼写是 behaviour，美式是 behavior，中考两种都认。动词 behave，behave oneself 守规矩。",
+      "eg": "The real behavior of liars often looks perfectly normal.",
+      "egCn": "说谎者的真实表现往往看起来完全正常。"
+    },
+    {
+      "id": 8, "w": "judge", "ipa": "/dʒʌdʒ/", "pos": "v. / n.", "core": true,
+      "cn": "判断；法官；裁判",
+      "note": "judge sb. by sth. 凭某事评判某人。Don't judge a book by its cover 是中考写作常用谚语。名词 judgment。",
+      "eg": "Trained professionals, including police officers and judges, were only slightly more accurate than ordinary people.",
+      "egCn": "受过训练的专业人士，包括警察和法官，准确率也只比普通人高一点点。"
+    },
+    {
+      "id": 9, "w": "accurate", "ipa": "/ˈækjərət/", "pos": "adj.", "core": false,
+      "cn": "准确的，精确的",
+      "note": "比 correct 更正式，常用在科学和数据语境。副词 accurately，名词 accuracy。",
+      "eg": "Trained professionals were only slightly more accurate than ordinary people.",
+      "egCn": "专业人士的准确率也只比普通人高一点点。"
+    },
+    {
+      "id": 10, "w": "observe", "ipa": "/əbˈzɜːv/", "pos": "v.", "core": true,
+      "cn": "观察；遵守",
+      "note": "observe sb./sth. 仔细观察某人/某物。名词 observation。这个词也有「遵守规则」的意思，阅读里两个义项都可能考。",
+      "eg": "Even when they carefully observed a suspect's face and body language, they still missed most lies.",
+      "egCn": "就算他们仔细观察嫌疑人的面部和肢体语言，大多数谎言还是漏掉了。"
+    },
+    {
+      "id": 11, "w": "evidence", "ipa": "/ˈevɪdəns/", "pos": "n.", "core": false,
+      "cn": "证据，根据",
+      "note": "不可数名词，不能说 an evidence 或 evidences。a piece of evidence 一条证据。科学类阅读里出现频率很高。",
+      "eg": "The evidence was clear.",
+      "egCn": "证据摆在面前。"
+    },
+    {
+      "id": 12, "w": "clue", "ipa": "/kluː/", "pos": "n.", "core": true,
+      "cn": "线索，提示",
+      "note": "get/find a clue 找到线索。have no clue 完全不知道，口语常用。侦探故事和科普文章里经常出现。",
+      "eg": "Scientists say the best clues come from words, not faces.",
+      "egCn": "科学家说，最有用的线索来自语言，不来自面孔。"
+    },
+    {
+      "id": 13, "w": "expression", "ipa": "/ɪkˈspreʃn/", "pos": "n.", "core": true,
+      "cn": "表情；表达",
+      "note": "facial expression 面部表情，是中考阅读里常见的搭配。动词 express 表达，express oneself 表达自己的想法。",
+      "eg": "Their facial expression may look a little too natural, as if rehearsed.",
+      "egCn": "他们的面部表情可能看起来自然得有点过头，像排练过的。"
+    },
+    {
+      "id": 14, "w": "natural", "ipa": "/ˈnætʃrəl/", "pos": "adj.", "core": true,
+      "cn": "自然的，天然的",
+      "note": "natural resources 自然资源，It's natural to feel nervous. 紧张是正常的。副词 naturally，名词 nature。",
+      "eg": "Their facial expression may look a little too natural, as if rehearsed.",
+      "egCn": "他们的面部表情可能看起来自然得有点过头，像排练过的。"
+    },
+    {
+      "id": 15, "w": "trust", "ipa": "/trʌst/", "pos": "v. / n.", "core": true,
+      "cn": "信任；信赖",
+      "note": "trust sb. 信任某人，trust sb. to do sth. 相信某人会做某事。名词形式同形，写作和完形里都是常见词。",
+      "eg": "The people who trust their own judgment most are often the worst at catching lies.",
+      "egCn": "越相信自己判断力的人，反而越容易被骗。"
+    },
+    {
+      "id": 16, "w": "honest", "ipa": "/ˈɒnɪst/", "pos": "adj.", "core": true,
+      "cn": "诚实的，真诚的",
+      "note": "h 不发音，前面冠词用 an（an honest boy）。to be honest 说实话，口语和写作都常用。反义词 dishonest。",
+      "eg": "Next time someone looks you in the eye and sounds perfectly honest, ask yourself one question.",
+      "egCn": "下次有人看着你的眼睛，听上去无比真诚，问自己一个问题。"
+    }
+  ],
+  "questions": [
+    {
+      "q": "According to the article, what is the main reason people fail to detect lies?",
+      "options": [
+        "They do not watch the liar's body carefully enough.",
+        "Their beliefs about how liars behave are mostly wrong.",
+        "They are too nervous to think clearly."
+      ],
+      "answer": 1,
+      "why": "第三段说 our beliefs about lying do not match reality，人们判断不了谎言的主要原因是对说谎者的认知本身就是错的。第四段也说就算仔细观察也没用，所以 A 不对。C 文中没有提到。"
+    },
+    {
+      "q": "What does the 2006 study by Charles Bond tell us?",
+      "options": [
+        "Police officers are much better at spotting liars than ordinary people.",
+        "Training and experience do not make someone significantly better at detecting lies.",
+        "Body language is the best way to catch a liar."
+      ],
+      "answer": 1,
+      "why": "第四段说 Bond 发现专业人士准确率 only slightly more accurate than ordinary people，末句说 no amount of experience could turn someone into a reliable lie detector。A 恰好跟原文相反，C 也是文中否定的观点。"
+    },
+    {
+      "q": "Why does the writer mention overconfidence at the end of the article?",
+      "options": [
+        "To suggest that confident people are usually more honest.",
+        "To encourage readers to trust their instincts more.",
+        "To warn that feeling sure about spotting liars may itself be a weakness."
+      ],
+      "answer": 2,
+      "why": "最后一段说越相信自己判断力的人反而越容易被骗（the worst at catching lies），末尾让读者问自己 Am I being fooled right now，是在警告读者自信本身可能是弱点。A 和 B 都跟文意相反。"
+    }
+  ]
+}

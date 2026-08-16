@@ -1,0 +1,141 @@
+{
+  "slug": "math-circle-tangent",
+  "subject": "math",
+  "point": "圆与切线",
+  "weight": "上海中考 22 / 23 题常考",
+  "recall": [
+    "切线的判定与性质：经过半径外端且垂直于该半径的直线是圆的切线；反过来，<span class=\"m\">⊙O</span> 的切线一定垂直于过切点的半径。看到切线，第一步永远是连半径、标直角——写 <span class=\"m\">OA ⊥ PA</span>（<span class=\"m\">A</span> 为切点），直角三角形就出来了。",
+    "切线长定理：从圆外一点 <span class=\"m\">P</span> 向 <span class=\"m\">⊙O</span> 作两条切线 <span class=\"m\">PA</span>、<span class=\"m\">PB</span>（<span class=\"m\">A</span>、<span class=\"m\">B</span> 为切点），则 <span class=\"m\">PA = PB</span>，且 <span class=\"m\">OP</span> 平分 <span class=\"m\">∠APB</span>。两条结论要一起记，角平分线这条在求角度和面积时特别有用。",
+    "弦切角定理：弦切角等于它所夹的弧所对的圆周角。换句话说，切线与弦的夹角等于这条弦在另一侧弧上所对的圆周角。这个定理在切线与弦组合题中经常用来找相等的角。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "如图，<span class=\"m\">PA</span> 是 <span class=\"m\">⊙O</span> 的切线，<span class=\"m\">A</span> 为切点，连接 <span class=\"m\">PO</span> 交 <span class=\"m\">⊙O</span> 于点 <span class=\"m\">B</span>。若 <span class=\"m\">PA = 8</span>，<span class=\"m\">OA = 6</span>，求 <span class=\"m\">PB</span> 的长。",
+      "hint": "切线垂直于过切点的半径，构造直角三角形后用勾股定理。注意最后问的是 <span class=\"m\">PB</span>，不是 <span class=\"m\">OP</span>。",
+      "steps": [
+        {
+          "do": "由切线性质得 <span class=\"m\">OA ⊥ PA</span>，即 <span class=\"m\">∠OAP = 90°</span>，<span class=\"m\">△OAP</span> 是直角三角形。",
+          "why": "切线垂直于过切点的半径——这是切线题的起手式，几乎每道题都要写。证明题里必须明确写出这一步，不写要扣步骤分。"
+        },
+        {
+          "do": "在 <span class=\"m\">Rt△OAP</span> 中，由勾股定理得 <span class=\"m\">OP = √(PA² + OA²) = √(8² + 6²) = √(64 + 36) = 10</span>。",
+          "why": "已知两条直角边 <span class=\"m\">PA = 8</span>、<span class=\"m\">OA = 6</span>，用勾股定理求斜边。看到 6 和 8 要反应过来这是 3-4-5 的两倍，算出 10。"
+        },
+        {
+          "do": "<span class=\"m\">PB = OP − OB = 10 − 6 = 4</span>。",
+          "why": "<span class=\"m\">OB</span> 是半径，和 <span class=\"m\">OA</span> 相等，都等于 6。题目问的是 <span class=\"m\">PB</span>，所以要用 <span class=\"m\">OP</span> 减掉半径，别算出 <span class=\"m\">OP</span> 就停了。"
+        }
+      ],
+      "answer": "<span class=\"m\">PB = 4</span>。",
+      "pitfall": "最常见的错误是算出 <span class=\"m\">OP = 10</span> 就直接当答案交了，漏掉最后一步减半径。另外也有同学把 <span class=\"m\">OA</span> 和 <span class=\"m\">PA</span> 搞反，拿 <span class=\"m\">PA</span> 当半径——谁是半径看清楚，<span class=\"m\">O</span> 是圆心，<span class=\"m\">OA</span> 才是半径。",
+      "variant": "若已知 <span class=\"m\">PB = 4</span>、<span class=\"m\">OA = 6</span>，求 <span class=\"m\">PA</span> 的长。（先求 <span class=\"m\">OP = PB + OB = 4 + 6 = 10</span>，再在 <span class=\"m\">Rt△OAP</span> 中用勾股定理 <span class=\"m\">PA = √(OP² − OA²) = √(100 − 36) = 8</span>。注意这次 <span class=\"m\">PA</span> 是直角边不是斜边。）",
+      "check": [
+        {
+          "label": "PB",
+          "accept": [
+            "4"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
+    },
+    {
+      "level": "中档",
+      "stem": "如图，<span class=\"m\">PA</span>、<span class=\"m\">PB</span> 分别是 <span class=\"m\">⊙O</span> 的切线，切点分别为 <span class=\"m\">A</span>、<span class=\"m\">B</span>，<span class=\"m\">∠APB = 60°</span>，<span class=\"m\">PA = 4√3</span>。求 <span class=\"m\">⊙O</span> 的半径及 <span class=\"m\">△PAB</span> 的面积。",
+      "hint": "用切线长定理得 <span class=\"m\">PA = PB</span> 和 <span class=\"m\">OP</span> 平分 <span class=\"m\">∠APB</span>，在 <span class=\"m\">Rt△OAP</span> 中用三角比求半径。",
+      "steps": [
+        {
+          "do": "由切线长定理得 <span class=\"m\">PA = PB = 4√3</span>，且 <span class=\"m\">OP</span> 平分 <span class=\"m\">∠APB</span>。",
+          "why": "从圆外一点引两条切线，切线长相等、连心线平分夹角，这两条结论同时用。考试时写切线长定理要把这两条都列出来，后面的角平分线马上就要用。"
+        },
+        {
+          "do": "<span class=\"m\">∠APO = <span class=\"frac\"><span>∠APB</span><span>2</span></span> = <span class=\"frac\"><span>60°</span><span>2</span></span> = 30°</span>。",
+          "why": "<span class=\"m\">OP</span> 是角平分线，把 <span class=\"m\">60°</span> 一分为二，得到 <span class=\"m\">Rt△OAP</span> 中的一个锐角。"
+        },
+        {
+          "do": "在 <span class=\"m\">Rt△OAP</span> 中（<span class=\"m\">∠OAP = 90°</span>），<span class=\"m\">OA = PA · tan 30° = 4√3 × <span class=\"frac\"><span>√3</span><span>3</span></span> = 4</span>。",
+          "why": "已知邻边 <span class=\"m\">PA</span> 和角 <span class=\"m\">∠APO = 30°</span>，用正切比求对边 <span class=\"m\">OA</span>（即半径）。<span class=\"m\">tan 30° = <span class=\"frac\"><span>√3</span><span>3</span></span></span>，考试前默写一遍特殊角三角比表。"
+        },
+        {
+          "do": "<span class=\"m\">S<sub>△PAB</sub> = <span class=\"frac\"><span>1</span><span>2</span></span> · PA · PB · sin ∠APB = <span class=\"frac\"><span>1</span><span>2</span></span> · 4√3 · 4√3 · sin 60° = <span class=\"frac\"><span>1</span><span>2</span></span> · 48 · <span class=\"frac\"><span>√3</span><span>2</span></span> = 12√3</span>。",
+          "why": "已知两边及夹角，直接用面积公式 <span class=\"m\">S = <span class=\"frac\"><span>1</span><span>2</span></span>ab sin C</span>。注意 <span class=\"m\">4√3 · 4√3 = 48</span>，不是 <span class=\"m\">16</span>。"
+        }
+      ],
+      "answer": "半径 <span class=\"m\">r = 4</span>，<span class=\"m\">S<sub>△PAB</sub> = 12√3</span>。",
+      "pitfall": "两处高频错误。一是 <span class=\"m\">tan 30°</span> 和 <span class=\"m\">tan 60°</span> 记反——<span class=\"m\">tan 30° = <span class=\"frac\"><span>√3</span><span>3</span></span></span>，<span class=\"m\">tan 60° = √3</span>，记反了半径就算成 <span class=\"m\">12</span>。二是 <span class=\"m\">(4√3)² = 48</span> 算成 <span class=\"m\">(4√3)² = 16</span>，漏乘了 <span class=\"m\">(√3)² = 3</span>。",
+      "variant": "若 <span class=\"m\">∠APB = 90°</span>，<span class=\"m\">PA = 5</span>，求劣弧 <span class=\"m\">AB</span> 的长。（<span class=\"m\">∠APO = 45°</span>，半径 <span class=\"m\">OA = PA · tan 45° = 5</span>，圆心角 <span class=\"m\">∠AOB = 360° − 2 · 90° − 90° = 90°</span>... 不对，用四边形内角和：<span class=\"m\">∠AOB = 360° − 90° − 90° − 90° = 90°</span>，弧长 <span class=\"m\">l = <span class=\"frac\"><span>90 · π · 5</span><span>180</span></span> = <span class=\"frac\"><span>5π</span><span>2</span></span></span>。）",
+      "check": [
+        {
+          "label": "半径 r",
+          "accept": [
+            "4"
+          ]
+        },
+        {
+          "label": "S△PAB",
+          "accept": [
+            "12√3",
+            "12倍√3"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
+    },
+    {
+      "level": "压轴",
+      "stem": "如图，<span class=\"m\">AB</span> 是 <span class=\"m\">⊙O</span> 的直径，点 <span class=\"m\">C</span> 在 <span class=\"m\">⊙O</span> 上，过点 <span class=\"m\">C</span> 作 <span class=\"m\">⊙O</span> 的切线 <span class=\"m\">CD</span>，交 <span class=\"m\">BA</span> 的延长线于点 <span class=\"m\">D</span>。若 <span class=\"m\">AB = 10</span>，<span class=\"m\">∠D = 30°</span>，求 <span class=\"m\">BC</span> 和 <span class=\"m\">CD</span> 的长。",
+      "hint": "切线 <span class=\"m\">⊥</span> 半径构造 <span class=\"m\">Rt△OCD</span>，直径所对的圆周角 <span class=\"m\">= 90°</span> 构造 <span class=\"m\">Rt△ABC</span>。两个直角三角形各管一半，关键是搞清楚 <span class=\"m\">∠BOC</span> 和 <span class=\"m\">∠COD</span> 的关系。",
+      "steps": [
+        {
+          "do": "由切线性质得 <span class=\"m\">OC ⊥ CD</span>，即 <span class=\"m\">∠OCD = 90°</span>。",
+          "why": "<span class=\"m\">CD</span> 是切线，<span class=\"m\">OC</span> 是过切点的半径，切线垂直于半径——老规矩，先把直角标出来。"
+        },
+        {
+          "do": "在 <span class=\"m\">Rt△OCD</span> 中，<span class=\"m\">∠D = 30°</span>，所以 <span class=\"m\">∠COD = 180° − 90° − 30° = 60°</span>。",
+          "why": "直角三角形内角和 <span class=\"m\">= 180°</span>，减去直角和已知角就得到第三个角。"
+        },
+        {
+          "do": "<span class=\"m\">D</span> 在 <span class=\"m\">BA</span> 的延长线上，<span class=\"m\">B</span>、<span class=\"m\">O</span>、<span class=\"m\">A</span>、<span class=\"m\">D</span> 四点共线且 <span class=\"m\">O</span> 在 <span class=\"m\">B</span> 与 <span class=\"m\">D</span> 之间，所以 <span class=\"m\">∠BOC</span> 与 <span class=\"m\">∠COD</span> 互补：<span class=\"m\">∠BOC = 180° − ∠COD = 180° − 60° = 120°</span>。",
+          "why": "这是这道题的关键一步。<span class=\"m\">OB</span> 和 <span class=\"m\">OD</span> 是反向的两条射线，合起来是平角 <span class=\"m\">180°</span>，被 <span class=\"m\">OC</span> 分成两个互补的角。很多同学在这里把互补写成了相等，直接丢掉一半分。"
+        },
+        {
+          "do": "<span class=\"m\">∠BAC</span> 是弧 <span class=\"m\">BC</span> 上的圆周角，<span class=\"m\">∠BOC</span> 是同弧上的圆心角，所以 <span class=\"m\">∠BAC = <span class=\"frac\"><span>1</span><span>2</span></span> ∠BOC = <span class=\"frac\"><span>1</span><span>2</span></span> · 120° = 60°</span>。",
+          "why": "圆周角等于同弧所对的圆心角的一半。这条定理把 <span class=\"m\">Rt△OCD</span> 的结果传递到了 <span class=\"m\">△ABC</span> 里。"
+        },
+        {
+          "do": "<span class=\"m\">AB</span> 是直径，所以 <span class=\"m\">∠ACB = 90°</span>。",
+          "why": "直径所对的圆周角是直角（Thales 定理）。到这里 <span class=\"m\">△ABC</span> 就成了一个直角三角形，已知斜边 <span class=\"m\">AB = 10</span> 和一个锐角 <span class=\"m\">∠BAC = 60°</span>，可以解了。"
+        },
+        {
+          "do": "在 <span class=\"m\">Rt△ABC</span> 中，<span class=\"m\">BC = AB · sin ∠BAC = 10 · sin 60° = 10 · <span class=\"frac\"><span>√3</span><span>2</span></span> = 5√3</span>。",
+          "why": "已知斜边和一个锐角，用正弦比求对边。"
+        },
+        {
+          "do": "回到 <span class=\"m\">Rt△OCD</span>，<span class=\"m\">OC = <span class=\"frac\"><span>AB</span><span>2</span></span> = 5</span>（半径），<span class=\"m\">CD = OC · tan ∠COD = 5 · tan 60° = 5√3</span>。",
+          "why": "在直角三角形中已知一条直角边 <span class=\"m\">OC</span> 和对面的角 <span class=\"m\">∠D = 30°</span>（或邻角 <span class=\"m\">∠COD = 60°</span>），用正切比求另一条直角边。"
+        }
+      ],
+      "answer": "<span class=\"m\">BC = 5√3</span>，<span class=\"m\">CD = 5√3</span>。",
+      "pitfall": "最大的坑在第三步：<span class=\"m\">∠BOC</span> 与 <span class=\"m\">∠COD</span> 是互补关系（不是相等）。<span class=\"m\">D</span> 在 <span class=\"m\">BA</span> 的延长线上意味着 <span class=\"m\">O</span> 在 <span class=\"m\">B</span> 与 <span class=\"m\">D</span> 之间，<span class=\"m\">OB</span> 和 <span class=\"m\">OD</span> 方向相反。另外别把圆心角和圆周角搞混，<span class=\"m\">∠BAC</span> 是圆周角，是圆心角的一半，不是相等。",
+      "variant": "若改为 <span class=\"m\">CD</span> 交 <span class=\"m\">AB</span> 的延长线于 <span class=\"m\">D</span>（<span class=\"m\">D</span> 在 <span class=\"m\">B</span> 侧），其余条件不变，求 <span class=\"m\">BC</span> 和 <span class=\"m\">CD</span>。（此时 <span class=\"m\">A</span>、<span class=\"m\">O</span>、<span class=\"m\">B</span>、<span class=\"m\">D</span> 共线且 <span class=\"m\">B</span> 在 <span class=\"m\">O</span> 与 <span class=\"m\">D</span> 之间，<span class=\"m\">∠BOC = ∠COD = 60°</span>——注意这次是相等不是互补！<span class=\"m\">∠BAC = 30°</span>，<span class=\"m\">BC = 5</span>，<span class=\"m\">CD = 5√3</span>。对比两道题体会延长线方向如何影响角度关系。）",
+      "check": [
+        {
+          "label": "BC",
+          "accept": [
+            "5√3",
+            "5倍√3"
+          ]
+        },
+        {
+          "label": "CD",
+          "accept": [
+            "5√3",
+            "5倍√3"
+          ]
+        }
+      ],
+      "checkTip": "写最简形式，分数写成 3/2 这样"
+    }
+  ]
+}

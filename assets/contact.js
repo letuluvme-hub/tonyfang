@@ -29,10 +29,12 @@
   var path = location.pathname;
   // 线上是无后缀 clean URL（/tutoring），本地预览才是 /tutoring.html —— 两种都要认，
   // 否则线上永远匹配不到，备注词全部退回默认的「咨询」。
-  var key = (path.match(/(tutoring|thesis|website|research)(\.html)?$/) || [])[1];
-  // 首页主推论文（hero CTA 承诺的是「领书面开题诊断」），备注词跟着 CTA 走；
-  // 家长等其他访客从分流条进各自服务页，那边的备注词各归各。
-  if (!key && (path === '/' || /(^|\/)index\.html$/.test(path))) { key = 'thesis'; }
+  var key = (path.match(/(tutoring|thesis|website|research|zhongkao)(\.html)?$/) || [])[1];
+  // 中考干货合集页（海报扫码承接页）走辅导的备注词
+  if (key === 'zhongkao') { key = 'tutoring'; }
+  // 首页主推中考辅导（hero CTA 承诺的是「免费约学情诊断」），备注词跟着 CTA 走；
+  // 论文等其他访客从分流条进各自服务页，那边的备注词各归各。
+  if (!key && (path === '/' || /(^|\/)index\.html$/.test(path))) { key = 'tutoring'; }
   if (!key && path.indexOf('/blog/') !== -1) {
     if (/junior-high|zhongkao/.test(path)) { key = 'tutoring'; }
     else if (/thesis/.test(path)) { key = 'thesis'; }
@@ -63,7 +65,7 @@
   btn.className = 'copy-wx';
   btn.type = 'button';
   btn.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;' +
-    'background:#B5442E;color:#FAF9F6;border:0;border-radius:10px;padding:14px 12px;cursor:pointer;' +
+    'background:var(--color-brand);color:var(--color-paper);border:0;border-radius:10px;padding:14px 12px;cursor:pointer;' +
     'font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;' +
     'box-shadow:0 6px 18px rgba(181,68,46,0.35);transition:background .2s;';
   btn.innerHTML = '<span style="font-size:15px;">复制微信号</span>' +
@@ -71,14 +73,14 @@
 
   // 复制后的四步指引（默认收起）
   var guide = document.createElement('div');
-  guide.style.cssText = 'display:none;margin-top:10px;background:rgba(250,249,246,0.07);border:1px solid #4A473F;' +
-    'border-radius:10px;padding:12px 14px;text-align:left;font-size:12.5px;color:#CFCABD;line-height:1.85;';
+  guide.style.cssText = 'display:none;margin-top:10px;background:rgba(250,249,246,0.07);border:1px solid var(--color-ink-3);' +
+    'border-radius:10px;padding:12px 14px;text-align:left;font-size:12.5px;color:var(--color-border-6);line-height:1.85;';
   guide.innerHTML =
-    '<div style="color:#FAF9F6;font-weight:700;font-size:13px;margin-bottom:4px;">微信号已复制，接着这样加：</div>' +
-    '<div>① 打开微信，点右上角 <b style="color:#FAF9F6;">+</b> → 添加朋友</div>' +
-    '<div>② 在搜索框<b style="color:#FAF9F6;">长按粘贴</b>，搜索这个号</div>' +
+    '<div style="color:var(--color-paper);font-weight:700;font-size:13px;margin-bottom:4px;">微信号已复制，接着这样加：</div>' +
+    '<div>① 打开微信，点右上角 <b style="color:var(--color-paper);">+</b> → 添加朋友</div>' +
+    '<div>② 在搜索框<b style="color:var(--color-paper);">长按粘贴</b>，搜索这个号</div>' +
     '<div>③ 点「添加到通讯录」</div>' +
-    '<div>④ 验证信息写上 <b style="color:#FAF9F6;">「' + remark + '」</b>，我会优先通过</div>';
+    '<div>④ 验证信息写上 <b style="color:var(--color-paper);">「' + remark + '」</b>，我会优先通过</div>';
 
   // 兜底入口：微信外唤起 App / 直接打电话
   var alt = document.createElement('div');
@@ -87,8 +89,8 @@
     var a = document.createElement('a');
     a.href = href;
     a.textContent = text;
-    a.style.cssText = 'flex:1;text-align:center;padding:11px 6px;border:1px solid #6E6A62;border-radius:10px;' +
-      'color:#FAF9F6;font-size:13.5px;font-weight:600;text-decoration:none;';
+    a.style.cssText = 'flex:1;text-align:center;padding:11px 6px;border:1px solid var(--color-muted);border-radius:10px;' +
+      'color:var(--color-paper);font-size:13.5px;font-weight:600;text-decoration:none;';
     a.addEventListener('click', function () { track(ev); });
     return a;
   }
@@ -96,8 +98,8 @@
   alt.appendChild(altBtn('直接打电话', 'tel:' + WX, 'tel_click'));
 
   var mail = document.createElement('div');
-  mail.style.cssText = 'font-size:12px;color:#A9A296;margin-top:10px;';
-  mail.textContent = '也可以邮件：115900858511@163.com';
+  mail.style.cssText = 'font-size:12px;color:var(--color-muted-3);margin-top:10px;';
+  mail.textContent = '也可以邮件：15900858511@163.com';
 
   wrap.appendChild(btn);
   wrap.appendChild(guide);
@@ -107,12 +109,12 @@
 
   // 原来那行邮箱重复了，去掉
   var sib = wrap.nextElementSibling;
-  if (sib && sib.textContent.trim() === '115900858511@163.com') { sib.parentNode.removeChild(sib); }
+  if (sib && sib.textContent.trim() === '15900858511@163.com') { sib.parentNode.removeChild(sib); }
 
   // —— 复制逻辑（原页面的内联脚本只绑定了页面初始的 .copy-wx，这里自带一份）——
   function copied() {
     btn.innerHTML = '<span style="font-size:15.5px;">✓ 已复制 ' + WX + '，去微信搜索添加</span>';
-    btn.style.background = '#4A9B6E';
+    btn.style.background = 'var(--color-ok)';
     btn.style.boxShadow = '0 6px 18px rgba(74,155,110,0.35)';
     guide.style.display = 'block';
   }
@@ -145,7 +147,7 @@
     hint.innerHTML = isWeChat
       ? '长按下方二维码 → 识别图中二维码 · 备注「' + remark + '」'
       // 手机上打开的不是微信时，二维码没法扫自己屏幕，只能复制微信号或存图再识别
-      : (isMobile ? '手机上没法扫自己屏幕，用下面两种加法 · 备注「' + remark + '」'
+      : (isMobile ? '手机上扫不了自己屏幕上的码，用下面的方式加我 · 备注「' + remark + '」'
                   : '手机微信「扫一扫」扫这个码 · 备注「' + remark + '」');
   }
 
@@ -154,9 +156,9 @@
   // 只是没人会主动想到，得写出来。
   if (qr && isMobile && !isWeChat) {
     var save = document.createElement('div');
-    save.style.cssText = 'margin:10px auto 0;max-width:310px;font-size:12px;color:#A9A296;line-height:1.75;';
-    save.innerHTML = '<b style="color:#CFCABD;font-weight:600;">或者</b>：长按上面的二维码存到相册 → 打开微信「扫一扫」→ ' +
-      '点右上角<b style="color:#CFCABD;font-weight:600;">相册</b> → 选中刚存的图';
+    save.style.cssText = 'margin:10px auto 0;max-width:310px;font-size:12px;color:var(--color-muted-3);line-height:1.75;';
+    save.innerHTML = '<b style="color:var(--color-border-6);font-weight:600;">或者</b>：长按上面的二维码存到相册 → 打开微信「扫一扫」→ ' +
+      '点右上角<b style="color:var(--color-border-6);font-weight:600;">相册</b> → 选中刚存的图';
     // 放在「复制微信号」主按钮之后：复制是最快的一条路，存图识别是备选
     wrap.insertBefore(save, alt);
   }
