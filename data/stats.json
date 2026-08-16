@@ -115,20 +115,29 @@
   "2026-08-16": {
    "answer_reveal": 4,
    "cta_click": 2,
-   "pv": 26,
+   "pv": 28,
    "scroll_50": 10,
    "scroll_90": 6,
    "wechat_view": 6
+  },
+  "2026-08-17": {
+   "answer_reveal": 2,
+   "problem_check": 1,
+   "pv": 11,
+   "scroll_50": 6,
+   "scroll_90": 1,
+   "wechat_view": 2,
+   "word_tap": 1
   }
  },
  "devices": {
-  "d": 46,
+  "d": 49,
   "m": 64
  },
- "lastPoll": 1786883998,
+ "lastPoll": 1786902755,
  "pages": {
-  "/": 173,
-  "/blog/": 12,
+  "/": 177,
+  "/blog/": 13,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
@@ -156,19 +165,23 @@
   "/lianxi/en-esports-captain": 2,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 1,
-  "/lianxi/math-circle-tangent": 4,
+  "/lianxi/math-circle-tangent": 5,
   "/lianxi/math-congruent-tri": 2,
-  "/lianxi/math-quadratic-max": 3,
-  "/lianxi/math-similar-triangles": 3,
+  "/lianxi/math-quadratic-max": 4,
+  "/lianxi/math-radicals": 1,
+  "/lianxi/math-similar-triangles": 4,
+  "/lianxi/math-statistics": 1,
+  "/lianxi/math-trig-ratio": 1,
   "/lianxi/phy-heat-capacity": 1,
   "/lianxi/phy-sound-mirror": 1,
-  "/lianxi/wenyan-yangzhen": 1,
+  "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 1,
   "/math/": 5,
   "/math/diagnostic/": 1,
   "/math/radicals/": 1,
   "/math/review/": 1,
+  "/math/similarity/": 1,
   "/math/statistics/": 1,
   "/research": 2,
   "/thesis": 13,
@@ -179,39 +192,40 @@
  "referrers": {
   "bing.com": 3,
   "cn.bing.com": 7,
-  "fangtuo.top": 114,
+  "fangtuo.top": 124,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "Q3iJqFxOPIll",
-  "mn1nIlHw7ZQe"
+  "YjAkS8auazfR"
  ],
  "sources": {
-  "direct": 177,
-  "internal": 114,
+  "direct": 180,
+  "internal": 124,
   "search:Bing": 11,
   "search:Google": 1,
   "social:微信": 7
  },
  "totals": {
-  "answer_reveal": 5,
+  "answer_reveal": 7,
   "article_read": 23,
   "blog_click": 42,
   "cta_click": 7,
-  "pv": 310,
-  "scroll_50": 65,
-  "scroll_90": 29,
+  "problem_check": 1,
+  "pv": 323,
+  "scroll_50": 71,
+  "scroll_90": 30,
   "service_click": 12,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 68
+  "wechat_view": 70,
+  "word_tap": 1
  },
- "updatedAt": "2026-08-16 21:02",
+ "updatedAt": "2026-08-17 02:48",
  "visits": {
-  "new": 51,
-  "ret": 59,
-  "total": 110
+  "new": 53,
+  "ret": 60,
+  "total": 113
  }
 }
