@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+KuaiLe&family=Archivo+Black&display=swap">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1440px; }
+  body {
+    font-family:'ZCOOL KuaiLe','Noto Sans CJK SC',sans-serif;
+    color:#26251F; background:#FAF9F6; overflow:hidden; position:relative;
+  }
+  .hand { font-family:'Ma Shan Zheng','Noto Serif CJK SC',serif; font-weight:400; }
+  .en { font-family:'Archivo Black',sans-serif; }
+  .watermark {
+    position:absolute; right:-140px; top:280px; font-size:880px;
+    color:#26251F; opacity:0.035; line-height:1; z-index:0;
+    font-family:'Ma Shan Zheng',serif;
+  }
+  .topbar { height:16px; background:#B5442E; }
+  .wrap { position:relative; z-index:1; padding:48px 72px 0; }
+
+  /* 顶部品牌行 */
+  .brand { display:flex; align-items:center; gap:16px; margin-bottom:30px; }
+  .logo {
+    width:70px; height:70px; background:#B5442E; border-radius:16px;
+    display:flex; align-items:center; justify-content:center;
+    color:#FAF9F6; font-size:46px;
+  }
+  .brand-name { font-size:32px; letter-spacing:3px; }
+  .brand-en { margin-left:auto; font-size:22px; letter-spacing:3px; color:#8B8578; }
+
+  /* 标题区 */
+  .tagline {
+    display:inline-block; background:#26251F; color:#FAF9F6; font-size:34px;
+    letter-spacing:6px; padding:13px 34px; border-radius:999px;
+    margin-bottom:36px;
+  }
+  h1 { font-size:124px; letter-spacing:2px; line-height:1.12; margin-bottom:22px; }
+  h1 .red { color:#B5442E; }
+  h1 .mark { position:relative; display:inline-block; }
+  h1 .mark svg { position:absolute; left:0; bottom:-12px; width:100%; height:24px; }
+  .sub { font-size:42px; color:#26251F; letter-spacing:2px; margin-bottom:40px; }
+  .sub span { color:#B5442E; font-size:50px; }
+
+  /* 学科列表：统一白卡 */
+  .rows { display:flex; flex-direction:column; gap:18px; margin-bottom:32px; }
+  .row {
+    display:flex; align-items:center; background:#fff;
+    border:2px solid #E6E2D8; border-radius:18px; padding:19px 30px;
+    box-shadow:0 4px 12px rgba(38,37,31,0.05);
+  }
+  .row .badge {
+    width:64px; height:64px; background:#B5442E; color:#FAF9F6; border-radius:14px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:40px; margin-right:26px; flex:0 0 auto;
+    font-family:'Ma Shan Zheng',serif;
+  }
+  .row .name { font-size:46px; letter-spacing:4px; width:235px; }
+  .row .desc { font-size:34px; color:#6E6A62; letter-spacing:2px; font-family:'Noto Sans CJK SC',sans-serif; font-weight:700; }
+
+  /* 干货合集条 */
+  .band {
+    background:#26251F; color:#FAF9F6; border-radius:18px;
+    padding:24px 36px; margin-bottom:30px;
+    display:flex; align-items:baseline; gap:6px;
+  }
+  .band .big { font-size:48px; letter-spacing:3px; }
+  .band .big em { font-style:normal; color:#E8B23A; font-size:58px; font-family:'Ma Shan Zheng',serif; }
+
+  /* 底部 CTA */
+  .cta { display:flex; align-items:center; gap:44px; }
+  .qr-box { background:#fff; border:2px solid #E6E2D8; border-radius:20px; padding:15px; flex:0 0 auto;
+    box-shadow:0 6px 16px rgba(38,37,31,0.08); }
+  .qr { width:210px; height:210px; display:block; image-rendering:pixelated; }
+  .cta-url { font-size:62px; color:#B5442E; letter-spacing:4px; margin-bottom:14px; }
+  .cta-line1 { font-size:40px; letter-spacing:3px; margin-bottom:8px; }
+  .cta-line1 b { color:#B5442E; font-weight:400; }
+  .cta-line2 { font-size:27px; color:#8B8578; letter-spacing:2px; font-family:'Noto Sans CJK SC',sans-serif; }
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="watermark">拓</div>
+<div class="wrap">
+
+  <div class="tagline">全部免费 · 持续更新</div>
+  <h1 class="hand">初中五科<br><span class="red mark">免费学习资料站<svg viewBox="0 0 100 6" preserveAspectRatio="none"><path d="M2 4 Q 30 1 50 3.5 T 98 2.5" fill="none" stroke="#E8B23A" stroke-width="2.6" stroke-linecap="round"/></svg></span></h1>
+  <div class="sub">打开就能<span>读</span>、就能<span>练</span>，不用注册</div>
+
+  <div class="rows">
+    <div class="row">
+      <div class="badge">英</div><div class="name hand">英 语</div><div class="desc">趣味文章 · 背中考词汇</div>
+    </div>
+    <div class="row">
+      <div class="badge">数</div><div class="name hand">数 学</div><div class="desc">例题精讲 · 难题压轴</div>
+    </div>
+    <div class="row">
+      <div class="badge">语</div><div class="name hand">语 文</div><div class="desc">文言文 · 阅读 · 作文</div>
+    </div>
+    <div class="row">
+      <div class="badge">理</div><div class="name hand">理 化</div><div class="desc">知识点例题一题一讲</div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="big hand"><em>32 篇</em> 中考干货，全部免费读</div>
+  </div>
+
+  <div class="cta">
+    <div class="qr-box"><img class="qr" src="qr-fangtuo-site.png" alt="网站二维码"></div>
+    <div>
+      <div class="cta-url en">FANGTUO.TOP</div>
+      <div class="cta-line1">长按识别二维码，<b>直接进站免费学</b></div>
+      <div class="cta-line2">转发给需要的家长和同学</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
