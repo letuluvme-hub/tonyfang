@@ -24,13 +24,15 @@
     tutoring: { t: '学情诊断，第一次免费', s: '先聊清楚再谈钱，不合适不接单' },
     thesis:   { t: '免费领书面开题诊断', s: '发题目或稿子，48 小时回意见' },
     website:  { t: '发需求，24 小时内回报价', s: '先免费评估，不合适不接单' },
-    research: { t: '带着问题来聊，先不花钱', s: '只用公开数据，不碰隐私' }
+    research: { t: '带着问题来聊，先不花钱', s: '只用公开数据，不碰隐私' },
+    math:     { t: '哪块最拖分？免费看一次', s: '带上卷子，30 分钟给补漏顺序' }
   };
   var m;
   var path = location.pathname;
   // 线上是无后缀的 clean URL（/tutoring），本地预览可能带 .html，两种都认
   var key = (path.match(/(?:^|\/)(tutoring|thesis|website|research)(?:\.html)?$/) || [])[1];
   if (key) { m = msgs[key]; }
+  else if (path.indexOf('/math/') === 0) { m = msgs.math; }
   else if (path.indexOf('/blog/') !== -1) {
     // 博客按文章分类兜底到对应服务的文案
     if (/junior-high|zhongkao/.test(path)) { m = msgs.tutoring; }

@@ -28,8 +28,77 @@
 | `thesis.html` | 拓题 · 论文写作指导 |
 | `website.html` | 拓站 · 网站全栈开发 |
 | `research.html` | 拓市 · 数据调研 |
+| `math/index.html` | **上海中考数学练习 App**（考纲知识图谱 + 进度 + 诊断卷入口）。由脚本生成，见下节 |
+| `math/<topic>/index.html` | 11 个知识点练习页（88 题，题干静态渲染保 SEO，交互由 `assets/practice.js` 增强） |
+| `math/diagnostic/index.html` | 13 题诊断卷 + 五模块薄弱点报告 + 双 CTA（辅导 / 错题管家） |
+| `math/review/index.html` | 个人错题本（读 localStorage，noindex） |
+| `s/<token>/index.html` | 错题管家订户的私有错题页（noindex + 长随机 token，不出链）。由脚本生成，见下节 |
 | `blog/index.html` | 边做边写 · 博客列表（14 篇：中考 6、论文 4、建站 2、数据 2；顶部按分类筛选，支持 `/blog/#zhongkao` 深链）。列表内容由脚本生成，见下节 |
 | `404.html` | 品牌化 404 页（Cloudflare Pages 自动启用） |
+
+## 中考数学练习 App（`/math/`）
+
+产品分两部分：**公共题库**（免费，获客）+ **错题管家**（付费订阅）。设计与商业逻辑见
+[`docs/practice-app-redesign.md`](docs/practice-app-redesign.md)。
+
+### 题库也是「注册表 + 生成脚本」
+
+题目只写在 `data/questions/<topic>.json`，页面全部由脚本生成，**不要手改 `math/` 下的 HTML**：
+
+```bash
+python3 scripts/gen_practice.py     # 改完题库跑这一条，它会顺带调 gen_sitemap.py
+```
+
+题目字段：
+
+| 字段 | 说明 |
+|---|---|
+| `id` | 全局唯一，前缀按知识点（`func-001`）。错题本靠它定位，**不要改已有题的 id** |
+| `type` | `fill` 填空（前端自动判分）/ `choice` 选择 / `solve` 解答（不判分，学生自评） |
+| `difficulty` | 1 基础 / 2 中档 / 3 压轴。知识点页按这个分节，诊断卷按这个抽题 |
+| `stem` / `analysis` | 题干、分步解析（数组，一条一步）。允许 `<br> <b> <sub> <sup>` |
+| `answer` / `accept` | `fill` 必填：标准答案 + 可接受写法列表（判分时会做全角转半角、去空格等归一化） |
+| `tags` | 技能点，错题本和薄弱点图谱按它聚合 |
+
+跑完会自查：id 唯一、`fill` 有 `accept`、`choice` 有 `options`、每知识点有基础题，有问题非 0 退出。
+
+题库初始的 88 题由 `scripts/extract_questions.py` 从 11 篇博客练习帖一次性抽取而来
+（**那是一次性脚本，跑过就不用再跑**；之后改题直接改 JSON）。博客帖保留不删，正文顶部
+加了「已升级为可交互练习」提示，`canonical` 指向对应练习页。
+
+> 难度分档是抽取时按题在原帖中的位置粗分的，**需要人工复核**；填空题的答案来自原帖已写明的
+> 结论（`extract_questions.py` 里 `MANUAL_ANSWERS` 是逐条人工核对过的补充）。
+
+### 练习器 `assets/practice.js`
+
+页面本身是「题干平铺 + `<details>` 解析」的静态文档（没有 JS 也能读、爬虫也能抓），
+脚本把每题升级成可作答卡片。存储都在 localStorage（换设备会丢，这是免费层的边界）：
+`ft_progress` 进度、`ft_wrongbook` 错题本、`ft_diag` 诊断结果。
+
+判定完会派发 `ft:answer` 事件——诊断卷靠它统计「本页这一轮」的作答，
+**不要改回去读全局进度**，否则学生先在知识点页做过同题，一进诊断卷就会直接弹出旧报告。
+
+### 错题管家：学生私有页
+
+```bash
+python3 scripts/gen_student.py          # 全部学生
+python3 scripts/gen_student.py demo     # 只生成一个
+```
+
+从 `data/students/<编号>.json` 生成 `/s/<token>/`：薄弱点图谱（考纲模块 × 知识点的彩色格子，
+红格子点进去就是公共题库对应知识点）、错因分布（概念/方法/计算/审题——这一维是人工标的，
+学习机给不出来）、本周重练任务、按试卷分组的全部错题。
+
+**隐私要求**：学生 JSON 只写编号/昵称，**不写真名、不写学校全名**（生成的页面公网可达，
+防的是链接意外扩散）。仓库当前为私有仓库，所以数据可以入库；**若将来把仓库转公开，
+`data/students/` 必须先迁走**。`robots.txt` 已 `Disallow: /s/`，页面本身也带 `noindex`。
+
+`data/students/demo.json` 是样板数据（虚构学生），用来看产品形态，可随时删。
+
+### 新增埋点事件
+
+`q_answer`（每次判定，label=`topic:难度:对错`）、`topic_done`、`diag_start`、`diag_done`。
+**已同步加进 `scripts/collect_stats.py` 的 `KNOWN` 集合**——新增事件不加进去会被当未知事件丢弃。
 
 ## 博客：注册表 + 生成脚本
 

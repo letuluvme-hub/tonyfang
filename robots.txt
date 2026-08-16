@@ -15,5 +15,9 @@ User-agent: *
 Allow: /
 Disallow: /stats
 Disallow: /data/
+# 错题管家订户的私有错题页（页面自身也有 noindex，这里再挡一层）
+Disallow: /s/
+# 个人错题本，纯本地数据，没有收录价值
+Disallow: /math/review/
 
 Sitemap: https://fangtuo.top/sitemap.xml

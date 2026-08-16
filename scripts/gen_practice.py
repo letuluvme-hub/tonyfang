@@ -1,0 +1,685 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""从 data/questions/*.json 生成 /math/ 下的全部练习页，并自查题库数据。
+
+生成（都是派生内容，不要手改，改题请改 data/questions/*.json）：
+  math/index.html              App 首页：考纲知识图谱 + 进度 + 诊断卷入口
+  math/<topic>/index.html      11 个知识点练习页（题干静态渲染保 SEO，交互由 practice.js 增强）
+  math/review/index.html       错题本（读 localStorage）
+  math/diagnostic/index.html   诊断卷（固定卷）+ 薄弱点报告
+
+跑完会自查：id 全局唯一、fill 必有 accept、choice 必有 options、每知识点难度分布，
+有问题列出来并以非 0 退出。
+
+  python3 scripts/gen_practice.py
+"""
+import glob
+import io
+import json
+import os
+import re
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://fangtuo.top"
+QDIR = os.path.join(ROOT, "data", "questions")
+OUTDIR = os.path.join(ROOT, "math")
+
+# 考纲模块顺序（决定首页分组与诊断报告的排列）
+MODULES = ["数与运算", "方程与代数", "函数与分析", "图形与几何", "数据整理与概率统计"]
+
+WX = "15900858511"
+DIFF_NAME = {1: "基础", 2: "中档", 3: "压轴"}
+
+
+def read(p):
+    return io.open(p, encoding="utf-8").read()
+
+
+def write(p, s):
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    io.open(p, "w", encoding="utf-8").write(s)
+
+
+def esc(s):
+    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+
+def attr_json(obj):
+    """把列表放进 HTML 属性里，交给 practice.js 解析。"""
+    return esc(json.dumps(obj, ensure_ascii=False))
+
+
+def plain(s):
+    return re.sub(r"<[^>]+>", "", s).replace("&nbsp;", " ").strip()
+
+
+def load_topics():
+    topics = []
+    for path in sorted(glob.glob(os.path.join(QDIR, "*.json"))):
+        t = json.load(io.open(path, encoding="utf-8"))
+        for q in t["questions"]:
+            q["_topic"] = t["topic"]      # 题目卡片要用，落到 data-topic
+            q["_module"] = t["module"]
+        topics.append(t)
+    topics.sort(key=lambda t: (MODULES.index(t["module"]) if t["module"] in MODULES else 99,
+                               t["topic"]))
+    return topics
+
+
+# ——————————————————————— 页面骨架 ———————————————————————
+
+def head(title, desc, canon, depth, extra=""):
+    up = "../" * depth
+    return """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<link rel="canonical" href="{canon}">
+<meta property="og:url" content="{canon}">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="{base}/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#FAF9F6">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
+{extra}<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+html{{scroll-behavior:smooth;}}
+body{{margin:0;background:#E5E2DA;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%;}}
+a{{color:#26251F;text-decoration:none;}}
+a:hover{{color:#B5442E;}}
+button:disabled{{cursor:default;opacity:.85;}}
+@media(min-width:480px){{body{{padding:0;}}body>div:first-of-type{{min-height:100vh;box-shadow:0 12px 48px rgba(38,37,31,0.14);}}}}
+</style>
+</head>
+""".format(title=esc(title), desc=esc(desc), canon=canon, base=BASE, up=up, extra=extra)
+
+
+def body_open(body_attr=""):
+    return """<body{attr}>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+""".format(attr=body_attr)
+
+
+def tail(depth, title, sub):
+    up = "../" * depth
+    return """
+  <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
+    <div style="position:relative;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;color:#FAF9F6;margin-bottom:6px;">{title}</div>
+      <div style="font-size:13px;color:#A9A296;margin-bottom:18px;">{sub}</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="{up}assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:#FAF9F6;"></div>
+      <div style="font-size:13px;color:#CFCABD;margin-bottom:6px;">微信号：<span style="color:#FAF9F6;font-weight:700;letter-spacing:1px;">{wx}</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid #6E6A62;color:#CFCABD;padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
+      <div style="font-size:12.5px;color:#CFCABD;">1{wx}@163.com</div>
+    </div>
+  </div>
+
+  <div style="padding:20px 22px 32px;background:#F3F1EA;">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
+      <a href="/math/" style="color:#6E6A62;">数学练习</a>
+      <a href="/" style="color:#6E6A62;">首页</a>
+      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
+      <a href="/tutoring" style="color:#6E6A62;">初中辅导</a>
+      <a href="/thesis" style="color:#6E6A62;">论文指导</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </div>
+</div>
+
+<script>
+(function () {{
+  document.querySelectorAll('.copy-wx').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      var t = '{wx}';
+      function done() {{ b.textContent = '已复制'; setTimeout(function () {{ b.textContent = '复制'; }}, 1500); }}
+      function fallback() {{
+        var i = document.createElement('input');
+        i.value = t; i.setAttribute('readonly', ''); document.body.appendChild(i); i.select(); i.setSelectionRange(0, t.length);
+        try {{ document.execCommand('copy'); done(); }} catch (e) {{}}
+        document.body.removeChild(i);
+      }}
+      if (navigator.clipboard && navigator.clipboard.writeText) {{
+        navigator.clipboard.writeText(t).then(done, fallback);
+      }} else {{ fallback(); }}
+    }});
+  }});
+}})();
+</script>
+<script src="{up}assets/analytics.js" defer></script>
+<script src="{up}assets/practice.js" defer></script>
+<script src="{up}assets/contact.js" defer></script>
+<script src="{up}assets/cta-bar.js" defer></script>
+</body>
+</html>
+""".format(up=up, wx=WX, title=title, sub=sub)
+
+
+# ——————————————————————— 题目卡片 ———————————————————————
+
+def question_card(q, seq):
+    """题干与解析静态渲染（无 JS 也完整可读），交互属性交给 practice.js。"""
+    attrs = [
+        'class="ft-q"',
+        'data-qid="%s"' % esc(q["id"]),
+        'data-type="%s"' % esc(q["type"]),
+        'data-topic="%s"' % esc(q["_topic"]),
+        'data-diff="%d"' % q["difficulty"],
+        'data-tags="%s"' % esc(",".join(q.get("tags", []))),
+    ]
+    if q["type"] == "fill":
+        attrs.append('data-answer="%s"' % esc(q.get("answer", "")))
+        attrs.append("data-accept='%s'" % attr_json(q.get("accept", [])))
+    elif q["type"] == "choice":
+        attrs.append('data-answer="%s"' % esc(q.get("answer", "")))
+        attrs.append("data-options='%s'" % attr_json(q.get("options", [])))
+
+    steps = "".join(
+        '<p style="margin:0 0 7px;">%s</p>' % s for s in q.get("analysis", []))
+    badge = "%s·%s" % (DIFF_NAME.get(q["difficulty"], ""), "填空" if q["type"] == "fill"
+                            else ("选择" if q["type"] == "choice" else "解答"))
+
+    return """
+<div {attrs} style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px;margin:0 0 16px;">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;">
+    <span style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;">第 {seq} 题</span>
+    <span style="font-size:10.5px;color:#B0A99B;letter-spacing:1px;">{badge}</span>
+  </div>
+  <div class="ft-stem" style="font-size:14.5px;color:#3F3D36;line-height:1.85;">{stem}</div>
+  <details style="margin-top:12px;">
+    <summary style="font-size:13.5px;color:#A8763E;font-weight:700;cursor:pointer;padding:6px 0;">点击查看解题过程 ▾</summary>
+    <div style="background:#F5EDE2;border-radius:8px;padding:14px;margin-top:6px;font-size:13.5px;color:#4A473F;line-height:1.9;">{steps}</div>
+  </details>
+</div>""".format(attrs=" ".join(attrs), seq=seq, badge=badge, stem=q["stem"], steps=steps)
+
+
+# ——————————————————————— 知识点练习页 ———————————————————————
+
+def topic_jsonld(t):
+    qs = []
+    for q in t["questions"][:8]:
+        qs.append({
+            "@type": "Question",
+            "name": plain(q["stem"])[:180],
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": plain(" ".join(q.get("analysis", []))[:400]),
+            },
+        })
+    data = {
+        "@context": "https://schema.org",
+        "@type": "Quiz",
+        "name": "上海中考数学练习：" + t["title"],
+        "about": {"@type": "Thing", "name": t["module"]},
+        "educationalLevel": "初中",
+        "inLanguage": "zh-CN",
+        "url": "%s/math/%s/" % (BASE, t["topic"]),
+        "hasPart": qs,
+    }
+    return '<script type="application/ld+json">%s</script>\n' % json.dumps(
+        data, ensure_ascii=False, separators=(",", ":"))
+
+
+def build_topic_page(t, prev_t, next_t):
+    title = "上海中考数学练习：%s — 方拓工作室" % t["title"]
+    desc = "%s。%d 道例题逐题练，每题附分步解析，可在线作答并自动收集错题。免费、无需注册。" % (
+        t["desc"], len(t["questions"]))
+    canon = "%s/math/%s/" % (BASE, t["topic"])
+
+    cards, seq = [], 0
+    last_diff = None
+    for q in sorted(t["questions"], key=lambda x: (x["difficulty"], x["id"])):
+        if q["difficulty"] != last_diff:
+            last_diff = q["difficulty"]
+            cards.append(
+                '\n<h2 style="font-family:\'Noto Serif SC\',\'Songti SC\',\'SimSun\',serif;'
+                'font-size:18px;font-weight:900;margin:26px 0 12px;">%s题</h2>'
+                % DIFF_NAME.get(q["difficulty"], ""))
+        seq += 1
+        cards.append(question_card(q, seq))
+
+    nav = []
+    if prev_t:
+        nav.append('<a href="/math/%s/" style="font-size:13px;color:#6E6A62;">← %s</a>'
+                   % (prev_t["topic"], prev_t["title"]))
+    else:
+        nav.append("<span></span>")
+    if next_t:
+        nav.append('<a href="/math/%s/" style="font-size:13px;color:#6E6A62;">%s →</a>'
+                   % (next_t["topic"], next_t["title"]))
+    else:
+        nav.append("<span></span>")
+
+    tags = sorted({tg for q in t["questions"] for tg in q.get("tags", [])})
+    chips = "".join(
+        '<span style="display:inline-block;font-size:11.5px;color:#A8763E;border:1px solid #DCC9AE;'
+        'padding:3px 10px;border-radius:999px;margin:0 6px 6px 0;background:#FAF9F6;">%s</span>' % esc(x)
+        for x in tags)
+
+    html = head(title, desc, canon, 2, extra=topic_jsonld(t))
+    html += body_open(' data-topic-title="%s"' % esc(t["title"]))
+    html += """
+  <div style="padding:24px 22px 8px;">
+    <a href="/math/" style="font-size:12.5px;color:#8B8578;">← 数学练习</a>
+    <div style="margin:14px 0 10px;"><span style="display:inline-block;font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;border:1px solid #DCC9AE;padding:3px 10px;border-radius:999px;background:#FAF9F6;">{module}</span></div>
+    <h1 style="margin:0 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;line-height:1.45;font-weight:900;">{title}</h1>
+    <div style="font-size:13.5px;color:#6E6A62;margin-bottom:12px;">{desc}</div>
+    <div style="margin-bottom:6px;">{chips}</div>
+  </div>
+
+  <div class="ft-questions" style="padding:0 22px 8px;">
+    <div style="background:#F5EDE2;border:1px solid #E4D8C4;border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:13px;color:#6E6A62;line-height:1.75;">
+      先自己做，再对答案。做错的题会自动进<a href="/math/review/" style="color:#A8763E;font-weight:700;">错题本</a>，过几天回来重做一遍。
+    </div>
+{cards}
+  </div>
+
+  <div style="display:flex;justify-content:space-between;padding:10px 22px 4px;">{nav}</div>
+""".format(module=esc(t["module"]), title=esc(t["title"]), desc=esc(t["desc"]),
+           chips=chips, cards="".join(cards), nav="".join(nav))
+    html += tail(2, "%s这块还没摸透？" % t["title"],
+                 "带上最近的卷子，免费帮你看一次丢分点")
+    return html
+
+
+# ——————————————————————— App 首页 ———————————————————————
+
+def build_index(topics, diag_n):
+    total = sum(len(t["questions"]) for t in topics)
+    title = "上海中考数学练习 — 按考纲逐个知识点练透｜方拓工作室"
+    desc = ("按上海中考考纲组织的数学练习："
+            "%d 个知识点、%d 道例题，每题附分步解析，"
+            "做错自动进错题本。免费、无需注册。" % (len(topics), total))
+    canon = BASE + "/math/"
+
+    groups = []
+    for mod in MODULES:
+        ts = [t for t in topics if t["module"] == mod]
+        if not ts:
+            continue
+        cards = []
+        for t in ts:
+            n = len(t["questions"])
+            cards.append("""
+      <a href="/math/{slug}/" class="ft-topic" data-topic="{slug}" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 16px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16.5px;font-weight:700;">{title}</span>
+          <span class="ft-topic-prog" style="font-family:monospace;font-size:11px;color:#B0A99B;">{n} 题</span>
+        </div>
+        <div style="font-size:12.5px;color:#8B8578;margin-top:4px;line-height:1.6;">{desc}</div>
+        <div class="ft-topic-bar" style="height:4px;background:#ECE8DF;border-radius:99px;margin-top:10px;overflow:hidden;"><span style="display:block;height:100%;width:0;background:#A8763E;"></span></div>
+      </a>""".format(slug=t["topic"], title=esc(t["title"]), desc=esc(t["desc"]), n=n))
+        groups.append("""
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin:24px 0 12px;">{mod}</h2>
+{cards}""".format(mod=esc(mod), cards="".join(cards)))
+
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Course",
+        "name": "上海中考数学逐知识点练习",
+        "description": plain(desc),
+        "inLanguage": "zh-CN",
+        "url": canon,
+        "provider": {"@type": "Person", "name": "方拓", "url": BASE + "/"},
+        "hasCourseInstance": {
+            "@type": "CourseInstance",
+            "courseMode": "online",
+            "courseWorkload": "PT30M",
+        },
+    }
+    extra = '<script type="application/ld+json">%s</script>\n' % json.dumps(
+        jsonld, ensure_ascii=False, separators=(",", ":"))
+
+    html = head(title, desc, canon, 1, extra=extra)
+    html += body_open()
+    html += """
+  <div style="padding:26px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">上海中考数学<br>按考纲一个个练透</h1>
+    <div style="font-size:14px;color:#6E6A62;line-height:1.8;margin-bottom:16px;">@@TOTAL@@ 道例题，每题附分步解析。做错的自动进错题本。<br><b>免费，不用注册，网页打开就能做。</b></div>
+
+    <a href="/math/diagnostic/" data-cta="diag" style="display:block;text-align:center;padding:14px;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">先做 @@DIAGN@@ 题诊断卷 →</a>
+    <div style="display:flex;gap:10px;">
+      <a href="/math/review/" style="flex:1;text-align:center;padding:11px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;">错题本<span class="ft-wrong-count" style="color:#B5442E;font-weight:700;"></span></a>
+      <a href="#继续" class="ft-resume" style="flex:1;text-align:center;padding:11px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;display:none;">继续上次</a>
+    </div>
+  </div>
+
+  <div style="padding:6px 22px 8px;">
+    <div class="ft-overall" style="display:none;background:#F5EDE2;border:1px solid #E4D8C4;border-radius:10px;padding:13px 15px;margin:14px 0 4px;font-size:13px;color:#6E6A62;line-height:1.8;"></div>
+@@GROUPS@@
+  </div>
+
+  <div style="padding:8px 22px 0;">
+    <div style="background:#26251F;border-radius:12px;padding:18px;color:#FAF9F6;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:8px;">卷子上的错题，有人帮你管</div>
+      <div style="font-size:13px;color:#CFCABD;line-height:1.8;margin-bottom:14px;">网页上做错的能自动进错题本，但孩子真正的丢分在月考、一模的卷子上。每周把卷子拍给我，我整理成错题、排重做、给你一份薄弱点图谱。</div>
+      <a href="#wechat" data-cta="guanjia" style="display:block;text-align:center;padding:11px;border-radius:8px;background:#B5442E;color:#FAF9F6;font-size:14px;font-weight:700;">看看错题管家怎么做</a>
+    </div>
+  </div>
+
+<script>
+(function () {
+  function read(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }
+  var prog = read('ft_progress'), wrong = read('ft_wrongbook');
+  var totalDone = 0, totalOk = 0, lastTopic = null;
+  document.querySelectorAll('.ft-topic').forEach(function (card) {
+    var slug = card.getAttribute('data-topic'), t = prog[slug];
+    if (!t) { return; }
+    var done = Object.keys(t.done || {}).length, ok = Object.keys(t.correct || {}).length;
+    var all = parseInt((card.querySelector('.ft-topic-prog').textContent || '0').trim(), 10) || 0;
+    totalDone += done; totalOk += ok;
+    if (done) { lastTopic = card.getAttribute('href'); }
+    card.querySelector('.ft-topic-prog').textContent = done + '/' + all;
+    var fill = card.querySelector('.ft-topic-bar span');
+    if (all) { fill.style.width = Math.round(done / all * 100) + '%'; }
+    if (all && done >= all) { fill.style.background = '#2E7D5B'; }
+  });
+  var wc = Object.keys(wrong).length;
+  if (wc) { document.querySelectorAll('.ft-wrong-count').forEach(function (n) { n.textContent = ' ' + wc; }); }
+  if (lastTopic) {
+    var r = document.querySelector('.ft-resume');
+    r.setAttribute('href', lastTopic); r.style.display = '';
+  }
+  if (totalDone) {
+    var box = document.querySelector('.ft-overall');
+    box.style.display = '';
+    box.innerHTML = '你已经做了 <b>' + totalDone + '</b> 道，通过 <b>' + totalOk +
+      '</b> 道' + (wc ? '，错题本里还有 <b>' + wc + '</b> 道等着重做。' : '。');
+  }
+})();
+</script>
+""".replace("@@TOTAL@@", str(total)).replace("@@GROUPS@@", "".join(groups)) \
+        .replace("@@DIAGN@@", str(diag_n))
+    html += tail(1, "不知道先补哪块？",
+                 "带上最近的卷子，30 分钟给你一份补漏顺序")
+    return html
+
+
+# ——————————————————————— 错题本 ———————————————————————
+
+def build_review():
+    title = "我的错题本 — 上海中考数学练习"
+    desc = "做错的题自动收在这里，随时重做。"
+    html = head(title, desc, BASE + "/math/review/", 2,
+                extra='<meta name="robots" content="noindex,follow">\n')
+    html += body_open()
+    html += """
+  <div style="padding:26px 22px 8px;">
+    <a href="/math/" style="font-size:12.5px;color:#8B8578;">← 数学练习</a>
+    <h1 style="margin:14px 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;font-weight:900;">我的错题本</h1>
+    <div id="ft-review-sum" style="font-size:13.5px;color:#6E6A62;line-height:1.8;margin-bottom:16px;"></div>
+    <div id="ft-review-list"></div>
+  </div>
+
+  <div style="padding:6px 22px 0;">
+    <div style="background:#F5EDE2;border:1px solid #E4D8C4;border-radius:12px;padding:16px;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;margin-bottom:8px;">这个错题本有两个坑</div>
+      <div style="font-size:13px;color:#6E6A62;line-height:1.85;margin-bottom:12px;">一是换个手机就没了（它存在这台设备里）；二是孩子卷子上的错题进不来——而月考、一模的卷子才是真正的丢分点。<b>错题管家</b>把这两件事都接过去：每周拍卷子给我，我录入、排重做、出薄弱点图谱。</div>
+      <a href="#wechat" data-cta="guanjia" style="display:block;text-align:center;padding:11px;border-radius:8px;background:#26251F;color:#FAF9F6;font-size:14px;font-weight:700;">让方老师帮孩子管错题</a>
+    </div>
+  </div>
+
+<script>
+(function () {
+  function read(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }
+  var wrong = read('ft_wrongbook');
+  var ids = Object.keys(wrong);
+  var sum = document.getElementById('ft-review-sum');
+  var list = document.getElementById('ft-review-list');
+  if (!ids.length) {
+    sum.innerHTML = '错题本还是空的。去 <a href="/math/" style="color:#A8763E;font-weight:700;">知识点练习</a> 做几题，做错的会自动收进来。';
+    return;
+  }
+  var byTopic = {};
+  ids.forEach(function (id) {
+    var w = wrong[id];
+    (byTopic[w.topicTitle || w.topic] = byTopic[w.topicTitle || w.topic] || []).push([id, w]);
+  });
+  var tagCount = {};
+  ids.forEach(function (id) { (wrong[id].tags || []).forEach(function (t) { tagCount[t] = (tagCount[t] || 0) + 1; }); });
+  var top = Object.keys(tagCount).sort(function (a, b) { return tagCount[b] - tagCount[a]; }).slice(0, 3);
+  sum.innerHTML = '共 <b>' + ids.length + '</b> 道错题' +
+    (top.length ? '，集中在 <b>' + top.join('、') + '</b>。' : '。') +
+    '<br>点标题跳回原题重做，做对了就会从这里消失。';
+  Object.keys(byTopic).forEach(function (name) {
+    var h = document.createElement('h2');
+    h.setAttribute('style', "font-family:'Noto Serif SC',serif;font-size:16px;font-weight:900;margin:22px 0 10px;");
+    h.textContent = name + '（' + byTopic[name].length + '）';
+    list.appendChild(h);
+    byTopic[name].forEach(function (pair) {
+      var w = pair[1];
+      var a = document.createElement('a');
+      a.setAttribute('href', (w.href || '/math/') + '#' + pair[0]);
+      a.setAttribute('style', 'display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-left:3px solid #B5442E;border-radius:10px;padding:13px 15px;margin-bottom:9px;');
+      a.innerHTML = '<div style="font-size:13.5px;color:#3F3D36;line-height:1.7;">' +
+        (w.stem || '').replace(/[<>]/g, '') + '</div>' +
+        '<div style="font-size:11.5px;color:#B0A99B;margin-top:7px;">' +
+        (w.tags && w.tags.length ? w.tags.join(' · ') + '　' : '') +
+        '错了 ' + (w.times || 1) + ' 次</div>';
+      list.appendChild(a);
+    });
+  });
+})();
+</script>
+"""
+    html += tail(2, "错题总是重复犯？",
+                 "带上错题本，免费帮你看一次")
+    return html
+
+
+# ——————————————————————— 诊断卷 ———————————————————————
+
+def pick_diagnostic(topics):
+    """从各模块按难度挑固定题目组成诊断卷（固定卷，保证报告可比）。"""
+    picked = []
+    for mod in MODULES:
+        pool = [q for t in topics if t["module"] == mod
+                for q in sorted(t["questions"], key=lambda x: (x["difficulty"], x["id"]))]
+        if not pool:
+            continue
+        want = [1, 1, 2] if len(pool) >= 12 else [1, 2]
+        for d in want:
+            cand = [q for q in pool if q["difficulty"] == d and q not in picked]
+            if cand:
+                picked.append(cand[len(picked) % len(cand)])
+    return picked
+
+
+def build_diagnostic(topics):
+    qs = pick_diagnostic(topics)
+    title = "上海中考数学诊断卷 — %d 题摸清薄弱模块" % len(qs)
+    desc = ("%d 道题跨五大考纲模块，做完给一份薄弱点报告："
+            "哪个模块在丢分、下一步先补哪里。免费、无需注册。" % len(qs))
+    html = head(title, desc, BASE + "/math/diagnostic/", 2)
+    html += body_open(' data-topic-title="诊断卷"')
+
+    cards = []
+    for i, q in enumerate(qs, 1):
+        cards.append(question_card(q, i))
+
+    module_of = {}
+    for t in topics:
+        for q in t["questions"]:
+            module_of[q["id"]] = t["module"]
+
+    html += """
+  <div style="padding:26px 22px 8px;">
+    <a href="/math/" style="font-size:12.5px;color:#8B8578;">← 数学练习</a>
+    <h1 style="margin:14px 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;font-weight:900;">{n} 题诊断卷</h1>
+    <div style="font-size:13.5px;color:#6E6A62;line-height:1.8;">跨五大考纲模块各抽几题，大约 20 分钟。<b>做完会给你一份薄弱点报告</b>：哪个模块在丢分、下一步先补哪里。</div>
+  </div>
+
+  <div class="ft-questions" style="padding:8px 22px 8px;">
+{cards}
+  </div>
+
+  <div id="ft-diag-report" style="display:none;padding:8px 22px 0;"></div>
+
+<script>
+var FT_DIAG_MODULE = {modmap};
+(function () {{
+  var order = {order};
+  var ids = Object.keys(FT_DIAG_MODULE);
+  // 只统计「本页这一轮」的作答：练习器每判定一题就派发 ft:answer。
+  // 不读 localStorage 的全局进度，否则学生先在知识点页做过同题，一进来就会弹出旧报告。
+  var answered = {{}};
+  var started = false;
+
+  document.addEventListener('ft:answer', function (e) {{
+    var d = e.detail || {{}};
+    if (!(d.id in FT_DIAG_MODULE)) {{ return; }}
+    if (!started) {{
+      started = true;
+      if (window.__ftTrack) {{ window.__ftTrack('diag_start'); }}
+    }}
+    answered[d.id] = !!d.correct;
+    check();
+  }});
+
+  function check() {{
+    var done = 0, byMod = {{}};
+    ids.forEach(function (id) {{
+      if (!(id in answered)) {{ return; }}
+      done++;
+      var m = FT_DIAG_MODULE[id];
+      var b = byMod[m] || (byMod[m] = [0, 0]);
+      b[0]++; if (answered[id]) {{ b[1]++; }}
+    }});
+    if (done < ids.length) {{ return; }}
+    render(byMod);
+  }}
+
+  function render(byMod) {{
+    var box = document.getElementById('ft-diag-report');
+    if (box.dataset.done) {{ return; }}
+    box.dataset.done = '1';
+    box.style.display = '';
+    if (window.__ftTrack) {{ window.__ftTrack('diag_done'); }}
+    var rows = '', weak = [];
+    order.forEach(function (m) {{
+      var b = byMod[m]; if (!b) {{ return; }}
+      var pct = Math.round(b[1] / b[0] * 100);
+      if (pct < 70) {{ weak.push([m, pct]); }}
+      rows += '<div style="display:flex;align-items:center;gap:10px;margin:0 0 9px;font-size:12.5px;">' +
+        '<span style="width:84px;color:#6E6A62;">' + m + '</span>' +
+        '<span style="flex:1;height:9px;background:#ECE8DF;border-radius:99px;overflow:hidden;">' +
+        '<span style="display:block;height:100%;width:' + pct + '%;background:' + (pct >= 70 ? '#2E7D5B' : '#B5442E') + ';"></span></span>' +
+        '<span style="width:44px;text-align:right;">' + b[1] + '/' + b[0] + '</span></div>';
+    }});
+    weak.sort(function (a, b) {{ return a[1] - b[1]; }});
+    var advice = weak.length
+      ? '最弱的是 <b>' + weak.slice(0, 2).map(function (x) {{ return x[0]; }}).join('、') +
+        '</b>。建议先把这两块的知识点练一遍，再回来重做这张卷。'
+      : '五大模块都在 70% 以上，基础稳。下一步可以直接上压轴题。';
+    box.innerHTML =
+      '<div style="background:#F5EDE2;border:1px solid #E4D8C4;border-radius:12px;padding:18px;">' +
+      '<div style="font-family:\\'Noto Serif SC\\',serif;font-size:18px;font-weight:900;margin-bottom:14px;">你的薄弱点报告</div>' +
+      rows + '<div style="margin-top:12px;font-size:13.5px;line-height:1.85;">' + advice + '</div>' +
+      '<div style="margin-top:16px;display:grid;gap:8px;">' +
+      '<a href="#wechat" data-cta="report-tutoring" style="display:block;text-align:center;padding:12px;border-radius:8px;background:#B5442E;color:#FAF9F6;font-size:14.5px;font-weight:700;">带这份报告找方老师：免费 30 分钟学情诊断</a>' +
+      '<a href="#wechat" data-cta="report-guanjia" style="display:block;text-align:center;padding:12px;border-radius:8px;border:1px solid #DCC9AE;background:#FFFFFF;font-size:14px;">让方老师每周帮孩子管错题</a>' +
+      '</div><div style="margin-top:12px;font-size:12px;color:#8B8578;line-height:1.7;">截图保存这份报告，发给家长或同学都行。</div></div>';
+    box.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+  }}
+}})();
+</script>
+""".format(n=len(qs), cards="".join(cards),
+           modmap=json.dumps({q["id"]: module_of[q["id"]] for q in qs}, ensure_ascii=False),
+           order=json.dumps(MODULES, ensure_ascii=False))
+    html += tail(2, "报告看完不知道怎么转化？",
+                 "把报告截图发我，免费给一份补漏顺序")
+    return html
+
+
+# ——————————————————————— 自查 ———————————————————————
+
+def audit(topics):
+    problems = []
+    seen = {}
+    for t in topics:
+        if t["module"] not in MODULES:
+            problems.append("%s：模块名「%s」不在考纲模块表里" % (t["topic"], t["module"]))
+        diffs = set()
+        for q in t["questions"]:
+            qid = q["id"]
+            if qid in seen:
+                problems.append("题号重复：%s（%s 与 %s）" % (qid, seen[qid], t["topic"]))
+            seen[qid] = t["topic"]
+            diffs.add(q["difficulty"])
+            if not q.get("stem"):
+                problems.append("%s：缺题干" % qid)
+            if not q.get("analysis"):
+                problems.append("%s：缺解析" % qid)
+            if q["type"] == "fill" and not q.get("accept"):
+                problems.append("%s：填空题缺 accept 列表" % qid)
+            if q["type"] == "choice" and not q.get("options"):
+                problems.append("%s：选择题缺 options" % qid)
+            if q["type"] not in ("fill", "choice", "solve"):
+                problems.append("%s：未知题型 %s" % (qid, q["type"]))
+        if not diffs & {1}:
+            problems.append("%s：没有基础题" % t["topic"])
+    return problems
+
+
+def main():
+    topics = load_topics()
+    if not topics:
+        print("data/questions/ 下没有题库")
+        return 1
+
+    problems = audit(topics)
+
+    for i, t in enumerate(topics):
+        prev_t = topics[i - 1] if i else None
+        next_t = topics[i + 1] if i + 1 < len(topics) else None
+        write(os.path.join(OUTDIR, t["topic"], "index.html"),
+              build_topic_page(t, prev_t, next_t))
+
+    write(os.path.join(OUTDIR, "index.html"),
+          build_index(topics, len(pick_diagnostic(topics))))
+    write(os.path.join(OUTDIR, "review", "index.html"), build_review())
+    write(os.path.join(OUTDIR, "diagnostic", "index.html"), build_diagnostic(topics))
+
+    total = sum(len(t["questions"]) for t in topics)
+    kinds = {}
+    for t in topics:
+        for q in t["questions"]:
+            kinds[q["type"]] = kinds.get(q["type"], 0) + 1
+    print("生成 %d 个知识点页 + 首页/错题本/诊断卷" % len(topics))
+    print("题库：%d 题 %s" % (total, kinds))
+
+    sitemap = os.path.join(ROOT, "scripts", "gen_sitemap.py")
+    if os.path.exists(sitemap):
+        subprocess.call([sys.executable, sitemap])
+
+    if problems:
+        print("\n⚠ 题库自查发现 %d 处问题：" % len(problems))
+        for p in problems:
+            print("  - " + p)
+        return 1
+    print("自查通过")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -12,6 +12,7 @@
 
 URL 用无后缀 clean URL，与站点实际路由（.html 会 308 跳到无后缀）保持一致。
 """
+import glob
 import io
 import json
 import os
@@ -30,6 +31,19 @@ PAGES = [
     ("research.html", "/research", "monthly", "0.9"),
     ("blog/index.html", "/blog/", "weekly", "0.8"),
 ]
+
+
+def math_pages():
+    """/math/ 练习页由 data/questions/*.json 决定，新增知识点不用改本文件。
+
+    /math/review/ 是个人错题本、/s/<token>/ 是订户私有页，都不进 sitemap。
+    """
+    out = [("math/index.html", "/math/", "weekly", "0.9"),
+           ("math/diagnostic/index.html", "/math/diagnostic/", "monthly", "0.8")]
+    for p in sorted(glob.glob(os.path.join(ROOT, "data/questions/*.json"))):
+        slug = os.path.splitext(os.path.basename(p))[0]
+        out.append(("math/%s/index.html" % slug, "/math/%s/" % slug, "monthly", "0.8"))
+    return out
 
 
 def blog_pages():
@@ -60,7 +74,7 @@ def main():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     missing = []
-    for src, url, freq, prio in PAGES + blog_pages():
+    for src, url, freq, prio in PAGES + math_pages() + blog_pages():
         if not os.path.exists(os.path.join(ROOT, src)):
             missing.append(src)
             continue

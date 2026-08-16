@@ -29,7 +29,9 @@ CST = timezone(timedelta(hours=8))
 KNOWN = {"pv", "cta_click", "wechat_view", "wechat_copy", "article_read",
          "service_click", "blog_click",
          "wechat_open", "tel_click", "qr_press", "share_click",
-         "scroll_50", "scroll_90"}
+         "scroll_50", "scroll_90",
+         # /math/ 做题 App（assets/practice.js 与诊断卷页发出）
+         "q_answer", "topic_done", "diag_start", "diag_done"}
 
 # 老版本 analytics.js 不带 s 字段（浏览器缓存里可能还留着），这里按 referrer 兜底判一次，
 # 规则与 assets/analytics.js 保持一致。
