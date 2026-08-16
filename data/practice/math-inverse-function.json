@@ -1,0 +1,100 @@
+{
+  "slug": "math-inverse-function",
+  "subject": "math",
+  "point": "反比例函数",
+  "weight": "上海中考选择填空必考，与一次函数的综合题也常出现",
+  "recall": [
+    "反比例函数 <span class=\"m\">y = <span class=\"frac\"><span>k</span><span>x</span></span></span>（<span class=\"m\">k ≠ 0</span>）的图像是双曲线。<span class=\"m\">k > 0</span> 时两支分别在第一、第三象限，<span class=\"m\">k < 0</span> 时在第二、第四象限。求解析式只需要一个点，把坐标代进去解出 <span class=\"m\">k</span> 就行，这一点和一次函数需要两个点不同。",
+    "<span class=\"m\">k</span> 的几何意义是这一节最好用的结论。双曲线上任取一点 <span class=\"m\">P</span>，过 <span class=\"m\">P</span> 向两条坐标轴作垂线，与坐标轴围成的矩形面积恒等于 <span class=\"m\">|k|</span>，与 <span class=\"m\">P</span> 的位置无关。如果只连一条垂线和原点组成三角形，面积是 <span class=\"m\"><span class=\"frac\"><span>|k|</span><span>2</span></span></span>。",
+    "面积题里的绝对值不能丢。<span class=\"m\">k</span> 为负时图像在二四象限，点的横纵坐标一正一负，乘积是负的，而面积是正的，所以写成 <span class=\"m\">|k|</span>。反过来由面积求 <span class=\"m\">k</span> 时，答案通常有正负两个。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "已知反比例函数 <span class=\"m\">y = <span class=\"frac\"><span>k</span><span>x</span></span></span> 的图像经过点 <span class=\"m\">(3, 4)</span>。<br>（1）求 <span class=\"m\">k</span> 的值及函数解析式；<br>（2）判断点 <span class=\"m\">(−2, −6)</span> 是否在这个函数的图像上。",
+      "hint": "第一问把点代进去解 <span class=\"m\">k</span>。第二问不用画图，把横坐标代进解析式，看算出来的纵坐标和给的对不对得上。",
+      "steps": [
+        {
+          "do": "把 <span class=\"m\">(3, 4)</span> 代入 <span class=\"m\">y = <span class=\"frac\"><span>k</span><span>x</span></span></span>，得 <span class=\"m\">4 = <span class=\"frac\"><span>k</span><span>3</span></span></span>，所以 <span class=\"m\">k = 12</span>，解析式为 <span class=\"m\">y = <span class=\"frac\"><span>12</span><span>x</span></span></span>。",
+          "why": "反比例函数只有一个待定系数，一个点就够。也可以直接用 <span class=\"m\">k = xy</span> 这个变形，横纵坐标一乘就是 <span class=\"m\">k</span>，这里 <span class=\"m\">3 × 4 = 12</span>。"
+        },
+        {
+          "do": "把 <span class=\"m\">x = −2</span> 代入 <span class=\"m\">y = <span class=\"frac\"><span>12</span><span>x</span></span></span>，得 <span class=\"m\">y = <span class=\"frac\"><span>12</span><span>−2</span></span> = −6</span>。",
+          "why": "判断点在不在图像上，就是看这个点的坐标满不满足解析式。代横坐标算纵坐标，再和题目给的比。"
+        },
+        {
+          "do": "算出的 <span class=\"m\">y = −6</span> 与所给点的纵坐标相同，所以点 <span class=\"m\">(−2, −6)</span> 在该函数的图像上。",
+          "why": "更快的办法是直接看乘积。<span class=\"m\">(−2) × (−6) = 12 = k</span>，乘积等于 <span class=\"m\">k</span> 就在图像上。这个判法在选择题里能省一半时间。"
+        }
+      ],
+      "answer": "（1）<span class=\"m\">k = 12</span>，<span class=\"m\">y = <span class=\"frac\"><span>12</span><span>x</span></span></span>；（2）点 <span class=\"m\">(−2, −6)</span> 在图像上。",
+      "pitfall": "把 <span class=\"m\">k</span> 算成 <span class=\"m\"><span class=\"frac\"><span>3</span><span>4</span></span></span> 是常见的错，代入时把分子分母搞反了。第二问看到两个负号就以为在第二或第四象限、直接判不在，也是一种典型错法。负负得正，这个点仍在第三象限的那一支上。",
+      "variant": "若反比例函数的图像经过 <span class=\"m\">(−2, 5)</span>，求解析式，并判断 <span class=\"m\">(5, −2)</span> 是否在图像上。（<span class=\"m\">k = −10</span>，<span class=\"m\">y = −<span class=\"frac\"><span>10</span><span>x</span></span></span>；<span class=\"m\">5 × (−2) = −10 = k</span>，在图像上。）",
+      "check": [
+        {"label": "k", "accept": ["12"]},
+        {"label": "点 (−2, −6) 在不在图像上", "accept": ["在", "在图像上", "是"]}
+      ],
+      "checkTip": "第二空填「在」或「不在」"
+    },
+    {
+      "level": "中档",
+      "stem": "反比例函数 <span class=\"m\">y = <span class=\"frac\"><span>k</span><span>x</span></span></span>（<span class=\"m\">k ≠ 0</span>）的图像上任取一点 <span class=\"m\">P</span>，过 <span class=\"m\">P</span> 分别向两条坐标轴作垂线，与坐标轴围成的矩形面积为 <span class=\"m\">12</span>。求 <span class=\"m\">k</span> 的值。",
+      "hint": "设 <span class=\"m\">P(a, b)</span>，矩形的两条边长就是 <span class=\"m\">|a|</span> 和 <span class=\"m\">|b|</span>。注意面积是正数，而 <span class=\"m\">ab</span> 可能是负的。",
+      "steps": [
+        {
+          "do": "设 <span class=\"m\">P(a, b)</span> 在图像上，则 <span class=\"m\">b = <span class=\"frac\"><span>k</span><span>a</span></span></span>，即 <span class=\"m\">ab = k</span>。",
+          "why": "把点设出来是这类题的起手式。<span class=\"m\">ab = k</span> 这个式子是 <span class=\"m\">k</span> 的几何意义的来源，后面所有推导都靠它。"
+        },
+        {
+          "do": "两条垂线的垂足分别在两轴上，矩形的边长是 <span class=\"m\">|a|</span> 和 <span class=\"m\">|b|</span>，面积 <span class=\"m\">S = |a| · |b| = |ab| = |k|</span>。",
+          "why": "边长是距离，距离永远非负，所以要加绝对值。这一步做完就得到了结论，双曲线上任何一点围出的矩形面积都等于 <span class=\"m\">|k|</span>，与点跑到哪里无关。"
+        },
+        {
+          "do": "由 <span class=\"m\">|k| = 12</span> 得 <span class=\"m\">k = 12</span> 或 <span class=\"m\">k = −12</span>。",
+          "why": "绝对值等于 12 的数有两个。题目没有限定图像在哪个象限，两个都要保留。如果题干补一句「图像在第二、第四象限」，那就只取 <span class=\"m\">−12</span>。"
+        }
+      ],
+      "answer": "<span class=\"m\">k = ±12</span>。",
+      "pitfall": "只写 <span class=\"m\">k = 12</span>、漏掉负的那个，是这道题最高频的失分。<span class=\"m\">k</span> 为负时图像在二四象限，点的横纵坐标一正一负，围出的矩形面积照样是 12。除非题目限定了象限或者说明 <span class=\"m\">k > 0</span>，两个答案都得写。",
+      "variant": "同样的图像，若 <span class=\"m\">P</span> 只向 <span class=\"m\">x</span> 轴作一条垂线，垂足为 <span class=\"m\">M</span>，<span class=\"m\">△POM</span> 的面积为 <span class=\"m\">3</span>（<span class=\"m\">O</span> 为原点），求 <span class=\"m\">k</span>。（三角形面积是矩形的一半，<span class=\"m\"><span class=\"frac\"><span>|k|</span><span>2</span></span> = 3</span>，<span class=\"m\">k = ±6</span>。）",
+      "check": [
+        {"label": "k", "accept": ["±12", "12或-12", "12,-12", "+-12"]}
+      ],
+      "checkTip": "两个答案都要写，可以写成 ±12"
+    },
+    {
+      "level": "压轴",
+      "stem": "一次函数 <span class=\"m\">y = x + 2</span> 与反比例函数 <span class=\"m\">y = <span class=\"frac\"><span>3</span><span>x</span></span></span> 的图像交于 <span class=\"m\">A</span>、<span class=\"m\">B</span> 两点。求 <span class=\"m\">A</span>、<span class=\"m\">B</span> 的坐标，并求 <span class=\"m\">△AOB</span> 的面积（<span class=\"m\">O</span> 为原点）。",
+      "hint": "求交点就是解方程组，两个解析式相等。求面积用直线与 <span class=\"m\">y</span> 轴的交点把三角形劈成两块，那条截距就是公共的底。",
+      "steps": [
+        {
+          "do": "联立得 <span class=\"m\">x + 2 = <span class=\"frac\"><span>3</span><span>x</span></span></span>，两边乘 <span class=\"m\">x</span> 得 <span class=\"m\">x² + 2x − 3 = 0</span>，十字相乘得 <span class=\"m\">(x + 3)(x − 1) = 0</span>，所以 <span class=\"m\">x₁ = 1</span>，<span class=\"m\">x₂ = −3</span>。",
+          "why": "两个函数的交点就是同时满足两个解析式的点，把 <span class=\"m\">y</span> 消掉得到关于 <span class=\"m\">x</span> 的方程。乘 <span class=\"m\">x</span> 时要记得 <span class=\"m\">x ≠ 0</span>，反比例函数本来就取不到 0。"
+        },
+        {
+          "do": "代回 <span class=\"m\">y = x + 2</span>，得 <span class=\"m\">A(1, 3)</span>，<span class=\"m\">B(−3, −1)</span>。",
+          "why": "代回哪个解析式都行，一次函数更好算。代回后可以用另一个式子验一下，<span class=\"m\">1 × 3 = 3</span>、<span class=\"m\">(−3) × (−1) = 3</span>，都等于 <span class=\"m\">k</span>，两个点确实在双曲线上。"
+        },
+        {
+          "do": "直线 <span class=\"m\">y = x + 2</span> 与 <span class=\"m\">y</span> 轴交于 <span class=\"m\">C(0, 2)</span>，把 <span class=\"m\">△AOB</span> 分成 <span class=\"m\">△AOC</span> 和 <span class=\"m\">△BOC</span>，公共的底 <span class=\"m\">OC = 2</span>。",
+          "why": "三角形有一个顶点在原点、另外两点分居 <span class=\"m\">y</span> 轴两侧时，用截距劈成两块最省事。<span class=\"m\">OC</span> 是两块共用的底，两块的高就是 <span class=\"m\">A</span>、<span class=\"m\">B</span> 到 <span class=\"m\">y</span> 轴的距离。"
+        },
+        {
+          "do": "<span class=\"m\">A</span> 到 <span class=\"m\">y</span> 轴的距离是 <span class=\"m\">|1| = 1</span>，<span class=\"m\">B</span> 到 <span class=\"m\">y</span> 轴的距离是 <span class=\"m\">|−3| = 3</span>。<span class=\"m\">S = <span class=\"frac\"><span>1</span><span>2</span></span> × 2 × 1 + <span class=\"frac\"><span>1</span><span>2</span></span> × 2 × 3 = 1 + 3 = 4</span>。",
+          "why": "到 <span class=\"m\">y</span> 轴的距离就是横坐标的绝对值。<span class=\"m\">B</span> 的横坐标是负的，取绝对值得 3，直接拿 <span class=\"m\">−3</span> 去乘会算出负面积。"
+        }
+      ],
+      "answer": "<span class=\"m\">A(1, 3)</span>，<span class=\"m\">B(−3, −1)</span>，<span class=\"m\">S<sub>△AOB</sub> = 4</span>。",
+      "pitfall": "求面积时直接用两点横坐标之差当底、拿原点到直线的距离当高，算起来要求点到直线的距离公式，初中范围内容易卡住。用截距劈成两块是标准走法。另一个坑是距离忘了取绝对值，把 <span class=\"m\">−3</span> 代进面积公式得到负数。",
+      "variant": "若把一次函数换成 <span class=\"m\">y = x + 4</span>，其余不变，<span class=\"m\">△AOB</span> 的面积是多少。（联立得 <span class=\"m\">x² + 4x − 3 = 0</span>，两根之和为 <span class=\"m\">−4</span>、之积为 <span class=\"m\">−3</span>，两点到 <span class=\"m\">y</span> 轴距离之和等于 <span class=\"m\">|x₁ − x₂| = √((x₁+x₂)² − 4x₁x₂) = √28 = 2√7</span>，截距为 4，<span class=\"m\">S = <span class=\"frac\"><span>1</span><span>2</span></span> × 4 × 2√7 = 4√7</span>。这里两根不好看，用韦达定理比硬解快。）",
+      "check": [
+        {"label": "A 的横坐标", "accept": ["1"]},
+        {"label": "A 的纵坐标", "accept": ["3"]},
+        {"label": "B 的横坐标", "accept": ["-3", "−3"]},
+        {"label": "B 的纵坐标", "accept": ["-1", "−1"]},
+        {"label": "△AOB 的面积", "accept": ["4"]}
+      ],
+      "checkTip": "坐标分开填，负号写成 -3 就行"
+    }
+  ]
+}

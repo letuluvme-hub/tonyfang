@@ -1,0 +1,109 @@
+{
+  "slug": "math-word-problems",
+  "subject": "math",
+  "point": "列方程解应用题",
+  "weight": "上海中考必有一道，通常在 21 或 22 题的位置",
+  "recall": [
+    "平均变化率的模型统一写成 <span class=\"m\">a(1 ± x)ⁿ = b</span>。<span class=\"m\">a</span> 是变化前的量，<span class=\"m\">b</span> 是变化后的量，增长用加号、下降用减号，<span class=\"m\">n</span> 是变化的次数。两次降价就是 <span class=\"m\">n = 2</span>，别把它当成乘 2。",
+    "销售利润的骨架是「总利润等于单件利润乘销量」。单件利润是售价减进价，销量往往随售价变化，先把两者都用同一个未知数表示出来，再相乘列方程。设未知数时可以设售价，也可以设涨价的幅度，选让销量表达式更简单的那个。",
+    "求出的两个根不一定都要舍。降价率必须落在 0 和 1 之间，负的和大于 1 的舍掉；而销售问题的两个售价常常都符合实际，只有题目附加了条件才做取舍。做完一定要写答句。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "某商品原价 <span class=\"m\">200</span> 元，经过连续两次降价后售价为 <span class=\"m\">162</span> 元。若两次降价的百分率相同，求平均每次降价的百分率。",
+      "hint": "套 <span class=\"m\">a(1 − x)² = b</span>。两次降价的百分率相同，所以两次都乘同一个 <span class=\"m\">(1 − x)</span>。",
+      "steps": [
+        {
+          "do": "设平均每次降价的百分率为 <span class=\"m\">x</span>，则第一次降价后为 <span class=\"m\">200(1 − x)</span>，第二次降价后为 <span class=\"m\">200(1 − x)²</span>。",
+          "why": "降价后剩下原来的 <span class=\"m\">(1 − x)</span> 倍。第二次是在第一次的结果上再降，所以是再乘一个 <span class=\"m\">(1 − x)</span>，两次合起来是平方。"
+        },
+        {
+          "do": "列方程 <span class=\"m\">200(1 − x)² = 162</span>，两边除以 200 得 <span class=\"m\">(1 − x)² = 0.81</span>。",
+          "why": "先把系数除掉再开方，比展开成一般式再解快得多。看到 0.81 要想到它是 <span class=\"m\">0.9²</span>。"
+        },
+        {
+          "do": "开平方得 <span class=\"m\">1 − x = ±0.9</span>，解得 <span class=\"m\">x₁ = 0.1</span>，<span class=\"m\">x₂ = 1.9</span>。",
+          "why": "开平方要带正负号，这是直接开平方法必须写的一步。漏了负号只是碰巧不影响这题的答案，遇到别的题会丢解。"
+        },
+        {
+          "do": "降价率要落在 0 和 1 之间，舍去 <span class=\"m\">x = 1.9</span>，所以 <span class=\"m\">x = 0.1 = 10%</span>。验算 <span class=\"m\">200 × 0.9 = 180</span>，<span class=\"m\">180 × 0.9 = 162</span>。",
+          "why": "降价 190% 意味着倒贴钱，不符合实际。验算这一步花不了十秒，能把整道题的对错锁死。"
+        }
+      ],
+      "answer": "平均每次降价 <span class=\"m\">10%</span>。",
+      "pitfall": "把模型写成 <span class=\"m\">200(1 − 2x) = 162</span> 是最典型的错，那是「降价两倍幅度」而不是「连续降两次」。另一种是求出 <span class=\"m\">x = 0.1</span> 之后直接答「0.1」，题目问的是百分率，要写成 <span class=\"m\">10%</span>。",
+      "variant": "某厂产量从 <span class=\"m\">100</span> 吨增长到 <span class=\"m\">121</span> 吨，经过两次增长且增长率相同，求平均增长率。（<span class=\"m\">100(1 + x)² = 121</span>，<span class=\"m\">(1 + x)² = 1.21</span>，<span class=\"m\">1 + x = ±1.1</span>，取 <span class=\"m\">x = 0.1 = 10%</span>。增长用加号。）",
+      "check": [
+        {"label": "平均每次降价的百分率", "accept": ["10%", "10", "0.1"]}
+      ],
+      "checkTip": "写成 10% 或者 0.1 都行"
+    },
+    {
+      "level": "中档",
+      "stem": "某商品进价 <span class=\"m\">40</span> 元。当售价为 <span class=\"m\">x</span> 元时，日销量为 <span class=\"m\">(100 − x)</span> 件。售价定为多少时日利润最大，最大利润是多少？",
+      "hint": "先把日利润写成含 <span class=\"m\">x</span> 的式子，它是个二次函数。配方之后看开口方向定最值。",
+      "steps": [
+        {
+          "do": "日利润 <span class=\"m\">w = (售价 − 进价) × 销量 = (x − 40)(100 − x)</span>。",
+          "why": "这一步是整道题的骨架。单件利润乘销量，两个因式都已经用 <span class=\"m\">x</span> 表示好了，直接相乘。"
+        },
+        {
+          "do": "展开得 <span class=\"m\">w = −x² + 140x − 4000</span>。",
+          "why": "<span class=\"m\">(x − 40)(100 − x) = 100x − x² − 4000 + 40x</span>，合并同类项得到上式。二次项系数是负的，说明开口向下，有最大值。"
+        },
+        {
+          "do": "配方得 <span class=\"m\">w = −(x² − 140x) − 4000 = −(x − 70)² + 4900 − 4000 = −(x − 70)² + 900</span>。",
+          "why": "提负号时括号里每一项都要变号。配方补的 <span class=\"m\">70² = 4900</span> 在括号里是减掉的，被负号一提就成了加 4900。"
+        },
+        {
+          "do": "<span class=\"m\">a = −1 < 0</span>，开口向下，顶点是最高点，所以 <span class=\"m\">x = 70</span> 时 <span class=\"m\">w</span> 取最大值 <span class=\"m\">900</span>。",
+          "why": "开口向下取最大、开口向上取最小。这题还要顺带看一眼取值范围，售价 70 元时销量 <span class=\"m\">100 − 70 = 30</span> 件，是正的，合理。"
+        }
+      ],
+      "answer": "售价定为 <span class=\"m\">70</span> 元时日利润最大，最大利润为 <span class=\"m\">900</span> 元。",
+      "pitfall": "配方半途而废就去猜答案，是这道题最常见的做法。二次函数应用题的固定三步是列式、配方、看开口方向定最值，缺一步都可能错。另外提负号时漏掉括号里某一项的变号，会让顶点横坐标算成 <span class=\"m\">−70</span>。",
+      "variant": "若销量改为 <span class=\"m\">(120 − 2x)</span> 件，其余不变，售价定为多少利润最大。（<span class=\"m\">w = (x − 40)(120 − 2x) = −2x² + 200x − 4800</span>，配方得 <span class=\"m\">−2(x − 50)² + 200</span>，<span class=\"m\">x = 50</span> 时最大利润 200 元。二次项系数不是 −1 时要先把它提到括号外面。）",
+      "check": [
+        {"label": "最优售价（元）", "accept": ["70", "70元"]},
+        {"label": "最大利润（元）", "accept": ["900", "900元"]}
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
+    },
+    {
+      "level": "压轴",
+      "stem": "某商品进价 <span class=\"m\">30</span> 元，售价 <span class=\"m\">40</span> 元时每月能卖 <span class=\"m\">600</span> 件。市场调查表明，售价每上涨 <span class=\"m\">1</span> 元，月销量就减少 <span class=\"m\">10</span> 件。若这个月要盈利 <span class=\"m\">10000</span> 元，售价应定为多少？",
+      "hint": "设涨价 <span class=\"m\">x</span> 元比设售价更好写，销量就是 <span class=\"m\">600 − 10x</span>。这题问的是达到指定利润，不是求最大值，所以是解方程不是配方。",
+      "steps": [
+        {
+          "do": "设售价上涨 <span class=\"m\">x</span> 元，则售价为 <span class=\"m\">(40 + x)</span> 元，单件利润为 <span class=\"m\">(40 + x − 30) = (10 + x)</span> 元，月销量为 <span class=\"m\">(600 − 10x)</span> 件。",
+          "why": "设涨价幅度，销量的表达式最干净。如果设售价为 <span class=\"m\">y</span>，销量要写成 <span class=\"m\">600 − 10(y − 40)</span>，多一层括号就多一次出错机会。"
+        },
+        {
+          "do": "列方程 <span class=\"m\">(10 + x)(600 − 10x) = 10000</span>。",
+          "why": "总利润等于单件利润乘销量。题目给的是要达到的具体金额，所以列等式解方程，不用配方求最值。"
+        },
+        {
+          "do": "展开得 <span class=\"m\">6000 − 100x + 600x − 10x² = 10000</span>，整理得 <span class=\"m\">−10x² + 500x − 4000 = 0</span>，两边除以 <span class=\"m\">−10</span> 得 <span class=\"m\">x² − 50x + 400 = 0</span>。",
+          "why": "先把系数化简再解，数字小得多。两边同除负数时每一项都要变号，常数项 <span class=\"m\">−4000</span> 除以 <span class=\"m\">−10</span> 得正的 400。"
+        },
+        {
+          "do": "十字相乘得 <span class=\"m\">(x − 10)(x − 40) = 0</span>，解得 <span class=\"m\">x₁ = 10</span>，<span class=\"m\">x₂ = 40</span>，对应售价 <span class=\"m\">50</span> 元和 <span class=\"m\">80</span> 元。",
+          "why": "400 拆成 <span class=\"m\">10 × 40</span>，和是 50，符合一次项系数。两个根都要代回检查销量，<span class=\"m\">x = 10</span> 时销量 500 件，<span class=\"m\">x = 40</span> 时销量 200 件，都是正的。"
+        },
+        {
+          "do": "两个售价都能达到 <span class=\"m\">10000</span> 元的利润。若题目另有「让顾客得实惠」或「薄利多销」的要求，取 <span class=\"m\">50</span> 元。",
+          "why": "这是销售问题和降价率问题最不一样的地方。销量为正、利润为正，两个根就都成立，不能随手舍一个。只有题干附加了条件才做取舍。"
+        }
+      ],
+      "answer": "售价定为 <span class=\"m\">50</span> 元或 <span class=\"m\">80</span> 元。若要求让顾客得实惠，取 <span class=\"m\">50</span> 元。",
+      "pitfall": "随手舍掉一个根是这道题最高频的错。降价率题里舍根是因为负数或大于 1 不合实际，销售题里两个售价往往都合实际，必须都写上。另一个坑是把「每上涨 1 元少卖 10 件」写成销量减 <span class=\"m\">10</span>，它减的是 <span class=\"m\">10x</span>。",
+      "variant": "同样的条件，若要求月利润达到 <span class=\"m\">10250</span> 元，售价定为多少。（方程为 <span class=\"m\">(10 + x)(600 − 10x) = 10250</span>，整理得 <span class=\"m\">x² − 50x + 425 = 0</span>，<span class=\"m\">Δ = 2500 − 1700 = 800</span>，根带根号不好看，说明题目数据设计成了取不到整数的情形，这时要按题目要求取近似或者判断能否达到。）",
+      "check": [
+        {"label": "较低的那个售价（元）", "accept": ["50", "50元"]},
+        {"label": "较高的那个售价（元）", "accept": ["80", "80元"]}
+      ],
+      "checkTip": "两个售价都要填，写数值就行"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "slug": "math-fraction-equation",
+  "subject": "math",
+  "point": "分式方程",
+  "weight": "上海中考 21 题前后常考，应用题里也常用它建模",
+  "recall": [
+    "解分式方程的固定动作是去分母。两边同乘最简公分母，把分式方程变成整式方程，解完之后必须把根代回最简公分母检验。这一步不是可做可不做的检查，它是解题步骤的一部分，不写检验要扣分。",
+    "增根指的是使最简公分母为零的那个值。它是去分母这个动作制造出来的，满足变形后的整式方程，却让原方程失去意义。求出的根让分母为零就舍掉，所有根都被舍掉时原方程无解。",
+    "最简公分母怎么找。先把每个分母能分解的都分解，<span class=\"m\">x² − 1</span> 要写成 <span class=\"m\">(x + 1)(x − 1)</span>，再把所有不同的因式各取最高次数乘起来。分母不分解就直接通分，式子会迅速变脏。"
+  ],
+  "problems": [
+    {
+      "level": "基础",
+      "stem": "解方程 <span class=\"m\"><span class=\"frac\"><span>2</span><span>x − 1</span></span> = <span class=\"frac\"><span>4</span><span>x + 1</span></span></span>。",
+      "hint": "两个分母都是一次式，最简公分母就是它们的乘积。也可以直接交叉相乘，效果一样。解完别忘了检验。",
+      "steps": [
+        {
+          "do": "两边同乘 <span class=\"m\">(x − 1)(x + 1)</span>，得 <span class=\"m\">2(x + 1) = 4(x − 1)</span>。",
+          "why": "去分母就是把方程两边同时乘最简公分母。左边的 <span class=\"m\">x − 1</span> 和右边的 <span class=\"m\">x + 1</span> 各自约掉，剩下整式方程。这一步等价于交叉相乘。"
+        },
+        {
+          "do": "展开得 <span class=\"m\">2x + 2 = 4x − 4</span>，移项得 <span class=\"m\">−2x = −6</span>，解得 <span class=\"m\">x = 3</span>。",
+          "why": "括号要展开完整，<span class=\"m\">4(x − 1)</span> 是 <span class=\"m\">4x − 4</span> 而不是 <span class=\"m\">4x − 1</span>。乘数没分配到每一项是这一步最常见的失误。"
+        },
+        {
+          "do": "检验。<span class=\"m\">x = 3</span> 时 <span class=\"m\">x − 1 = 2 ≠ 0</span>，<span class=\"m\">x + 1 = 4 ≠ 0</span>，分母都不为零，所以 <span class=\"m\">x = 3</span> 是原方程的解。",
+          "why": "把根代回分母而不是代回原方程，看的是分母有没有变成零。这一句必须写在卷子上，写了才算完整。"
+        }
+      ],
+      "answer": "<span class=\"m\">x = 3</span>。",
+      "pitfall": "最常见的是解完不检验就交卷。这题的根恰好没问题，但阅卷按步骤给分，少一步就少一分。另一个坑是去分母时漏乘不含分母的项，比如方程右边如果还有个常数 1，那个 1 也要乘公分母。",
+      "variant": "解方程 <span class=\"m\"><span class=\"frac\"><span>3</span><span>x</span></span> = <span class=\"frac\"><span>5</span><span>x + 2</span></span></span>。（交叉相乘得 <span class=\"m\">3(x + 2) = 5x</span>，<span class=\"m\">3x + 6 = 5x</span>，<span class=\"m\">x = 3</span>。检验 <span class=\"m\">x = 3 ≠ 0</span> 且 <span class=\"m\">x + 2 = 5 ≠ 0</span>，成立。）",
+      "check": [
+        {"label": "x", "accept": ["3"]}
+      ],
+      "checkTip": "写数值就行"
+    },
+    {
+      "level": "中档",
+      "stem": "解方程 <span class=\"m\"><span class=\"frac\"><span>x + 1</span><span>x − 1</span></span> − <span class=\"frac\"><span>4</span><span>x² − 1</span></span> = 1</span>。",
+      "hint": "先把 <span class=\"m\">x² − 1</span> 分解成 <span class=\"m\">(x + 1)(x − 1)</span>，最简公分母就出来了。右边那个 1 也要乘公分母。",
+      "steps": [
+        {
+          "do": "<span class=\"m\">x² − 1 = (x + 1)(x − 1)</span>，所以最简公分母是 <span class=\"m\">(x + 1)(x − 1)</span>。",
+          "why": "分母能分解就先分解，分解完往往会发现几个分母共用同一批因式，公分母比想象的简单。不分解直接乘 <span class=\"m\">(x − 1)(x² − 1)</span>，次数白白升高。"
+        },
+        {
+          "do": "两边同乘 <span class=\"m\">(x + 1)(x − 1)</span>，得 <span class=\"m\">(x + 1)² − 4 = (x + 1)(x − 1)</span>。",
+          "why": "右边的 1 乘公分母得到 <span class=\"m\">(x + 1)(x − 1)</span>，这一项最容易被漏掉。去分母的原则是两边每一项都要乘，包括看起来没有分母的那些。"
+        },
+        {
+          "do": "展开得 <span class=\"m\">x² + 2x + 1 − 4 = x² − 1</span>，两边消去 <span class=\"m\">x²</span>，得 <span class=\"m\">2x − 3 = −1</span>，解得 <span class=\"m\">x = 1</span>。",
+          "why": "两边都有 <span class=\"m\">x²</span>，消掉之后降成一次方程。<span class=\"m\">(x + 1)²</span> 要用完全平方公式展开成三项，写成 <span class=\"m\">x² + 1</span> 就漏了中间的 <span class=\"m\">2x</span>。"
+        },
+        {
+          "do": "检验。<span class=\"m\">x = 1</span> 时 <span class=\"m\">x − 1 = 0</span>，<span class=\"m\">x² − 1 = 0</span>，分母为零，所以 <span class=\"m\">x = 1</span> 是增根，原方程无解。",
+          "why": "这就是增根。<span class=\"m\">x = 1</span> 满足去分母之后的整式方程，却让原方程的分母失去意义。检验这一步在这里直接决定了答案。"
+        }
+      ],
+      "answer": "<span class=\"m\">x = 1</span> 是增根，原方程无解。",
+      "pitfall": "解出 <span class=\"m\">x = 1</span> 就写上去，是这道题的标准踩坑方式。增根导致无解在上海卷里属于常设陷阱，看到分母是 <span class=\"m\">x − 1</span>、<span class=\"m\">x² − 1</span> 这种能取到同一个值的组合，就要提前警惕。答案要写「无解」，不能写「<span class=\"m\">x = 1</span>」，也不能空着。",
+      "variant": "解方程 <span class=\"m\"><span class=\"frac\"><span>x</span><span>x − 2</span></span> − 1 = <span class=\"frac\"><span>2</span><span>x − 2</span></span></span>。（去分母得 <span class=\"m\">x − (x − 2) = 2</span>，化简成 <span class=\"m\">2 = 2</span>，这是恒等式，说明去分母后的方程对所有 <span class=\"m\">x</span> 成立，但原方程要求 <span class=\"m\">x ≠ 2</span>，所以解是 <span class=\"m\">x ≠ 2</span> 的一切实数。）",
+      "check": [
+        {"label": "解出的根", "accept": ["1", "x=1"]},
+        {"label": "原方程的解", "accept": ["无解", "原方程无解"]}
+      ],
+      "checkTip": "第二空填「无解」或者具体的解"
+    },
+    {
+      "level": "压轴",
+      "stem": "甲、乙两地相距 <span class=\"m\">120</span> 千米。快车和慢车同时从甲地开往乙地，快车的速度比慢车每小时多 <span class=\"m\">20</span> 千米，结果快车比慢车早到 <span class=\"m\">1</span> 小时。求慢车的速度。",
+      "hint": "设慢车速度为 <span class=\"m\">x</span>，快车就是 <span class=\"m\">x + 20</span>。时间等于路程除以速度，两个时间差 1 小时，等量关系就在这里。",
+      "steps": [
+        {
+          "do": "设慢车速度为 <span class=\"m\">x</span> 千米/时，则快车速度为 <span class=\"m\">x + 20</span> 千米/时。慢车用时 <span class=\"m\"><span class=\"frac\"><span>120</span><span>x</span></span></span> 小时，快车用时 <span class=\"m\"><span class=\"frac\"><span>120</span><span>x + 20</span></span></span> 小时。",
+          "why": "行程问题设速度往往比设时间方便，因为速度之间的关系是加减，写起来干净。两个时间自然成了分式，方程也就成了分式方程。"
+        },
+        {
+          "do": "快车早到 1 小时，说明慢车用时多 1 小时，列方程 <span class=\"m\"><span class=\"frac\"><span>120</span><span>x</span></span> − <span class=\"frac\"><span>120</span><span>x + 20</span></span> = 1</span>。",
+          "why": "谁减谁要想清楚。慢车花的时间长，用慢车的时间减快车的时间才等于正的 1。写反了会解出负数速度。"
+        },
+        {
+          "do": "两边同乘 <span class=\"m\">x(x + 20)</span>，得 <span class=\"m\">120(x + 20) − 120x = x(x + 20)</span>，化简得 <span class=\"m\">2400 = x² + 20x</span>，即 <span class=\"m\">x² + 20x − 2400 = 0</span>。",
+          "why": "左边的 <span class=\"m\">120x</span> 正好抵消，只剩常数 2400，方程一下子清爽了。这是分式方程应用题常见的结构，去分母之后往往变成一元二次方程。"
+        },
+        {
+          "do": "十字相乘得 <span class=\"m\">(x + 60)(x − 40) = 0</span>，解得 <span class=\"m\">x₁ = 40</span>，<span class=\"m\">x₂ = −60</span>。",
+          "why": "2400 拆成 <span class=\"m\">60 × 40</span>，差是 20，符合一次项系数。也可以用公式法，<span class=\"m\">Δ = 400 + 9600 = 10000</span>，开方得 100。"
+        },
+        {
+          "do": "检验并取舍。速度不能为负，舍去 <span class=\"m\">x = −60</span>。<span class=\"m\">x = 40</span> 时 <span class=\"m\">x ≠ 0</span> 且 <span class=\"m\">x + 20 = 60 ≠ 0</span>，不是增根。验算 <span class=\"m\"><span class=\"frac\"><span>120</span><span>40</span></span> = 3</span> 小时，<span class=\"m\"><span class=\"frac\"><span>120</span><span>60</span></span> = 2</span> 小时，正好差 1 小时。",
+          "why": "这类题要做两次检验，一次看增根，一次看实际意义。速度、人数、长度都不能为负，负根一律舍掉。"
+        }
+      ],
+      "answer": "慢车的速度是 <span class=\"m\">40</span> 千米/时。",
+      "pitfall": "两次检验少做一次是最常见的失分点。只查增根不查实际意义，会把 <span class=\"m\">−60</span> 也当成答案；只按实际意义取舍不写增根检验，步骤分照样要扣。另外最后要写「答」，应用题不写答句在上海卷里是明确扣分的。",
+      "variant": "如果改成快车比慢车每小时多 <span class=\"m\">30</span> 千米、早到 <span class=\"m\">2</span> 小时，慢车速度是多少。（方程为 <span class=\"m\"><span class=\"frac\"><span>120</span><span>x</span></span> − <span class=\"frac\"><span>120</span><span>x + 30</span></span> = 2</span>，去分母得 <span class=\"m\">x² + 30x − 1800 = 0</span>，<span class=\"m\">(x + 60)(x − 30) = 0</span>，取 <span class=\"m\">x = 30</span> 千米/时。）",
+      "check": [
+        {"label": "慢车速度（千米/时）", "accept": ["40", "40千米/时"]}
+      ],
+      "checkTip": "写数值就行，单位可写可不写"
+    }
+  ]
+}
