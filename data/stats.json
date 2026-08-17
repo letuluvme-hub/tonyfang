@@ -123,7 +123,7 @@
   "2026-08-17": {
    "answer_reveal": 2,
    "problem_check": 1,
-   "pv": 12,
+   "pv": 13,
    "scroll_50": 6,
    "scroll_90": 1,
    "wechat_view": 2,
@@ -131,10 +131,10 @@
   }
  },
  "devices": {
-  "d": 50,
+  "d": 51,
   "m": 64
  },
- "lastPoll": 1786908675,
+ "lastPoll": 1786946077,
  "pages": {
   "/": 177,
   "/blog/": 13,
@@ -146,7 +146,7 @@
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 1,
   "/blog/shanghai-sixiao-overview": 4,
-  "/blog/shanghai-zhongkao-2026-zhenti": 4,
+  "/blog/shanghai-zhongkao-2026-zhenti": 5,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 2,
   "/blog/thesis-blind-review-checklist": 1,
   "/blog/thesis-literature-review": 1,
@@ -198,10 +198,10 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "mSDOGkpIA0ha"
+  "NlcnLa5CotZo"
  ],
  "sources": {
-  "direct": 181,
+  "direct": 182,
   "internal": 124,
   "search:Bing": 11,
   "search:Google": 1,
@@ -213,7 +213,7 @@
   "blog_click": 42,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 324,
+  "pv": 325,
   "scroll_50": 71,
   "scroll_90": 30,
   "service_click": 12,
@@ -222,10 +222,10 @@
   "wechat_view": 70,
   "word_tap": 1
  },
- "updatedAt": "2026-08-17 09:56",
+ "updatedAt": "2026-08-17 15:18",
  "visits": {
-  "new": 54,
+  "new": 55,
   "ret": 60,
-  "total": 114
+  "total": 115
  }
 }
