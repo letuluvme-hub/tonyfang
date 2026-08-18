@@ -130,14 +130,14 @@
    "word_tap": 1
   },
   "2026-08-18": {
-   "pv": 1
+   "pv": 2
   }
  },
  "devices": {
-  "d": 52,
+  "d": 53,
   "m": 64
  },
- "lastPoll": 1786985934,
+ "lastPoll": 1787003366,
  "pages": {
   "/": 177,
   "/blog/": 13,
@@ -169,7 +169,7 @@
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 1,
   "/lianxi/math-circle-tangent": 5,
-  "/lianxi/math-congruent-tri": 2,
+  "/lianxi/math-congruent-tri": 3,
   "/lianxi/math-quadratic-max": 4,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 4,
@@ -202,10 +202,10 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "k5HFG1qGa1b4"
+  "hOmEKlxCMkwI"
  ],
  "sources": {
-  "direct": 183,
+  "direct": 184,
   "internal": 124,
   "search:Bing": 11,
   "search:Google": 1,
@@ -217,7 +217,7 @@
   "blog_click": 42,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 326,
+  "pv": 327,
   "scroll_50": 71,
   "scroll_90": 30,
   "service_click": 12,
@@ -226,10 +226,10 @@
   "wechat_view": 70,
   "word_tap": 1
  },
- "updatedAt": "2026-08-18 03:00",
+ "updatedAt": "2026-08-18 09:52",
  "visits": {
-  "new": 56,
+  "new": 57,
   "ret": 60,
-  "total": 116
+  "total": 117
  }
 }
