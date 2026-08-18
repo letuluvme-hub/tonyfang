@@ -130,14 +130,14 @@
    "word_tap": 1
   },
   "2026-08-18": {
-   "pv": 2
+   "pv": 3
   }
  },
  "devices": {
   "d": 53,
-  "m": 64
+  "m": 65
  },
- "lastPoll": 1787003366,
+ "lastPoll": 1787042511,
  "pages": {
   "/": 177,
   "/blog/": 13,
@@ -172,7 +172,7 @@
   "/lianxi/math-congruent-tri": 3,
   "/lianxi/math-quadratic-max": 4,
   "/lianxi/math-radicals": 1,
-  "/lianxi/math-similar-triangles": 4,
+  "/lianxi/math-similar-triangles": 5,
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 1,
   "/lianxi/phy-dynamic-circuit": 1,
@@ -195,19 +195,19 @@
  },
  "referrers": {
   "bing.com": 3,
-  "cn.bing.com": 7,
+  "cn.bing.com": 8,
   "fangtuo.top": 124,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "hOmEKlxCMkwI"
+  "jiQySfuyVrbm"
  ],
  "sources": {
   "direct": 184,
   "internal": 124,
-  "search:Bing": 11,
+  "search:Bing": 12,
   "search:Google": 1,
   "social:微信": 7
  },
@@ -217,7 +217,7 @@
   "blog_click": 42,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 327,
+  "pv": 328,
   "scroll_50": 71,
   "scroll_90": 30,
   "service_click": 12,
@@ -226,10 +226,10 @@
   "wechat_view": 70,
   "word_tap": 1
  },
- "updatedAt": "2026-08-18 15:06",
+ "updatedAt": "2026-08-18 21:10",
  "visits": {
-  "new": 57,
+  "new": 58,
   "ret": 60,
-  "total": 117
+  "total": 118
  }
 }
