@@ -410,16 +410,62 @@ table,
     <p style="margin:0 0 4px;font-size:14px;color:var(--color-muted);line-height:1.7;">语数英物化的练习材料，点开就能做，不用注册也不收费。答案和解析收在按钮后面，先自己做完再对。</p>
     <p style="margin:0 0 12px;font-size:12.5px;color:var(--color-muted-3);line-height:1.7;">练不动的地方我来带，<a href="#wechat" data-cta="hero" style="color:var(--color-brand);font-weight:700;">第一次学情诊断免费</a>。</p>
   <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->
-    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
-      <a href="#lianxi-english" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 11px;">英语 15</a>
-      <a href="#lianxi-yuwen" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 11px;">语文 8</a>
-      <a href="#lianxi-math" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 11px;">数学 8</a>
-      <a href="#lianxi-physics" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 11px;">物理 7</a>
-      <a href="#lianxi-chem" style="font-size:12.5px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 11px;">化学 6</a>
+    <div style="background:var(--color-ink);border-radius:14px;padding:18px 20px;color:var(--color-paper);position:relative;overflow:hidden;margin-bottom:14px;">
+      <div aria-hidden="true" style="position:absolute;right:-18px;bottom:-38px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:120px;font-weight:900;color:rgba(250,249,246,0.05);line-height:1;pointer-events:none;">练</div>
+      <div style="position:relative;">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px;">
+          <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:1px;color:var(--color-muted-3);">我的练习</span>
+          <span id="lianxi-progress-text" style="font-size:12px;color:var(--color-muted-3);">共 44 份材料</span>
+          <button type="button" id="lianxi-reset" hidden style="margin-left:auto;flex-shrink:0;font-family:inherit;font-size:11.5px;background:transparent;border:0;color:var(--color-muted-3);cursor:pointer;text-decoration:underline;padding:0;">清空记录</button>
+        </div>
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;line-height:1.4;"><span id="lianxi-next-lead">从第一份开始</span></div>
+        <div id="lianxi-next-title" style="font-size:14px;color:var(--color-border-6);line-height:1.6;margin-bottom:12px;">电竞队长</div>
+        <a id="lianxi-next-link" href="/lianxi/en-esports-captain" style="display:inline-block;background:var(--color-brand);color:var(--color-paper);padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;">开始练习 →</a>
+      </div>
     </div>
-    <div id="lianxi-progress" style="display:flex;align-items:center;gap:10px;padding:0 0 10px;margin-bottom:2px;">
-      <span id="lianxi-progress-text" style="font-size:12px;color:var(--color-muted-3);">共 44 份材料，按每科的顺序练</span>
-      <button type="button" id="lianxi-reset" hidden style="margin-left:auto;flex-shrink:0;font-family:inherit;font-size:11.5px;background:transparent;border:0;color:var(--color-muted-3);cursor:pointer;text-decoration:underline;padding:0;">清空记录</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <a href="#lianxi-english" data-sub="english" style="display:block;background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:10px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;">
+          <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">英语</span>
+          <span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);">15 份</span>
+        </div>
+        <div style="height:4px;border-radius:2px;background:rgba(38,37,31,0.10);overflow:hidden;"><div class="sub-bar" style="height:100%;width:0;background:var(--color-tutoring);border-radius:2px;"></div></div>
+      </a>
+      <a href="#lianxi-yuwen" data-sub="yuwen" style="display:block;background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:10px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;">
+          <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">语文</span>
+          <span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);">8 份</span>
+        </div>
+        <div style="height:4px;border-radius:2px;background:rgba(38,37,31,0.10);overflow:hidden;"><div class="sub-bar" style="height:100%;width:0;background:var(--color-tutoring);border-radius:2px;"></div></div>
+      </a>
+      <a href="#lianxi-math" data-sub="math" style="display:block;background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:10px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;">
+          <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">数学</span>
+          <span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);">8 份</span>
+        </div>
+        <div style="height:4px;border-radius:2px;background:rgba(38,37,31,0.10);overflow:hidden;"><div class="sub-bar" style="height:100%;width:0;background:var(--color-tutoring);border-radius:2px;"></div></div>
+      </a>
+      <a href="#lianxi-physics" data-sub="physics" style="display:block;background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:10px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;">
+          <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">物理</span>
+          <span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);">7 份</span>
+        </div>
+        <div style="height:4px;border-radius:2px;background:rgba(38,37,31,0.10);overflow:hidden;"><div class="sub-bar" style="height:100%;width:0;background:var(--color-tutoring);border-radius:2px;"></div></div>
+      </a>
+      <a href="#lianxi-chem" data-sub="chem" style="display:block;background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:10px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;">
+          <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;color:var(--color-tutoring);">化学</span>
+          <span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-tutoring);">6 份</span>
+        </div>
+        <div style="height:4px;border-radius:2px;background:rgba(38,37,31,0.10);overflow:hidden;"><div class="sub-bar" style="height:100%;width:0;background:var(--color-tutoring);border-radius:2px;"></div></div>
+      </a>
+      <a href="/math/" style="display:block;background:var(--color-paper-2);border:1px solid var(--color-border);border-radius:10px;padding:10px 12px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px;margin-bottom:6px;">
+          <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;">数学题库</span>
+          <span style="font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">88 题</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--color-muted-2);line-height:1.5;">填答案即判对错</div>
+      </a>
     </div>
     <div id="lianxi-english" style="scroll-margin-top:64px;padding:12px 0;border-top:1px solid var(--color-rule);">
       <div style="display:flex;gap:10px;align-items:baseline;">
@@ -430,7 +476,7 @@ table,
       <a href="/lianxi/en-esports-captain" class="seq-row" data-slug="en-esports-captain" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-esports-captain" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">电竞队长</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">电竞队长</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">318 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -438,7 +484,7 @@ table,
       <a href="/lianxi/en-short-video" class="seq-row" data-slug="en-short-video" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-short-video" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">短视频为什么停不下来</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">短视频为什么停不下来</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">332 词 · 17 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -448,7 +494,7 @@ table,
       <a href="/lianxi/en-running-shoes" class="seq-row" data-slug="en-running-shoes" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-running-shoes" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">3</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">跑鞋能让你更快吗</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">跑鞋能让你更快吗</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">341 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -456,7 +502,7 @@ table,
       <a href="/lianxi/en-ai-homework" class="seq-row" data-slug="en-ai-homework" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-ai-homework" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">4</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">AI 代写作业</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">AI 代写作业</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">336 词 · 16 生词</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -464,7 +510,7 @@ table,
       <a href="/lianxi/en-sleep-brain" class="seq-row" data-slug="en-sleep-brain" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-sleep-brain" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">5</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">大脑为什么要睡觉</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">大脑为什么要睡觉</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">342 词 · 16 生词</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -472,7 +518,7 @@ table,
       <a href="/lianxi/en-gaming-brain" class="seq-row" data-slug="en-gaming-brain" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-gaming-brain" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">6</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">打游戏伤不伤脑子</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">打游戏伤不伤脑子</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">331 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -480,7 +526,7 @@ table,
       <a href="/lianxi/en-cat-physics" class="seq-row" data-slug="en-cat-physics" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-cat-physics" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">7</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">猫为什么摔不坏</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">猫为什么摔不坏</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">336 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -488,7 +534,7 @@ table,
       <a href="/lianxi/en-pizza-math" class="seq-row" data-slug="en-pizza-math" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-pizza-math" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">8</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">买大披萨更划算</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">买大披萨更划算</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">332 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -496,7 +542,7 @@ table,
       <a href="/lianxi/en-dream-forget" class="seq-row" data-slug="en-dream-forget" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-dream-forget" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">9</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">你的梦去哪了</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">你的梦去哪了</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">340 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -504,7 +550,7 @@ table,
       <a href="/lianxi/en-dog-words" class="seq-row" data-slug="en-dog-words" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-dog-words" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">10</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">认识一千个词的狗</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">认识一千个词的狗</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">343 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -512,7 +558,7 @@ table,
       <a href="/lianxi/en-brain-freeze" class="seq-row" data-slug="en-brain-freeze" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-brain-freeze" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">11</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">冰淇淋头痛</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">冰淇淋头痛</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">322 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -520,7 +566,7 @@ table,
       <a href="/lianxi/en-mars-live" class="seq-row" data-slug="en-mars-live" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-mars-live" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">12</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">你愿意搬去火星吗</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">你愿意搬去火星吗</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">335 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -528,7 +574,7 @@ table,
       <a href="/lianxi/en-lie-detect" class="seq-row" data-slug="en-lie-detect" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-lie-detect" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">13</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">你能看出谁在撒谎吗</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">你能看出谁在撒谎吗</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">333 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -536,7 +582,7 @@ table,
       <a href="/lianxi/en-color-blind" class="seq-row" data-slug="en-color-blind" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-color-blind" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">14</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">看不见红色的世界</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">看不见红色的世界</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">338 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -544,7 +590,7 @@ table,
       <a href="/lianxi/en-taste-tongue" class="seq-row" data-slug="en-taste-tongue" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="en-taste-tongue" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">15</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">西兰花为什么难吃</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">西兰花为什么难吃</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">340 词 · 16 生词 · 3 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -565,7 +611,7 @@ table,
       <a href="/lianxi/wenyan-yangzhen" class="seq-row" data-slug="wenyan-yangzhen" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="wenyan-yangzhen" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">杨震却金</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">杨震却金</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">92 字 · 11 实词 · 3 题 · 人物短传</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -573,7 +619,7 @@ table,
       <a href="/lianxi/wenyan-zhigan" class="seq-row" data-slug="wenyan-zhigan" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="wenyan-zhigan" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">执竿入城</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">执竿入城</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">68 字 · 8 实词 · 3 题 · 寓言</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -583,7 +629,7 @@ table,
       <a href="/lianxi/wenyan-chentaiqiu" class="seq-row" data-slug="wenyan-chentaiqiu" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="wenyan-chentaiqiu" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">3</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">陈太丘与友期</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">陈太丘与友期</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">103 字 · 11 实词 · 3 题 · 人物短传</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -591,7 +637,7 @@ table,
       <a href="/lianxi/wenyan-zhengrenmaili" class="seq-row" data-slug="wenyan-zhengrenmaili" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="wenyan-zhengrenmaili" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">4</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">郑人买履</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">郑人买履</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">61 字 · 10 实词 · 3 题 · 寓言 · 《韩非子》</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -607,7 +653,7 @@ table,
       <a href="/lianxi/yuedu-tiepihe" class="seq-row" data-slug="yuedu-tiepihe" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="yuedu-tiepihe" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">记叙文四题型 · 铁皮盒</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">记叙文四题型 · 铁皮盒</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">1020 字 · 4 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -615,7 +661,7 @@ table,
       <a href="/lianxi/yuedu-loudengpao" class="seq-row" data-slug="yuedu-loudengpao" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="yuedu-loudengpao" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">记叙文四题型 · 楼道灯</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">记叙文四题型 · 楼道灯</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">1000 字 · 4 题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -630,7 +676,7 @@ table,
       <a href="/lianxi/zuowen-dierci" class="seq-row" data-slug="zuowen-dierci" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="zuowen-dierci" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">全命题 · 第二次</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">全命题 · 第二次</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">600 字 · 3 层立意 · 带旁批范文</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -638,7 +684,7 @@ table,
       <a href="/lianxi/zuowen-nayike" class="seq-row" data-slug="zuowen-nayike" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="zuowen-nayike" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">半命题 · 那一刻</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">半命题 · 那一刻</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">600 字 · 3 层立意 · 带旁批范文</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -654,7 +700,7 @@ table,
       <a href="/lianxi/math-quadratic-max" class="seq-row" data-slug="math-quadratic-max" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="math-quadratic-max" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">二次函数最值</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">二次函数最值</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考 24 / 25 题高频</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -662,7 +708,7 @@ table,
       <a href="/lianxi/math-similar-triangles" class="seq-row" data-slug="math-similar-triangles" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="math-similar-triangles" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">相似三角形三模型</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">相似三角形三模型</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考 23 题证明题必考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -672,7 +718,7 @@ table,
       <a href="/lianxi/math-circle-tangent" class="seq-row" data-slug="math-circle-tangent" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="math-circle-tangent" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">3</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">圆与切线</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">圆与切线</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考 22 / 23 题常考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -680,7 +726,7 @@ table,
       <a href="/lianxi/math-congruent-tri" class="seq-row" data-slug="math-congruent-tri" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="math-congruent-tri" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">4</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">全等三角形五判定</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">全等三角形五判定</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考几何证明的基本功</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -688,7 +734,7 @@ table,
       <a href="/lianxi/math-quadratic-equation" class="seq-row" data-slug="math-quadratic-equation" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="math-quadratic-equation" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">5</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">一元二次方程</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">一元二次方程</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考 21 题前后常考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -696,7 +742,7 @@ table,
       <a href="/lianxi/math-trig-ratio" class="seq-row" data-slug="math-trig-ratio" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="math-trig-ratio" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">6</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">锐角三角比</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">锐角三角比</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考 22 题几乎年年考测高或测距的应用题</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -704,7 +750,7 @@ table,
       <a href="/lianxi/math-statistics" class="seq-row" data-slug="math-statistics" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="math-statistics" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">7</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">统计与概率</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">统计与概率</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考 18 题前后的选择填空</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -712,7 +758,7 @@ table,
       <a href="/lianxi/math-radicals" class="seq-row" data-slug="math-radicals" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="math-radicals" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">8</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">二次根式</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">二次根式</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考选择填空的常客</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -728,7 +774,7 @@ table,
       <a href="/lianxi/phy-pressure-buoyancy" class="seq-row" data-slug="phy-pressure-buoyancy" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="phy-pressure-buoyancy" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">压强与浮力</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">压强与浮力</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考压轴计算常考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -736,7 +782,7 @@ table,
       <a href="/lianxi/phy-dynamic-circuit" class="seq-row" data-slug="phy-dynamic-circuit" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="phy-dynamic-circuit" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">动态电路</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">动态电路</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考电学计算与选择必考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -746,7 +792,7 @@ table,
       <a href="/lianxi/phy-lens-imaging" class="seq-row" data-slug="phy-lens-imaging" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="phy-lens-imaging" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">3</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">凸透镜成像</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">凸透镜成像</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考综合测试必考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -754,7 +800,7 @@ table,
       <a href="/lianxi/phy-lever-pulley" class="seq-row" data-slug="phy-lever-pulley" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="phy-lever-pulley" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">4</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">杠杆与滑轮</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">杠杆与滑轮</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考力学必考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -762,7 +808,7 @@ table,
       <a href="/lianxi/phy-heat-capacity" class="seq-row" data-slug="phy-heat-capacity" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="phy-heat-capacity" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">5</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">比热容与物态变化</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">比热容与物态变化</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考热学必考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -770,7 +816,7 @@ table,
       <a href="/lianxi/phy-electric-power" class="seq-row" data-slug="phy-electric-power" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="phy-electric-power" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">6</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">电功率与电能</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">电功率与电能</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考电学计算大题必考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -778,7 +824,7 @@ table,
       <a href="/lianxi/phy-sound-mirror" class="seq-row" data-slug="phy-sound-mirror" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="phy-sound-mirror" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">7</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">声与平面镜</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">声与平面镜</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考选择填空常客</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -794,7 +840,7 @@ table,
       <a href="/lianxi/chem-formula-calculation" class="seq-row" data-slug="chem-formula-calculation" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="chem-formula-calculation" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">1</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">化学用语</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">化学用语</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 记忆堆的地基</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -802,7 +848,7 @@ table,
       <a href="/lianxi/chem-mass-conservation" class="seq-row" data-slug="chem-mass-conservation" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="chem-mass-conservation" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">2</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">质量守恒</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">质量守恒</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考化学计算主线</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -812,7 +858,7 @@ table,
       <a href="/lianxi/chem-gas-preparation" class="seq-row" data-slug="chem-gas-preparation" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="chem-gas-preparation" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">3</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">气体制取</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">气体制取</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 探究堆的固定素材</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -820,7 +866,7 @@ table,
       <a href="/lianxi/chem-solution-concentration" class="seq-row" data-slug="chem-solution-concentration" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="chem-solution-concentration" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">4</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">溶液浓度</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">溶液浓度</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考化学计算必考</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -828,7 +874,7 @@ table,
       <a href="/lianxi/chem-acid-base-salt" class="seq-row" data-slug="chem-acid-base-salt" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="chem-acid-base-salt" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">5</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">酸碱盐</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">酸碱盐</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 概念网最密的一块</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
@@ -836,7 +882,7 @@ table,
       <a href="/lianxi/chem-metal-activity" class="seq-row" data-slug="chem-metal-activity" style="display:flex;gap:9px;align-items:flex-start;padding:8px 0 8px 34px;">
         <span class="seq-n" data-slug="chem-metal-activity" style="flex-shrink:0;width:19px;height:19px;line-height:19px;text-align:center;border-radius:50%;background:var(--color-tutoring-tint);color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">6</span>
         <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">金属活动性</span>
+          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">金属活动性</span>
           <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;color:var(--color-muted-3);">3 道例题 · 上海中考化学每年考一到两道</span>
         </span>
         <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>

@@ -799,8 +799,8 @@ def seq_row(it, n, meta):
         'line-height:19px;text-align:center;border-radius:50%%;background:var(--color-tutoring-tint);'
         'color:var(--color-tutoring);font-family:var(--font-mono);font-size:11px;">%d</span>' % (it["slug"], n),
         '        <span style="flex:1;min-width:0;">',
-        '          <span style="display:block;font-size:13.5px;line-height:1.5;color:var(--color-ink-2);">%s</span>'
-        % esc(it["navTitle"]),
+        '          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;'
+        'color:var(--color-ink-2);">%s</span>' % esc(it["navTitle"]),
         '          <span style="display:block;font-family:var(--font-mono);font-size:10.5px;line-height:1.6;'
         'color:var(--color-muted-3);">%s</span>' % esc(meta),
         "        </span>",
@@ -832,6 +832,98 @@ def chips(subjects, items):
     return out
 
 
+def build_console(subjects, items):
+    """首页顶上的「我的练习」。形制照 /lianxitai/ 那份练习台原型的首屏，
+    但数字一个都不是编的：份数从 data/practice.json 数出来，进度是读者自己
+    浏览器里的记录（practice.js 的 ft_practice_done），换台设备就没有。
+
+    原型里那些「初二 · 小林」「连续 12 天」「掌握度 62%」是设计稿的示意数据，
+    一概没有搬进来。首页是拿来接客的，摆一份看着像真学情的假数据，家长会当真。
+
+    静态 HTML 里写的是「共 N 份材料」这类中性说法，JS 起来才换成「已练 3 / 44」。
+    关掉 JS 读到的仍是通顺的一句话，下面整张课程表也照常在页面上。
+
+    配色只用练习区一贯的棕金，没照搬原型那套六科六色。那六个色在本站是四条
+    业务线的标识（蓝=论文、绿=建站、紫=数据），拿来当科目色会在同一个页面里
+    表示两件事。设计交付包自己也写着，跟目标站已有的设计系统冲突时以后者为准。
+    """
+    # 静态态指向的那一份，要跟课程表里 DOM 顺序的第一条对上（按 subjects 排，
+    # 不是注册表原序）。对不上的话，关掉 JS 看到的是甲、JS 起来换成乙，标题会跳一下。
+    first = next(i for sub in subjects for i in items if i["subject"] == sub["slug"])
+
+    out = []
+    out.append('    <div style="background:var(--color-ink);border-radius:14px;padding:18px 20px;'
+               'color:var(--color-paper);position:relative;overflow:hidden;margin-bottom:14px;">')
+    # 幽灵大字，原型里每个深色卡角上都有一枚
+    out.append('      <div aria-hidden="true" style="position:absolute;right:-18px;bottom:-38px;'
+               'font-family:%s;font-size:120px;font-weight:900;color:rgba(250,249,246,0.05);'
+               'line-height:1;pointer-events:none;">练</div>' % DISPLAY)
+    out.append('      <div style="position:relative;">')
+    out.append('        <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px;">')
+    out.append('          <span style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:1px;'
+               'color:var(--color-muted-3);">我的练习</span>')
+    out.append('          <span id="lianxi-progress-text" style="font-size:12px;color:var(--color-muted-3);">'
+               '共 %d 份材料</span>' % len(items))
+    out.append('          <button type="button" id="lianxi-reset" hidden style="margin-left:auto;flex-shrink:0;'
+               'font-family:inherit;font-size:11.5px;background:transparent;border:0;color:var(--color-muted-3);'
+               'cursor:pointer;text-decoration:underline;padding:0;">清空记录</button>')
+    out.append("        </div>")
+    # 大字只放固定短语，会变的材料名另起一行走正文字体。
+    #
+    # 原本想照原型把材料名直接放进这行标题字体里，查了一下不行：标题字体是自托管
+    # 的子集，44 个 navTitle 里有 13 个带子集外的字（频、鞋、脑、睡、猫、摔、披萨、
+    # 梦、狗、淇淋、星、撒、兰、锐）。这行的内容由 JS 按各人的进度换，谁练到哪一份
+    # 都可能被填进来，等于三成读者会看到一行里两种字体。固定短语这边全部覆盖过，
+    # 材料名交给正文的系统无衬线体，什么字都排得出来。
+    out.append('        <div style="font-family:%s;font-size:20px;font-weight:900;line-height:1.4;">'
+               '<span id="lianxi-next-lead">从第一份开始</span></div>' % DISPLAY)
+    out.append('        <div id="lianxi-next-title" style="font-size:14px;color:var(--color-border-6);'
+               'line-height:1.6;margin-bottom:12px;">%s</div>' % esc(first["navTitle"]))
+    # 不写 data-cta：analytics.js 只在 href 是 #wechat 时才读它，这个按钮指向
+    # 练习材料，带上等于放一个永远不触发的属性。
+    out.append('        <a id="lianxi-next-link" href="/lianxi/%s" '
+               'style="display:inline-block;background:var(--color-brand);color:var(--color-paper);'
+               'padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;">开始练习 →</a>'
+               % first["slug"])
+    out.append("      </div>")
+    out.append("    </div>")
+
+    # 选科目。原来这里是一排药丸学科条，只有科名和篇数；换成两列卡片之后
+    # 每科多一条进度轨，练过多少一眼看得见，也跟下面的分节锚点是同一套。
+    out.append('    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">')
+    for key, name, subs in chips(subjects, items):
+        n = sum(count(items, s) for s in subs)
+        out.append('      <a href="#lianxi-%s" data-sub="%s" style="display:block;'
+                   'background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);'
+                   'border-radius:10px;padding:10px 12px;">' % (key, key))
+        out.append('        <div style="display:flex;justify-content:space-between;align-items:baseline;'
+                   'gap:6px;margin-bottom:6px;">')
+        out.append('          <span style="font-family:%s;font-size:15px;font-weight:900;'
+                   'color:var(--color-tutoring);">%s</span>' % (DISPLAY, esc(name)))
+        out.append('          <span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;'
+                   'color:var(--color-tutoring);">%d 份</span>' % n)
+        out.append("        </div>")
+        out.append('        <div style="height:4px;border-radius:2px;background:rgba(38,37,31,0.10);'
+                   'overflow:hidden;"><div class="sub-bar" style="height:100%;width:0;'
+                   'background:var(--color-tutoring);border-radius:2px;"></div></div>')
+        out.append("      </a>")
+    # 数学题库是站上唯一能逐题判对错的东西（11 个知识点各 8 道），本来只有
+    # 十篇博客链得到，首页一直没有入口。练习既然做成入口，它该在这儿露面。
+    out.append('      <a href="/math/" style="display:block;background:var(--color-paper-2);'
+               'border:1px solid var(--color-border);border-radius:10px;padding:10px 12px;">')
+    out.append('        <div style="display:flex;justify-content:space-between;align-items:baseline;'
+               'gap:6px;margin-bottom:6px;">')
+    out.append('          <span style="font-family:%s;font-size:15px;font-weight:900;">数学题库</span>' % DISPLAY)
+    out.append('          <span style="font-family:var(--font-mono);font-size:10.5px;'
+               'color:var(--color-muted-3);">88 题</span>')
+    out.append("        </div>")
+    out.append('        <div style="font-size:11.5px;color:var(--color-muted-2);line-height:1.5;">'
+               '填答案即判对错</div>')
+    out.append("      </a>")
+    out.append("    </div>")
+    return out
+
+
 def build_block(subjects, items):
     """首页的「边读边练」课程表。按科分节、条目带序号和分量，进度由 practice.js 填。
 
@@ -840,28 +932,7 @@ def build_block(subjects, items):
     收起是 JS 施加的（practice.js 的 [data-toggle]），关掉 JS 全部条目照样在页面上。
     """ % OPEN_ROWS
     out = [START]
-
-    # 学科条：科目和篇数一眼扫完，点了跳到那一节。语文三块合成一枚，
-    # 五枚比七枚好扫，也跟下面的分组对得上。
-    out.append('    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">')
-    for key, name, subs in chips(subjects, items):
-        n = sum(count(items, s) for s in subs)
-        out.append('      <a href="#lianxi-%s" style="font-size:12.5px;color:var(--color-tutoring);'
-                   'background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);'
-                   'border-radius:999px;padding:4px 11px;">%s %d</a>' % (key, esc(name), n))
-    out.append("    </div>")
-
-    # 进度行。数字由 JS 写，静态 HTML 里是「共 N 篇」的中性说法，关掉 JS 读到的
-    # 仍是一句通顺的话。原来它是一条带底色的横带，跟上面的学科条、下面的科目头
-    # 一起把列表压在三层框里；现在就是一行小字。
-    out.append('    <div id="lianxi-progress" style="display:flex;align-items:center;gap:10px;'
-               'padding:0 0 10px;margin-bottom:2px;">')
-    out.append('      <span id="lianxi-progress-text" style="font-size:12px;color:var(--color-muted-3);">'
-               '共 %d 份材料，按每科的顺序练</span>' % len(items))
-    out.append('      <button type="button" id="lianxi-reset" hidden style="margin-left:auto;flex-shrink:0;'
-               'font-family:inherit;font-size:11.5px;background:transparent;border:0;color:var(--color-muted-3);'
-               'cursor:pointer;text-decoration:underline;padding:0;">清空记录</button>')
-    out.append("    </div>")
+    out += build_console(subjects, items)
 
     group_open = None
     for sub in subjects:

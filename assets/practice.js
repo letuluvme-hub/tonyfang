@@ -93,11 +93,13 @@
       var n = done.filter(function (s) {
         return document.querySelector('.seq-row[data-slug="' + s + '"]');
       }).length;
+      /* 这行跟它下面那句大字挨着，别把同一件事说两遍：大字已经在讲「接着练下一份」，
+         这里就只报数。静态 HTML 里写的是「共 N 份材料」，零进度时保持原样。 */
       if (n) {
-        txt.textContent = '已练 ' + n + ' / ' + total + '，接着练没打勾的那些';
+        txt.textContent = n >= total ? total + ' 份全练过了' : '已练 ' + n + ' / ' + total;
         if (reset) { reset.hidden = false; }
       } else {
-        txt.textContent = '共 ' + total + ' 份材料，按每科的顺序练';
+        txt.textContent = '共 ' + total + ' 份材料';
         if (reset) { reset.hidden = true; }
       }
     }
@@ -119,8 +121,61 @@
     });
   }
 
+  /* 首页「我的练习」那张深色卡和下面的选科目格子。只有首页有 #lianxi-next-link，
+     其余页面这个函数直接返回。
+
+     卡片和格子里的数字全部现从页面上的课程表算：列表是静态 HTML，卡片是它的
+     一个视图，两处不会说不一样的话。练过哪些只存在本机（见上面的 KEY），
+     不上报、不进 analytics。 */
+  function paintConsole() {
+    var link = document.getElementById('lianxi-next-link');
+    if (!link) { return; }
+    var done = doneList();
+    var rows = document.querySelectorAll('.seq-row');
+
+    /* 接着练：第一份没打过勾的。全练完了就把卡片收回到「都练过一遍了」，
+       按钮仍指向第一份，想重练的人点得动。 */
+    var next = null;
+    for (var i = 0; i < rows.length; i++) {
+      if (done.indexOf(rows[i].getAttribute('data-slug')) === -1) { next = rows[i]; break; }
+    }
+    var lead = document.getElementById('lianxi-next-lead');
+    var title = document.getElementById('lianxi-next-title');
+    if (next) {
+      if (lead) { lead.textContent = done.length ? '接着练下一份' : '从第一份开始'; }
+      if (title) { title.textContent = next.querySelector('.seq-t').textContent; }
+      link.setAttribute('href', next.getAttribute('href'));
+      link.textContent = '开始练习 →';
+    } else if (rows.length) {
+      /* 全练完了。按钮仍指向第一份，想重练的人点得动。 */
+      if (lead) { lead.textContent = '都练过一遍了'; }
+      if (title) { title.textContent = '挑一份重练，或者微信上说一声要练哪个知识点'; }
+      link.textContent = '再练一遍 →';
+    }
+
+    /* 每科的进度轨。科目格子的 data-sub 跟下面那一节的 id 是同一个 key，
+       所以直接按 id 找到那一节，数里面的 .seq-row。 */
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sub]'), function (card) {
+      var sec = document.getElementById('lianxi-' + card.getAttribute('data-sub'));
+      if (!sec) { return; }
+      var mine = sec.querySelectorAll('.seq-row');
+      if (!mine.length) { return; }
+      var n = 0;
+      Array.prototype.forEach.call(mine, function (r) {
+        if (done.indexOf(r.getAttribute('data-slug')) !== -1) { n++; }
+      });
+      var bar = card.querySelector('.sub-bar');
+      if (bar) { bar.style.width = Math.round(n / mine.length * 100) + '%'; }
+      /* 只要总共练过一份，六个格子就统一换成「n / 总数」。留一半「8 份」一半
+         「3 / 15」的话，同一排里两种格式，扫不出哪科落下了。 */
+      var stat = card.querySelector('.sub-stat');
+      if (stat && done.length) { stat.textContent = n + ' / ' + mine.length; }
+    });
+  }
+
   function initProgress() {
     paintProgress();
+    paintConsole();
     var reset = document.getElementById('lianxi-reset');
     if (reset) {
       reset.addEventListener('click', function () {
