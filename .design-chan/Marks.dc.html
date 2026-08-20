@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #F5F0E8; -webkit-font-smoothing: antialiased; }
+    a { color: #1F1D1A; text-decoration: none; }
+    a:hover { color: #9C3B2E; }
+    .card { display: flex; flex-direction: column; gap: 6px; padding: 17px 19px 16px;
+            border: 1px solid rgba(31,29,26,0.14); }
+    .n  { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: 11px; letter-spacing: 2px; color: #A79F91; }
+    .t  { font-family: 'LXGW WenKai', 'Kaiti SC', STKaiti, KaiTi, '楷体', serif;
+          font-size: 25px; letter-spacing: 0.1em; line-height: 1.3; color: #1F1D1A; }
+    .k  { font-family: 'Songti SC', 'Source Han Serif SC', SimSun, serif;
+          font-size: 12px; letter-spacing: 0.2em; color: #9C3B2E; }
+    .s  { font-family: 'Songti SC', 'Source Han Serif SC', SimSun, serif;
+          font-size: 11.5px; color: #A79F91; letter-spacing: 0.04em; }
+    .head { display: flex; align-items: flex-start; gap: 20px;
+            padding-bottom: 16px; margin-bottom: 22px;
+            border-bottom: 1px solid rgba(31,29,26,0.12); }
+    .name { margin: 0 0 7px; font-family: 'LXGW WenKai','Kaiti SC',STKaiti,KaiTi,serif;
+            font-weight: 400; font-size: 29px; letter-spacing: 0.2em; line-height: 1.2; color: #1F1D1A; }
+    .gloss { margin-left: 14px; font-family: 'Songti SC', SimSun, serif;
+             font-size: 13px; letter-spacing: 0.24em; color: #9C3B2E; }
+    .note { margin: 0; font-family: 'Songti SC', SimSun, serif; font-size: 13.5px;
+            line-height: 1.9; color: #6B665C; max-width: 700px; text-align: justify; text-wrap: pretty; }
+    .cnt { flex: none; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+           font-size: 11.5px; color: #A79F91; letter-spacing: 1px; padding-top: 9px; }
+  </style>
+</helmet>
+
+<div style="width: 1180px; padding: 44px 0 50px; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;">
+
+  <div style="display: flex; align-items: baseline; gap: 14px; margin: 0 50px 34px;">
+    <div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 2px; color: #F5F0E8; background: #9C3B2E; padding: 4px 9px;">方向 B</div>
+    <div style="font-size: 15px; color: #1F1D1A; font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; letter-spacing: 0.1em;">一章一印</div>
+    <div style="font-size: 13px; color: #6B665C;">每章一个手绘墨记，隔章换一档纸色，列数按则数选，行不留空格。</div>
+  </div>
+
+  <!-- ── 佛性：圆相 ─────────────────────────────────── -->
+  <div style="padding: 30px 50px 34px;">
+    <div class="head">
+      <span style="flex: none; width: 48px; height: 48px;">
+        <svg viewBox="0 0 48 48" style="width: 48px; height: 48px; display: block;">
+          <circle cx="24" cy="24" r="17" fill="none" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="92 15" transform="rotate(-38 24 24)" opacity="0.8"></circle>
+        </svg>
+      </span>
+      <div style="flex: 1; min-width: 0;">
+        <h2 class="name">佛性<span class="gloss">众生本具的觉性</span></h2>
+        <p class="note">佛性是每个人本来就有的觉性，不靠修出来，也丢不掉。禅宗把「如何是佛」这个问题反复摆到弟子面前，答案一次比一次不像答案，为的是拦住那个往外找的念头。</p>
+      </div>
+      <span class="cnt">14 则</span>
+    </div>
+    <sc-if value="{{ showCards }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px;">
+        <div class="card"><span class="n">001</span><span class="t">狗子佛性</span><span class="k">无</span><span class="s">《无门关·第一则》</span></div>
+        <div class="card"><span class="n">002</span><span class="t">即心是佛</span><span class="k">心即是佛</span><span class="s">《无门关·第三十则》</span></div>
+        <div class="card"><span class="n">003</span><span class="t">非心非佛</span><span class="k">连佛也放下</span><span class="s">《无门关·第三十三则》</span></div>
+        <div class="card"><span class="n">004</span><span class="t">麻三斤</span><span class="k">佛不在别处</span><span class="s">《无门关·第十八则》</span></div>
+        <div class="card"><span class="n">005</span><span class="t">干屎橛</span><span class="k">离净秽想</span><span class="s">《无门关·第二十一则》</span></div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- ── 因果：连环。隔章换纸色，通栏铺满 ───────────── -->
+  <div style="background: #EFE8DC; padding: 32px 50px 36px;">
+    <div class="head" style="border-bottom-color: rgba(31,29,26,0.16);">
+      <span style="flex: none; width: 48px; height: 48px;">
+        <svg viewBox="0 0 48 48" style="width: 48px; height: 48px; display: block;">
+          <circle cx="17" cy="24" r="10.5" fill="none" stroke="#1F1D1A" stroke-width="2.2" opacity="0.8"></circle>
+          <circle cx="31" cy="24" r="10.5" fill="none" stroke="#1F1D1A" stroke-width="2.2" opacity="0.55"></circle>
+        </svg>
+      </span>
+      <div style="flex: 1; min-width: 0;">
+        <h2 class="name">因果<span class="gloss">业感与承担</span></h2>
+        <p class="note">因果是佛教的底盘，禅宗不谈玄的时候谈的就是这个。修行不能让人跳出因果，只能让人对它不再糊涂。攒够功夫就自动兑现，这种算法在这里不成立。</p>
+      </div>
+      <span class="cnt">4 则</span>
+    </div>
+    <sc-if value="{{ showCards }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;">
+        <div class="card" style="border-color: rgba(31,29,26,0.18);"><span class="n">040</span><span class="t">百丈野狐</span><span class="k">不昧因果</span><span class="s">节自《无门关·第二则》</span></div>
+        <div class="card" style="border-color: rgba(31,29,26,0.18);"><span class="n">041</span><span class="t">大通智胜</span><span class="k">坐十劫不成佛</span><span class="s">《无门关·第九则》</span></div>
+        <div class="card" style="border-color: rgba(31,29,26,0.18);"><span class="n">042</span><span class="t">一日不作</span><span class="k">一日不食</span><span class="s">《五灯会元·卷三》</span></div>
+        <div class="card" style="border-color: rgba(31,29,26,0.18);"><span class="n">043</span><span class="t">大力量人</span><span class="k">抬脚不起</span><span class="s">《无门关·第二十则》</span></div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- ── 生死：一轮压地平 ───────────────────────────── -->
+  <div style="padding: 32px 50px 8px;">
+    <div class="head">
+      <span style="flex: none; width: 48px; height: 48px;">
+        <svg viewBox="0 0 48 48" style="width: 48px; height: 48px; display: block;">
+          <circle cx="24" cy="21" r="9.5" fill="none" stroke="#1F1D1A" stroke-width="2.2" opacity="0.8"></circle>
+          <line x1="5" y1="31" x2="43" y2="31" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" opacity="0.8"></line>
+        </svg>
+      </span>
+      <div style="flex: 1; min-width: 0;">
+        <h2 class="name">生死<span class="gloss">无常与了生死</span></h2>
+        <p class="note">生死事大，无常迅速，这八个字写在禅堂的板上。前面各路讲的道理，最后都要拿到闭眼那一刻去验。这一组公案不给安慰，也不许人靠一个不坏的东西过日子。</p>
+      </div>
+      <span class="cnt">5 则</span>
+    </div>
+    <sc-if value="{{ showCards }}" hint-placeholder-val="{{ true }}">
+      <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px;">
+        <div class="card"><span class="n">096</span><span class="t">生也不道</span><span class="k">死也不道</span><span class="s">节自《碧岩录·第五十五则》</span></div>
+        <div class="card"><span class="n">097</span><span class="t">大死底人</span><span class="k">投明须到</span><span class="s">《碧岩录·第四十一则》</span></div>
+        <div class="card"><span class="n">098</span><span class="t">兜率三关</span><span class="k">脱得生死</span><span class="s">《无门关·第四十七则》</span></div>
+        <div class="card"><span class="n">099</span><span class="t">劫火洞然</span><span class="k">随他去</span><span class="s">《碧岩录·第二十九则》</span></div>
+        <div class="card"><span class="n">100</span><span class="t">坚固法身</span><span class="k">山花涧水</span><span class="s">《碧岩录·第八十二则》</span></div>
+      </div>
+    </sc-if>
+  </div>
+
+  <!-- 九个墨记一览 -->
+  <div style="margin: 30px 50px 0; padding-top: 22px; border-top: 1px solid rgba(31,29,26,0.12);">
+    <div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 2px; color: #A79F91; margin-bottom: 16px;">九记</div>
+    <div style="display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 12px;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><circle cx="24" cy="24" r="17" fill="none" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="92 15" transform="rotate(-38 24 24)" opacity="0.8"></circle></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">佛性</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><rect x="9" y="9" width="30" height="30" fill="none" stroke="#1F1D1A" stroke-width="2.2" stroke-dasharray="104 16" opacity="0.8"></rect></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">般若</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><path d="M10 14 L38 14 M10 34 L38 34" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"></path><path d="M17 24 L31 24" stroke="#9C3B2E" stroke-width="2.2" stroke-linecap="round" opacity="0.75"></path></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">不二</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><circle cx="17" cy="24" r="10.5" fill="none" stroke="#1F1D1A" stroke-width="2.2" opacity="0.8"></circle><circle cx="31" cy="24" r="10.5" fill="none" stroke="#1F1D1A" stroke-width="2.2" opacity="0.55"></circle></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">因果</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><path d="M8 34 L22 12 L28 22" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0.8"></path><path d="M33 27 L40 34" stroke="#9C3B2E" stroke-width="2.2" stroke-linecap="round" opacity="0.75"></path></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">方便</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><path d="M11 17 L37 17 M11 25 L30 25 M11 33 L24 33" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.55"></path><path d="M7 38 L41 11" stroke="#9C3B2E" stroke-width="2.2" stroke-linecap="round" opacity="0.8"></path></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">言诠</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><path d="M11 20 Q24 36 37 20" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"></path><path d="M9 20 L39 20" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" opacity="0.8"></path></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">日用</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><path d="M11 11 L37 37 M37 11 L11 37" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" fill="none" opacity="0.8"></path></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">机锋</span>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+        <svg viewBox="0 0 48 48" style="width: 40px; height: 40px;"><circle cx="24" cy="21" r="9.5" fill="none" stroke="#1F1D1A" stroke-width="2.2" opacity="0.8"></circle><line x1="5" y1="31" x2="43" y2="31" stroke="#1F1D1A" stroke-width="2.2" stroke-linecap="round" opacity="0.8"></line></svg>
+        <span style="font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; font-size: 15px; letter-spacing: 0.12em; color: #4A4741;">生死</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"showCards":{"editor":"boolean","default":true,"tsType":"boolean","label":"显示卡片","section":"看板"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { showCards: this.props.showCards !== false };
+  }
+}
+</script>
+</body>
+</html>

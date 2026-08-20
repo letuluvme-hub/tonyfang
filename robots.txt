@@ -20,6 +20,7 @@ Disallow: /data/
 # 会跟真正的页面抢排名。robots.txt 只挡抓取；从别处发现了 URL 照样可能被收录，
 # 所以 _headers 里另有一层 X-Robots-Tag: noindex 兜着。
 Disallow: /.agents/
+Disallow: /.design-chan/
 Disallow: /.claude/
 Disallow: /.github/
 Disallow: /scripts/
