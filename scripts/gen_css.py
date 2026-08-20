@@ -6,7 +6,8 @@
     python3 scripts/gen_css.py
 
   assets/tokens.css   设计 token（:root 变量）。全部 46 个页面都要。
-  assets/fonts.css    自托管标题字体的 @font-face（由 gen_fonts.py 生成）。全部页面都要。
+  assets/fonts.css    自托管标题字体的 @font-face（由 gen_fonts.py 生成）。除要自包含的
+                      页面外都要，见下面的 SELF_CONTAINED。
   assets/base.css     基础样式、语义标签、焦点环、动效偏好、数字对齐。全部页面都要。
   assets/shell.css    .shell 版心与断点。只给用 .shell 外壳的页面。
   assets/practice.css 生词卡、生词表、例题解答块。只给 lianxi/ 下的练习页。
@@ -45,6 +46,13 @@ LEGACY = [
     "box-shadow:0 12px 48px rgba(38,37,31,0.14);}}",
 ]
 
+# 要自包含的页面，不注入 @font-face。标题字体是自托管的 woff2，@font-face 里写的是
+# /assets/fonts/... 这样的绝对路径；这些页面会被单独发出去（发成 Artifact、或者扔到
+# 别的静态托管），那个路径在那边不存在，浏览器白发两个 404，标题再静默掉回宋体。
+# 与其发一次注定失败的请求，不如一开始就走 'Songti SC','SimSun',serif 兜底。
+# 缘由见 scripts/gen_demo.py 开头「不外链字体」那句。
+SELF_CONTAINED = {"demo/index.html"}
+
 # 原来外链的桌面样式表，规则已并入 base.css
 LEGACY_LINK = '<link rel="stylesheet" href="/assets/desktop.css">\n'
 
@@ -60,8 +68,8 @@ def strip_header(css):
     return re.sub(r"\A\s*/\*.*?\*/\s*", "", css, count=1, flags=re.DOTALL).strip()
 
 
-def build_block(tokens, fonts, base, shell, practice, with_shell, with_practice):
-    parts = [START, tokens, fonts, base]
+def build_block(tokens, fonts, base, shell, practice, with_shell, with_practice, with_fonts):
+    parts = [START, tokens] + ([fonts] if with_fonts else []) + [base]
     if with_shell:
         parts.append(shell)
     if with_practice:
@@ -98,7 +106,8 @@ def main():
         with_shell = 'class="shell"' in text
         # 生词卡、词表、解答块只有练习页用得上，不发给其余四十多个页面
         with_practice = rel.parts[0] == "lianxi"
-        block = build_block(tokens, fonts, base, shell, practice, with_shell, with_practice)
+        with_fonts = rel.as_posix() not in SELF_CONTAINED
+        block = build_block(tokens, fonts, base, shell, practice, with_shell, with_practice, with_fonts)
 
         if START in text:
             # 已有标记：整段换掉
