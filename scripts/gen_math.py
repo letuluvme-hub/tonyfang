@@ -129,6 +129,39 @@ def body_open(body_attr=""):
 """.format(attr=body_attr)
 
 
+# 主线三项加一个参考出口。四个 .shell 页面（index / zhongkao / tutoring /
+# blog）里是同一份名单，但那边用 assets/shell.css 的 .sitenav 类；这个外壳
+# 不发 shell.css，所以样式写在行内。**改名单要两处一起改。**
+NAV = [
+    ("tiku", "题库", "/math/"),
+    ("diag", "诊断", "/math/diagnostic/"),
+    ("kanban", "我的看板", "/kanban/"),
+    ("cankao", "参考", "/#cankao"),
+]
+
+_NAV_ITEM = ('font-size:13px;line-height:1;padding:7px 10px;border:1px solid '
+             '#E6E2D8;border-radius:999px;background:#FFFFFF;color:#6E6A62;'
+             'white-space:nowrap;flex-shrink:0;')
+_NAV_CUR = ('font-size:13px;line-height:1;padding:7px 10px;border:1px solid '
+            '#DCC9AE;border-radius:999px;background:#F5EDE2;color:#A8763E;'
+            'font-weight:700;white-space:nowrap;flex-shrink:0;')
+
+
+def sitenav(current, depth=1):
+    """站内导航条。current 是 NAV 里的 key，没有匹配项就整条都是链接。"""
+    items = []
+    for key, label, href in NAV:
+        if key == current:
+            items.append('<span aria-current="page" style="%s">%s</span>'
+                         % (_NAV_CUR, label))
+        else:
+            items.append('<a href="%s" style="%s">%s</a>' % (href, _NAV_ITEM, label))
+    return ('\n  <div style="padding:10px 22px 2px;">\n'
+            '    <nav aria-label="站内导航" style="display:flex;gap:5px;'
+            'overflow-x:auto;-webkit-overflow-scrolling:touch;">\n      '
+            + "\n      ".join(items) + "\n    </nav>\n  </div>\n")
+
+
 def tail(depth, title, sub):
     up = "../" * depth
     return """
@@ -285,6 +318,7 @@ def build_topic_page(t, prev_t, next_t):
 
     html = head(title, desc, canon, 2, extra=topic_jsonld(t))
     html += body_open(' data-topic-title="%s"' % esc(t["title"]))
+    html += sitenav("tiku", 2)
     html += """
   <div style="padding:24px 22px 8px;">
     <a href="/math/" style="font-size:12.5px;color:#8B8578;">← 数学练习</a>
@@ -359,6 +393,7 @@ def build_index(topics, diag_n):
 
     html = head(title, desc, canon, 1, extra=extra)
     html += body_open()
+    html += sitenav("tiku", 1)
     html += """
   <div style="padding:26px 22px 6px;">
     <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">上海中考数学<br>按考纲一个个练透</h1>
@@ -430,6 +465,7 @@ def build_review():
     html = head(title, desc, BASE + "/math/review/", 2,
                 extra='<meta name="robots" content="noindex,follow">\n')
     html += body_open()
+    html += sitenav("kanban", 2)
     html += """
   <div style="padding:26px 22px 8px;">
     <a href="/math/" style="font-size:12.5px;color:#8B8578;">← 数学练习</a>
@@ -519,6 +555,7 @@ def build_diagnostic(topics):
             "哪个模块在丢分、下一步先补哪里。免费、无需注册。" % len(qs))
     html = head(title, desc, BASE + "/math/diagnostic/", 2)
     html += body_open(' data-topic-title="诊断卷"')
+    html += sitenav("diag", 2)
 
     cards = []
     for i, q in enumerate(qs, 1):

@@ -124,7 +124,7 @@ def collect():
     pages = sorted(
         p
         for p in ROOT.rglob("*.html")
-        if not {".agents", ".claude", ".design-chan"} & set(p.parts)
+        if not {".agents", ".claude", ".design-chan", ".design-tiku-kanban"} & set(p.parts)
     )
     core = set(CHARS_EXTRA)
     ext = set()

@@ -393,10 +393,10 @@ table,
        加新的主页面时，四处都要补一项，别只加一处。 -->
   <div style="padding:10px 22px 2px;">
     <nav class="sitenav" aria-label="站内导航">
-      <span aria-current="page">练习</span>
-      <a href="/zhongkao">方法与升学</a>
-      <a href="/tutoring">一对一辅导</a>
-      <a href="/blog/">全部文章</a>
+      <a href="/math/">题库</a>
+      <a href="/math/diagnostic/">诊断</a>
+      <a href="/kanban/">我的看板</a>
+      <a href="#cankao">参考</a>
     </nav>
   </div>
 
@@ -409,6 +409,20 @@ table,
     <h1 style="margin:0 0 6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;line-height:1.35;font-weight:900;">上海中考边读边练</h1>
     <p style="margin:0 0 4px;font-size:14px;color:var(--color-muted);line-height:1.7;">语数英物化的练习材料，点开就能做，不用注册也不收费。答案和解析收在按钮后面，先自己做完再对。</p>
     <p style="margin:0 0 12px;font-size:12.5px;color:var(--color-muted-3);line-height:1.7;">练不动的地方我来带，<a href="#wechat" data-cta="hero" style="color:var(--color-brand);font-weight:700;">第一次学情诊断免费</a>。</p>
+
+    <!-- 诊断 → 练 → 看板，这三步是站里的主线，所以放在课程表前面。
+         右边那张卡的数字由页尾的脚本读 localStorage 填，没记录时它写「还没有记录」，
+         关掉 JS 也是一句通顺的话，不会露出空槽。 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+      <a href="/math/diagnostic/" style="display:block;background:var(--color-white);border:1px solid var(--color-border-2);border-radius:10px;padding:11px 13px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14.5px;font-weight:900;margin-bottom:3px;">先测一份</div>
+        <div style="font-size:11.5px;color:var(--color-muted-2);line-height:1.55;">数学 20 题，约 25 分钟，交卷出薄弱模块</div>
+      </a>
+      <a href="/kanban/" style="display:block;background:var(--color-white);border:1px solid var(--color-border-2);border-radius:10px;padding:11px 13px;">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14.5px;font-weight:900;margin-bottom:3px;">我的看板</div>
+        <div id="home-kanban-line" style="font-size:11.5px;color:var(--color-muted-2);line-height:1.55;">做过的题和练过的材料都汇总在这里</div>
+      </a>
+    </div>
   <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->
     <div style="background:var(--color-ink);border-radius:14px;padding:18px 20px;color:var(--color-paper);position:relative;overflow:hidden;margin-bottom:14px;">
       <div aria-hidden="true" style="position:absolute;right:-18px;bottom:-38px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:120px;font-weight:900;color:rgba(250,249,246,0.05);line-height:1;pointer-events:none;">练</div>
@@ -514,8 +528,27 @@ table,
     <script type="application/json" id="lianxi-order">[{"s":"en-esports-captain","t":"电竞队长","g":"english"},{"s":"en-short-video","t":"短视频为什么停不下来","g":"english"},{"s":"en-running-shoes","t":"跑鞋能让你更快吗","g":"english"},{"s":"en-ai-homework","t":"AI 代写作业","g":"english"},{"s":"en-sleep-brain","t":"大脑为什么要睡觉","g":"english"},{"s":"en-gaming-brain","t":"打游戏伤不伤脑子","g":"english"},{"s":"en-cat-physics","t":"猫为什么摔不坏","g":"english"},{"s":"en-pizza-math","t":"买大披萨更划算","g":"english"},{"s":"en-dream-forget","t":"你的梦去哪了","g":"english"},{"s":"en-dog-words","t":"认识一千个词的狗","g":"english"},{"s":"en-brain-freeze","t":"冰淇淋头痛","g":"english"},{"s":"en-mars-live","t":"你愿意搬去火星吗","g":"english"},{"s":"en-lie-detect","t":"你能看出谁在撒谎吗","g":"english"},{"s":"en-color-blind","t":"看不见红色的世界","g":"english"},{"s":"en-taste-tongue","t":"西兰花为什么难吃","g":"english"},{"s":"wenyan-yangzhen","t":"杨震却金","g":"yuwen"},{"s":"wenyan-zhigan","t":"执竿入城","g":"yuwen"},{"s":"wenyan-chentaiqiu","t":"陈太丘与友期","g":"yuwen"},{"s":"wenyan-zhengrenmaili","t":"郑人买履","g":"yuwen"},{"s":"yuedu-tiepihe","t":"记叙文四题型 · 铁皮盒","g":"yuwen"},{"s":"yuedu-loudengpao","t":"记叙文四题型 · 楼道灯","g":"yuwen"},{"s":"zuowen-dierci","t":"全命题 · 第二次","g":"yuwen"},{"s":"zuowen-nayike","t":"半命题 · 那一刻","g":"yuwen"},{"s":"math-quadratic-max","t":"二次函数最值","g":"math"},{"s":"math-similar-triangles","t":"相似三角形三模型","g":"math"},{"s":"math-circle-tangent","t":"圆与切线","g":"math"},{"s":"math-congruent-tri","t":"全等三角形五判定","g":"math"},{"s":"math-quadratic-equation","t":"一元二次方程","g":"math"},{"s":"math-trig-ratio","t":"锐角三角比","g":"math"},{"s":"math-statistics","t":"统计与概率","g":"math"},{"s":"math-radicals","t":"二次根式","g":"math"},{"s":"phy-pressure-buoyancy","t":"压强与浮力","g":"physics"},{"s":"phy-dynamic-circuit","t":"动态电路","g":"physics"},{"s":"phy-lens-imaging","t":"凸透镜成像","g":"physics"},{"s":"phy-lever-pulley","t":"杠杆与滑轮","g":"physics"},{"s":"phy-heat-capacity","t":"比热容与物态变化","g":"physics"},{"s":"phy-electric-power","t":"电功率与电能","g":"physics"},{"s":"phy-sound-mirror","t":"声与平面镜","g":"physics"},{"s":"chem-formula-calculation","t":"化学用语","g":"chem"},{"s":"chem-mass-conservation","t":"质量守恒","g":"chem"},{"s":"chem-gas-preparation","t":"气体制取","g":"chem"},{"s":"chem-solution-concentration","t":"溶液浓度","g":"chem"},{"s":"chem-acid-base-salt","t":"酸碱盐","g":"chem"},{"s":"chem-metal-activity","t":"金属活动性","g":"chem"}]</script>
   <!-- practice:end -->
   </div>
-  <!-- 中考干货 / 一对一辅导 / 实操笔记原来在这里各占一节。首页改成自学为主之后
-       正文只留边读边练，这三块走顶部的站内导航和页脚，正文不再复述一遍。 -->
+  <!-- 参考资料：方法文章、辅导、归档三处的唯一入口，导航条的「参考」指向这里。
+       它们跟做题这条主线是两回事，所以收成一张灰底卡片放在课程表后面，
+       不在正文里各占一节跟练习抢位置。 -->
+  <div id="cankao" style="scroll-margin-top:64px;padding:22px 22px 0;">
+    <div style="border:1px dashed var(--color-border-6);background:var(--color-paper-2);border-radius:12px;padding:16px;">
+      <h2 style="margin:0 0 4px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;color:var(--color-muted);">参考资料</h2>
+      <div style="font-size:12px;color:var(--color-muted-2);margin-bottom:10px;">练之前想先弄清方法，从这几处读起。</div>
+      <a href="/zhongkao" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--color-border-2);">
+        <span style="font-size:13.5px;color:var(--color-ink-2);">五科自学方法与升学</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">32 篇</span>
+      </a>
+      <a href="/tutoring" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--color-border-2);">
+        <span style="font-size:13.5px;color:var(--color-ink-2);">一对一辅导</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">服务页</span>
+      </a>
+      <a href="/blog/" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--color-border-2);">
+        <span style="font-size:13.5px;color:var(--color-ink-2);">全部文章</span>
+        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">47 篇</span>
+      </a>
+    </div>
+  </div>
 
   <div style="padding:26px 22px 0;">
     <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;line-height:1.45;">初中这几年，先教会孩子自己学。</div>
@@ -765,6 +798,26 @@ table,
         function () { say(url); });
     } else { say(url); }
   });
+})();
+</script>
+<script>
+/* 首页那张「我的看板」卡片的副标题：读本机的四个 key 数一句话出来。
+   没有任何记录时不动它，静态 HTML 里那句「做过的题和练过的材料都汇总在这里」
+   本来就说得通，关掉 JS 也不会看见空槽。完整的看板在 /kanban/。 */
+(function () {
+  var line = document.getElementById('home-kanban-line');
+  if (!line) return;
+  function read(k, empty) { try { return JSON.parse(localStorage.getItem(k) || empty); } catch (e) { return JSON.parse(empty); } }
+  var prog = read('ft_progress', '{}'), wrong = read('ft_wrongbook', '{}');
+  var done = read('ft_practice_done', '[]');
+  var qDone = 0;
+  Object.keys(prog).forEach(function (t) { qDone += Object.keys((prog[t] || {}).done || {}).length; });
+  var bits = [];
+  if (qDone) { bits.push('做过 ' + qDone + ' 道题'); }
+  if (done instanceof Array && done.length) { bits.push('练完 ' + done.length + ' 份'); }
+  var wc = Object.keys(wrong).length;
+  if (wc) { bits.push('错题 ' + wc + ' 道'); }
+  if (bits.length) { line.textContent = bits.join(' · '); }
 })();
 </script>
 <script src="assets/analytics.js" defer></script>

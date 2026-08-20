@@ -165,6 +165,7 @@ TAIL = """{nav}  </article>
   <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
       <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/kanban/" style="color:var(--color-muted);">我的看板</a>
       <a href="/zhongkao" style="color:var(--color-muted);">中考干货</a>
       <a href="/tutoring" style="color:var(--color-muted);">辅导介绍</a>
       <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
@@ -1106,10 +1107,10 @@ INDEX_HEAD = """<!DOCTYPE html>
   <main>
   <div style="padding:10px 22px 2px;">
     <nav class="sitenav" aria-label="站内导航">
-      <a href="/">首页</a>
-      <span aria-current="page">全部练习</span>
-      <a href="/zhongkao">方法与升学</a>
-      <a href="/tutoring">一对一辅导</a>
+      <span aria-current="page">题库</span>
+      <a href="/math/diagnostic/">诊断</a>
+      <a href="/kanban/">我的看板</a>
+      <a href="/#cankao">参考</a>
     </nav>
   </div>
 
@@ -1142,6 +1143,7 @@ INDEX_TAIL = """  </div>
   <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
     <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
       <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/kanban/" style="color:var(--color-muted);">我的看板</a>
       <a href="/zhongkao" style="color:var(--color-muted);">中考干货</a>
       <a href="/tutoring" style="color:var(--color-muted);">辅导介绍</a>
       <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
