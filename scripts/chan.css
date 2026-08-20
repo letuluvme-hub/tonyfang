@@ -1,0 +1,289 @@
+/* ── 参禅页自己的色与字 ─────────────────────────────
+   这一页不吃主站的纸色体系，用更暗一档的宣纸底和印泥朱。
+   标题走系统楷体，正文走系统宋体：自托管的那套标题字体是按主站用字子集化的，
+   公案里的冷僻字（钵、幡、庵、狐）落在子集外会掉回宋体，一行标题两种字更难看。 */
+:root{
+  --paper:#F5F0E8;
+  --paper-2:#EFE8DC;
+  --ink:#1F1D1A;
+  --ink-2:#4A4741;
+  --ink-3:#6B665C;
+  --ink-4:#8A8378;
+  --ink-5:#A79F91;
+  --cinnabar:#9C3B2E;
+  --hair:rgba(31,29,26,0.09);
+  --kai:'LXGW WenKai','LXGW WenKai Screen','Kaiti SC',STKaiti,KaiTi,'楷体',serif;
+  --song:'Songti SC','Source Han Serif SC','Source Han Serif CN',SimSun,serif;
+  --code:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ui:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;
+  --chan-ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box;}
+body{background:var(--paper);color:var(--ink);font-family:var(--ui);line-height:1.7;}
+a{color:var(--ink);}
+a:hover{color:var(--cinnabar);}
+
+/* 宣纸纹理。两道斜纹叠在一起，透明度 1.2–1.6%，凑近才看得见。
+   fixed 而不是 absolute：页面滚动时纹理跟着视口走，不会在长页面上拉出接缝。 */
+.texture{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(58deg,transparent,transparent 3px,rgba(31,29,26,0.016) 3px,rgba(31,29,26,0.016) 4px),
+    repeating-linear-gradient(-32deg,transparent,transparent 6px,rgba(31,29,26,0.012) 6px,rgba(31,29,26,0.012) 7px);}
+.page{position:relative;z-index:1;display:flex;flex-direction:column;min-height:100vh;}
+
+/* ── 页头：一条线，不做导航 ───────────────────────── */
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 22px;border-bottom:1px solid var(--hair);}
+.hd-home{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);white-space:nowrap;}
+.hd-arrow{font-family:var(--song);}
+.hd-seal{display:none;width:26px;height:26px;border:1px solid rgba(31,29,26,0.35);
+  align-items:center;justify-content:center;font-family:var(--kai);font-size:14px;}
+.hd-home-long{display:none;letter-spacing:0.08em;}
+.hd-mid{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.hd-name{margin:0;font-family:var(--kai);font-weight:400;font-size:17px;
+  letter-spacing:0.4em;text-indent:0.4em;line-height:1.4;}
+.hd-sub{display:none;font-size:11px;color:var(--ink-4);letter-spacing:0.24em;text-indent:0.24em;}
+.hd-count{font-family:var(--code);font-size:12px;color:var(--ink-4);letter-spacing:1px;white-space:nowrap;}
+
+/* ── 主体 ─────────────────────────────────────────── */
+.stage{position:relative;flex:1;display:flex;flex-direction:column;
+  /* 圆相故意压出右边界（设计稿 right:-72px），这里必须裁掉，
+     否则窄屏整页横向可滚 */
+  overflow:hidden;}
+.decor{position:absolute;pointer-events:none;}
+.decor-ring{right:-72px;top:150px;width:280px;height:280px;
+  border:1.5px solid rgba(31,29,26,0.07);border-radius:50%;}
+.decor-hill{display:none;left:0;right:0;bottom:96px;height:150px;opacity:0.075;}
+.decor-hill svg{width:100%;height:100%;display:block;}
+
+.deck{position:relative;flex:1;padding:36px 24px 0;}
+.koan{width:880px;max-width:100%;margin:0 auto;}
+.js .koan{display:none;}
+.js .koan.is-active{display:block;}
+.js .koan.phase-out{opacity:0;transform:translateX(var(--shift));
+  transition:opacity 200ms var(--chan-ease),transform 200ms var(--chan-ease);}
+.js .koan.phase-pre{opacity:0;transform:translateX(var(--shift));transition:none;}
+
+.koan-meta{display:flex;align-items:center;gap:14px;margin-bottom:20px;}
+.koan-num{font-family:var(--code);font-size:12px;letter-spacing:2px;color:var(--cinnabar);}
+.koan-tick{width:22px;height:1px;background:rgba(31,29,26,0.2);}
+.koan-era{font-size:11px;letter-spacing:0.24em;text-indent:0.24em;color:var(--ink-3);
+  border:1px solid rgba(31,29,26,0.16);padding:3px 9px;}
+.koan-title{margin:0 0 14px;font-family:var(--kai);font-weight:400;font-size:38px;
+  line-height:1.36;letter-spacing:0.16em;text-indent:0.16em;}
+.koan-keyline{display:flex;align-items:center;gap:12px;margin-bottom:26px;}
+.koan-key{font-family:var(--song);font-size:13px;letter-spacing:0.26em;
+  text-indent:0.26em;color:var(--cinnabar);white-space:nowrap;}
+.koan-gradient{flex:1;height:1px;
+  background:linear-gradient(90deg,rgba(31,29,26,0.16),rgba(31,29,26,0.06) 55%,transparent);}
+.koan-text{margin:0 0 18px;font-family:var(--song);font-size:17px;line-height:1.9;
+  text-indent:2em;text-align:justify;text-wrap:pretty;max-width:760px;}
+/* 出处前的双线是排版符号，不是正文标点，所以写在 CSS 里 */
+.koan-src{font-family:var(--song);font-size:12.5px;color:var(--ink-4);letter-spacing:0.06em;
+  text-align:right;margin-bottom:26px;max-width:760px;}
+.koan-src::before{content:"\2014\2014";}
+
+.koan-toggle{display:inline-flex;align-items:center;gap:10px;padding:10px 0;
+  border:0;background:none;font-family:inherit;font-size:14px;color:var(--ink-2);
+  letter-spacing:0.12em;cursor:pointer;transition:color 160ms var(--chan-ease);}
+.koan-toggle:hover,
+.koan-toggle[aria-expanded="true"]{color:var(--cinnabar);}
+.koan-sign{display:flex;align-items:center;justify-content:center;width:17px;height:17px;
+  border:1px solid rgba(31,29,26,0.3);font-size:11px;line-height:1;
+  transition:border-color 160ms var(--chan-ease);}
+.koan-toggle[aria-expanded="true"] .koan-sign{border-color:rgba(156,59,46,0.5);}
+.koan-kbd{display:none;font-family:var(--code);font-size:11px;color:var(--ink-5);}
+
+/* 解读折叠用 grid-template-rows 0fr→1fr：高度由内容决定，不用写死 max-height */
+.koan-panel>div{overflow:hidden;}
+.js .koan-panel{display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows 320ms var(--chan-ease),opacity 240ms var(--chan-ease);}
+.js .koan-panel.is-open{grid-template-rows:1fr;opacity:1;}
+.koan-quote{border-left:2px solid rgba(156,59,46,0.35);padding:4px 0 4px 18px;
+  margin-top:12px;max-width:720px;}
+.koan-quote p{margin:0;font-family:var(--song);font-size:15px;line-height:1.9;
+  color:var(--ink-2);text-indent:2em;text-align:justify;text-wrap:pretty;}
+
+/* ── 翻页 ─────────────────────────────────────────── */
+.pager{display:none;position:relative;align-items:center;justify-content:space-between;
+  padding:22px 30px 18px;}
+.js .pager{display:flex;}
+.arrow{display:flex;align-items:center;justify-content:center;width:46px;height:46px;
+  padding:0;border:1px solid rgba(31,29,26,0.22);border-radius:50%;background:none;
+  font-family:var(--song);font-size:16px;color:var(--ink-2);cursor:pointer;
+  transition:border-color 200ms var(--chan-ease),color 200ms var(--chan-ease),
+    background-color 200ms var(--chan-ease);}
+.arrow:hover{border-color:var(--ink);color:var(--ink);background:rgba(31,29,26,0.04);}
+.dots{display:flex;align-items:center;gap:9px;}
+/* 选中的点从圆点抻成短横。动 width/height 而不是 transform：
+   scale 会把 50% 的圆角一起拉成椭圆，形状就不对了。 */
+.dot{width:5px;height:5px;padding:0;border:0;border-radius:50%;
+  background:rgba(31,29,26,0.2);cursor:pointer;
+  transition:width 320ms var(--chan-ease),height 320ms var(--chan-ease),
+    border-radius 320ms var(--chan-ease),background-color 320ms var(--chan-ease);}
+.dot[aria-current="true"]{width:18px;height:2px;border-radius:1px;background:var(--ink);}
+.hint{display:none;position:relative;margin:0;text-align:center;font-size:11px;
+  color:var(--ink-5);letter-spacing:1px;padding-bottom:22px;}
+.js .hint{display:block;}
+.hint-key{display:none;}
+
+/* ── 页脚 ─────────────────────────────────────────── */
+.ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:18px 22px;border-top:1px solid var(--hair);font-size:12.5px;color:var(--ink-4);}
+.ft a{color:var(--ink-2);white-space:nowrap;}
+
+/* ── 桌面稿 ───────────────────────────────────────── */
+@media (min-width:900px){
+  .hd{padding:22px 72px;}
+  .hd-home{font-size:14px;gap:12px;}
+  .hd-arrow{font-size:15px;}
+  .hd-seal{display:flex;}
+  .hd-home-short{display:none;}
+  .hd-home-long{display:inline;}
+  .hd-name{font-size:20px;letter-spacing:0.42em;text-indent:0.42em;}
+  .hd-sub{display:block;}
+  .hd-count{font-size:13px;}
+
+  .stage{min-height:760px;}
+  .decor-ring{right:118px;top:96px;width:440px;height:440px;border-color:rgba(31,29,26,0.075);}
+  .decor-hill{display:block;}
+  .deck{display:flex;justify-content:center;padding:84px 0 24px;}
+
+  .koan-meta{gap:20px;margin-bottom:34px;}
+  .koan-num{font-size:14px;letter-spacing:3px;}
+  .koan-tick{width:34px;}
+  .koan-era{font-size:12px;letter-spacing:0.28em;text-indent:0.28em;padding:4px 12px;}
+  .koan-title{margin:0 0 22px;font-size:64px;line-height:1.32;
+    letter-spacing:0.2em;text-indent:0.2em;}
+  .koan-keyline{gap:16px;margin-bottom:44px;}
+  .koan-key{font-size:15px;letter-spacing:0.3em;text-indent:0.3em;}
+  .koan-text{margin:0 0 26px;font-size:20px;line-height:1.95;letter-spacing:0.02em;}
+  .koan-src{font-size:14px;margin-bottom:40px;}
+  .koan-toggle{gap:12px;padding:8px 0;font-size:15px;letter-spacing:0.14em;}
+  .koan-sign{width:18px;height:18px;font-size:12px;}
+  .koan-kbd{display:inline;}
+  .koan-quote{padding:6px 0 6px 26px;margin-top:18px;}
+  .koan-quote p{font-size:17px;line-height:1.95;}
+
+  .pager{justify-content:center;gap:48px;padding:0 0 56px;}
+  .arrow{width:52px;height:52px;font-size:18px;}
+  .dots{gap:12px;}
+  .dot{width:6px;height:6px;}
+  .dot[aria-current="true"]{width:22px;height:2px;}
+  .hint{font-family:var(--code);font-size:11px;letter-spacing:1.5px;padding-bottom:34px;}
+  .hint-swipe{display:none;}
+  .hint-key{display:inline;}
+
+  .ft{padding:20px 72px;}
+}
+
+/* 没有 JS 时十则全部铺开，解读一并展开。翻页控件和键位提示藏起来，
+   免得给出一个点了没反应的按钮。 */
+.koan+.koan{margin-top:64px;padding-top:64px;border-top:1px solid var(--hair);}
+.js .koan+.koan{margin-top:0;padding-top:0;border-top:0;}
+/* ══ 视图切换 ═══════════════════════════════════════════════════
+   两个视图，逐则读与目录看板。没有 JS 的时候两个都在，看板在上、
+   三十则在下，卡片是真链接，点了就跳到对应那一则，仍然是一份可用的目录。 */
+.hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.hd-view{font-family:var(--ui);font-size:12px;letter-spacing:0.14em;text-indent:0.14em;
+  color:var(--ink-2);border:1px solid rgba(31,29,26,0.22);padding:4px 11px;
+  white-space:nowrap;cursor:pointer;
+  transition:border-color 200ms var(--chan-ease),color 200ms var(--chan-ease),
+    background-color 200ms var(--chan-ease);}
+.hd-view:hover{border-color:var(--ink);color:var(--ink);background:rgba(31,29,26,0.04);}
+
+.board{position:relative;padding:36px 24px 8px;}
+.js [data-view="board"] .decor{display:none;}
+.js .board{display:none;}
+.js [data-view="board"] .board{display:block;}
+.js [data-view="board"] .deck,
+.js [data-view="board"] .pager,
+.js [data-view="board"] .hint{display:none;}
+
+/* 左边缘要跟下面各节的印章对齐，所以外框跟 .cat 同宽，段落再单独收窄 */
+.board-lead{max-width:1080px;margin:0 auto 40px;}
+.board-lead p{margin:0;max-width:760px;font-family:var(--song);font-size:15px;line-height:1.9;
+  color:var(--ink-2);text-align:justify;text-wrap:pretty;}
+.board-meta{display:flex;align-items:center;gap:16px;margin-top:16px !important;
+  font-family:var(--code);font-size:11.5px;color:var(--ink-4);letter-spacing:1px;}
+.board-reset{display:none;padding:0;border:0;background:none;font-family:var(--code);
+  font-size:11.5px;color:var(--ink-5);letter-spacing:1px;cursor:pointer;
+  border-bottom:1px solid rgba(31,29,26,0.18);
+  transition:color 200ms var(--chan-ease);}
+.board-reset:hover{color:var(--cinnabar);}
+.js .board-reset{display:inline;}
+
+/* ── 一个范畴一节 ─────────────────────────────────────────────── */
+.cat{max-width:1080px;margin:0 auto 44px;}
+.cat-hd{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;
+  padding-bottom:14px;border-bottom:1px solid var(--hair);}
+.cat-seal{flex:none;display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border:1px solid rgba(31,29,26,0.3);
+  font-family:var(--kai);font-size:19px;color:var(--ink);}
+.cat-text{flex:1;min-width:0;}
+.cat-name{margin:0 0 6px;font-family:var(--kai);font-weight:400;font-size:23px;
+  letter-spacing:0.16em;line-height:1.3;}
+.cat-gloss{margin-left:12px;font-family:var(--song);font-size:12.5px;
+  letter-spacing:0.2em;color:var(--cinnabar);}
+.cat-note{margin:0;font-family:var(--song);font-size:13.5px;line-height:1.85;
+  color:var(--ink-3);max-width:720px;text-align:justify;text-wrap:pretty;}
+.cat-count{flex:none;font-family:var(--code);font-size:11.5px;color:var(--ink-5);
+  letter-spacing:1px;padding-top:6px;}
+
+/* 窄屏也排两列：目录是拿来扫的，一列三十张要滑很久 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;}
+/* 无圆角、无阴影，靠一根发丝线立住，跟全页一致 */
+.card{display:flex;flex-direction:column;gap:6px;padding:13px 14px 12px;
+  border:1px solid rgba(31,29,26,0.14);background:none;text-align:left;
+  color:var(--ink);cursor:pointer;position:relative;
+  transition:border-color 200ms var(--chan-ease),background-color 200ms var(--chan-ease);}
+.card:hover{border-color:rgba(31,29,26,0.45);background:rgba(31,29,26,0.025);}
+.card:hover .card-title{color:var(--cinnabar);}
+.card-n{font-family:var(--code);font-size:11px;letter-spacing:2px;color:var(--ink-5);}
+.card-title{font-family:var(--kai);font-size:20px;letter-spacing:0.1em;line-height:1.3;
+  transition:color 200ms var(--chan-ease);}
+.card-key{font-family:var(--song);font-size:12px;letter-spacing:0.2em;color:var(--cinnabar);}
+.card-src{font-family:var(--song);font-size:11.5px;color:var(--ink-5);letter-spacing:0.04em;}
+/* 读过的印一点朱。存在 localStorage，只在这台设备上算数 */
+.card.is-read::after{content:"";position:absolute;top:10px;right:10px;
+  width:5px;height:5px;background:var(--cinnabar);}
+.card.is-read .card-n{color:var(--cinnabar);}
+
+/* 正文里的范畴标，点了回看板对应那一节 */
+.koan-cat{font-size:11px;letter-spacing:0.2em;text-indent:0.2em;color:var(--ink-3);
+  border:1px solid rgba(31,29,26,0.16);border-style:dashed;padding:3px 9px;
+  cursor:pointer;white-space:nowrap;
+  transition:border-color 200ms var(--chan-ease),color 200ms var(--chan-ease);}
+.koan-cat:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
+
+/* 三十个进度点在窄屏排不下，移动端换成一枚可点的「范畴 · 05/30」 */
+.pager-chip{display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--code);font-size:11.5px;letter-spacing:1px;color:var(--ink-4);
+  border-bottom:1px solid rgba(31,29,26,0.18);padding-bottom:2px;cursor:pointer;
+  transition:color 200ms var(--chan-ease),border-color 200ms var(--chan-ease);}
+.pager-chip:hover{color:var(--cinnabar);border-color:var(--cinnabar);}
+.dots{display:none;}
+
+@media (min-width:900px){
+  .hd-right{gap:7px;}
+  .hd-view{font-size:12.5px;padding:5px 13px;}
+
+  .board{padding:64px 72px 24px;}
+  .board-lead{margin-bottom:56px;}
+  .board-lead p{font-size:16.5px;line-height:1.95;}
+  .cat{margin-bottom:56px;}
+  .cat-hd{gap:18px;margin-bottom:20px;}
+  .cat-seal{width:40px;height:40px;font-size:22px;}
+  .cat-name{font-size:27px;letter-spacing:0.18em;}
+  .cat-gloss{font-size:13px;}
+  .cat-note{font-size:14px;line-height:1.9;}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px;}
+  .card{padding:17px 19px 16px;}
+  .card-title{font-size:25px;}
+
+  /* 宽屏才排得下三十个点。按范畴分七组，组间留双倍间距，
+     一眼能看出自己读到第几个范畴。 */
+  .dots{display:flex;align-items:center;gap:10px;}
+  .dot-gap{width:16px;}
+  .pager-chip{display:none;}
+}

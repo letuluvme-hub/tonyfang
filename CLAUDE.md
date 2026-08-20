@@ -53,6 +53,9 @@ python3 scripts/gen_practice.py    # 连带 sitemap 和 css
 # 博客（data/posts.json）
 python3 scripts/gen_blog.py        # 连带 sitemap
 
+# 参禅公案（data/chan.json）
+python3 scripts/gen_chan.py        # 连带 css
+
 # 样式（assets/*.css）
 python3 scripts/gen_css.py
 
@@ -138,6 +141,7 @@ git push origin <功能分支>:claude/tonyfang-top-deployment-j1ogbk
 |---|---|
 | 练习材料 `data/practice/` | `python3 scripts/gen_practice.py`（连带 sitemap 和 css） |
 | 博客 `data/posts.json` | `python3 scripts/gen_blog.py`（连带 sitemap） |
+| 参禅公案 `data/chan.json` | `python3 scripts/gen_chan.py`（连带 css；页面不进 sitemap） |
 | 只改固定页面 | `python3 scripts/gen_sitemap.py` |
 | 样式 `assets/*.css` | `python3 scripts/gen_css.py` |
 | 新增中文标题 | `python3 scripts/check_font_coverage.py`（见下面「标题字体缺字」） |
