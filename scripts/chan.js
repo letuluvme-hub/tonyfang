@@ -3,14 +3,14 @@
   var D = window.CHAN;
   var deck = document.getElementById('deck');
   var board = document.getElementById('board');
-  var dotsBox = document.getElementById('dots');
+  var trackBox = document.getElementById('track');
   var count = document.getElementById('count');
   var viewBtn = document.getElementById('view-toggle');
   var chip = document.getElementById('pager-chip');
   var readOut = document.getElementById('read-count');
   var resetBtn = document.getElementById('reset-read');
 
-  if (!D || !deck || !board || !dotsBox || !count) { root.classList.remove('js'); return; }
+  if (!D || !deck || !board || !trackBox || !count) { root.classList.remove('js'); return; }
   var koans = Array.prototype.slice.call(deck.querySelectorAll('.koan'));
   if (koans.length !== D.koans.length || koans.length < 2) { root.classList.remove('js'); return; }
 
@@ -55,27 +55,41 @@
     paintRead();
   }
 
-  // ── 进度点。按范畴分组，组间插一个空档，一眼看得出读到哪个范畴 ──
-  var dots = [];
-  (function buildDots() {
-    var prev = null;
-    D.koans.forEach(function (k, i) {
-      if (prev !== null && k.c !== prev) {
-        var gap = document.createElement('span');
-        gap.className = 'dot-gap';
-        gap.setAttribute('aria-hidden', 'true');
-        dotsBox.appendChild(gap);
-      }
-      prev = k.c;
+  // ── 进度条。一段一路，段宽按该路的则数分。
+  //    读过的路填满墨，正在读的那一路填到当前位置并加粗，一眼看得出走到哪儿。
+  //    一百则排一百个点在任何屏宽都放不下，所以按范畴聚合。
+  var segs = [];
+  (function buildTrack() {
+    D.cats.forEach(function (c) {
+      var list = D.koans.filter(function (k) { return k.c === c.id; });
+      if (!list.length) return;
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'dot';
-      b.setAttribute('aria-label', '第 ' + (i + 1) + ' 则 ' + k.t + '（' + catName[k.c] + '）');
-      b.addEventListener('click', function () { goTo(i); });
-      dotsBox.appendChild(b);
-      dots.push(b);
+      b.className = 'seg';
+      b.style.flexGrow = String(list.length);
+      b.setAttribute('aria-label', c.name + ' 一路，共 ' + list.length + ' 则');
+      b.title = c.name + ' · ' + list.length + ' 则';
+      b.appendChild(document.createElement('i'));
+      var first = D.koans.indexOf(list[0]);
+      b.addEventListener('click', function () { goTo(first); });
+      trackBox.appendChild(b);
+      segs.push({el: b, fill: b.firstChild, id: c.id, from: first, n: list.length});
+      return;
     });
   })();
+
+  function paintTrack() {
+    var here = D.koans[cur].c;
+    segs.forEach(function (s) {
+      var pct = 0;
+      if (s.id === here) pct = (cur - s.from + 1) / s.n * 100;
+      else if (s.from < cur) pct = 100;
+      s.fill.style.width = pct + '%';
+      s.el.classList.toggle('is-here', s.id === here);
+      if (s.id === here) { s.el.setAttribute('aria-current', 'true'); }
+      else { s.el.removeAttribute('aria-current'); }
+    });
+  }
 
   // ── 视图 ────────────────────────────────────────────────────────
   function view() { return document.body.dataset.view === 'board' ? 'board' : 'read'; }
@@ -98,10 +112,7 @@
 
   function paint() {
     koans.forEach(function (el, i) { el.classList.toggle('is-active', i === cur); });
-    dots.forEach(function (d, i) {
-      if (i === cur) { d.setAttribute('aria-current', 'true'); }
-      else { d.removeAttribute('aria-current'); }
-    });
+    paintTrack();
     paintCount();
     markRead(cur);
   }

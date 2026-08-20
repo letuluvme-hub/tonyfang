@@ -114,14 +114,20 @@ a:hover{color:var(--cinnabar);}
   transition:border-color 200ms var(--chan-ease),color 200ms var(--chan-ease),
     background-color 200ms var(--chan-ease);}
 .arrow:hover{border-color:var(--ink);color:var(--ink);background:rgba(31,29,26,0.04);}
-.dots{display:flex;align-items:center;gap:9px;}
 /* 选中的点从圆点抻成短横。动 width/height 而不是 transform：
    scale 会把 50% 的圆角一起拉成椭圆，形状就不对了。 */
-.dot{width:5px;height:5px;padding:0;border:0;border-radius:50%;
-  background:rgba(31,29,26,0.2);cursor:pointer;
-  transition:width 320ms var(--chan-ease),height 320ms var(--chan-ease),
-    border-radius 320ms var(--chan-ease),background-color 320ms var(--chan-ease);}
-.dot[aria-current="true"]{width:18px;height:2px;border-radius:1px;background:var(--ink);}
+/* 一百则排不下一百个点。改成按范畴分段的进度条：一段一路，
+   段宽按该路的则数分，读过的部分填墨，一眼看得出走到第几路、这一路走了多少。 */
+.track{display:flex;align-items:center;gap:4px;width:100%;}
+.seg{flex:1 1 auto;height:2px;padding:0;border:0;background:rgba(31,29,26,0.16);
+  cursor:pointer;position:relative;overflow:hidden;
+  transition:background-color 200ms var(--chan-ease);}
+.seg:hover{background:rgba(31,29,26,0.3);}
+.seg i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);
+  transition:width 320ms var(--chan-ease);}
+.seg.is-here{height:4px;}
+.seg.is-here i{background:var(--cinnabar);}
+.progress{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;}
 .hint{display:none;position:relative;margin:0;text-align:center;font-size:11px;
   color:var(--ink-5);letter-spacing:1px;padding-bottom:22px;}
 .js .hint{display:block;}
@@ -165,12 +171,9 @@ a:hover{color:var(--cinnabar);}
   .koan-quote{padding:6px 0 6px 26px;margin-top:18px;}
   .koan-quote p{font-size:17px;line-height:1.95;}
 
-  .pager{justify-content:center;gap:48px;padding:0 0 56px;}
+  .pager{justify-content:center;gap:40px;padding:0 0 56px;}
   .arrow{width:52px;height:52px;font-size:18px;}
-  .dots{gap:12px;}
-  .dot{width:6px;height:6px;}
-  .dot[aria-current="true"]{width:22px;height:2px;}
-  .hint{font-family:var(--code);font-size:11px;letter-spacing:1.5px;padding-bottom:34px;}
+    .hint{font-family:var(--code);font-size:11px;letter-spacing:1.5px;padding-bottom:34px;}
   .hint-swipe{display:none;}
   .hint-key{display:inline;}
 
@@ -204,6 +207,7 @@ a:hover{color:var(--cinnabar);}
 .board-lead{max-width:1080px;margin:0 auto 40px;}
 .board-lead p{margin:0;max-width:760px;font-family:var(--song);font-size:15px;line-height:1.9;
   color:var(--ink-2);text-align:justify;text-wrap:pretty;}
+.board-src{margin-top:14px !important;font-size:13px !important;color:var(--ink-4) !important;}
 .board-meta{display:flex;align-items:center;gap:16px;margin-top:16px !important;
   font-family:var(--code);font-size:11.5px;color:var(--ink-4);letter-spacing:1px;}
 .board-reset{display:none;padding:0;border:0;background:none;font-family:var(--code);
@@ -257,12 +261,11 @@ a:hover{color:var(--cinnabar);}
 .koan-cat:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
 
 /* 三十个进度点在窄屏排不下，移动端换成一枚可点的「范畴 · 05/30」 */
-.pager-chip{display:inline-flex;align-items:center;gap:8px;
+.pager-chip{display:inline-flex;flex:none;align-items:center;gap:8px;
   font-family:var(--code);font-size:11.5px;letter-spacing:1px;color:var(--ink-4);
   border-bottom:1px solid rgba(31,29,26,0.18);padding-bottom:2px;cursor:pointer;
   transition:color 200ms var(--chan-ease),border-color 200ms var(--chan-ease);}
 .pager-chip:hover{color:var(--cinnabar);border-color:var(--cinnabar);}
-.dots{display:none;}
 
 @media (min-width:900px){
   .hd-right{gap:7px;}
@@ -281,9 +284,6 @@ a:hover{color:var(--cinnabar);}
   .card{padding:17px 19px 16px;}
   .card-title{font-size:25px;}
 
-  /* 宽屏才排得下三十个点。按范畴分七组，组间留双倍间距，
-     一眼能看出自己读到第几个范畴。 */
-  .dots{display:flex;align-items:center;gap:10px;}
-  .dot-gap{width:16px;}
-  .pager-chip{display:none;}
+  .track{gap:5px;}
+  .progress{gap:11px;max-width:640px;}
 }
