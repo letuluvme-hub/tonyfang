@@ -137,20 +137,20 @@
   },
   "2026-08-20": {
    "blog_click": 1,
-   "pv": 12,
-   "scroll_50": 3,
-   "scroll_90": 3,
+   "pv": 14,
+   "scroll_50": 4,
+   "scroll_90": 4,
    "service_click": 1,
-   "wechat_view": 3
+   "wechat_view": 4
   }
  },
  "devices": {
   "d": 57,
-  "m": 71
+  "m": 72
  },
- "lastPoll": 1787205611,
+ "lastPoll": 1787228013,
  "pages": {
-  "/": 188,
+  "/": 189,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
@@ -176,7 +176,7 @@
   "/blog/zhongkao-2026-physics-questions": 4,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
-  "/lianxi/en-esports-captain": 2,
+  "/lianxi/en-esports-captain": 3,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 1,
   "/lianxi/math-circle-tangent": 5,
@@ -207,19 +207,18 @@
  "referrers": {
   "bing.com": 4,
   "cn.bing.com": 8,
-  "fangtuo.top": 132,
+  "fangtuo.top": 133,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "UgUpImhGktNd",
-  "bQ5Wzlzvy3BG",
-  "fxwaQMpgawKB"
+  "F1aEP1vdmsHT",
+  "kPnHZx1XXjJi"
  ],
  "sources": {
-  "direct": 192,
-  "internal": 132,
+  "direct": 193,
+  "internal": 133,
   "search:Bing": 13,
   "search:Google": 1,
   "social:微信": 7
@@ -230,19 +229,19 @@
   "blog_click": 43,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 345,
-  "scroll_50": 74,
-  "scroll_90": 33,
+  "pv": 347,
+  "scroll_50": 75,
+  "scroll_90": 34,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 73,
+  "wechat_view": 74,
   "word_tap": 1
  },
- "updatedAt": "2026-08-20 15:08",
+ "updatedAt": "2026-08-20 21:13",
  "visits": {
   "new": 67,
-  "ret": 61,
-  "total": 128
+  "ret": 62,
+  "total": 129
  }
 }
