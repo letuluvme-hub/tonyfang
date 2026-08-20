@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%239C3B2E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23F5F0E8%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<title>参禅 · 十则公案与现代读法</title>
-<meta name="description" content="十则经典禅宗公案，附文言原文、出处与现代白话解读。一屏一则，左右翻页，解读可折叠。">
-<meta name="keywords" content="禅宗公案,吃茶去,风动幡动,磨砖作镜,庭前柏树,百丈野狐,南泉斩猫,洗钵去,婆子烧庵,无门关,五灯会元">
+<title>参禅 · 30则公案与现代读法</title>
+<meta name="description" content="30 则经典禅宗公案，按佛性、般若、不二、因果、方便、言诠、日用七个佛学范畴编排。文言原文逐字对过底本，附出处与现代白话解读，有目录看板可按范畴学。">
+<meta name="keywords" content="禅宗公案,无门关,碧岩录,五灯会元,六祖坛经,佛性,般若,不二,因果,方便,不立文字,平常心是道">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://fangtuo.top/chan/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="参禅 · 十则公案与现代读法">
-<meta property="og:description" content="十则公案，文言原文照录，解读为个人一家之言。一屏一则，读完即停。">
+<meta property="og:title" content="参禅 · 30则公案与现代读法">
+<meta property="og:description" content="30 则公案，7 个范畴。原文照录，解读为个人一家之言。一屏一则，读完即停。">
 <meta property="og:url" content="https://fangtuo.top/chan/">
 <meta property="og:site_name" content="方拓个人工作室">
 <meta property="og:locale" content="zh_CN">
@@ -406,6 +406,112 @@ a:hover{color:var(--cinnabar);}
    免得给出一个点了没反应的按钮。 */
 .koan+.koan{margin-top:64px;padding-top:64px;border-top:1px solid var(--hair);}
 .js .koan+.koan{margin-top:0;padding-top:0;border-top:0;}
+/* ══ 视图切换 ═══════════════════════════════════════════════════
+   两个视图，逐则读与目录看板。没有 JS 的时候两个都在，看板在上、
+   三十则在下，卡片是真链接，点了就跳到对应那一则，仍然是一份可用的目录。 */
+.hd-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;}
+.hd-view{font-family:var(--ui);font-size:12px;letter-spacing:0.14em;text-indent:0.14em;
+  color:var(--ink-2);border:1px solid rgba(31,29,26,0.22);padding:4px 11px;
+  white-space:nowrap;cursor:pointer;
+  transition:border-color 200ms var(--chan-ease),color 200ms var(--chan-ease),
+    background-color 200ms var(--chan-ease);}
+.hd-view:hover{border-color:var(--ink);color:var(--ink);background:rgba(31,29,26,0.04);}
+
+.board{position:relative;padding:36px 24px 8px;}
+.js [data-view="board"] .decor{display:none;}
+.js .board{display:none;}
+.js [data-view="board"] .board{display:block;}
+.js [data-view="board"] .deck,
+.js [data-view="board"] .pager,
+.js [data-view="board"] .hint{display:none;}
+
+/* 左边缘要跟下面各节的印章对齐，所以外框跟 .cat 同宽，段落再单独收窄 */
+.board-lead{max-width:1080px;margin:0 auto 40px;}
+.board-lead p{margin:0;max-width:760px;font-family:var(--song);font-size:15px;line-height:1.9;
+  color:var(--ink-2);text-align:justify;text-wrap:pretty;}
+.board-meta{display:flex;align-items:center;gap:16px;margin-top:16px !important;
+  font-family:var(--code);font-size:11.5px;color:var(--ink-4);letter-spacing:1px;}
+.board-reset{display:none;padding:0;border:0;background:none;font-family:var(--code);
+  font-size:11.5px;color:var(--ink-5);letter-spacing:1px;cursor:pointer;
+  border-bottom:1px solid rgba(31,29,26,0.18);
+  transition:color 200ms var(--chan-ease);}
+.board-reset:hover{color:var(--cinnabar);}
+.js .board-reset{display:inline;}
+
+/* ── 一个范畴一节 ─────────────────────────────────────────────── */
+.cat{max-width:1080px;margin:0 auto 44px;}
+.cat-hd{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;
+  padding-bottom:14px;border-bottom:1px solid var(--hair);}
+.cat-seal{flex:none;display:flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border:1px solid rgba(31,29,26,0.3);
+  font-family:var(--kai);font-size:19px;color:var(--ink);}
+.cat-text{flex:1;min-width:0;}
+.cat-name{margin:0 0 6px;font-family:var(--kai);font-weight:400;font-size:23px;
+  letter-spacing:0.16em;line-height:1.3;}
+.cat-gloss{margin-left:12px;font-family:var(--song);font-size:12.5px;
+  letter-spacing:0.2em;color:var(--cinnabar);}
+.cat-note{margin:0;font-family:var(--song);font-size:13.5px;line-height:1.85;
+  color:var(--ink-3);max-width:720px;text-align:justify;text-wrap:pretty;}
+.cat-count{flex:none;font-family:var(--code);font-size:11.5px;color:var(--ink-5);
+  letter-spacing:1px;padding-top:6px;}
+
+/* 窄屏也排两列：目录是拿来扫的，一列三十张要滑很久 */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px;}
+/* 无圆角、无阴影，靠一根发丝线立住，跟全页一致 */
+.card{display:flex;flex-direction:column;gap:6px;padding:13px 14px 12px;
+  border:1px solid rgba(31,29,26,0.14);background:none;text-align:left;
+  color:var(--ink);cursor:pointer;position:relative;
+  transition:border-color 200ms var(--chan-ease),background-color 200ms var(--chan-ease);}
+.card:hover{border-color:rgba(31,29,26,0.45);background:rgba(31,29,26,0.025);}
+.card:hover .card-title{color:var(--cinnabar);}
+.card-n{font-family:var(--code);font-size:11px;letter-spacing:2px;color:var(--ink-5);}
+.card-title{font-family:var(--kai);font-size:20px;letter-spacing:0.1em;line-height:1.3;
+  transition:color 200ms var(--chan-ease);}
+.card-key{font-family:var(--song);font-size:12px;letter-spacing:0.2em;color:var(--cinnabar);}
+.card-src{font-family:var(--song);font-size:11.5px;color:var(--ink-5);letter-spacing:0.04em;}
+/* 读过的印一点朱。存在 localStorage，只在这台设备上算数 */
+.card.is-read::after{content:"";position:absolute;top:10px;right:10px;
+  width:5px;height:5px;background:var(--cinnabar);}
+.card.is-read .card-n{color:var(--cinnabar);}
+
+/* 正文里的范畴标，点了回看板对应那一节 */
+.koan-cat{font-size:11px;letter-spacing:0.2em;text-indent:0.2em;color:var(--ink-3);
+  border:1px solid rgba(31,29,26,0.16);border-style:dashed;padding:3px 9px;
+  cursor:pointer;white-space:nowrap;
+  transition:border-color 200ms var(--chan-ease),color 200ms var(--chan-ease);}
+.koan-cat:hover{border-color:var(--cinnabar);color:var(--cinnabar);}
+
+/* 三十个进度点在窄屏排不下，移动端换成一枚可点的「范畴 · 05/30」 */
+.pager-chip{display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--code);font-size:11.5px;letter-spacing:1px;color:var(--ink-4);
+  border-bottom:1px solid rgba(31,29,26,0.18);padding-bottom:2px;cursor:pointer;
+  transition:color 200ms var(--chan-ease),border-color 200ms var(--chan-ease);}
+.pager-chip:hover{color:var(--cinnabar);border-color:var(--cinnabar);}
+.dots{display:none;}
+
+@media (min-width:900px){
+  .hd-right{gap:7px;}
+  .hd-view{font-size:12.5px;padding:5px 13px;}
+
+  .board{padding:64px 72px 24px;}
+  .board-lead{margin-bottom:56px;}
+  .board-lead p{font-size:16.5px;line-height:1.95;}
+  .cat{margin-bottom:56px;}
+  .cat-hd{gap:18px;margin-bottom:20px;}
+  .cat-seal{width:40px;height:40px;font-size:22px;}
+  .cat-name{font-size:27px;letter-spacing:0.18em;}
+  .cat-gloss{font-size:13px;}
+  .cat-note{font-size:14px;line-height:1.9;}
+  .cards{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px;}
+  .card{padding:17px 19px 16px;}
+  .card-title{font-size:25px;}
+
+  /* 宽屏才排得下三十个点。按范畴分七组，组间留双倍间距，
+     一眼能看出自己读到第几个范畴。 */
+  .dots{display:flex;align-items:center;gap:10px;}
+  .dot-gap{width:16px;}
+  .pager-chip{display:none;}
+}
 </style>
 </head>
 <body>
@@ -423,9 +529,12 @@ a:hover{color:var(--cinnabar);}
     </a>
     <div class="hd-mid">
       <h1 class="hd-name">参禅</h1>
-      <div class="hd-sub">十则公案 · 现代读法</div>
+      <div class="hd-sub">30则公案 · 7个范畴</div>
     </div>
-    <div class="hd-count" id="count">十则</div>
+    <div class="hd-right">
+      <a class="hd-view" id="view-toggle" href="#mulu">目录</a>
+      <div class="hd-count" id="count">30 则</div>
+    </div>
   </header>
 
   <main class="stage">
@@ -434,106 +543,547 @@ a:hover{color:var(--cinnabar);}
       <svg viewBox="0 0 1440 150" preserveAspectRatio="none"><polyline points="0,132 210,58 340,104 520,34 700,120 880,66 1080,116 1240,72 1440,128" fill="none" stroke="#1F1D1A" stroke-width="2"></polyline></svg>
     </div>
 
+    <div class="board" id="board">
+      <div class="board-lead">
+        <p>30 则公案，按 7 个佛学范畴排。从上往下读是一条完整的线，先问佛是什么，再拆掉问的人手里抱着的东西，最后落回吃饭洗碗。单拿一个范畴读也行，每一节自己站得住。</p>
+        <p class="board-meta"><span id="read-count">读过 0 / 30</span><button class="board-reset" id="reset-read" type="button">清空进度</button></p>
+      </div>
+      <section class="cat" id="cat-foxing">
+        <div class="cat-hd">
+          <span class="cat-seal" aria-hidden="true">佛</span>
+          <div class="cat-text">
+            <h2 class="cat-name">佛性<span class="cat-gloss">众生本具的觉性</span></h2>
+            <p class="cat-note">佛性是每个人本来就有的觉性，不靠修出来，也丢不掉。禅宗把「如何是佛」这个问题反复摆到弟子面前，答案一次比一次不像答案，为的是拦住那个往外找的念头。</p>
+          </div>
+          <span class="cat-count" data-cat-count="foxing">5 则</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="#k-gouzi" data-go="0" data-slug="gouzi">
+            <span class="card-n">01</span>
+            <span class="card-title">狗子佛性</span>
+            <span class="card-key">无</span>
+            <span class="card-src">《无门关·第一则》</span>
+          </a>
+          <a class="card" href="#k-jixin" data-go="1" data-slug="jixin">
+            <span class="card-n">02</span>
+            <span class="card-title">即心是佛</span>
+            <span class="card-key">心即是佛</span>
+            <span class="card-src">《无门关·第三十则》</span>
+          </a>
+          <a class="card" href="#k-feixin" data-go="2" data-slug="feixin">
+            <span class="card-n">03</span>
+            <span class="card-title">非心非佛</span>
+            <span class="card-key">连佛也放下</span>
+            <span class="card-src">《无门关·第三十三则》</span>
+          </a>
+          <a class="card" href="#k-masanjin" data-go="3" data-slug="masanjin">
+            <span class="card-n">04</span>
+            <span class="card-title">麻三斤</span>
+            <span class="card-key">佛不在别处</span>
+            <span class="card-src">《无门关·第十八则》</span>
+          </a>
+          <a class="card" href="#k-ganshijue" data-go="4" data-slug="ganshijue">
+            <span class="card-n">05</span>
+            <span class="card-title">干屎橛</span>
+            <span class="card-key">离净秽想</span>
+            <span class="card-src">《无门关·第二十一则》</span>
+          </a>
+        </div>
+      </section>
+      <section class="cat" id="cat-bore">
+        <div class="cat-hd">
+          <span class="cat-seal" aria-hidden="true">空</span>
+          <div class="cat-text">
+            <h2 class="cat-name">般若<span class="cat-gloss">空与无所得</span></h2>
+            <p class="cat-note">般若讲的是一切法没有一个固定不变的自体。它不导向虚无，它拆掉的是我们抓着不放的那个实有。这一组公案里被拆掉的，往往是功德、学问和心本身。</p>
+          </div>
+          <span class="cat-count" data-cat-count="bore">4 则</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="#k-anxin" data-go="5" data-slug="anxin">
+            <span class="card-n">06</span>
+            <span class="card-title">安心</span>
+            <span class="card-key">觅心不得</span>
+            <span class="card-src">《无门关·第四十一则》</span>
+          </a>
+          <a class="card" href="#k-kuoran" data-go="6" data-slug="kuoran">
+            <span class="card-n">07</span>
+            <span class="card-title">廓然无圣</span>
+            <span class="card-key">圣谛里没有圣</span>
+            <span class="card-src">《碧岩录·第一则》</span>
+          </a>
+          <a class="card" href="#k-podianxin" data-go="7" data-slug="podianxin">
+            <span class="card-n">08</span>
+            <span class="card-title">婆子点心</span>
+            <span class="card-key">三心不可得</span>
+            <span class="card-src">《五灯会元·卷七》</span>
+          </a>
+          <a class="card" href="#k-wuyiwu" data-go="8" data-slug="wuyiwu">
+            <span class="card-n">09</span>
+            <span class="card-title">本来无一物</span>
+            <span class="card-key">无物可染</span>
+            <span class="card-src">《六祖坛经·行由品》</span>
+          </a>
+        </div>
+      </section>
+      <section class="cat" id="cat-buer">
+        <div class="cat-hd">
+          <span class="cat-seal" aria-hidden="true">不</span>
+          <div class="cat-text">
+            <h2 class="cat-name">不二<span class="cat-gloss">离分别对待</span></h2>
+            <p class="cat-note">不二是说能与所、善与恶、动与静这些对立，是心切出来的，不是世界本来的样子。分别一起，人就站进了一边。这一组公案都在同一个位置上下手。</p>
+          </div>
+          <span class="cat-count" data-cat-count="buer">4 则</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="#k-fengfan" data-go="9" data-slug="fengfan">
+            <span class="card-n">10</span>
+            <span class="card-title">风动幡动</span>
+            <span class="card-key">心动境寂</span>
+            <span class="card-src">《无门关·第二十九则》</span>
+          </a>
+          <a class="card" href="#k-zhanmao" data-go="10" data-slug="zhanmao">
+            <span class="card-n">11</span>
+            <span class="card-title">南泉斩猫</span>
+            <span class="card-key">斩断分别</span>
+            <span class="card-src">《无门关·第十四则》</span>
+          </a>
+          <a class="card" href="#k-busishane" data-go="11" data-slug="busishane">
+            <span class="card-n">12</span>
+            <span class="card-title">不思善恶</span>
+            <span class="card-key">本来面目</span>
+            <span class="card-src">《无门关·第二十三则》</span>
+          </a>
+          <a class="card" href="#k-juanlian" data-go="12" data-slug="juanlian">
+            <span class="card-n">13</span>
+            <span class="card-title">二僧卷帘</span>
+            <span class="card-key">一得一失</span>
+            <span class="card-src">《无门关·第二十六则》</span>
+          </a>
+        </div>
+      </section>
+      <section class="cat" id="cat-yinguo">
+        <div class="cat-hd">
+          <span class="cat-seal" aria-hidden="true">因</span>
+          <div class="cat-text">
+            <h2 class="cat-name">因果<span class="cat-gloss">业感与承担</span></h2>
+            <p class="cat-note">因果是佛教的底盘，禅宗不谈玄的时候谈的就是这个。修行不能让人跳出因果，只能让人对它不再糊涂。攒够功夫就自动兑现，这种算法在这里不成立。</p>
+          </div>
+          <span class="cat-count" data-cat-count="yinguo">2 则</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="#k-yehu" data-go="13" data-slug="yehu">
+            <span class="card-n">14</span>
+            <span class="card-title">百丈野狐</span>
+            <span class="card-key">不昧因果</span>
+            <span class="card-src">节自《无门关·第二则》</span>
+          </a>
+          <a class="card" href="#k-datong" data-go="14" data-slug="datong">
+            <span class="card-n">15</span>
+            <span class="card-title">大通智胜</span>
+            <span class="card-key">坐十劫不成佛</span>
+            <span class="card-src">《无门关·第九则》</span>
+          </a>
+        </div>
+      </section>
+      <section class="cat" id="cat-fangbian">
+        <div class="cat-hd">
+          <span class="cat-seal" aria-hidden="true">方</span>
+          <div class="cat-text">
+            <h2 class="cat-name">方便<span class="cat-gloss">破执与对治</span></h2>
+            <p class="cat-note">方便是对症的手段，不是终点。药下得越猛，越说明病在要紧处。这一组里禅师砸的、烧的、切的，都是弟子抓得最紧的那样东西，也包括抓着修行本身不放。</p>
+          </div>
+          <span class="cat-count" data-cat-count="fangbian">5 则</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="#k-mozhuan" data-go="15" data-slug="mozhuan">
+            <span class="card-n">16</span>
+            <span class="card-title">磨砖作镜</span>
+            <span class="card-key">修在心地</span>
+            <span class="card-src">《五灯会元·卷三》</span>
+          </a>
+          <a class="card" href="#k-jushu" data-go="16" data-slug="jushu">
+            <span class="card-n">17</span>
+            <span class="card-title">俱胝竖指</span>
+            <span class="card-key">学来的与长出来的</span>
+            <span class="card-src">《无门关·第三则》</span>
+          </a>
+          <a class="card" href="#k-danxia" data-go="17" data-slug="danxia">
+            <span class="card-n">18</span>
+            <span class="card-title">丹霞烧佛</span>
+            <span class="card-key">木佛无舍利</span>
+            <span class="card-src">《五灯会元·卷五》</span>
+          </a>
+          <a class="card" href="#k-shaoan" data-go="18" data-slug="shaoan">
+            <span class="card-n">19</span>
+            <span class="card-title">婆子烧庵</span>
+            <span class="card-key">枯木寒岩</span>
+            <span class="card-src">《五灯会元·卷六》</span>
+          </a>
+          <a class="card" href="#k-gantou" data-go="19" data-slug="gantou">
+            <span class="card-n">20</span>
+            <span class="card-title">竿头进步</span>
+            <span class="card-key">百尺竿头</span>
+            <span class="card-src">《无门关·第四十六则》</span>
+          </a>
+        </div>
+      </section>
+      <section class="cat" id="cat-yanquan">
+        <div class="cat-hd">
+          <span class="cat-seal" aria-hidden="true">言</span>
+          <div class="cat-text">
+            <h2 class="cat-name">言诠<span class="cat-gloss">不立文字</span></h2>
+            <p class="cat-note">语言把连续的东西切成块，好用，也漏。禅宗不废语言，只是不肯让人停在语言上。这一组公案有的干脆不说话，有的把话说成绝路，落点是同一个。</p>
+          </div>
+          <span class="cat-count" data-cat-count="yanquan">4 则</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="#k-nianhua" data-go="20" data-slug="nianhua">
+            <span class="card-n">21</span>
+            <span class="card-title">世尊拈花</span>
+            <span class="card-key">教外别传</span>
+            <span class="card-src">《无门关·第六则》</span>
+          </a>
+          <a class="card" href="#k-xiangyan" data-go="21" data-slug="xiangyan">
+            <span class="card-n">22</span>
+            <span class="card-title">香严上树</span>
+            <span class="card-key">言语道断</span>
+            <span class="card-src">《无门关·第五则》</span>
+          </a>
+          <a class="card" href="#k-baishu" data-go="22" data-slug="baishu">
+            <span class="card-n">23</span>
+            <span class="card-title">庭前柏树</span>
+            <span class="card-key">目击道存</span>
+            <span class="card-src">《五灯会元·卷四》</span>
+          </a>
+          <a class="card" href="#k-shuosi" data-go="23" data-slug="shuosi">
+            <span class="card-n">24</span>
+            <span class="card-title">说似一物</span>
+            <span class="card-key">即不中</span>
+            <span class="card-src">《五灯会元·卷三》</span>
+          </a>
+        </div>
+      </section>
+      <section class="cat" id="cat-riyong">
+        <div class="cat-hd">
+          <span class="cat-seal" aria-hidden="true">常</span>
+          <div class="cat-text">
+            <h2 class="cat-name">日用<span class="cat-gloss">平常心是道</span></h2>
+            <p class="cat-note">吃饭、洗碗、走路、睡觉，行住坐卧都是道场。这一路最平实也最难做到，因为它不给你一个特别的时刻可以准备，你手边正在做的这件事就是。</p>
+          </div>
+          <span class="cat-count" data-cat-count="riyong">6 则</span>
+        </div>
+        <div class="cards">
+          <a class="card" href="#k-chachaqu" data-go="24" data-slug="chachaqu">
+            <span class="card-n">25</span>
+            <span class="card-title">吃茶去</span>
+            <span class="card-key">当下即道</span>
+            <span class="card-src">《五灯会元·卷四》</span>
+          </a>
+          <a class="card" href="#k-xibo" data-go="25" data-slug="xibo">
+            <span class="card-n">26</span>
+            <span class="card-title">洗钵去</span>
+            <span class="card-key">平常是道</span>
+            <span class="card-src">《无门关·第七则》</span>
+          </a>
+          <a class="card" href="#k-pingchang" data-go="26" data-slug="pingchang">
+            <span class="card-n">27</span>
+            <span class="card-title">平常是道</span>
+            <span class="card-key">拟向即乖</span>
+            <span class="card-src">《无门关·第十九则》</span>
+          </a>
+          <a class="card" href="#k-haori" data-go="27" data-slug="haori">
+            <span class="card-n">28</span>
+            <span class="card-title">日日是好日</span>
+            <span class="card-key">日子没有刻度</span>
+            <span class="card-src">《碧岩录·第六则》</span>
+          </a>
+          <a class="card" href="#k-huanzhuren" data-go="28" data-slug="huanzhuren">
+            <span class="card-n">29</span>
+            <span class="card-title">岩唤主人</span>
+            <span class="card-key">莫受人瞒</span>
+            <span class="card-src">《无门关·第十二则》</span>
+          </a>
+          <a class="card" href="#k-yeya" data-go="29" data-slug="yeya">
+            <span class="card-n">30</span>
+            <span class="card-title">百丈野鸭</span>
+            <span class="card-key">飞过去也</span>
+            <span class="card-src">《五灯会元·卷三》</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
     <div class="deck" id="deck" aria-live="polite">
-
-      <article class="koan is-active">
-        <div class="koan-meta"><span class="koan-num">01</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">唐代</span></div>
-        <h2 class="koan-title">吃茶去</h2>
-        <div class="koan-keyline"><span class="koan-key">当下即道</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">师问二新到：「上座曾到此间否？」云：「不曾到。」师云：「吃茶去。」又问那一人：「曾到此间否？」云：「曾到。」师云：「吃茶去。」院主问：「和尚，不曾到教伊吃茶去，即且置；曾到，为什么教伊吃茶去？」师云：「院主。」院主应诺。师云：「吃茶去。」</p>
-        <div class="koan-src">《五灯会元·卷四》</div>
+      <article class="koan is-active" id="k-gouzi" data-slug="gouzi" data-cat="foxing">
+        <div class="koan-meta"><span class="koan-num">01</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-foxing" data-jump="foxing" title="看这个范畴下的全部公案">佛性</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">狗子佛性</h2>
+        <div class="koan-keyline"><span class="koan-key">无</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">赵州和尚因僧问：「狗子还有佛性也无？」州云：「无。」</p>
+        <div class="koan-src">《无门关·第一则》</div>
         <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-1"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-1"><div><div class="koan-quote"><p>赵州对来过的、没来过的，连发问的院主，都只给三个字。他在拒绝把「到过」和「没到过」分成两等人。修行不在履历里，在你手边那杯正在凉的茶。今天我们习惯先问资历、先看数据，再决定给谁什么答案。赵州的顺序反过来，先把茶端上来，剩下的话喝完再说。</p></div></div></div>
+        <div class="koan-panel" id="panel-1"><div><div class="koan-quote"><p>经里写着一切众生悉有佛性，僧人拿这句去问赵州，等一个「有」字落地。赵州给了个「无」。他不在跟经论抬杠，他在把这个僧人从背书里揪出来。答案早就在他自己手上，他还要问，说明他要的是别人替他确认一次。赵州偏不给这个确认。</p></div></div></div>
       </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">02</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">唐代</span></div>
-        <h2 class="koan-title">风动幡动</h2>
-        <div class="koan-keyline"><span class="koan-key">心动境寂</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">时有风吹幡动，一僧曰风动，一僧曰幡动，议论不已。惠能进曰：「不是风动，不是幡动，仁者心动。」一众骇然。印宗延至上席，征诘奥义，见惠能言简理当，不由文字。宗云：「行者定非常人，久闻黄梅衣法南来，莫是行者否？」惠能曰：「不敢。」</p>
-        <div class="koan-src">《六祖坛经·行由品》</div>
+      <article class="koan" id="k-jixin" data-slug="jixin" data-cat="foxing">
+        <div class="koan-meta"><span class="koan-num">02</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-foxing" data-jump="foxing" title="看这个范畴下的全部公案">佛性</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">即心是佛</h2>
+        <div class="koan-keyline"><span class="koan-key">心即是佛</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">马祖因大梅问：「如何是佛？」祖云：「即心是佛。」</p>
+        <div class="koan-src">《无门关·第三十则》</div>
         <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-2"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-2"><div><div class="koan-quote"><p>两个僧人争的是事实，慧能指的是位置。风和幡都在动，可争论停不下来，是因为心已经站进了立场里。这句话不否认外境，只提醒你一件事，你看见的世界永远经过自己的情绪加工。下次为一件小事反复较真，先别急着找证据，先看看是谁在急。</p></div></div></div>
+        <div class="koan-panel" id="panel-2"><div><div class="koan-quote"><p>大梅问什么是佛，马祖说心就是。这句听着像抬举人，落到实处却是把话堵死了。往外找佛，找到的都是别人的佛；往里认，认的又是那个天天在打妄想的心。马祖不留中间地带，他要你在这个正在读这行字的心上直接认下来。</p></div></div></div>
       </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">03</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">南朝</span></div>
+      <article class="koan" id="k-feixin" data-slug="feixin" data-cat="foxing">
+        <div class="koan-meta"><span class="koan-num">03</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-foxing" data-jump="foxing" title="看这个范畴下的全部公案">佛性</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">非心非佛</h2>
+        <div class="koan-keyline"><span class="koan-key">连佛也放下</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">马祖因僧问：「如何是佛？」祖曰：「非心非佛。」</p>
+        <div class="koan-src">《无门关·第三十三则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-3"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-3"><div><div class="koan-quote"><p>同一个马祖，同一个问题，这回答的是非心非佛。他没有改口，他在拆自己前一句话搭起来的窝。「即心是佛」传开之后就成了口头禅，人人会说，没人再回头看自己那颗心。一句话一旦变成可以背诵的东西，它就该被打掉了。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-masanjin" data-slug="masanjin" data-cat="foxing">
+        <div class="koan-meta"><span class="koan-num">04</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-foxing" data-jump="foxing" title="看这个范畴下的全部公案">佛性</a><span class="koan-era">五代</span></div>
+        <h2 class="koan-title">麻三斤</h2>
+        <div class="koan-keyline"><span class="koan-key">佛不在别处</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">洞山和尚因僧问：「如何是佛？」山云：「麻三斤。」</p>
+        <div class="koan-src">《无门关·第十八则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-4"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-4"><div><div class="koan-quote"><p>僧人问什么是佛，洞山正在称麻，随口报了个重量。问的人心里早预备好一个庄严的答案等着对号，洞山把手边正在做的事端出来，让那个预备落空。佛没有一个专门的位置，它不比手里这三斤麻更远。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-ganshijue" data-slug="ganshijue" data-cat="foxing">
+        <div class="koan-meta"><span class="koan-num">05</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-foxing" data-jump="foxing" title="看这个范畴下的全部公案">佛性</a><span class="koan-era">五代</span></div>
+        <h2 class="koan-title">干屎橛</h2>
+        <div class="koan-keyline"><span class="koan-key">离净秽想</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">云门因僧问：「如何是佛？」门云：「干屎橛。」</p>
+        <div class="koan-src">《无门关·第二十一则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-5"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-5"><div><div class="koan-quote"><p>云门的答案比洞山更冲，同样一个问题，他给了个最脏的东西。佛性遍一切处这句话，念的时候人人点头，真把它按到污秽上，多数人就受不了。云门要的就是这一下受不了。你心里那条干净与肮脏的界线，是你自己划的。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-anxin" data-slug="anxin" data-cat="bore">
+        <div class="koan-meta"><span class="koan-num">06</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-bore" data-jump="bore" title="看这个范畴下的全部公案">般若</a><span class="koan-era">南朝</span></div>
         <h2 class="koan-title">安心</h2>
         <div class="koan-keyline"><span class="koan-key">觅心不得</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">光（慧可）立雪过膝，师悯而问曰：「汝久立雪中，当求何事？」光悲泪曰：「惟愿和尚慈悲，开甘露门，广度群品。」师曰：「诸佛无上妙道，岂小德小智、轻心慢心所能冀耶？」光曰：「我心未宁，乞师与安。」师曰：「将心来，与汝安。」曰：「觅心了不可得。」师曰：「我与汝安心竟。」</p>
-        <div class="koan-src">《景德传灯录·卷三》</div>
-        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-3"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-3"><div><div class="koan-quote"><p>慧可要的是一剂药，达摩让他先把病拿出来。一找，找不到。不安是真的，可那个「不安的心」并没有一个能交出去的实体。现代人做的很多事都是在给一个抓不住的东西加固，反复复盘，反复自证。有时候问题并没有解决，它只是从来没有那么坚固。</p></div></div></div>
-      </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">04</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">唐代</span></div>
-        <h2 class="koan-title">磨砖作镜</h2>
-        <div class="koan-keyline"><span class="koan-key">修在心地</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">开元中，有沙门道一住传法院，常日坐禅。让知是法器，往问曰：「大德坐禅图什么？」一曰：「图作佛。」让乃取一砖，于彼庵前石上磨。一曰：「磨砖作么？」让曰：「磨作镜。」一曰：「磨砖岂得成镜耶？」让曰：「磨砖既不成镜，坐禅岂得成佛？」</p>
-        <div class="koan-src">《景德传灯录·卷五》</div>
-        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-4"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-4"><div><div class="koan-quote"><p>怀让不反对坐禅，他反对把手段当成目的。砖磨得再久也不会变镜，方法错了，努力只是把错误做得更精致。今天最常见的努力陷阱正是这个形状，每天打卡，每天优化流程，却没有人肯停下来问一句，手里这块砖本来是不是镜子。</p></div></div></div>
-      </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">05</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">唐代</span></div>
-        <h2 class="koan-title">庭前柏树</h2>
-        <div class="koan-keyline"><span class="koan-key">目击道存</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">僧问：「如何是祖师西来意？」师曰：「庭前柏树子。」曰：「和尚莫将境示人。」师曰：「我不将境示人。」曰：「如何是祖师西来意？」师曰：「庭前柏树子。」</p>
-        <div class="koan-src">《五灯会元·卷四》</div>
-        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-5"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-5"><div><div class="koan-quote"><p>僧人想要一个来自西天的答案，赵州给他一棵眼前的树。这一句把问题从远方拽回此处，两次同样的回答，则是不给对方把它做成学问的机会。意义没有藏在更深的地方，它就摊在光下，你现在坐的椅子，窗外的天色。</p></div></div></div>
-      </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">06</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">唐代</span></div>
-        <h2 class="koan-title">百丈野狐</h2>
-        <div class="koan-keyline"><span class="koan-key">不昧因果</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">百丈和尚凡参次，有一老人常随众听法，众人退，老人亦退。忽一日不退，师问：「面前立者复是何人？」老人云：「某甲非人也。于过去迦叶佛时曾住此山，因学人问：『大修行底人还落因果也无？』某甲对云：『不落因果。』五百生堕野狐身。今请和尚代一转语。」师云：「不昧因果。」老人于言下大悟。</p>
-        <div class="koan-src">《无门关·第二则》</div>
+        <p class="koan-text">达磨面壁，二祖立雪断臂云：「弟子心未安，乞师安心。」磨云：「将心来，与汝安。」祖云：「觅心了不可得。」磨云：「为汝安心竟。」</p>
+        <div class="koan-src">《无门关·第四十一则》</div>
         <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-6"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-6"><div><div class="koan-quote"><p>「不落因果」听起来更高级，代价是五百世的狐身。「不昧因果」只差一个字，因果照落，只是从此对它清清楚楚。所有承诺一步跨过规律的说法都很动听，不用努力，不用承担。百丈的回答朴素得多，你照样在因果里站着，只是不再糊涂。</p></div></div></div>
+        <div class="koan-panel" id="panel-6"><div><div class="koan-quote"><p>慧可要的是一剂药，达摩让他先把病拿出来。一找，找不到。不安是真的，可那个「不安的心」并没有一个能交出去的实体。现代人做的很多事都是在给一个抓不住的东西加固，反复复盘，反复自证。有时候问题并没有解决，它只是从来没有那么坚固。</p></div></div></div>
       </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">07</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">唐代</span></div>
-        <h2 class="koan-title">香严上树</h2>
-        <div class="koan-keyline"><span class="koan-key">言语道断</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">香严和尚云：「如人上树，口衔树枝，手不攀枝，脚不踏树。树下忽有人问：『如何是祖师西来意？』不对即违他所问，若对又丧身失命。正恁么时，作么生对？」</p>
-        <div class="koan-src">《无门关·第五则》</div>
+      <article class="koan" id="k-kuoran" data-slug="kuoran" data-cat="bore">
+        <div class="koan-meta"><span class="koan-num">07</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-bore" data-jump="bore" title="看这个范畴下的全部公案">般若</a><span class="koan-era">南朝</span></div>
+        <h2 class="koan-title">廓然无圣</h2>
+        <div class="koan-keyline"><span class="koan-key">圣谛里没有圣</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">举梁武帝问达摩大师：「如何是圣谛第一义？」摩云：「廓然无圣。」帝曰：「对朕者谁？」摩云：「不识。」帝不契，达摩遂渡江至魏。</p>
+        <div class="koan-src">《碧岩录·第一则》</div>
         <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-7"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-7"><div><div class="koan-quote"><p>口衔树枝，手脚皆空，答也死，不答也死。这是一个被刻意设计成没有出路的处境。禅师并不指望一个聪明解法，他要你亲身撞上语言的尽头。人生难办的事大多是这个结构，怎么选都有代价。到那一刻，救你的是敢松口的那一下，话术再漂亮也接不住。</p></div></div></div>
+        <div class="koan-panel" id="panel-7"><div><div class="koan-quote"><p>梁武帝造寺、度僧、写经，攒了一辈子功德，等达摩夸一句。达摩说圣谛第一义里没有圣。武帝下意识追问，那站在朕面前的这位又是谁，达摩说不认识。这场对话谈崩，是因为一个人在算账，另一个人根本不用这本账。</p></div></div></div>
       </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">08</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">唐代</span></div>
+      <article class="koan" id="k-podianxin" data-slug="podianxin" data-cat="bore">
+        <div class="koan-meta"><span class="koan-num">08</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-bore" data-jump="bore" title="看这个范畴下的全部公案">般若</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">婆子点心</h2>
+        <div class="koan-keyline"><span class="koan-key">三心不可得</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">德山担青龙疏钞出蜀，至澧阳路上，见一婆子卖饼，因息肩买饼点心。婆指担曰：「这个是甚么文字？」师曰：「青龙疏钞。」婆曰：「讲何经？」师曰：「金刚经。」婆曰：「我有一问，你若答得，施与点心；若答不得，且别处去。金刚经道：『过去心不可得，现在心不可得，未来心不可得。』未审上座点那个心？」师无语。</p>
+        <div class="koan-src">《五灯会元·卷七》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-8"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-8"><div><div class="koan-quote"><p>德山扛着一担《金刚经》注疏南下，本来是要去砸禅宗的场子。路上一个卖饼的老太太，拿他自己讲了半辈子的那部经问他，三心都不可得，你点的是哪个心。那句经文他讲得出来，只是从没在自己身上验过。学问在纸上站得住，换到人身上就塌了。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-wuyiwu" data-slug="wuyiwu" data-cat="bore">
+        <div class="koan-meta"><span class="koan-num">09</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-bore" data-jump="bore" title="看这个范畴下的全部公案">般若</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">本来无一物</h2>
+        <div class="koan-keyline"><span class="koan-key">无物可染</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">惠能偈曰：「菩提本无树，明镜亦非台。本来无一物，何处惹尘埃。」书此偈已，徒众总惊，无不嗟讶。祖见众人惊怪，恐人损害，遂将鞋擦了偈，曰：「亦未见性。」众以为然。</p>
+        <div class="koan-src">《六祖坛经·行由品》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-9"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-9"><div><div class="koan-quote"><p>神秀写时时勤拂拭，慧能接了一句本来没有东西可染。这两句常被摆成高下，可五祖当场说慧能这偈也未见性，还用鞋把它擦掉了。擦掉是护他，也是提醒。一句话说得再彻底，写到墙上就成了新的尘埃。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-fengfan" data-slug="fengfan" data-cat="buer">
+        <div class="koan-meta"><span class="koan-num">10</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-buer" data-jump="buer" title="看这个范畴下的全部公案">不二</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">风动幡动</h2>
+        <div class="koan-keyline"><span class="koan-key">心动境寂</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">六祖因风飏刹幡，有二僧对论，一云幡动，一云风动，往复曾未契理。祖云：「不是风动，不是幡动，仁者心动。」二僧悚然。</p>
+        <div class="koan-src">《无门关·第二十九则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-10"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-10"><div><div class="koan-quote"><p>两个僧人争的是事实，慧能指的是位置。风和幡都在动，可争论停不下来，是因为心已经站进了立场里。这句话不否认外境，只提醒你一件事，你看见的世界永远经过自己的情绪加工。下次为一件小事反复较真，先别急着找证据，先看看是谁在急。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-zhanmao" data-slug="zhanmao" data-cat="buer">
+        <div class="koan-meta"><span class="koan-num">11</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-buer" data-jump="buer" title="看这个范畴下的全部公案">不二</a><span class="koan-era">唐代</span></div>
         <h2 class="koan-title">南泉斩猫</h2>
         <div class="koan-keyline"><span class="koan-key">斩断分别</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">南泉和尚因东西堂争猫儿，泉乃提起云：「大众道得即救，道不得即斩却也。」众无对，泉遂斩之。晚，赵州外归，泉举似州，州乃脱履安头上而出。泉云：「子若在，即救得猫儿。」</p>
+        <p class="koan-text">南泉和尚因东西两堂争猫儿，泉乃提起云：「大众道得即救，道不得即斩却也。」众无对，泉遂斩之。晚，赵州外归，泉举似州，州乃脱履安头上而出。泉云：「子若在，即救得猫儿。」</p>
         <div class="koan-src">《无门关·第十四则》</div>
-        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-8"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-8"><div><div class="koan-quote"><p>这是最不好读的一则。两堂僧人争的哪里是猫，争的是归谁。南泉举刀，斩的是那个分别的念头。赵州把鞋顶在头上走出去，用一个彻底不讲道理的动作回应一场彻底不讲道理的争执。公案不劝人效仿那把刀，它逼你看清一件事，多少争夺到最后，标的物本身早已无关紧要。</p></div></div></div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-11"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-11"><div><div class="koan-quote"><p>这是最不好读的一则。两堂僧人争的哪里是猫，争的是归谁。南泉举刀，斩的是那个分别的念头。赵州把鞋顶在头上走出去，用一个彻底不讲道理的动作回应一场彻底不讲道理的争执。公案不劝人效仿那把刀，它逼你看清一件事，多少争夺到最后，标的物本身早已无关紧要。</p></div></div></div>
       </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">09</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">唐代</span></div>
-        <h2 class="koan-title">洗钵去</h2>
-        <div class="koan-keyline"><span class="koan-key">平常是道</span><span class="koan-gradient" aria-hidden="true"></span></div>
-        <p class="koan-text">僧问赵州：「某甲乍入丛林，乞师指示。」州云：「吃粥了也未？」僧云：「吃粥了也。」州云：「洗钵盂去。」其僧有省。无门曰：「赵州开口见胆，露出心肝。者僧听事不真，唤钟作瓮。」</p>
-        <div class="koan-src">《无门关·第七则》</div>
-        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-9"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-9"><div><div class="koan-quote"><p>新来的僧人求一句指点，赵州先问他吃了没有，再让他去洗碗。修行没有另外一个入口，它就在吃饭洗碗的次序里。我们总想先拿到一套方法再开始生活，赵州的顺序反过来，先把碗洗干净，方法会在洗的过程里自己出现。</p></div></div></div>
+      <article class="koan" id="k-busishane" data-slug="busishane" data-cat="buer">
+        <div class="koan-meta"><span class="koan-num">12</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-buer" data-jump="buer" title="看这个范畴下的全部公案">不二</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">不思善恶</h2>
+        <div class="koan-keyline"><span class="koan-key">本来面目</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">六祖因明上座趁至大庾岭，祖见明至，即掷衣钵于石上云：「此衣表信，可力争耶？任君将去。」明遂举之如山不动，踟蹰悚栗。明曰：「我来求法，非为衣也，愿行者开示。」祖云：「不思善，不思恶，正与么时，那个是明上座本来面目？」明当下大悟。</p>
+        <div class="koan-src">《无门关·第二十三则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-12"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-12"><div><div class="koan-quote"><p>惠明追了一路要抢衣钵，六祖把衣钵放在石头上让他拿，他搬不动。搬不动的那一刻人才软下来，改口求法。六祖等的就是这一刻，才问出那句话，善恶两头都不落的时候，你原来那张脸是什么样。人只有在算计失效的时候，才肯往里看一眼。</p></div></div></div>
       </article>
-
-      <article class="koan">
-        <div class="koan-meta"><span class="koan-num">10</span><span class="koan-tick" aria-hidden="true"></span><span class="koan-era">宋代</span></div>
+      <article class="koan" id="k-juanlian" data-slug="juanlian" data-cat="buer">
+        <div class="koan-meta"><span class="koan-num">13</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-buer" data-jump="buer" title="看这个范畴下的全部公案">不二</a><span class="koan-era">五代</span></div>
+        <h2 class="koan-title">二僧卷帘</h2>
+        <div class="koan-keyline"><span class="koan-key">一得一失</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">清凉大法眼，因僧斋前上参，眼以手指帘。时有二僧同去卷帘，眼曰：「一得一失。」</p>
+        <div class="koan-src">《无门关·第二十六则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-13"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-13"><div><div class="koan-quote"><p>法眼指了一下帘子，两个僧人一起上去卷。他只说一得一失，没说谁得谁失，也没打算说。评语一落地，听的人立刻开始分自己是哪一个，这一分，两个都掉进去了。要留意的是心里那一下急着站队的动静。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-yehu" data-slug="yehu" data-cat="yinguo">
+        <div class="koan-meta"><span class="koan-num">14</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-yinguo" data-jump="yinguo" title="看这个范畴下的全部公案">因果</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">百丈野狐</h2>
+        <div class="koan-keyline"><span class="koan-key">不昧因果</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">百丈和尚凡参次，有一老人常随众听法，众人退，老人亦退。忽一日不退，师遂问：「面前立者复是何人？」老人云：「某甲非人也。于过去迦叶佛时曾住此山，因学人问：『大修行底人还落因果也无？』某甲对云：『不落因果。』五百生堕野狐身。今请和尚代一转语。」师云：「不昧因果。」老人于言下大悟。</p>
+        <div class="koan-src">节自《无门关·第二则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-14"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-14"><div><div class="koan-quote"><p>「不落因果」听起来更高级，代价是五百世的狐身。「不昧因果」只差一个字，因果照落，只是从此对它清清楚楚。所有承诺一步跨过规律的说法都很动听，不用努力，不用承担。百丈的回答朴素得多，你照样在因果里站着，只是不再糊涂。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-datong" data-slug="datong" data-cat="yinguo">
+        <div class="koan-meta"><span class="koan-num">15</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-yinguo" data-jump="yinguo" title="看这个范畴下的全部公案">因果</a><span class="koan-era">五代</span></div>
+        <h2 class="koan-title">大通智胜</h2>
+        <div class="koan-keyline"><span class="koan-key">坐十劫不成佛</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">兴阳让和尚因僧问：「大通智胜佛，十劫坐道场，佛法不现前，不得成佛道，时如何？」让曰：「其问甚谛当。」僧云：「既是坐道场，为甚么不得成佛道？」让曰：「为伊不成佛。」</p>
+        <div class="koan-src">《无门关·第九则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-15"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-15"><div><div class="koan-quote"><p>僧人被经里一个说法卡住了，一尊佛坐了十劫的道场，怎么还没成佛。兴阳让先夸他问得好，再给了个不讲理的答案，因为他不成佛。这句把「坐够时间就能成」的算法整个抽掉了。修行不是攒够工时就自动兑现的东西，它没有那条兑换线。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-mozhuan" data-slug="mozhuan" data-cat="fangbian">
+        <div class="koan-meta"><span class="koan-num">16</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-fangbian" data-jump="fangbian" title="看这个范畴下的全部公案">方便</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">磨砖作镜</h2>
+        <div class="koan-keyline"><span class="koan-key">修在心地</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">开元中有沙门道一，在衡岳山常习坐禅。师知是法器，往问曰：「大德坐禅图甚么？」一曰：「图作佛。」师乃取一砖，于彼庵前石上磨。一曰：「磨作甚么？」师曰：「磨作镜。」一曰：「磨砖岂得成镜邪？」师曰：「磨砖既不成镜，坐禅岂得作佛？」</p>
+        <div class="koan-src">《五灯会元·卷三》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-16"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-16"><div><div class="koan-quote"><p>怀让不反对坐禅，他反对把手段当成目的。砖磨得再久也不会变镜，方法错了，努力只是把错误做得更精致。今天最常见的努力陷阱正是这个形状，每天打卡，每天优化流程，却没有人肯停下来问一句，手里这块砖本来是不是镜子。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-jushu" data-slug="jushu" data-cat="fangbian">
+        <div class="koan-meta"><span class="koan-num">17</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-fangbian" data-jump="fangbian" title="看这个范畴下的全部公案">方便</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">俱胝竖指</h2>
+        <div class="koan-keyline"><span class="koan-key">学来的与长出来的</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">俱胝和尚凡有诘问，唯举一指。后有童子，因外人问：「和尚说何法要？」童子亦竖指头。胝闻，遂以刃断其指，童子负痛号哭而去。胝复召之，童子回首，胝却竖起指，童子忽然领悟。</p>
+        <div class="koan-src">《无门关·第三则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-17"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-17"><div><div class="koan-quote"><p>俱胝一辈子只用一根手指答问，童子学得有模有样。俱胝一刀切了童子的指头。童子痛哭着回头，俱胝再竖起自己那根指，童子当下醒了。学来的动作和自己长出来的动作，外形一模一样，代价差一根手指。这一则读着很不舒服，本来也不该舒服。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-danxia" data-slug="danxia" data-cat="fangbian">
+        <div class="koan-meta"><span class="koan-num">18</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-fangbian" data-jump="fangbian" title="看这个范畴下的全部公案">方便</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">丹霞烧佛</h2>
+        <div class="koan-keyline"><span class="koan-key">木佛无舍利</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">后于慧林寺遇天大寒，取木佛烧火向。院主诃曰：「何得烧我木佛？」师以杖子拨灰曰：「吾烧取舍利。」主曰：「木佛何有舍利？」师曰：「既无舍利，更取两尊烧。」</p>
+        <div class="koan-src">《五灯会元·卷五》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-18"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-18"><div><div class="koan-quote"><p>天冷，丹霞把木佛劈了烤火。院主骂他，他拨着灰说在烧舍利。院主说木头哪来的舍利，丹霞就说，那再搬两尊来烧。他不在亵渎，他在问院主一句话，你拜的到底是佛，还是这块木头。守规矩的人常常守到最后，手里只剩下规矩。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-shaoan" data-slug="shaoan" data-cat="fangbian">
+        <div class="koan-meta"><span class="koan-num">19</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-fangbian" data-jump="fangbian" title="看这个范畴下的全部公案">方便</a><span class="koan-era">宋代</span></div>
         <h2 class="koan-title">婆子烧庵</h2>
         <div class="koan-keyline"><span class="koan-key">枯木寒岩</span><span class="koan-gradient" aria-hidden="true"></span></div>
         <p class="koan-text">昔有婆子供养一庵主，经二十年，常令一二八女子送饭给侍。一日，令女子抱定曰：「正恁么时如何？」主曰：「枯木倚寒岩，三冬无暖气。」女子举似婆。婆曰：「我二十年只供养得个俗汉！」遂遣出，烧却庵。</p>
         <div class="koan-src">《五灯会元·卷六》</div>
-        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-10"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
-        <div class="koan-panel" id="panel-10"><div><div class="koan-quote"><p>二十年供养，换来一句「枯木倚寒岩」，老婆子当场烧庵。庵主守住了戒，却守成了石头，没有欲望，也没有温度。清净是感受得到却不被牵走，不是感受不到。冷淡常被误认成修养，它更可能只是把自己关掉了。</p></div></div></div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-19"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-19"><div><div class="koan-quote"><p>二十年供养，换来一句「枯木倚寒岩」，老婆子当场烧庵。庵主守住了戒，却守成了石头，没有欲望，也没有温度。清净是感受得到却不被牵走，不是感受不到。冷淡常被误认成修养，它更可能只是把自己关掉了。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-gantou" data-slug="gantou" data-cat="fangbian">
+        <div class="koan-meta"><span class="koan-num">20</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-fangbian" data-jump="fangbian" title="看这个范畴下的全部公案">方便</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">竿头进步</h2>
+        <div class="koan-keyline"><span class="koan-key">百尺竿头</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">石霜和尚云：「百尺竿头，如何进步？」又古德云：「百尺竿头坐底人，虽然得入未为真。百尺竿头须进步，十方世界现全身。」</p>
+        <div class="koan-src">《无门关·第四十六则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-20"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-20"><div><div class="koan-quote"><p>百尺竿头已经是所有人仰望的高处，石霜问，到了这儿再往哪走。古人接的那句更狠，坐在竿头上的人看着到家了，其实还差着。要往前迈那一步，脚下没有东西接。这一则说的是那种最难放手的处境，你已经站上了自己挣来的位置，而它正好是最后一层壳。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-nianhua" data-slug="nianhua" data-cat="yanquan">
+        <div class="koan-meta"><span class="koan-num">21</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-yanquan" data-jump="yanquan" title="看这个范畴下的全部公案">言诠</a><span class="koan-era">佛世</span></div>
+        <h2 class="koan-title">世尊拈花</h2>
+        <div class="koan-keyline"><span class="koan-key">教外别传</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">世尊昔在灵山会上，拈花示众。是时众皆默然，惟迦叶尊者破颜微笑。世尊云：「吾有正法眼藏，涅槃妙心，实相无相，微妙法门，不立文字，教外别传，付嘱摩诃迦叶。」</p>
+        <div class="koan-src">《无门关·第六则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-21"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-21"><div><div class="koan-quote"><p>灵山会上，佛不说话，举起一枝花。满场没人吭声，只有迦叶笑了一下，这一笑就把法接过去了。禅宗后来讲不立文字、教外别传，源头就在这里。有些东西说出口的那一刹那已经走样，能接住的人不用听你说完。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-xiangyan" data-slug="xiangyan" data-cat="yanquan">
+        <div class="koan-meta"><span class="koan-num">22</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-yanquan" data-jump="yanquan" title="看这个范畴下的全部公案">言诠</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">香严上树</h2>
+        <div class="koan-keyline"><span class="koan-key">言语道断</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">香严和尚云：「如人上树，口衔树枝，手不攀枝，脚不踏树。树下有人问西来意，不对即违他所问，若对又丧身失命。正恁么时，作么生对？」</p>
+        <div class="koan-src">《无门关·第五则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-22"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-22"><div><div class="koan-quote"><p>口衔树枝，手脚皆空，答也死，不答也死。这是一个被刻意设计成没有出路的处境。禅师并不指望一个聪明解法，他要你亲身撞上语言的尽头。人生难办的事大多是这个结构，怎么选都有代价。到那一刻，救你的是敢松口的那一下，话术再漂亮也接不住。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-baishu" data-slug="baishu" data-cat="yanquan">
+        <div class="koan-meta"><span class="koan-num">23</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-yanquan" data-jump="yanquan" title="看这个范畴下的全部公案">言诠</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">庭前柏树</h2>
+        <div class="koan-keyline"><span class="koan-key">目击道存</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">问：「如何是祖师西来意？」师曰：「庭前柏树子。」曰：「和尚莫将境示人。」师曰：「我不将境示人。」曰：「如何是祖师西来意？」师曰：「庭前柏树子。」</p>
+        <div class="koan-src">《五灯会元·卷四》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-23"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-23"><div><div class="koan-quote"><p>僧人想要一个来自西天的答案，赵州给他一棵眼前的树。这一句把问题从远方拽回此处，两次同样的回答，则是不给对方把它做成学问的机会。意义没有藏在更深的地方，它就摊在光下，你现在坐的椅子，窗外的天色。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-shuosi" data-slug="shuosi" data-cat="yanquan">
+        <div class="koan-meta"><span class="koan-num">24</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-yanquan" data-jump="yanquan" title="看这个范畴下的全部公案">言诠</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">说似一物</h2>
+        <div class="koan-keyline"><span class="koan-key">即不中</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">祖问：「甚么处来？」曰：「嵩山来。」祖曰：「甚么物恁么来？」师无语。遂经八载，忽然有省，乃白祖曰：「某甲有个会处。」祖曰：「作么生？」师曰：「说似一物即不中。」祖曰：「还假修证否？」师曰：「修证则不无，污染即不得。」</p>
+        <div class="koan-src">《五灯会元·卷三》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-24"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-24"><div><div class="koan-quote"><p>怀让在六祖门下待了八年，才敢开口说自己有个会处。六祖问是什么，他说，说成任何一样东西都不对。六祖再追问还要不要修证，他说修证是有的，只是不能沾染。这段对话两头都堵上了，不许你把它说成一个东西，也不许你借这句话偷懒不修。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-chachaqu" data-slug="chachaqu" data-cat="riyong">
+        <div class="koan-meta"><span class="koan-num">25</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-riyong" data-jump="riyong" title="看这个范畴下的全部公案">日用</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">吃茶去</h2>
+        <div class="koan-keyline"><span class="koan-key">当下即道</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">师问新到：「曾到此间么？」曰：「曾到。」师曰：「吃茶去。」又问僧，僧曰：「不曾到。」师曰：「吃茶去。」后院主问曰：「为甚么曾到也云吃茶去，不曾到也云吃茶去？」师召院主，主应喏。师曰：「吃茶去。」</p>
+        <div class="koan-src">《五灯会元·卷四》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-25"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-25"><div><div class="koan-quote"><p>赵州对来过的、没来过的，连发问的院主，都只给三个字。他在拒绝把「到过」和「没到过」分成两等人。修行不在履历里，在你手边那杯正在凉的茶。今天我们习惯先问资历、先看数据，再决定给谁什么答案。赵州的顺序反过来，先把茶端上来，剩下的话喝完再说。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-xibo" data-slug="xibo" data-cat="riyong">
+        <div class="koan-meta"><span class="koan-num">26</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-riyong" data-jump="riyong" title="看这个范畴下的全部公案">日用</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">洗钵去</h2>
+        <div class="koan-keyline"><span class="koan-key">平常是道</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">赵州因僧问：「某甲乍入丛林，乞师指示。」州云：「吃粥了也未？」僧云：「吃粥了也。」州云：「洗钵盂去。」其僧有省。</p>
+        <div class="koan-src">《无门关·第七则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-26"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-26"><div><div class="koan-quote"><p>新来的僧人求一句指点，赵州先问他吃了没有，再让他去洗碗。修行没有另外一个入口，它就在吃饭洗碗的次序里。我们总想先拿到一套方法再开始生活，赵州的顺序反过来，先把碗洗干净，方法会在洗的过程里自己出现。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-pingchang" data-slug="pingchang" data-cat="riyong">
+        <div class="koan-meta"><span class="koan-num">27</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-riyong" data-jump="riyong" title="看这个范畴下的全部公案">日用</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">平常是道</h2>
+        <div class="koan-keyline"><span class="koan-key">拟向即乖</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">南泉因赵州问：「如何是道？」泉云：「平常心是道。」州云：「还可趣向否？」泉云：「拟向即乖。」州云：「不拟争知是道？」泉云：「道不属知，不属不知。知是妄觉，不知是无记。若真达不拟之道，犹如太虚廓然洞豁，岂可强是非也。」州于言下顿悟。</p>
+        <div class="koan-src">《无门关·第十九则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-27"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-27"><div><div class="koan-quote"><p>赵州问什么是道，南泉说平常心就是。赵州追问那能不能朝它去，南泉说一起心去够就偏了。最难的是后半段，道不属于知，也不属于不知，知是妄觉，不知是无记。想明白它，落在知的一边；干脆不想，落在无记的一边。两边都不站，那就是平常。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-haori" data-slug="haori" data-cat="riyong">
+        <div class="koan-meta"><span class="koan-num">28</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-riyong" data-jump="riyong" title="看这个范畴下的全部公案">日用</a><span class="koan-era">五代</span></div>
+        <h2 class="koan-title">日日是好日</h2>
+        <div class="koan-keyline"><span class="koan-key">日子没有刻度</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">举云门垂语云：「十五日已前不问汝，十五日已后道将一句来。」自代云：「日日是好日。」</p>
+        <div class="koan-src">《碧岩录·第六则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-28"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-28"><div><div class="koan-quote"><p>云门先设一道题，十五号之前的不问你，十五号之后你说一句来。没人接得住，他自己给了五个字。这话不是劝人乐观。乐观是拿好日子去盖坏日子，云门说的是，日子本身没有好坏这个刻度，是你天天在给它打分。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-huanzhuren" data-slug="huanzhuren" data-cat="riyong">
+        <div class="koan-meta"><span class="koan-num">29</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-riyong" data-jump="riyong" title="看这个范畴下的全部公案">日用</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">岩唤主人</h2>
+        <div class="koan-keyline"><span class="koan-key">莫受人瞒</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">瑞岩彦和尚每日自唤主人公，复自应诺，乃云：「惺惺著。」「喏。」「他时异日，莫受人瞒。」「喏，喏。」</p>
+        <div class="koan-src">《无门关·第十二则》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-29"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-29"><div><div class="koan-quote"><p>瑞岩每天自己喊自己一声主人公，自己应一声，再叮嘱一句别受人瞒。听起来像个怪癖。可人一天里有多少时候是醒着的，又有多少时候是被情绪、习惯和别人的期待推着走。他这个动作笨，笨得有用，笨到你没法在心里绕过去。</p></div></div></div>
+      </article>
+      <article class="koan" id="k-yeya" data-slug="yeya" data-cat="riyong">
+        <div class="koan-meta"><span class="koan-num">30</span><span class="koan-tick" aria-hidden="true"></span><a class="koan-cat" href="#cat-riyong" data-jump="riyong" title="看这个范畴下的全部公案">日用</a><span class="koan-era">唐代</span></div>
+        <h2 class="koan-title">百丈野鸭</h2>
+        <div class="koan-keyline"><span class="koan-key">飞过去也</span><span class="koan-gradient" aria-hidden="true"></span></div>
+        <p class="koan-text">师侍马祖行次，见一群野鸭飞过。祖曰：「是甚么？」师曰：「野鸭子。」祖曰：「甚处去也？」师曰：「飞过去也。」祖遂把师鼻扭，负痛失声。祖曰：「又道飞过去也。」师于言下有省。</p>
+        <div class="koan-src">《五灯会元·卷三》</div>
+        <button class="koan-toggle" type="button" aria-expanded="false" aria-controls="panel-30"><span class="koan-sign" aria-hidden="true">＋</span><span>现代解读</span><span class="koan-kbd" aria-hidden="true">space</span></button>
+        <div class="koan-panel" id="panel-30"><div><div class="koan-quote"><p>一群野鸭飞过去，马祖问是什么，百丈说野鸭子。马祖再问哪儿去了，百丈说飞过去了。马祖一把拧住他的鼻子，疼得他叫出声，马祖说，你不是说飞过去了吗。鸭子确实飞走了，疼是现在的。人多半活在那句「已经过去了」的复述里，鼻子被拧的这一下才叫当下。</p></div></div></div>
       </article>
 
     </div>
@@ -541,47 +1091,120 @@ a:hover{color:var(--cinnabar);}
     <nav class="pager" aria-label="公案翻页">
       <button class="arrow" type="button" data-dir="-1" aria-label="上一则">←</button>
       <div class="dots" id="dots"></div>
+      <a class="pager-chip" id="pager-chip" href="#mulu">目录</a>
       <button class="arrow" type="button" data-dir="1" aria-label="下一则">→</button>
     </nav>
 
-    <p class="hint"><span class="hint-swipe">左右滑动翻页</span><span class="hint-key">← → 翻页 &nbsp;·&nbsp; SPACE 展开解读</span></p>
+    <p class="hint"><span class="hint-swipe">左右滑动翻页</span><span class="hint-key">← → 翻页 &nbsp;·&nbsp; SPACE 展开解读 &nbsp;·&nbsp; M 目录</span></p>
+
   </main>
 
   <footer class="ft">
-    <div>公案原文皆出典籍，解读为个人一家之言。</div>
+    <div>公案原文皆出典籍，逐字对过底本，只做繁转简与断句。范畴划分与解读为个人一家之言。</div>
     <a href="/">方拓 · tonyfang.top ↗</a>
   </footer>
 
 </div>
 
 <script>
+window.CHAN = {"koans":[{"s":"gouzi","n":"01","t":"狗子佛性","c":"foxing"},{"s":"jixin","n":"02","t":"即心是佛","c":"foxing"},{"s":"feixin","n":"03","t":"非心非佛","c":"foxing"},{"s":"masanjin","n":"04","t":"麻三斤","c":"foxing"},{"s":"ganshijue","n":"05","t":"干屎橛","c":"foxing"},{"s":"anxin","n":"06","t":"安心","c":"bore"},{"s":"kuoran","n":"07","t":"廓然无圣","c":"bore"},{"s":"podianxin","n":"08","t":"婆子点心","c":"bore"},{"s":"wuyiwu","n":"09","t":"本来无一物","c":"bore"},{"s":"fengfan","n":"10","t":"风动幡动","c":"buer"},{"s":"zhanmao","n":"11","t":"南泉斩猫","c":"buer"},{"s":"busishane","n":"12","t":"不思善恶","c":"buer"},{"s":"juanlian","n":"13","t":"二僧卷帘","c":"buer"},{"s":"yehu","n":"14","t":"百丈野狐","c":"yinguo"},{"s":"datong","n":"15","t":"大通智胜","c":"yinguo"},{"s":"mozhuan","n":"16","t":"磨砖作镜","c":"fangbian"},{"s":"jushu","n":"17","t":"俱胝竖指","c":"fangbian"},{"s":"danxia","n":"18","t":"丹霞烧佛","c":"fangbian"},{"s":"shaoan","n":"19","t":"婆子烧庵","c":"fangbian"},{"s":"gantou","n":"20","t":"竿头进步","c":"fangbian"},{"s":"nianhua","n":"21","t":"世尊拈花","c":"yanquan"},{"s":"xiangyan","n":"22","t":"香严上树","c":"yanquan"},{"s":"baishu","n":"23","t":"庭前柏树","c":"yanquan"},{"s":"shuosi","n":"24","t":"说似一物","c":"yanquan"},{"s":"chachaqu","n":"25","t":"吃茶去","c":"riyong"},{"s":"xibo","n":"26","t":"洗钵去","c":"riyong"},{"s":"pingchang","n":"27","t":"平常是道","c":"riyong"},{"s":"haori","n":"28","t":"日日是好日","c":"riyong"},{"s":"huanzhuren","n":"29","t":"岩唤主人","c":"riyong"},{"s":"yeya","n":"30","t":"百丈野鸭","c":"riyong"}],"cats":[{"id":"foxing","name":"佛性"},{"id":"bore","name":"般若"},{"id":"buer","name":"不二"},{"id":"yinguo","name":"因果"},{"id":"fangbian","name":"方便"},{"id":"yanquan","name":"言诠"},{"id":"riyong","name":"日用"}]};
 (function () {
   var root = document.documentElement;
+  var D = window.CHAN;
   var deck = document.getElementById('deck');
+  var board = document.getElementById('board');
   var dotsBox = document.getElementById('dots');
   var count = document.getElementById('count');
-  if (!deck || !dotsBox || !count) { root.classList.remove('js'); return; }
+  var viewBtn = document.getElementById('view-toggle');
+  var chip = document.getElementById('pager-chip');
+  var readOut = document.getElementById('read-count');
+  var resetBtn = document.getElementById('reset-read');
 
+  if (!D || !deck || !board || !dotsBox || !count) { root.classList.remove('js'); return; }
   var koans = Array.prototype.slice.call(deck.querySelectorAll('.koan'));
-  if (koans.length < 2) { root.classList.remove('js'); return; }
+  if (koans.length !== D.koans.length || koans.length < 2) { root.classList.remove('js'); return; }
 
   var TOTAL = koans.length;
+  var catName = {};
+  D.cats.forEach(function (c) { catName[c.id] = c.name; });
+  var bySlug = {};
+  D.koans.forEach(function (k, i) { bySlug[k.s] = i; });
+
   var cur = 0;
   var busy = false;
   var touchX = 0, touchY = 0;
 
-  // 进度点。没有 JS 的时候整条翻页控件是藏起来的，所以点也在这里才建。
-  var dots = koans.map(function (_, i) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'dot';
-    b.setAttribute('aria-label', '第 ' + (i + 1) + ' 则');
-    b.addEventListener('click', function () { goTo(i); });
-    dotsBox.appendChild(b);
-    return b;
-  });
+  // ── 读过的记在本机。换设备不同步，也不上报，就是给自己看的一个记号 ──
+  var KEY = 'chan:read';
+  var read = {};
+  try {
+    (JSON.parse(localStorage.getItem(KEY) || '[]') || []).forEach(function (s) { read[s] = 1; });
+  } catch (e) { read = {}; }
 
-  function pad(n) { return (n + 1 < 10 ? '0' : '') + (n + 1); }
+  function saveRead() {
+    try { localStorage.setItem(KEY, JSON.stringify(Object.keys(read))); } catch (e) {}
+  }
+
+  var cards = Array.prototype.slice.call(board.querySelectorAll('.card'));
+
+  function paintRead() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var hit = !!read[c.dataset.slug];
+      if (hit) n++;
+      c.classList.toggle('is-read', hit);
+    });
+    if (readOut) readOut.textContent = '读过 ' + n + ' / ' + TOTAL;
+  }
+
+  function markRead(i) {
+    var s = D.koans[i].s;
+    if (read[s]) return;
+    read[s] = 1;
+    saveRead();
+    paintRead();
+  }
+
+  // ── 进度点。按范畴分组，组间插一个空档，一眼看得出读到哪个范畴 ──
+  var dots = [];
+  (function buildDots() {
+    var prev = null;
+    D.koans.forEach(function (k, i) {
+      if (prev !== null && k.c !== prev) {
+        var gap = document.createElement('span');
+        gap.className = 'dot-gap';
+        gap.setAttribute('aria-hidden', 'true');
+        dotsBox.appendChild(gap);
+      }
+      prev = k.c;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'dot';
+      b.setAttribute('aria-label', '第 ' + (i + 1) + ' 则 ' + k.t + '（' + catName[k.c] + '）');
+      b.addEventListener('click', function () { goTo(i); });
+      dotsBox.appendChild(b);
+      dots.push(b);
+    });
+  })();
+
+  // ── 视图 ────────────────────────────────────────────────────────
+  function view() { return document.body.dataset.view === 'board' ? 'board' : 'read'; }
+
+  function setView(v) {
+    document.body.dataset.view = v;
+    var toBoard = v !== 'board';
+    if (viewBtn) viewBtn.textContent = toBoard ? '目录' : '逐则读';
+    if (viewBtn) viewBtn.setAttribute('href', toBoard ? '#mulu' : '#k-' + D.koans[cur].s);
+    if (chip) chip.setAttribute('href', '#mulu');
+    paintCount();
+  }
+
+  function paintCount() {
+    count.textContent = view() === 'board'
+      ? TOTAL + ' 则'
+      : D.koans[cur].n + ' / ' + TOTAL;
+    if (chip) chip.textContent = catName[D.koans[cur].c] + ' · ' + D.koans[cur].n + '/' + TOTAL;
+  }
 
   function paint() {
     koans.forEach(function (el, i) { el.classList.toggle('is-active', i === cur); });
@@ -589,9 +1212,11 @@ a:hover{color:var(--cinnabar);}
       if (i === cur) { d.setAttribute('aria-current', 'true'); }
       else { d.removeAttribute('aria-current'); }
     });
-    count.textContent = pad(cur) + ' / ' + TOTAL;
+    paintCount();
+    markRead(cur);
   }
 
+  // ── 翻页 ────────────────────────────────────────────────────────
   function closePanel(el) {
     var panel = el.querySelector('.koan-panel');
     var toggle = el.querySelector('.koan-toggle');
@@ -622,6 +1247,7 @@ a:hover{color:var(--cinnabar);}
       el.style.setProperty('--shift', (40 * dir) + 'px');
       el.classList.add('phase-pre');
       paint();
+      stamp();
 
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
@@ -633,8 +1259,12 @@ a:hover{color:var(--cinnabar);}
     }, 200);
   }
 
-  function nav(dir) { slide((cur + dir + TOTAL) % TOTAL, dir); }
-  function goTo(i) { if (i !== cur) slide(i, i > cur ? 1 : -1); }
+  function nav(dir) { if (view() === 'read') slide((cur + dir + TOTAL) % TOTAL, dir); }
+
+  function goTo(i) {
+    if (view() !== 'read') { jump('#k-' + D.koans[i].s, true); return; }
+    if (i !== cur) slide(i, i > cur ? 1 : -1);
+  }
 
   function toggle(el) {
     var panel = el.querySelector('.koan-panel');
@@ -646,6 +1276,44 @@ a:hover{color:var(--cinnabar);}
     btn.querySelector('.koan-sign').textContent = open ? '－' : '＋';
   }
 
+  // ── 地址栏 ──────────────────────────────────────────────────────
+  // 翻页只换地址不留历史（replaceState），点目录、点卡片才进历史，
+  // 这样浏览器的后退键退的是「我从哪个视图来的」，不是「我翻过几页」。
+  function stamp() {
+    try { history.replaceState(null, '', '#k-' + D.koans[cur].s); } catch (e) {}
+    if (viewBtn && view() === 'read') viewBtn.setAttribute('href', '#mulu');
+  }
+
+  function jump(hash, push) {
+    try {
+      if (push) history.pushState(null, '', hash);
+      else history.replaceState(null, '', hash);
+    } catch (e) {}
+    route();
+  }
+
+  function scrollToCat(id) {
+    var sec = document.getElementById('cat-' + id);
+    if (sec) sec.scrollIntoView({block: 'start'});
+  }
+
+  function route() {
+    var h = (location.hash || '').replace(/^#/, '');
+    if (h === 'mulu') { setView('board'); window.scrollTo(0, 0); return; }
+    if (h.indexOf('cat-') === 0) { setView('board'); scrollToCat(h.slice(4)); return; }
+    if (h.indexOf('k-') === 0 && bySlug[h.slice(2)] !== undefined) {
+      var i = bySlug[h.slice(2)];
+      setView('read');
+      if (i !== cur) { cur = i; koans.forEach(function (el, j) { el.classList.toggle('is-active', j === i); }); }
+      paint();
+      window.scrollTo(0, 0);
+      return;
+    }
+    setView('read');
+    paint();
+  }
+
+  // ── 绑事件 ──────────────────────────────────────────────────────
   koans.forEach(function (el) {
     var btn = el.querySelector('.koan-toggle');
     if (btn) btn.addEventListener('click', function () { toggle(el); });
@@ -656,14 +1324,46 @@ a:hover{color:var(--cinnabar);}
     b.addEventListener('click', function () { nav(Number(b.dataset.dir)); });
   });
 
+  // 卡片、范畴标、目录按钮都是真链接，这里只是把跳转接管过来，
+  // 免得浏览器先滚到那个锚点、再被我们切走，中间闪一下。
+  Array.prototype.forEach.call(
+    document.querySelectorAll('.card, .koan-cat, .hd-view, .pager-chip'),
+    function (a) {
+      a.addEventListener('click', function (e) {
+        var href = a.getAttribute('href') || '';
+        if (href.charAt(0) !== '#') return;
+        e.preventDefault();
+        if (href === '#mulu' && view() === 'board') { jump('#k-' + D.koans[cur].s, true); return; }
+        jump(href, true);
+      });
+    });
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      read = {};
+      saveRead();
+      paintRead();
+    });
+  }
+
+  window.addEventListener('popstate', route);
+
   document.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var tag = (e.target && e.target.tagName || '').toLowerCase();
+    var typing = tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable);
+    if (typing) return;
+    if (e.key === 'm' || e.key === 'M') {
+      e.preventDefault();
+      jump(view() === 'board' ? '#k-' + D.koans[cur].s : '#mulu', true);
+      return;
+    }
+    if (view() !== 'read') return;
     if (e.key === 'ArrowRight') { e.preventDefault(); nav(1); }
     else if (e.key === 'ArrowLeft') { e.preventDefault(); nav(-1); }
     else if (e.key === ' ' || e.code === 'Space') {
       // 空格落在按钮或链接上时是「按下它」，不抢
-      if (tag === 'button' || tag === 'a' || tag === 'input' || tag === 'textarea') return;
+      if (tag === 'button' || tag === 'a') return;
       e.preventDefault();
       toggle(koans[cur]);
     }
@@ -680,7 +1380,8 @@ a:hover{color:var(--cinnabar);}
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) nav(dx < 0 ? 1 : -1);
   }, {passive: true});
 
-  paint();
+  paintRead();
+  route();
 })();
 </script>
 
