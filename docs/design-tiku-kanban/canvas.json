@@ -1,0 +1,17 @@
+{
+  "artboards": [
+    { "file": "IA.dc.html", "title": "全站架构", "x": 0, "y": 0, "w": 1160, "h": 900 },
+    { "file": "Main.dc.html", "title": "首页", "x": 0, "y": 1030, "w": 375, "h": 1700 },
+    { "file": "Tiku.dc.html", "title": "题库 · 数学", "x": 455, "y": 1030, "w": 375, "h": 1880 },
+    { "file": "Lianxi.dc.html", "title": "做题页", "x": 910, "y": 1030, "w": 375, "h": 1560 },
+    { "file": "Zhenduan.dc.html", "title": "诊断报告", "x": 1365, "y": 1030, "w": 375, "h": 1620 },
+    { "file": "Kanban.dc.html", "title": "我的看板", "x": 1820, "y": 1030, "w": 375, "h": 2060 }
+  ],
+  "annotations": [
+    { "id": "note-path", "x": 0, "y": 940, "w": 640, "text": "下面五张屏从左到右就是一次完整路径，进站 → 进题库 → 做题 → 出报告 → 回看板。旧站的「练 / 读 / 谈」三页分工不变，只是读和谈退到「参考」里，不再和主线抢入口。" },
+    { "id": "note-data", "x": 1210, "y": 0, "w": 300, "text": "看板与报告的数据全部来自现有 localStorage 四个 key（ft_progress / ft_wrongbook / ft_diag / ft_practice_done），看板是纯前端聚合页，不加后端不加注册。\n\n屏上的数字（52%、13/20 等）都是排版用的示意数据。" },
+    { "id": "note-visual", "x": 1210, "y": 300, "w": 300, "text": "视觉没有换系统。纸色 #FAF9F6、铁锈红 #B5442E、Noto Serif SC 标题、375px 版心、发丝线清单全部沿用 design.md。新增的只有掌握状态三档语义色（红 = 待补、金 = 过了一次、绿 = 已过关），用在状态格与状态词上，全站包括 /s/ 私有页共用，进度条保持中性墨色。" },
+    { "id": "note-build", "x": 1210, "y": 640, "w": 300, "text": "落地顺序建议先上 /kanban/（纯新增页，聚合现有数据，风险最小），再统一导航四页，最后把 /lianxi/ 的材料按科归位进 /ti/、/math/ 迁 /ti/math/（涉及 URL 迁移，做 301，需要站长点头）。" }
+  ],
+  "launch": { "view": "canvas" }
+}
