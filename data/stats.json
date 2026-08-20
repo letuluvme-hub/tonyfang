@@ -137,20 +137,20 @@
   },
   "2026-08-20": {
    "blog_click": 1,
-   "pv": 14,
-   "scroll_50": 4,
-   "scroll_90": 4,
+   "pv": 18,
+   "scroll_50": 6,
+   "scroll_90": 5,
    "service_click": 1,
-   "wechat_view": 4
+   "wechat_view": 5
   }
  },
  "devices": {
   "d": 57,
-  "m": 72
+  "m": 73
  },
- "lastPoll": 1787228013,
+ "lastPoll": 1787231676,
  "pages": {
-  "/": 189,
+  "/": 190,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
@@ -176,12 +176,13 @@
   "/blog/zhongkao-2026-physics-questions": 4,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
+  "/lianxi/": 1,
   "/lianxi/en-esports-captain": 3,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 1,
   "/lianxi/math-circle-tangent": 5,
   "/lianxi/math-congruent-tri": 5,
-  "/lianxi/math-quadratic-max": 4,
+  "/lianxi/math-quadratic-max": 5,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 5,
   "/lianxi/math-statistics": 1,
@@ -192,7 +193,7 @@
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 1,
-  "/math/": 5,
+  "/math/": 6,
   "/math/diagnostic/": 1,
   "/math/radicals/": 1,
   "/math/review/": 1,
@@ -207,18 +208,17 @@
  "referrers": {
   "bing.com": 4,
   "cn.bing.com": 8,
-  "fangtuo.top": 133,
+  "fangtuo.top": 136,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "F1aEP1vdmsHT",
-  "kPnHZx1XXjJi"
+  "5dHstKytg5Ts"
  ],
  "sources": {
-  "direct": 193,
-  "internal": 133,
+  "direct": 194,
+  "internal": 136,
   "search:Bing": 13,
   "search:Google": 1,
   "social:微信": 7
@@ -229,19 +229,19 @@
   "blog_click": 43,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 347,
-  "scroll_50": 75,
-  "scroll_90": 34,
+  "pv": 351,
+  "scroll_50": 77,
+  "scroll_90": 35,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 74,
+  "wechat_view": 75,
   "word_tap": 1
  },
- "updatedAt": "2026-08-20 21:13",
+ "updatedAt": "2026-08-21 03:02",
  "visits": {
   "new": 67,
-  "ret": 62,
-  "total": 129
+  "ret": 63,
+  "total": 130
  }
 }
