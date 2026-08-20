@@ -91,13 +91,13 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%239C3B2E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23F5F0E8%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<title>参禅 · {total}则公案与现代读法</title>
+<title>参禅 · {total}则禅宗公案与现代读法</title>
 <meta name="description" content="{desc}">
 <meta name="keywords" content="禅宗公案,无门关,碧岩录,五灯会元,六祖坛经,佛性,般若,不二,因果,方便,不立文字,平常心是道">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://fangtuo.top/chan/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="参禅 · {total}则公案与现代读法">
+<meta property="og:title" content="参禅 · {total}则禅宗公案与现代读法">
 <meta property="og:description" content="{ogdesc}">
 <meta property="og:url" content="https://fangtuo.top/chan/">
 <meta property="og:site_name" content="方拓个人工作室">
@@ -127,7 +127,7 @@ PAGE = """<!DOCTYPE html>
     </a>
     <div class="hd-mid">
       <h1 class="hd-name">参禅</h1>
-      <div class="hd-sub">{total}则公案 · {ncat}个范畴</div>
+      <div class="hd-sub">{total}则公案 · {ncat}路</div>
     </div>
     <div class="hd-right">
       <a class="hd-view" id="view-toggle" href="#mulu">目录</a>
@@ -143,7 +143,7 @@ PAGE = """<!DOCTYPE html>
 
     <div class="board" id="board">
       <div class="board-lead">
-        <p>{total} 则公案，按 {ncat} 个佛学范畴排。从上往下读是一条完整的线，先问佛是什么，再拆掉问的人手里抱着的东西，最后落回吃饭洗碗。单拿一个范畴读也行，每一节自己站得住。</p>
+        <p>{total} 则公案，分 {ncat} 路。前七路是佛学范畴，机锋是禅门自己的接引方式，生死单列一路。从上往下读是一条完整的线，先问佛是什么，再拆掉问的人手里抱着的东西，落回吃饭洗碗，最后到闭眼那一刻。单拿一路读也行，每一节自己站得住。</p>\n        <p class="board-src">原文照录底本，《无门关》四十八则全收，另有《碧岩录》四十一则、《五灯会元》十一则、《六祖坛经》一则。逐字对过维基文库，只做繁转简、断句和加引号。</p>
         <p class="board-meta"><span id="read-count">读过 0 / {total}</span><button class="board-reset" id="reset-read" type="button">清空进度</button></p>
       </div>{sections}
     </div>
@@ -154,8 +154,10 @@ PAGE = """<!DOCTYPE html>
 
     <nav class="pager" aria-label="公案翻页">
       <button class="arrow" type="button" data-dir="-1" aria-label="上一则">←</button>
-      <div class="dots" id="dots"></div>
-      <a class="pager-chip" id="pager-chip" href="#mulu">目录</a>
+      <div class="progress">
+        <a class="pager-chip" id="pager-chip" href="#mulu">目录</a>
+        <div class="track" id="track"></div>
+      </div>
       <button class="arrow" type="button" data-dir="1" aria-label="下一则">→</button>
     </nav>
 
@@ -204,10 +206,13 @@ def main():
             if ch in k.get("modern", ""):
                 problems.append("%s 的解读里有破折号" % who)
 
-    # 序号要跟排列顺序一致，否则目录卡片上的号和翻页时的号对不上
+    # 序号要跟排列顺序一致，否则目录卡片上的号和翻页时的号对不上。
+    # 位数跟着总数走：不到一百则补两位，到了一百则补三位，一列数字才对得齐。
+    w = max(2, len(str(len(koans))))
     for i, k in enumerate(koans, 1):
-        if k["n"] != "%02d" % i:
-            problems.append("第 %d 条的 n 是「%s」，应为「%02d」" % (i, k["n"], i))
+        want = str(i).zfill(w)
+        if k["n"] != want:
+            problems.append("第 %d 条的 n 是「%s」，应为「%s」" % (i, k["n"], want))
 
     # 注册表里的顺序必须按范畴聚拢，看板才不会把同一范畴拆成两段
     order = [k["cat"] for k in koans]
@@ -235,9 +240,11 @@ def main():
          "cats": [{"id": c["id"], "name": c["name"]} for c in cats]},
         ensure_ascii=False, separators=(",", ":"))
 
-    desc = ("%d 则经典禅宗公案，按佛性、般若、不二、因果、方便、言诠、日用七个佛学范畴编排。"
-            "文言原文逐字对过底本，附出处与现代白话解读，有目录看板可按范畴学。" % len(koans))
-    ogdesc = "%d 则公案，%d 个范畴。原文照录，解读为个人一家之言。一屏一则，读完即停。" % (
+    desc = ("%d 则禅宗公案，分 %d 路编排（佛性、般若、不二、因果、方便、言诠、日用、机锋、生死）。"
+            "《无门关》四十八则全收，另收《碧岩录》《五灯会元》《六祖坛经》。"
+            "文言原文逐字对过底本，附出处与现代白话解读，有目录看板可按范畴学。"
+            % (len(koans), len(cats)))
+    ogdesc = "%d 则公案，%d 路编排。原文逐字对底本，解读为个人一家之言。一屏一则，读完即停。" % (
         len(koans), len(cats))
 
     css = io.open(os.path.join(ROOT, "scripts/chan.css"), encoding="utf-8").read().strip()
