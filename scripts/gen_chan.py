@@ -38,6 +38,57 @@ def esc(s):
              .replace(">", "&gt;").replace('"', "&quot;"))
 
 
+# ── 九记：一路一个墨记 ──────────────────────────────────────────────
+# 每一路一个笔画记号，取意于这一路本身：圆相、缺口的方、两横之间一道朱、
+# 相扣的两环、折过来的一笔、被划掉的三行字、一只钵、交叉的两笔、日压地平。
+# 用 currentColor 走墨色，朱色处单独写 var(--cinnabar)，跟全页一套颜色。
+# 新增范畴时在这里补一个；没补的会掉回原来那个方框印字，脚本会提醒。
+MARKS = {
+    "foxing": '<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" '
+              'stroke-width="2.2" stroke-linecap="round" stroke-dasharray="92 15" '
+              'transform="rotate(-38 24 24)"></circle>',
+    "bore": '<rect x="9" y="9" width="30" height="30" fill="none" stroke="currentColor" '
+            'stroke-width="2.2" stroke-dasharray="104 16"></rect>',
+    "buer": '<path d="M10 14 L38 14 M10 34 L38 34" fill="none" stroke="currentColor" '
+            'stroke-width="2.2" stroke-linecap="round"></path>'
+            '<path d="M17 24 L31 24" stroke="var(--cinnabar)" stroke-width="2.2" '
+            'stroke-linecap="round"></path>',
+    "yinguo": '<circle cx="17" cy="24" r="10.5" fill="none" stroke="currentColor" '
+              'stroke-width="2.2"></circle>'
+              '<circle cx="31" cy="24" r="10.5" fill="none" stroke="currentColor" '
+              'stroke-width="2.2" opacity="0.62"></circle>',
+    "fangbian": '<path d="M8 34 L22 12 L28 22" fill="none" stroke="currentColor" '
+                'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>'
+                '<path d="M33 27 L40 34" stroke="var(--cinnabar)" stroke-width="2.2" '
+                'stroke-linecap="round"></path>',
+    "yanquan": '<path d="M11 17 L37 17 M11 25 L30 25 M11 33 L24 33" fill="none" '
+               'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" '
+               'opacity="0.6"></path>'
+               '<path d="M7 38 L41 11" stroke="var(--cinnabar)" stroke-width="2.2" '
+               'stroke-linecap="round"></path>',
+    "riyong": '<path d="M11 20 Q24 36 37 20" fill="none" stroke="currentColor" '
+              'stroke-width="2.2" stroke-linecap="round"></path>'
+              '<path d="M9 20 L39 20" stroke="currentColor" stroke-width="2.2" '
+              'stroke-linecap="round"></path>',
+    "jifeng": '<path d="M11 11 L37 37 M37 11 L11 37" fill="none" stroke="currentColor" '
+              'stroke-width="2.2" stroke-linecap="round"></path>',
+    "shengsi": '<circle cx="24" cy="21" r="9.5" fill="none" stroke="currentColor" '
+               'stroke-width="2.2"></circle>'
+               '<line x1="5" y1="31" x2="43" y2="31" stroke="currentColor" '
+               'stroke-width="2.2" stroke-linecap="round"></line>',
+}
+
+
+def columns(n):
+    """给这一路挑一个列数，让最后一行尽量不留空格子。
+
+    候选只有 4、5、6：1080px 的版心里，卡片落在 170–260px 之间才既排得下
+    标题又不至于瘦成一条。同样空格子数时靠近 5 的优先，再并列取小的，
+    因为卡片宽一点比密一点好看。
+    """
+    return min((4, 5, 6), key=lambda c: ((-n) % c, abs(c - 5), c))
+
+
 # ── 逐则读：一则一篇 ────────────────────────────────────────────────
 def koan_article(k, i, cat):
     return """
@@ -57,31 +108,43 @@ def koan_article(k, i, cat):
 
 
 # ── 目录看板：一个范畴一节 ──────────────────────────────────────────
-def board_section(cat, koans):
+def board_section(cat, koans, idx):
     cards = "".join("""
-          <a class="card" href="#k-{slug}" data-go="{idx}" data-slug="{slug}">
-            <span class="card-n">{n}</span>
-            <span class="card-title">{title}</span>
-            <span class="card-key">{key}</span>
-            <span class="card-src">{source}</span>
-          </a>""".format(idx=k["_i"], slug=esc(k["slug"]), n=esc(k["n"]),
-                              title=esc(k["title"]), key=esc(k["key"]),
-                              source=esc(k["source"])) for k in koans)
+            <a class="card" href="#k-{slug}" data-go="{i}" data-slug="{slug}">
+              <span class="card-n">{n}</span>
+              <span class="card-title">{title}</span>
+              <span class="card-key">{key}</span>
+              <span class="card-src">{source}</span>
+            </a>""".format(i=k["_i"], slug=esc(k["slug"]), n=esc(k["n"]),
+                           title=esc(k["title"]), key=esc(k["key"]),
+                           source=esc(k["source"])) for k in koans)
+
+    mark = MARKS.get(cat["id"])
+    if mark:
+        seal = ('<span class="cat-mark" aria-hidden="true">'
+                '<svg viewBox="0 0 48 48">%s</svg></span>' % mark)
+    else:
+        # 没画记号的范畴掉回原来那个方框印字，页面不会开天窗
+        seal = '<span class="cat-seal" aria-hidden="true">%s</span>' % esc(cat["seal"])
+
     return """
-      <section class="cat" id="cat-{cid}">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">{seal}</span>
-          <div class="cat-text">
-            <h2 class="cat-name">{name}<span class="cat-gloss">{gloss}</span></h2>
-            <p class="cat-note">{note}</p>
+      <section class="cat{tint}" id="cat-{cid}">
+        <div class="cat-inner">
+          <div class="cat-hd">
+            {seal}
+            <div class="cat-text">
+              <h2 class="cat-name">{name}<span class="cat-gloss">{gloss}</span></h2>
+              <p class="cat-note">{note}</p>
+            </div>
+            <span class="cat-count" data-cat-count="{cid}">{count} 则</span>
           </div>
-          <span class="cat-count" data-cat-count="{cid}">{count} 则</span>
+          <div class="cards" style="--cols:{cols};">{cards}
+          </div>
         </div>
-        <div class="cards">{cards}
-        </div>
-      </section>""".format(cid=esc(cat["id"]), seal=esc(cat["seal"]),
-                           name=esc(cat["name"]), gloss=esc(cat["gloss"]),
-                           note=esc(cat["note"]), count=len(koans), cards=cards)
+      </section>""".format(
+        tint=" is-tinted" if idx % 2 else "", cid=esc(cat["id"]), seal=seal,
+        name=esc(cat["name"]), gloss=esc(cat["gloss"]), note=esc(cat["note"]),
+        count=len(koans), cols=columns(len(koans)), cards=cards)
 
 
 PAGE = """<!DOCTYPE html>
@@ -223,6 +286,8 @@ def main():
         if not pos:
             problems.append("范畴「%s」下一则公案都没有" % c["name"])
 
+    nomark = [c["name"] for c in cats if c["id"] not in MARKS]
+
     if problems:
         print("注册表有问题，没有生成页面：")
         for p in problems:
@@ -231,8 +296,9 @@ def main():
 
     articles = "".join(koan_article(k, i, by_id[k["cat"]])
                        for i, k in enumerate(koans, 1))
-    sections = "".join(board_section(c, [k for k in koans if k["cat"] == c["id"]])
-                       for c in cats)
+    sections = "".join(
+        board_section(c, [k for k in koans if k["cat"] == c["id"]], i)
+        for i, c in enumerate(cats))
 
     data = json.dumps(
         {"koans": [{"s": k["slug"], "n": k["n"], "t": k["title"], "c": k["cat"]}
@@ -257,6 +323,9 @@ def main():
     for c in cats:
         n = sum(1 for k in koans if k["cat"] == c["id"])
         print("  %s · %s  %d 则" % (c["name"], c["gloss"], n))
+
+    if nomark:
+        print("\n提醒：这几路还没画墨记，暂时掉回方框印字 —— " + "、".join(nomark))
 
     r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/gen_css.py")],
                        cwd=ROOT, capture_output=True, text=True)

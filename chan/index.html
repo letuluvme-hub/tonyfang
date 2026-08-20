@@ -420,7 +420,7 @@ a:hover{color:var(--cinnabar);}
     background-color 200ms var(--chan-ease);}
 .hd-view:hover{border-color:var(--ink);color:var(--ink);background:rgba(31,29,26,0.04);}
 
-.board{position:relative;padding:36px 24px 8px;}
+.board{position:relative;padding:36px 0 8px;}
 .js [data-view="board"] .decor{display:none;}
 .js .board{display:none;}
 .js [data-view="board"] .board{display:block;}
@@ -428,8 +428,9 @@ a:hover{color:var(--cinnabar);}
 .js [data-view="board"] .pager,
 .js [data-view="board"] .hint{display:none;}
 
-/* 左边缘要跟下面各节的印章对齐，所以外框跟 .cat 同宽，段落再单独收窄 */
-.board-lead{max-width:1080px;margin:0 auto 40px;}
+/* 左边缘要跟下面各节的墨记对齐，所以外框跟 .cat 同宽，段落再单独收窄。
+   横向 padding 落在这里而不是 .board 上，各章才好通栏铺纸色。 */
+.board-lead{max-width:1080px;margin:0 auto 34px;padding:0 24px;}
 .board-lead p{margin:0;max-width:760px;font-family:var(--song);font-size:15px;line-height:1.9;
   color:var(--ink-2);text-align:justify;text-wrap:pretty;}
 .board-src{margin-top:14px !important;font-size:13px !important;color:var(--ink-4) !important;}
@@ -443,9 +444,17 @@ a:hover{color:var(--cinnabar);}
 .js .board-reset{display:inline;}
 
 /* ── 一个范畴一节 ─────────────────────────────────────────────── */
-.cat{max-width:1080px;margin:0 auto 44px;}
-.cat-hd{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;
+/* 隔章换一档纸色，通栏铺满，滑下来章与章之间才有界线。用半透明的墨压在
+   纸上而不是换实色，底下那层宣纸纹理才透得出来。 */
+.cat{margin:0;padding:26px 24px 30px;}
+.cat.is-tinted{background:rgba(31,29,26,0.03);}
+.cat-inner{max-width:1080px;margin:0 auto;}
+.cat-hd{display:flex;align-items:flex-start;gap:16px;margin-bottom:18px;
   padding-bottom:14px;border-bottom:1px solid var(--hair);}
+/* 一路一个墨记，取意于这一路本身。墨色走 currentColor，朱色在 SVG 里单独写。 */
+.cat-mark{flex:none;display:block;width:44px;height:44px;color:var(--ink);opacity:0.82;}
+.cat-mark svg{display:block;width:100%;height:100%;}
+/* 还没画记号的范畴掉回这个方框印字 */
 .cat-seal{flex:none;display:flex;align-items:center;justify-content:center;
   width:34px;height:34px;border:1px solid rgba(31,29,26,0.3);
   font-family:var(--kai);font-size:19px;color:var(--ink);}
@@ -469,8 +478,10 @@ a:hover{color:var(--cinnabar);}
 .card:hover{border-color:rgba(31,29,26,0.45);background:rgba(31,29,26,0.025);}
 .card:hover .card-title{color:var(--cinnabar);}
 .card-n{font-family:var(--code);font-size:11px;letter-spacing:2px;color:var(--ink-5);}
-.card-title{font-family:var(--kai);font-size:20px;letter-spacing:0.1em;line-height:1.3;
-  transition:color 200ms var(--chan-ease);}
+/* 最长的标题六个字（日面佛月面佛、人人尽有光明），要在一行里放得下。
+   窄屏两列、宽屏四到五列，字号按最窄的那一档定，balance 兜住万一换行的情况。 */
+.card-title{font-family:var(--kai);font-size:18px;letter-spacing:0.1em;line-height:1.3;
+  text-wrap:balance;transition:color 200ms var(--chan-ease);}
 .card-key{font-family:var(--song);font-size:12px;letter-spacing:0.2em;color:var(--cinnabar);}
 .card-src{font-family:var(--song);font-size:11.5px;color:var(--ink-5);letter-spacing:0.04em;}
 /* 读过的印一点朱。存在 localStorage，只在这台设备上算数 */
@@ -496,21 +507,31 @@ a:hover{color:var(--cinnabar);}
   .hd-right{gap:7px;}
   .hd-view{font-size:12.5px;padding:5px 13px;}
 
-  .board{padding:64px 72px 24px;}
-  .board-lead{margin-bottom:56px;}
+  .board{padding:64px 0 24px;}
+  .board-lead{margin-bottom:52px;padding:0 72px;}
   .board-lead p{font-size:16.5px;line-height:1.95;}
-  .cat{margin-bottom:56px;}
-  .cat-hd{gap:18px;margin-bottom:20px;}
+  .cat{padding:34px 72px 38px;}
+  .cat-mark{width:48px;height:48px;}
+  .cat-hd{gap:20px;margin-bottom:20px;}
   .cat-seal{width:40px;height:40px;font-size:22px;}
   .cat-name{font-size:27px;letter-spacing:0.18em;}
   .cat-gloss{font-size:13px;}
   .cat-note{font-size:14px;line-height:1.9;}
   .cards{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:14px;}
   .card{padding:17px 19px 16px;}
-  .card-title{font-size:25px;}
+  /* 宽屏卡片宽度跟着视口走，字号也得跟着走。定死 22px 的话 1024 那一档
+     卡片只有 165px，六字标题就断了。下限 18px 保证任何一档都排得下一行。 */
+  .card-title{font-size:clamp(18px,1.4vw,22px);}
 
   .track{gap:5px;}
   .progress{gap:11px;max-width:640px;}
+}
+
+/* 列数由 gen_chan.py 按该路的则数算好写在 --cols 上，末行才不留空格子。
+   门槛卡在 1040 而不是 900：900 那一档版心只有 756px，五列摊下来每张卡
+   净宽 107px，六个字的标题（日面佛月面佛）就断了。1040 以下仍按宽度自适应。 */
+@media (min-width:1040px){
+  .cards{grid-template-columns:repeat(var(--cols,5),minmax(0,1fr));}
 }
 </style>
 </head>
@@ -550,711 +571,729 @@ a:hover{color:var(--cinnabar);}
         <p class="board-meta"><span id="read-count">读过 0 / 100</span><button class="board-reset" id="reset-read" type="button">清空进度</button></p>
       </div>
       <section class="cat" id="cat-foxing">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">佛</span>
-          <div class="cat-text">
-            <h2 class="cat-name">佛性<span class="cat-gloss">众生本具的觉性</span></h2>
-            <p class="cat-note">佛性是每个人本来就有的觉性，不靠修出来，也丢不掉。禅宗把「如何是佛」这个问题反复摆到弟子面前，答案一次比一次不像答案，为的是拦住那个往外找的念头。</p>
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="92 15" transform="rotate(-38 24 24)"></circle></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">佛性<span class="cat-gloss">众生本具的觉性</span></h2>
+              <p class="cat-note">佛性是每个人本来就有的觉性，不靠修出来，也丢不掉。禅宗把「如何是佛」这个问题反复摆到弟子面前，答案一次比一次不像答案，为的是拦住那个往外找的念头。</p>
+            </div>
+            <span class="cat-count" data-cat-count="foxing">14 则</span>
           </div>
-          <span class="cat-count" data-cat-count="foxing">14 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-gouzi" data-go="0" data-slug="gouzi">
-            <span class="card-n">001</span>
-            <span class="card-title">狗子佛性</span>
-            <span class="card-key">无</span>
-            <span class="card-src">《无门关·第一则》</span>
-          </a>
-          <a class="card" href="#k-jixin" data-go="1" data-slug="jixin">
-            <span class="card-n">002</span>
-            <span class="card-title">即心是佛</span>
-            <span class="card-key">心即是佛</span>
-            <span class="card-src">《无门关·第三十则》</span>
-          </a>
-          <a class="card" href="#k-feixin" data-go="2" data-slug="feixin">
-            <span class="card-n">003</span>
-            <span class="card-title">非心非佛</span>
-            <span class="card-key">连佛也放下</span>
-            <span class="card-src">《无门关·第三十三则》</span>
-          </a>
-          <a class="card" href="#k-masanjin" data-go="3" data-slug="masanjin">
-            <span class="card-n">004</span>
-            <span class="card-title">麻三斤</span>
-            <span class="card-key">佛不在别处</span>
-            <span class="card-src">《无门关·第十八则》</span>
-          </a>
-          <a class="card" href="#k-ganshijue" data-go="4" data-slug="ganshijue">
-            <span class="card-n">005</span>
-            <span class="card-title">干屎橛</span>
-            <span class="card-key">离净秽想</span>
-            <span class="card-src">《无门关·第二十一则》</span>
-          </a>
-          <a class="card" href="#k-huichao" data-go="5" data-slug="huichao">
-            <span class="card-n">006</span>
-            <span class="card-title">汝是慧超</span>
-            <span class="card-key">问的人就是</span>
-            <span class="card-src">《碧岩录·第七则》</span>
-          </a>
-          <a class="card" href="#k-rimianfo" data-go="6" data-slug="rimianfo">
-            <span class="card-n">007</span>
-            <span class="card-title">日面佛月面佛</span>
-            <span class="card-key">病中不改</span>
-            <span class="card-src">《碧岩录·第三则》</span>
-          </a>
-          <a class="card" href="#k-tashishui" data-go="7" data-slug="tashishui">
-            <span class="card-n">008</span>
-            <span class="card-title">他是阿谁</span>
-            <span class="card-key">佛也是他的奴</span>
-            <span class="card-src">《无门关·第四十五则》</span>
-          </a>
-          <a class="card" href="#k-yibao" data-go="8" data-slug="yibao">
-            <span class="card-n">009</span>
-            <span class="card-title">中有一宝</span>
-            <span class="card-key">秘在形山</span>
-            <span class="card-src">《碧岩录·第六十二则》</span>
-          </a>
-          <a class="card" href="#k-guangming" data-go="9" data-slug="guangming">
-            <span class="card-n">010</span>
-            <span class="card-title">人人尽有光明</span>
-            <span class="card-key">厨库三门</span>
-            <span class="card-src">《碧岩录·第八十六则》</span>
-          </a>
-          <a class="card" href="#k-huayaolan" data-go="10" data-slug="huayaolan">
-            <span class="card-n">011</span>
-            <span class="card-title">花药栏</span>
-            <span class="card-key">清净法身</span>
-            <span class="card-src">《碧岩录·第三十九则》</span>
-          </a>
-          <a class="card" href="#k-feixinfeiwu" data-go="11" data-slug="feixinfeiwu">
-            <span class="card-n">012</span>
-            <span class="card-title">不是心不是佛</span>
-            <span class="card-key">不与人说底法</span>
-            <span class="card-src">《无门关·第二十七则》</span>
-          </a>
-          <a class="card" href="#k-zhibushidao" data-go="12" data-slug="zhibushidao">
-            <span class="card-n">013</span>
-            <span class="card-title">智不是道</span>
-            <span class="card-key">聪明用不上</span>
-            <span class="card-src">《无门关·第三十四则》</span>
-          </a>
-          <a class="card" href="#k-hubing" data-go="13" data-slug="hubing">
-            <span class="card-n">014</span>
-            <span class="card-title">糊饼</span>
-            <span class="card-key">超佛越祖</span>
-            <span class="card-src">《碧岩录·第七十七则》</span>
-          </a>
+          <div class="cards" style="--cols:5;">
+            <a class="card" href="#k-gouzi" data-go="0" data-slug="gouzi">
+              <span class="card-n">001</span>
+              <span class="card-title">狗子佛性</span>
+              <span class="card-key">无</span>
+              <span class="card-src">《无门关·第一则》</span>
+            </a>
+            <a class="card" href="#k-jixin" data-go="1" data-slug="jixin">
+              <span class="card-n">002</span>
+              <span class="card-title">即心是佛</span>
+              <span class="card-key">心即是佛</span>
+              <span class="card-src">《无门关·第三十则》</span>
+            </a>
+            <a class="card" href="#k-feixin" data-go="2" data-slug="feixin">
+              <span class="card-n">003</span>
+              <span class="card-title">非心非佛</span>
+              <span class="card-key">连佛也放下</span>
+              <span class="card-src">《无门关·第三十三则》</span>
+            </a>
+            <a class="card" href="#k-masanjin" data-go="3" data-slug="masanjin">
+              <span class="card-n">004</span>
+              <span class="card-title">麻三斤</span>
+              <span class="card-key">佛不在别处</span>
+              <span class="card-src">《无门关·第十八则》</span>
+            </a>
+            <a class="card" href="#k-ganshijue" data-go="4" data-slug="ganshijue">
+              <span class="card-n">005</span>
+              <span class="card-title">干屎橛</span>
+              <span class="card-key">离净秽想</span>
+              <span class="card-src">《无门关·第二十一则》</span>
+            </a>
+            <a class="card" href="#k-huichao" data-go="5" data-slug="huichao">
+              <span class="card-n">006</span>
+              <span class="card-title">汝是慧超</span>
+              <span class="card-key">问的人就是</span>
+              <span class="card-src">《碧岩录·第七则》</span>
+            </a>
+            <a class="card" href="#k-rimianfo" data-go="6" data-slug="rimianfo">
+              <span class="card-n">007</span>
+              <span class="card-title">日面佛月面佛</span>
+              <span class="card-key">病中不改</span>
+              <span class="card-src">《碧岩录·第三则》</span>
+            </a>
+            <a class="card" href="#k-tashishui" data-go="7" data-slug="tashishui">
+              <span class="card-n">008</span>
+              <span class="card-title">他是阿谁</span>
+              <span class="card-key">佛也是他的奴</span>
+              <span class="card-src">《无门关·第四十五则》</span>
+            </a>
+            <a class="card" href="#k-yibao" data-go="8" data-slug="yibao">
+              <span class="card-n">009</span>
+              <span class="card-title">中有一宝</span>
+              <span class="card-key">秘在形山</span>
+              <span class="card-src">《碧岩录·第六十二则》</span>
+            </a>
+            <a class="card" href="#k-guangming" data-go="9" data-slug="guangming">
+              <span class="card-n">010</span>
+              <span class="card-title">人人尽有光明</span>
+              <span class="card-key">厨库三门</span>
+              <span class="card-src">《碧岩录·第八十六则》</span>
+            </a>
+            <a class="card" href="#k-huayaolan" data-go="10" data-slug="huayaolan">
+              <span class="card-n">011</span>
+              <span class="card-title">花药栏</span>
+              <span class="card-key">清净法身</span>
+              <span class="card-src">《碧岩录·第三十九则》</span>
+            </a>
+            <a class="card" href="#k-feixinfeiwu" data-go="11" data-slug="feixinfeiwu">
+              <span class="card-n">012</span>
+              <span class="card-title">不是心不是佛</span>
+              <span class="card-key">不与人说底法</span>
+              <span class="card-src">《无门关·第二十七则》</span>
+            </a>
+            <a class="card" href="#k-zhibushidao" data-go="12" data-slug="zhibushidao">
+              <span class="card-n">013</span>
+              <span class="card-title">智不是道</span>
+              <span class="card-key">聪明用不上</span>
+              <span class="card-src">《无门关·第三十四则》</span>
+            </a>
+            <a class="card" href="#k-hubing" data-go="13" data-slug="hubing">
+              <span class="card-n">014</span>
+              <span class="card-title">糊饼</span>
+              <span class="card-key">超佛越祖</span>
+              <span class="card-src">《碧岩录·第七十七则》</span>
+            </a>
+          </div>
         </div>
       </section>
-      <section class="cat" id="cat-bore">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">空</span>
-          <div class="cat-text">
-            <h2 class="cat-name">般若<span class="cat-gloss">空与无所得</span></h2>
-            <p class="cat-note">般若讲的是一切法没有一个固定不变的自体。它不导向虚无，它拆掉的是我们抓着不放的那个实有。这一组公案里被拆掉的，往往是功德、学问和心本身。</p>
+      <section class="cat is-tinted" id="cat-bore">
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="9" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-dasharray="104 16"></rect></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">般若<span class="cat-gloss">空与无所得</span></h2>
+              <p class="cat-note">般若讲的是一切法没有一个固定不变的自体。它不导向虚无，它拆掉的是我们抓着不放的那个实有。这一组公案里被拆掉的，往往是功德、学问和心本身。</p>
+            </div>
+            <span class="cat-count" data-cat-count="bore">13 则</span>
           </div>
-          <span class="cat-count" data-cat-count="bore">13 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-anxin" data-go="14" data-slug="anxin">
-            <span class="card-n">015</span>
-            <span class="card-title">安心</span>
-            <span class="card-key">觅心不得</span>
-            <span class="card-src">《无门关·第四十一则》</span>
-          </a>
-          <a class="card" href="#k-kuoran" data-go="15" data-slug="kuoran">
-            <span class="card-n">016</span>
-            <span class="card-title">廓然无圣</span>
-            <span class="card-key">圣谛里没有圣</span>
-            <span class="card-src">《碧岩录·第一则》</span>
-          </a>
-          <a class="card" href="#k-podianxin" data-go="16" data-slug="podianxin">
-            <span class="card-n">017</span>
-            <span class="card-title">婆子点心</span>
-            <span class="card-key">三心不可得</span>
-            <span class="card-src">《五灯会元·卷七》</span>
-          </a>
-          <a class="card" href="#k-wuyiwu" data-go="17" data-slug="wuyiwu">
-            <span class="card-n">018</span>
-            <span class="card-title">本来无一物</span>
-            <span class="card-key">无物可染</span>
-            <span class="card-src">《六祖坛经·行由品》</span>
-          </a>
-          <a class="card" href="#k-sanjiewufa" data-go="18" data-slug="sanjiewufa">
-            <span class="card-n">019</span>
-            <span class="card-title">三界无法</span>
-            <span class="card-key">何处求心</span>
-            <span class="card-src">《碧岩录·第三十七则》</span>
-          </a>
-          <a class="card" href="#k-qijinbushan" data-go="19" data-slug="qijinbushan">
-            <span class="card-n">020</span>
-            <span class="card-title">七斤布衫</span>
-            <span class="card-key">万法归一</span>
-            <span class="card-src">《碧岩录·第四十五则》</span>
-          </a>
-          <a class="card" href="#k-zhidaowunan" data-go="20" data-slug="zhidaowunan">
-            <span class="card-n">021</span>
-            <span class="card-title">至道无难</span>
-            <span class="card-key">唯嫌拣择</span>
-            <span class="card-src">《碧岩录·第二则》</span>
-          </a>
-          <a class="card" href="#k-yizhuhua" data-go="21" data-slug="yizhuhua">
-            <span class="card-n">022</span>
-            <span class="card-title">一株花如梦</span>
-            <span class="card-key">万物一体</span>
-            <span class="card-src">《碧岩录·第四十则》</span>
-          </a>
-          <a class="card" href="#k-sumili" data-go="22" data-slug="sumili">
-            <span class="card-n">023</span>
-            <span class="card-title">粟米粒</span>
-            <span class="card-key">尽大地</span>
-            <span class="card-src">《碧岩录·第五则》</span>
-          </a>
-          <a class="card" href="#k-fudashi" data-go="23" data-slug="fudashi">
-            <span class="card-n">024</span>
-            <span class="card-title">傅大士讲经</span>
-            <span class="card-key">挥案一下</span>
-            <span class="card-src">《碧岩录·第六十七则》</span>
-          </a>
-          <a class="card" href="#k-shengzuo" data-go="24" data-slug="shengzuo">
-            <span class="card-n">025</span>
-            <span class="card-title">世尊升座</span>
-            <span class="card-key">法王法如是</span>
-            <span class="card-src">《碧岩录·第九十二则》</span>
-          </a>
-          <a class="card" href="#k-boreti" data-go="25" data-slug="boreti">
-            <span class="card-n">026</span>
-            <span class="card-title">般若体用</span>
-            <span class="card-key">蚌含明月</span>
-            <span class="card-src">《碧岩录·第九十则》</span>
-          </a>
-          <a class="card" href="#k-yinwan" data-go="26" data-slug="yinwan">
-            <span class="card-n">027</span>
-            <span class="card-title">银碗里盛雪</span>
-            <span class="card-key">提婆宗</span>
-            <span class="card-src">《碧岩录·第十三则》</span>
-          </a>
+          <div class="cards" style="--cols:5;">
+            <a class="card" href="#k-anxin" data-go="14" data-slug="anxin">
+              <span class="card-n">015</span>
+              <span class="card-title">安心</span>
+              <span class="card-key">觅心不得</span>
+              <span class="card-src">《无门关·第四十一则》</span>
+            </a>
+            <a class="card" href="#k-kuoran" data-go="15" data-slug="kuoran">
+              <span class="card-n">016</span>
+              <span class="card-title">廓然无圣</span>
+              <span class="card-key">圣谛里没有圣</span>
+              <span class="card-src">《碧岩录·第一则》</span>
+            </a>
+            <a class="card" href="#k-podianxin" data-go="16" data-slug="podianxin">
+              <span class="card-n">017</span>
+              <span class="card-title">婆子点心</span>
+              <span class="card-key">三心不可得</span>
+              <span class="card-src">《五灯会元·卷七》</span>
+            </a>
+            <a class="card" href="#k-wuyiwu" data-go="17" data-slug="wuyiwu">
+              <span class="card-n">018</span>
+              <span class="card-title">本来无一物</span>
+              <span class="card-key">无物可染</span>
+              <span class="card-src">《六祖坛经·行由品》</span>
+            </a>
+            <a class="card" href="#k-sanjiewufa" data-go="18" data-slug="sanjiewufa">
+              <span class="card-n">019</span>
+              <span class="card-title">三界无法</span>
+              <span class="card-key">何处求心</span>
+              <span class="card-src">《碧岩录·第三十七则》</span>
+            </a>
+            <a class="card" href="#k-qijinbushan" data-go="19" data-slug="qijinbushan">
+              <span class="card-n">020</span>
+              <span class="card-title">七斤布衫</span>
+              <span class="card-key">万法归一</span>
+              <span class="card-src">《碧岩录·第四十五则》</span>
+            </a>
+            <a class="card" href="#k-zhidaowunan" data-go="20" data-slug="zhidaowunan">
+              <span class="card-n">021</span>
+              <span class="card-title">至道无难</span>
+              <span class="card-key">唯嫌拣择</span>
+              <span class="card-src">《碧岩录·第二则》</span>
+            </a>
+            <a class="card" href="#k-yizhuhua" data-go="21" data-slug="yizhuhua">
+              <span class="card-n">022</span>
+              <span class="card-title">一株花如梦</span>
+              <span class="card-key">万物一体</span>
+              <span class="card-src">《碧岩录·第四十则》</span>
+            </a>
+            <a class="card" href="#k-sumili" data-go="22" data-slug="sumili">
+              <span class="card-n">023</span>
+              <span class="card-title">粟米粒</span>
+              <span class="card-key">尽大地</span>
+              <span class="card-src">《碧岩录·第五则》</span>
+            </a>
+            <a class="card" href="#k-fudashi" data-go="23" data-slug="fudashi">
+              <span class="card-n">024</span>
+              <span class="card-title">傅大士讲经</span>
+              <span class="card-key">挥案一下</span>
+              <span class="card-src">《碧岩录·第六十七则》</span>
+            </a>
+            <a class="card" href="#k-shengzuo" data-go="24" data-slug="shengzuo">
+              <span class="card-n">025</span>
+              <span class="card-title">世尊升座</span>
+              <span class="card-key">法王法如是</span>
+              <span class="card-src">《碧岩录·第九十二则》</span>
+            </a>
+            <a class="card" href="#k-boreti" data-go="25" data-slug="boreti">
+              <span class="card-n">026</span>
+              <span class="card-title">般若体用</span>
+              <span class="card-key">蚌含明月</span>
+              <span class="card-src">《碧岩录·第九十则》</span>
+            </a>
+            <a class="card" href="#k-yinwan" data-go="26" data-slug="yinwan">
+              <span class="card-n">027</span>
+              <span class="card-title">银碗里盛雪</span>
+              <span class="card-key">提婆宗</span>
+              <span class="card-src">《碧岩录·第十三则》</span>
+            </a>
+          </div>
         </div>
       </section>
       <section class="cat" id="cat-buer">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">不</span>
-          <div class="cat-text">
-            <h2 class="cat-name">不二<span class="cat-gloss">离分别对待</span></h2>
-            <p class="cat-note">不二是说能与所、善与恶、动与静这些对立，是心切出来的，不是世界本来的样子。分别一起，人就站进了一边。这一组公案都在同一个位置上下手。</p>
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 14 L38 14 M10 34 L38 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path><path d="M17 24 L31 24" stroke="var(--cinnabar)" stroke-width="2.2" stroke-linecap="round"></path></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">不二<span class="cat-gloss">离分别对待</span></h2>
+              <p class="cat-note">不二是说能与所、善与恶、动与静这些对立，是心切出来的，不是世界本来的样子。分别一起，人就站进了一边。这一组公案都在同一个位置上下手。</p>
+            </div>
+            <span class="cat-count" data-cat-count="buer">12 则</span>
           </div>
-          <span class="cat-count" data-cat-count="buer">12 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-fengfan" data-go="27" data-slug="fengfan">
-            <span class="card-n">028</span>
-            <span class="card-title">风动幡动</span>
-            <span class="card-key">心动境寂</span>
-            <span class="card-src">《无门关·第二十九则》</span>
-          </a>
-          <a class="card" href="#k-zhanmao" data-go="28" data-slug="zhanmao">
-            <span class="card-n">029</span>
-            <span class="card-title">南泉斩猫</span>
-            <span class="card-key">斩断分别</span>
-            <span class="card-src">《无门关·第十四则》</span>
-          </a>
-          <a class="card" href="#k-busishane" data-go="29" data-slug="busishane">
-            <span class="card-n">030</span>
-            <span class="card-title">不思善恶</span>
-            <span class="card-key">本来面目</span>
-            <span class="card-src">《无门关·第二十三则》</span>
-          </a>
-          <a class="card" href="#k-juanlian" data-go="30" data-slug="juanlian">
-            <span class="card-n">031</span>
-            <span class="card-title">二僧卷帘</span>
-            <span class="card-key">一得一失</span>
-            <span class="card-src">《无门关·第二十六则》</span>
-          </a>
-          <a class="card" href="#k-weimo" data-go="31" data-slug="weimo">
-            <span class="card-n">032</span>
-            <span class="card-title">维摩默然</span>
-            <span class="card-key">入不二法门</span>
-            <span class="card-src">《碧岩录·第八十四则》</span>
-          </a>
-          <a class="card" href="#k-wuhanshu" data-go="32" data-slug="wuhanshu">
-            <span class="card-n">033</span>
-            <span class="card-title">无寒暑处</span>
-            <span class="card-key">寒时寒杀</span>
-            <span class="card-src">《碧岩录·第四十三则》</span>
-          </a>
-          <a class="card" href="#k-yaobing" data-go="33" data-slug="yaobing">
-            <span class="card-n">034</span>
-            <span class="card-title">药病相治</span>
-            <span class="card-key">那个是自己</span>
-            <span class="card-src">《碧岩录·第八十七则》</span>
-          </a>
-          <a class="card" href="#k-zhubi" data-go="34" data-slug="zhubi">
-            <span class="card-n">035</span>
-            <span class="card-title">首山竹篦</span>
-            <span class="card-key">唤作即触</span>
-            <span class="card-src">《无门关·第四十三则》</span>
-          </a>
-          <a class="card" href="#k-bajiao" data-go="35" data-slug="bajiao">
-            <span class="card-n">036</span>
-            <span class="card-title">芭蕉拄杖</span>
-            <span class="card-key">有则与无则夺</span>
-            <span class="card-src">《无门关·第四十四则》</span>
-          </a>
-          <a class="card" href="#k-chuangling" data-go="36" data-slug="chuangling">
-            <span class="card-n">037</span>
-            <span class="card-title">牛过窗棂</span>
-            <span class="card-key">尾巴过不得</span>
-            <span class="card-src">《无门关·第三十八则》</span>
-          </a>
-          <a class="card" href="#k-qiannv" data-go="37" data-slug="qiannv">
-            <span class="card-n">038</span>
-            <span class="card-title">倩女离魂</span>
-            <span class="card-key">哪个是真的</span>
-            <span class="card-src">《无门关·第三十五则》</span>
-          </a>
-          <a class="card" href="#k-jianshan" data-go="38" data-slug="jianshan">
-            <span class="card-n">039</span>
-            <span class="card-title">见山是山</span>
-            <span class="card-key">三般见解</span>
-            <span class="card-src">《五灯会元·卷十七》</span>
-          </a>
+          <div class="cards" style="--cols:4;">
+            <a class="card" href="#k-fengfan" data-go="27" data-slug="fengfan">
+              <span class="card-n">028</span>
+              <span class="card-title">风动幡动</span>
+              <span class="card-key">心动境寂</span>
+              <span class="card-src">《无门关·第二十九则》</span>
+            </a>
+            <a class="card" href="#k-zhanmao" data-go="28" data-slug="zhanmao">
+              <span class="card-n">029</span>
+              <span class="card-title">南泉斩猫</span>
+              <span class="card-key">斩断分别</span>
+              <span class="card-src">《无门关·第十四则》</span>
+            </a>
+            <a class="card" href="#k-busishane" data-go="29" data-slug="busishane">
+              <span class="card-n">030</span>
+              <span class="card-title">不思善恶</span>
+              <span class="card-key">本来面目</span>
+              <span class="card-src">《无门关·第二十三则》</span>
+            </a>
+            <a class="card" href="#k-juanlian" data-go="30" data-slug="juanlian">
+              <span class="card-n">031</span>
+              <span class="card-title">二僧卷帘</span>
+              <span class="card-key">一得一失</span>
+              <span class="card-src">《无门关·第二十六则》</span>
+            </a>
+            <a class="card" href="#k-weimo" data-go="31" data-slug="weimo">
+              <span class="card-n">032</span>
+              <span class="card-title">维摩默然</span>
+              <span class="card-key">入不二法门</span>
+              <span class="card-src">《碧岩录·第八十四则》</span>
+            </a>
+            <a class="card" href="#k-wuhanshu" data-go="32" data-slug="wuhanshu">
+              <span class="card-n">033</span>
+              <span class="card-title">无寒暑处</span>
+              <span class="card-key">寒时寒杀</span>
+              <span class="card-src">《碧岩录·第四十三则》</span>
+            </a>
+            <a class="card" href="#k-yaobing" data-go="33" data-slug="yaobing">
+              <span class="card-n">034</span>
+              <span class="card-title">药病相治</span>
+              <span class="card-key">那个是自己</span>
+              <span class="card-src">《碧岩录·第八十七则》</span>
+            </a>
+            <a class="card" href="#k-zhubi" data-go="34" data-slug="zhubi">
+              <span class="card-n">035</span>
+              <span class="card-title">首山竹篦</span>
+              <span class="card-key">唤作即触</span>
+              <span class="card-src">《无门关·第四十三则》</span>
+            </a>
+            <a class="card" href="#k-bajiao" data-go="35" data-slug="bajiao">
+              <span class="card-n">036</span>
+              <span class="card-title">芭蕉拄杖</span>
+              <span class="card-key">有则与无则夺</span>
+              <span class="card-src">《无门关·第四十四则》</span>
+            </a>
+            <a class="card" href="#k-chuangling" data-go="36" data-slug="chuangling">
+              <span class="card-n">037</span>
+              <span class="card-title">牛过窗棂</span>
+              <span class="card-key">尾巴过不得</span>
+              <span class="card-src">《无门关·第三十八则》</span>
+            </a>
+            <a class="card" href="#k-qiannv" data-go="37" data-slug="qiannv">
+              <span class="card-n">038</span>
+              <span class="card-title">倩女离魂</span>
+              <span class="card-key">哪个是真的</span>
+              <span class="card-src">《无门关·第三十五则》</span>
+            </a>
+            <a class="card" href="#k-jianshan" data-go="38" data-slug="jianshan">
+              <span class="card-n">039</span>
+              <span class="card-title">见山是山</span>
+              <span class="card-key">三般见解</span>
+              <span class="card-src">《五灯会元·卷十七》</span>
+            </a>
+          </div>
         </div>
       </section>
-      <section class="cat" id="cat-yinguo">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">因</span>
-          <div class="cat-text">
-            <h2 class="cat-name">因果<span class="cat-gloss">业感与承担</span></h2>
-            <p class="cat-note">因果是佛教的底盘，禅宗不谈玄的时候谈的就是这个。修行不能让人跳出因果，只能让人对它不再糊涂。攒够功夫就自动兑现，这种算法在这里不成立。</p>
+      <section class="cat is-tinted" id="cat-yinguo">
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="17" cy="24" r="10.5" fill="none" stroke="currentColor" stroke-width="2.2"></circle><circle cx="31" cy="24" r="10.5" fill="none" stroke="currentColor" stroke-width="2.2" opacity="0.62"></circle></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">因果<span class="cat-gloss">业感与承担</span></h2>
+              <p class="cat-note">因果是佛教的底盘，禅宗不谈玄的时候谈的就是这个。修行不能让人跳出因果，只能让人对它不再糊涂。攒够功夫就自动兑现，这种算法在这里不成立。</p>
+            </div>
+            <span class="cat-count" data-cat-count="yinguo">4 则</span>
           </div>
-          <span class="cat-count" data-cat-count="yinguo">4 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-yehu" data-go="39" data-slug="yehu">
-            <span class="card-n">040</span>
-            <span class="card-title">百丈野狐</span>
-            <span class="card-key">不昧因果</span>
-            <span class="card-src">节自《无门关·第二则》</span>
-          </a>
-          <a class="card" href="#k-datong" data-go="40" data-slug="datong">
-            <span class="card-n">041</span>
-            <span class="card-title">大通智胜</span>
-            <span class="card-key">坐十劫不成佛</span>
-            <span class="card-src">《无门关·第九则》</span>
-          </a>
-          <a class="card" href="#k-buzuobushi" data-go="41" data-slug="buzuobushi">
-            <span class="card-n">042</span>
-            <span class="card-title">一日不作</span>
-            <span class="card-key">一日不食</span>
-            <span class="card-src">《五灯会元·卷三》</span>
-          </a>
-          <a class="card" href="#k-daliliang" data-go="42" data-slug="daliliang">
-            <span class="card-n">043</span>
-            <span class="card-title">大力量人</span>
-            <span class="card-key">抬脚不起</span>
-            <span class="card-src">《无门关·第二十则》</span>
-          </a>
+          <div class="cards" style="--cols:4;">
+            <a class="card" href="#k-yehu" data-go="39" data-slug="yehu">
+              <span class="card-n">040</span>
+              <span class="card-title">百丈野狐</span>
+              <span class="card-key">不昧因果</span>
+              <span class="card-src">节自《无门关·第二则》</span>
+            </a>
+            <a class="card" href="#k-datong" data-go="40" data-slug="datong">
+              <span class="card-n">041</span>
+              <span class="card-title">大通智胜</span>
+              <span class="card-key">坐十劫不成佛</span>
+              <span class="card-src">《无门关·第九则》</span>
+            </a>
+            <a class="card" href="#k-buzuobushi" data-go="41" data-slug="buzuobushi">
+              <span class="card-n">042</span>
+              <span class="card-title">一日不作</span>
+              <span class="card-key">一日不食</span>
+              <span class="card-src">《五灯会元·卷三》</span>
+            </a>
+            <a class="card" href="#k-daliliang" data-go="42" data-slug="daliliang">
+              <span class="card-n">043</span>
+              <span class="card-title">大力量人</span>
+              <span class="card-key">抬脚不起</span>
+              <span class="card-src">《无门关·第二十则》</span>
+            </a>
+          </div>
         </div>
       </section>
       <section class="cat" id="cat-fangbian">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">方</span>
-          <div class="cat-text">
-            <h2 class="cat-name">方便<span class="cat-gloss">破执与对治</span></h2>
-            <p class="cat-note">方便是对症的手段，不是终点。药下得越猛，越说明病在要紧处。这一组里禅师砸的、烧的、切的，都是弟子抓得最紧的那样东西，也包括抓着修行本身不放。</p>
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 34 L22 12 L28 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M33 27 L40 34" stroke="var(--cinnabar)" stroke-width="2.2" stroke-linecap="round"></path></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">方便<span class="cat-gloss">破执与对治</span></h2>
+              <p class="cat-note">方便是对症的手段，不是终点。药下得越猛，越说明病在要紧处。这一组里禅师砸的、烧的、切的，都是弟子抓得最紧的那样东西，也包括抓着修行本身不放。</p>
+            </div>
+            <span class="cat-count" data-cat-count="fangbian">12 则</span>
           </div>
-          <span class="cat-count" data-cat-count="fangbian">12 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-mozhuan" data-go="43" data-slug="mozhuan">
-            <span class="card-n">044</span>
-            <span class="card-title">磨砖作镜</span>
-            <span class="card-key">修在心地</span>
-            <span class="card-src">《五灯会元·卷三》</span>
-          </a>
-          <a class="card" href="#k-jushu" data-go="44" data-slug="jushu">
-            <span class="card-n">045</span>
-            <span class="card-title">俱胝竖指</span>
-            <span class="card-key">学来的与长出来的</span>
-            <span class="card-src">《无门关·第三则》</span>
-          </a>
-          <a class="card" href="#k-danxia" data-go="45" data-slug="danxia">
-            <span class="card-n">046</span>
-            <span class="card-title">丹霞烧佛</span>
-            <span class="card-key">木佛无舍利</span>
-            <span class="card-src">《五灯会元·卷五》</span>
-          </a>
-          <a class="card" href="#k-shaoan" data-go="46" data-slug="shaoan">
-            <span class="card-n">047</span>
-            <span class="card-title">婆子烧庵</span>
-            <span class="card-key">枯木寒岩</span>
-            <span class="card-src">《五灯会元·卷六》</span>
-          </a>
-          <a class="card" href="#k-gantou" data-go="47" data-slug="gantou">
-            <span class="card-n">048</span>
-            <span class="card-title">竿头进步</span>
-            <span class="card-key">百尺竿头</span>
-            <span class="card-src">《无门关·第四十六则》</span>
-          </a>
-          <a class="card" href="#k-longya" data-go="48" data-slug="longya">
-            <span class="card-n">049</span>
-            <span class="card-title">龙牙禅板</span>
-            <span class="card-key">打即任打</span>
-            <span class="card-src">《碧岩录·第二十则》</span>
-          </a>
-          <a class="card" href="#k-daxiongfeng" data-go="49" data-slug="daxiongfeng">
-            <span class="card-n">050</span>
-            <span class="card-title">独坐大雄峰</span>
-            <span class="card-key">礼拜便打</span>
-            <span class="card-src">《碧岩录·第二十六则》</span>
-          </a>
-          <a class="card" href="#k-dingshangzuo" data-go="50" data-slug="dingshangzuo">
-            <span class="card-n">051</span>
-            <span class="card-title">定上座</span>
-            <span class="card-key">一掌</span>
-            <span class="card-src">《碧岩录·第三十二则》</span>
-          </a>
-          <a class="card" href="#k-longtan" data-go="51" data-slug="longtan">
-            <span class="card-n">052</span>
-            <span class="card-title">久响龙潭</span>
-            <span class="card-key">吹灭纸烛</span>
-            <span class="card-src">节自《无门关·第二十八则》</span>
-          </a>
-          <a class="card" href="#k-jingping" data-go="52" data-slug="jingping">
-            <span class="card-n">053</span>
-            <span class="card-title">趯倒净瓶</span>
-            <span class="card-key">不得唤作净瓶</span>
-            <span class="card-src">《无门关·第四十则》</span>
-          </a>
-          <a class="card" href="#k-chagan" data-go="53" data-slug="chagan">
-            <span class="card-n">054</span>
-            <span class="card-title">迦叶刹竿</span>
-            <span class="card-key">倒却门前</span>
-            <span class="card-src">《无门关·第二十二则》</span>
-          </a>
-          <a class="card" href="#k-chuding" data-go="54" data-slug="chuding">
-            <span class="card-n">055</span>
-            <span class="card-title">女子出定</span>
-            <span class="card-key">文殊出不得</span>
-            <span class="card-src">节自《无门关·第四十二则》</span>
-          </a>
+          <div class="cards" style="--cols:4;">
+            <a class="card" href="#k-mozhuan" data-go="43" data-slug="mozhuan">
+              <span class="card-n">044</span>
+              <span class="card-title">磨砖作镜</span>
+              <span class="card-key">修在心地</span>
+              <span class="card-src">《五灯会元·卷三》</span>
+            </a>
+            <a class="card" href="#k-jushu" data-go="44" data-slug="jushu">
+              <span class="card-n">045</span>
+              <span class="card-title">俱胝竖指</span>
+              <span class="card-key">学来的与长出来的</span>
+              <span class="card-src">《无门关·第三则》</span>
+            </a>
+            <a class="card" href="#k-danxia" data-go="45" data-slug="danxia">
+              <span class="card-n">046</span>
+              <span class="card-title">丹霞烧佛</span>
+              <span class="card-key">木佛无舍利</span>
+              <span class="card-src">《五灯会元·卷五》</span>
+            </a>
+            <a class="card" href="#k-shaoan" data-go="46" data-slug="shaoan">
+              <span class="card-n">047</span>
+              <span class="card-title">婆子烧庵</span>
+              <span class="card-key">枯木寒岩</span>
+              <span class="card-src">《五灯会元·卷六》</span>
+            </a>
+            <a class="card" href="#k-gantou" data-go="47" data-slug="gantou">
+              <span class="card-n">048</span>
+              <span class="card-title">竿头进步</span>
+              <span class="card-key">百尺竿头</span>
+              <span class="card-src">《无门关·第四十六则》</span>
+            </a>
+            <a class="card" href="#k-longya" data-go="48" data-slug="longya">
+              <span class="card-n">049</span>
+              <span class="card-title">龙牙禅板</span>
+              <span class="card-key">打即任打</span>
+              <span class="card-src">《碧岩录·第二十则》</span>
+            </a>
+            <a class="card" href="#k-daxiongfeng" data-go="49" data-slug="daxiongfeng">
+              <span class="card-n">050</span>
+              <span class="card-title">独坐大雄峰</span>
+              <span class="card-key">礼拜便打</span>
+              <span class="card-src">《碧岩录·第二十六则》</span>
+            </a>
+            <a class="card" href="#k-dingshangzuo" data-go="50" data-slug="dingshangzuo">
+              <span class="card-n">051</span>
+              <span class="card-title">定上座</span>
+              <span class="card-key">一掌</span>
+              <span class="card-src">《碧岩录·第三十二则》</span>
+            </a>
+            <a class="card" href="#k-longtan" data-go="51" data-slug="longtan">
+              <span class="card-n">052</span>
+              <span class="card-title">久响龙潭</span>
+              <span class="card-key">吹灭纸烛</span>
+              <span class="card-src">节自《无门关·第二十八则》</span>
+            </a>
+            <a class="card" href="#k-jingping" data-go="52" data-slug="jingping">
+              <span class="card-n">053</span>
+              <span class="card-title">趯倒净瓶</span>
+              <span class="card-key">不得唤作净瓶</span>
+              <span class="card-src">《无门关·第四十则》</span>
+            </a>
+            <a class="card" href="#k-chagan" data-go="53" data-slug="chagan">
+              <span class="card-n">054</span>
+              <span class="card-title">迦叶刹竿</span>
+              <span class="card-key">倒却门前</span>
+              <span class="card-src">《无门关·第二十二则》</span>
+            </a>
+            <a class="card" href="#k-chuding" data-go="54" data-slug="chuding">
+              <span class="card-n">055</span>
+              <span class="card-title">女子出定</span>
+              <span class="card-key">文殊出不得</span>
+              <span class="card-src">节自《无门关·第四十二则》</span>
+            </a>
+          </div>
         </div>
       </section>
-      <section class="cat" id="cat-yanquan">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">言</span>
-          <div class="cat-text">
-            <h2 class="cat-name">言诠<span class="cat-gloss">不立文字</span></h2>
-            <p class="cat-note">语言把连续的东西切成块，好用，也漏。禅宗不废语言，只是不肯让人停在语言上。这一组公案有的干脆不说话，有的把话说成绝路，落点是同一个。</p>
+      <section class="cat is-tinted" id="cat-yanquan">
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 17 L37 17 M11 25 L30 25 M11 33 L24 33" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.6"></path><path d="M7 38 L41 11" stroke="var(--cinnabar)" stroke-width="2.2" stroke-linecap="round"></path></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">言诠<span class="cat-gloss">不立文字</span></h2>
+              <p class="cat-note">语言把连续的东西切成块，好用，也漏。禅宗不废语言，只是不肯让人停在语言上。这一组公案有的干脆不说话，有的把话说成绝路，落点是同一个。</p>
+            </div>
+            <span class="cat-count" data-cat-count="yanquan">13 则</span>
           </div>
-          <span class="cat-count" data-cat-count="yanquan">13 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-nianhua" data-go="55" data-slug="nianhua">
-            <span class="card-n">056</span>
-            <span class="card-title">世尊拈花</span>
-            <span class="card-key">教外别传</span>
-            <span class="card-src">《无门关·第六则》</span>
-          </a>
-          <a class="card" href="#k-xiangyan" data-go="56" data-slug="xiangyan">
-            <span class="card-n">057</span>
-            <span class="card-title">香严上树</span>
-            <span class="card-key">言语道断</span>
-            <span class="card-src">《无门关·第五则》</span>
-          </a>
-          <a class="card" href="#k-baishu" data-go="57" data-slug="baishu">
-            <span class="card-n">058</span>
-            <span class="card-title">庭前柏树</span>
-            <span class="card-key">目击道存</span>
-            <span class="card-src">《五灯会元·卷四》</span>
-          </a>
-          <a class="card" href="#k-shuosi" data-go="58" data-slug="shuosi">
-            <span class="card-n">059</span>
-            <span class="card-title">说似一物</span>
-            <span class="card-key">即不中</span>
-            <span class="card-src">《五灯会元·卷三》</span>
-          </a>
-          <a class="card" href="#k-zuojiu" data-go="59" data-slug="zuojiu">
-            <span class="card-n">060</span>
-            <span class="card-title">坐久成劳</span>
-            <span class="card-key">西来意</span>
-            <span class="card-src">《碧岩录·第十七则》</span>
-          </a>
-          <a class="card" href="#k-huaduo" data-go="60" data-slug="huaduo">
-            <span class="card-n">061</span>
-            <span class="card-title">云门话堕</span>
-            <span class="card-key">一句未绝</span>
-            <span class="card-src">《无门关·第三十九则》</span>
-          </a>
-          <a class="card" href="#k-liqueyuyan" data-go="61" data-slug="liqueyuyan">
-            <span class="card-n">062</span>
-            <span class="card-title">离却语言</span>
-            <span class="card-key">鹧鸪啼处</span>
-            <span class="card-src">《无门关·第二十四则》</span>
-          </a>
-          <a class="card" href="#k-sanzuo" data-go="62" data-slug="sanzuo">
-            <span class="card-n">063</span>
-            <span class="card-title">三座说法</span>
-            <span class="card-key">离四句绝百非</span>
-            <span class="card-src">《无门关·第二十五则》</span>
-          </a>
-          <a class="card" href="#k-ludafeng" data-go="63" data-slug="ludafeng">
-            <span class="card-n">064</span>
-            <span class="card-title">路逢达道</span>
-            <span class="card-key">不将语默对</span>
-            <span class="card-src">《无门关·第三十六则》</span>
-          </a>
-          <a class="card" href="#k-zhongsheng" data-go="64" data-slug="zhongsheng">
-            <span class="card-n">065</span>
-            <span class="card-title">钟声七条</span>
-            <span class="card-key">向声里披衣</span>
-            <span class="card-src">《无门关·第十六则》</span>
-          </a>
-          <a class="card" href="#k-waidao" data-go="65" data-slug="waidao">
-            <span class="card-n">066</span>
-            <span class="card-title">外道问佛</span>
-            <span class="card-key">世尊良久</span>
-            <span class="card-src">《无门关·第三十二则》</span>
-          </a>
-          <a class="card" href="#k-ganfeng" data-go="66" data-slug="ganfeng">
-            <span class="card-n">067</span>
-            <span class="card-title">干峰一路</span>
-            <span class="card-key">在这里</span>
-            <span class="card-src">节自《无门关·第四十八则》</span>
-          </a>
-          <a class="card" href="#k-chuimao" data-go="67" data-slug="chuimao">
-            <span class="card-n">068</span>
-            <span class="card-title">吹毛剑</span>
-            <span class="card-key">珊瑚撑月</span>
-            <span class="card-src">《碧岩录·第一百则》</span>
-          </a>
+          <div class="cards" style="--cols:5;">
+            <a class="card" href="#k-nianhua" data-go="55" data-slug="nianhua">
+              <span class="card-n">056</span>
+              <span class="card-title">世尊拈花</span>
+              <span class="card-key">教外别传</span>
+              <span class="card-src">《无门关·第六则》</span>
+            </a>
+            <a class="card" href="#k-xiangyan" data-go="56" data-slug="xiangyan">
+              <span class="card-n">057</span>
+              <span class="card-title">香严上树</span>
+              <span class="card-key">言语道断</span>
+              <span class="card-src">《无门关·第五则》</span>
+            </a>
+            <a class="card" href="#k-baishu" data-go="57" data-slug="baishu">
+              <span class="card-n">058</span>
+              <span class="card-title">庭前柏树</span>
+              <span class="card-key">目击道存</span>
+              <span class="card-src">《五灯会元·卷四》</span>
+            </a>
+            <a class="card" href="#k-shuosi" data-go="58" data-slug="shuosi">
+              <span class="card-n">059</span>
+              <span class="card-title">说似一物</span>
+              <span class="card-key">即不中</span>
+              <span class="card-src">《五灯会元·卷三》</span>
+            </a>
+            <a class="card" href="#k-zuojiu" data-go="59" data-slug="zuojiu">
+              <span class="card-n">060</span>
+              <span class="card-title">坐久成劳</span>
+              <span class="card-key">西来意</span>
+              <span class="card-src">《碧岩录·第十七则》</span>
+            </a>
+            <a class="card" href="#k-huaduo" data-go="60" data-slug="huaduo">
+              <span class="card-n">061</span>
+              <span class="card-title">云门话堕</span>
+              <span class="card-key">一句未绝</span>
+              <span class="card-src">《无门关·第三十九则》</span>
+            </a>
+            <a class="card" href="#k-liqueyuyan" data-go="61" data-slug="liqueyuyan">
+              <span class="card-n">062</span>
+              <span class="card-title">离却语言</span>
+              <span class="card-key">鹧鸪啼处</span>
+              <span class="card-src">《无门关·第二十四则》</span>
+            </a>
+            <a class="card" href="#k-sanzuo" data-go="62" data-slug="sanzuo">
+              <span class="card-n">063</span>
+              <span class="card-title">三座说法</span>
+              <span class="card-key">离四句绝百非</span>
+              <span class="card-src">《无门关·第二十五则》</span>
+            </a>
+            <a class="card" href="#k-ludafeng" data-go="63" data-slug="ludafeng">
+              <span class="card-n">064</span>
+              <span class="card-title">路逢达道</span>
+              <span class="card-key">不将语默对</span>
+              <span class="card-src">《无门关·第三十六则》</span>
+            </a>
+            <a class="card" href="#k-zhongsheng" data-go="64" data-slug="zhongsheng">
+              <span class="card-n">065</span>
+              <span class="card-title">钟声七条</span>
+              <span class="card-key">向声里披衣</span>
+              <span class="card-src">《无门关·第十六则》</span>
+            </a>
+            <a class="card" href="#k-waidao" data-go="65" data-slug="waidao">
+              <span class="card-n">066</span>
+              <span class="card-title">外道问佛</span>
+              <span class="card-key">世尊良久</span>
+              <span class="card-src">《无门关·第三十二则》</span>
+            </a>
+            <a class="card" href="#k-ganfeng" data-go="66" data-slug="ganfeng">
+              <span class="card-n">067</span>
+              <span class="card-title">干峰一路</span>
+              <span class="card-key">在这里</span>
+              <span class="card-src">节自《无门关·第四十八则》</span>
+            </a>
+            <a class="card" href="#k-chuimao" data-go="67" data-slug="chuimao">
+              <span class="card-n">068</span>
+              <span class="card-title">吹毛剑</span>
+              <span class="card-key">珊瑚撑月</span>
+              <span class="card-src">《碧岩录·第一百则》</span>
+            </a>
+          </div>
         </div>
       </section>
       <section class="cat" id="cat-riyong">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">常</span>
-          <div class="cat-text">
-            <h2 class="cat-name">日用<span class="cat-gloss">平常心是道</span></h2>
-            <p class="cat-note">吃饭、洗碗、走路、睡觉，行住坐卧都是道场。这一路最平实也最难做到，因为它不给你一个特别的时刻可以准备，你手边正在做的这件事就是。</p>
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 20 Q24 36 37 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path><path d="M9 20 L39 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">日用<span class="cat-gloss">平常心是道</span></h2>
+              <p class="cat-note">吃饭、洗碗、走路、睡觉，行住坐卧都是道场。这一路最平实也最难做到，因为它不给你一个特别的时刻可以准备，你手边正在做的这件事就是。</p>
+            </div>
+            <span class="cat-count" data-cat-count="riyong">14 则</span>
           </div>
-          <span class="cat-count" data-cat-count="riyong">14 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-chachaqu" data-go="68" data-slug="chachaqu">
-            <span class="card-n">069</span>
-            <span class="card-title">吃茶去</span>
-            <span class="card-key">当下即道</span>
-            <span class="card-src">《五灯会元·卷四》</span>
-          </a>
-          <a class="card" href="#k-xibo" data-go="69" data-slug="xibo">
-            <span class="card-n">070</span>
-            <span class="card-title">洗钵去</span>
-            <span class="card-key">平常是道</span>
-            <span class="card-src">《无门关·第七则》</span>
-          </a>
-          <a class="card" href="#k-pingchang" data-go="70" data-slug="pingchang">
-            <span class="card-n">071</span>
-            <span class="card-title">平常是道</span>
-            <span class="card-key">拟向即乖</span>
-            <span class="card-src">《无门关·第十九则》</span>
-          </a>
-          <a class="card" href="#k-haori" data-go="71" data-slug="haori">
-            <span class="card-n">072</span>
-            <span class="card-title">日日是好日</span>
-            <span class="card-key">日子没有刻度</span>
-            <span class="card-src">《碧岩录·第六则》</span>
-          </a>
-          <a class="card" href="#k-huanzhuren" data-go="72" data-slug="huanzhuren">
-            <span class="card-n">073</span>
-            <span class="card-title">岩唤主人</span>
-            <span class="card-key">莫受人瞒</span>
-            <span class="card-src">《无门关·第十二则》</span>
-          </a>
-          <a class="card" href="#k-yeya" data-go="73" data-slug="yeya">
-            <span class="card-n">074</span>
-            <span class="card-title">百丈野鸭</span>
-            <span class="card-key">飞过去也</span>
-            <span class="card-src">《五灯会元·卷三》</span>
-          </a>
-          <a class="card" href="#k-tilujinfeng" data-go="74" data-slug="tilujinfeng">
-            <span class="card-n">075</span>
-            <span class="card-title">体露金风</span>
-            <span class="card-key">树凋叶落</span>
-            <span class="card-src">《碧岩录·第二十七则》</span>
-          </a>
-          <a class="card" href="#k-haoxue" data-go="75" data-slug="haoxue">
-            <span class="card-n">076</span>
-            <span class="card-title">好雪片片</span>
-            <span class="card-key">不落别处</span>
-            <span class="card-src">节自《碧岩录·第四十二则》</span>
-          </a>
-          <a class="card" href="#k-yudi" data-go="76" data-slug="yudi">
-            <span class="card-n">077</span>
-            <span class="card-title">雨滴声</span>
-            <span class="card-key">迷己逐物</span>
-            <span class="card-src">《碧岩录·第四十六则》</span>
-          </a>
-          <a class="card" href="#k-chenchen" data-go="77" data-slug="chenchen">
-            <span class="card-n">078</span>
-            <span class="card-title">尘尘三昧</span>
-            <span class="card-key">钵里饭桶里水</span>
-            <span class="card-src">《碧岩录·第五十则》</span>
-          </a>
-          <a class="card" href="#k-fangcao" data-go="78" data-slug="fangcao">
-            <span class="card-n">079</span>
-            <span class="card-title">始随芳草</span>
-            <span class="card-key">游山归来</span>
-            <span class="card-src">节自《碧岩录·第三十六则》</span>
-          </a>
-          <a class="card" href="#k-yunzai" data-go="79" data-slug="yunzai">
-            <span class="card-n">080</span>
-            <span class="card-title">云在青天</span>
-            <span class="card-key">水在瓶</span>
-            <span class="card-src">《五灯会元·卷五》</span>
-          </a>
-          <a class="card" href="#k-shouyan" data-go="80" data-slug="shouyan">
-            <span class="card-n">081</span>
-            <span class="card-title">遍身是手眼</span>
-            <span class="card-key">夜半摸枕</span>
-            <span class="card-src">《碧岩录·第八十九则》</span>
-          </a>
-          <a class="card" href="#k-haizi" data-go="81" data-slug="haizi">
-            <span class="card-n">082</span>
-            <span class="card-title">初生孩子</span>
-            <span class="card-key">念念不停流</span>
-            <span class="card-src">《碧岩录·第八十则》</span>
-          </a>
+          <div class="cards" style="--cols:5;">
+            <a class="card" href="#k-chachaqu" data-go="68" data-slug="chachaqu">
+              <span class="card-n">069</span>
+              <span class="card-title">吃茶去</span>
+              <span class="card-key">当下即道</span>
+              <span class="card-src">《五灯会元·卷四》</span>
+            </a>
+            <a class="card" href="#k-xibo" data-go="69" data-slug="xibo">
+              <span class="card-n">070</span>
+              <span class="card-title">洗钵去</span>
+              <span class="card-key">平常是道</span>
+              <span class="card-src">《无门关·第七则》</span>
+            </a>
+            <a class="card" href="#k-pingchang" data-go="70" data-slug="pingchang">
+              <span class="card-n">071</span>
+              <span class="card-title">平常是道</span>
+              <span class="card-key">拟向即乖</span>
+              <span class="card-src">《无门关·第十九则》</span>
+            </a>
+            <a class="card" href="#k-haori" data-go="71" data-slug="haori">
+              <span class="card-n">072</span>
+              <span class="card-title">日日是好日</span>
+              <span class="card-key">日子没有刻度</span>
+              <span class="card-src">《碧岩录·第六则》</span>
+            </a>
+            <a class="card" href="#k-huanzhuren" data-go="72" data-slug="huanzhuren">
+              <span class="card-n">073</span>
+              <span class="card-title">岩唤主人</span>
+              <span class="card-key">莫受人瞒</span>
+              <span class="card-src">《无门关·第十二则》</span>
+            </a>
+            <a class="card" href="#k-yeya" data-go="73" data-slug="yeya">
+              <span class="card-n">074</span>
+              <span class="card-title">百丈野鸭</span>
+              <span class="card-key">飞过去也</span>
+              <span class="card-src">《五灯会元·卷三》</span>
+            </a>
+            <a class="card" href="#k-tilujinfeng" data-go="74" data-slug="tilujinfeng">
+              <span class="card-n">075</span>
+              <span class="card-title">体露金风</span>
+              <span class="card-key">树凋叶落</span>
+              <span class="card-src">《碧岩录·第二十七则》</span>
+            </a>
+            <a class="card" href="#k-haoxue" data-go="75" data-slug="haoxue">
+              <span class="card-n">076</span>
+              <span class="card-title">好雪片片</span>
+              <span class="card-key">不落别处</span>
+              <span class="card-src">节自《碧岩录·第四十二则》</span>
+            </a>
+            <a class="card" href="#k-yudi" data-go="76" data-slug="yudi">
+              <span class="card-n">077</span>
+              <span class="card-title">雨滴声</span>
+              <span class="card-key">迷己逐物</span>
+              <span class="card-src">《碧岩录·第四十六则》</span>
+            </a>
+            <a class="card" href="#k-chenchen" data-go="77" data-slug="chenchen">
+              <span class="card-n">078</span>
+              <span class="card-title">尘尘三昧</span>
+              <span class="card-key">钵里饭桶里水</span>
+              <span class="card-src">《碧岩录·第五十则》</span>
+            </a>
+            <a class="card" href="#k-fangcao" data-go="78" data-slug="fangcao">
+              <span class="card-n">079</span>
+              <span class="card-title">始随芳草</span>
+              <span class="card-key">游山归来</span>
+              <span class="card-src">节自《碧岩录·第三十六则》</span>
+            </a>
+            <a class="card" href="#k-yunzai" data-go="79" data-slug="yunzai">
+              <span class="card-n">080</span>
+              <span class="card-title">云在青天</span>
+              <span class="card-key">水在瓶</span>
+              <span class="card-src">《五灯会元·卷五》</span>
+            </a>
+            <a class="card" href="#k-shouyan" data-go="80" data-slug="shouyan">
+              <span class="card-n">081</span>
+              <span class="card-title">遍身是手眼</span>
+              <span class="card-key">夜半摸枕</span>
+              <span class="card-src">《碧岩录·第八十九则》</span>
+            </a>
+            <a class="card" href="#k-haizi" data-go="81" data-slug="haizi">
+              <span class="card-n">082</span>
+              <span class="card-title">初生孩子</span>
+              <span class="card-key">念念不停流</span>
+              <span class="card-src">《碧岩录·第八十则》</span>
+            </a>
+          </div>
         </div>
       </section>
-      <section class="cat" id="cat-jifeng">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">机</span>
-          <div class="cat-text">
-            <h2 class="cat-name">机锋<span class="cat-gloss">勘验与酬对</span></h2>
-            <p class="cat-note">前面七路是佛学范畴，这一路是禅门自己长出来的接引方式。两个人当面对一句，答得准不准要看时机，慢半拍就落了下风。禅师拿它检验对方是真会还是在背话。</p>
+      <section class="cat is-tinted" id="cat-jifeng">
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M11 11 L37 37 M37 11 L11 37" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">机锋<span class="cat-gloss">勘验与酬对</span></h2>
+              <p class="cat-note">前面七路是佛学范畴，这一路是禅门自己长出来的接引方式。两个人当面对一句，答得准不准要看时机，慢半拍就落了下风。禅师拿它检验对方是真会还是在背话。</p>
+            </div>
+            <span class="cat-count" data-cat-count="jifeng">13 则</span>
           </div>
-          <span class="cat-count" data-cat-count="jifeng">13 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-kananzhu" data-go="82" data-slug="kananzhu">
-            <span class="card-n">083</span>
-            <span class="card-title">州勘庵主</span>
-            <span class="card-key">同一个拳头</span>
-            <span class="card-src">《无门关·第十一则》</span>
-          </a>
-          <a class="card" href="#k-kanpo" data-go="83" data-slug="kanpo">
-            <span class="card-n">084</span>
-            <span class="card-title">赵州勘婆</span>
-            <span class="card-key">勘破了也</span>
-            <span class="card-src">《无门关·第三十一则》</span>
-          </a>
-          <a class="card" href="#k-sandun" data-go="84" data-slug="sandun">
-            <span class="card-n">085</span>
-            <span class="card-title">洞山三顿</span>
-            <span class="card-key">饭袋子</span>
-            <span class="card-src">《无门关·第十五则》</span>
-          </a>
-          <a class="card" href="#k-tuobo" data-go="85" data-slug="tuobo">
-            <span class="card-n">086</span>
-            <span class="card-title">德山托钵</span>
-            <span class="card-key">末后句</span>
-            <span class="card-src">节自《无门关·第十三则》</span>
-          </a>
-          <a class="card" href="#k-qingshui" data-go="86" data-slug="qingshui">
-            <span class="card-n">087</span>
-            <span class="card-title">清税孤贫</span>
-            <span class="card-key">三盏未沾唇</span>
-            <span class="card-src">《无门关·第十则》</span>
-          </a>
-          <a class="card" href="#k-huzi" data-go="87" data-slug="huzi">
-            <span class="card-n">088</span>
-            <span class="card-title">胡子无须</span>
-            <span class="card-key">因甚无须</span>
-            <span class="card-src">《无门关·第四则》</span>
-          </a>
-          <a class="card" href="#k-xizhong" data-go="88" data-slug="xizhong">
-            <span class="card-n">089</span>
-            <span class="card-title">奚仲造车</span>
-            <span class="card-key">拈却两头</span>
-            <span class="card-src">《无门关·第八则》</span>
-          </a>
-          <a class="card" href="#k-sanhuan" data-go="89" data-slug="sanhuan">
-            <span class="card-n">090</span>
-            <span class="card-title">国师三唤</span>
-            <span class="card-key">辜负</span>
-            <span class="card-src">《无门关·第十七则》</span>
-          </a>
-          <a class="card" href="#k-simen" data-go="90" data-slug="simen">
-            <span class="card-n">091</span>
-            <span class="card-title">赵州四门</span>
-            <span class="card-key">东西南北</span>
-            <span class="card-src">《碧岩录·第九则》</span>
-          </a>
-          <a class="card" href="#k-luobo" data-go="91" data-slug="luobo">
-            <span class="card-n">092</span>
-            <span class="card-title">镇州萝卜</span>
-            <span class="card-key">承闻亲见</span>
-            <span class="card-src">《碧岩录·第三十则》</span>
-          </a>
-          <a class="card" href="#k-shiqiao" data-go="92" data-slug="shiqiao">
-            <span class="card-n">093</span>
-            <span class="card-title">赵州石桥</span>
-            <span class="card-key">渡驴渡马</span>
-            <span class="card-src">《碧岩录·第五十二则》</span>
-          </a>
-          <a class="card" href="#k-tiemo" data-go="93" data-slug="tiemo">
-            <span class="card-n">094</span>
-            <span class="card-title">刘铁磨</span>
-            <span class="card-key">放身便卧</span>
-            <span class="card-src">《碧岩录·第二十四则》</span>
-          </a>
-          <a class="card" href="#k-wuchanshi" data-go="94" data-slug="wuchanshi">
-            <span class="card-n">095</span>
-            <span class="card-title">大唐无禅师</span>
-            <span class="card-key">不道无禅</span>
-            <span class="card-src">《碧岩录·第十一则》</span>
-          </a>
+          <div class="cards" style="--cols:5;">
+            <a class="card" href="#k-kananzhu" data-go="82" data-slug="kananzhu">
+              <span class="card-n">083</span>
+              <span class="card-title">州勘庵主</span>
+              <span class="card-key">同一个拳头</span>
+              <span class="card-src">《无门关·第十一则》</span>
+            </a>
+            <a class="card" href="#k-kanpo" data-go="83" data-slug="kanpo">
+              <span class="card-n">084</span>
+              <span class="card-title">赵州勘婆</span>
+              <span class="card-key">勘破了也</span>
+              <span class="card-src">《无门关·第三十一则》</span>
+            </a>
+            <a class="card" href="#k-sandun" data-go="84" data-slug="sandun">
+              <span class="card-n">085</span>
+              <span class="card-title">洞山三顿</span>
+              <span class="card-key">饭袋子</span>
+              <span class="card-src">《无门关·第十五则》</span>
+            </a>
+            <a class="card" href="#k-tuobo" data-go="85" data-slug="tuobo">
+              <span class="card-n">086</span>
+              <span class="card-title">德山托钵</span>
+              <span class="card-key">末后句</span>
+              <span class="card-src">节自《无门关·第十三则》</span>
+            </a>
+            <a class="card" href="#k-qingshui" data-go="86" data-slug="qingshui">
+              <span class="card-n">087</span>
+              <span class="card-title">清税孤贫</span>
+              <span class="card-key">三盏未沾唇</span>
+              <span class="card-src">《无门关·第十则》</span>
+            </a>
+            <a class="card" href="#k-huzi" data-go="87" data-slug="huzi">
+              <span class="card-n">088</span>
+              <span class="card-title">胡子无须</span>
+              <span class="card-key">因甚无须</span>
+              <span class="card-src">《无门关·第四则》</span>
+            </a>
+            <a class="card" href="#k-xizhong" data-go="88" data-slug="xizhong">
+              <span class="card-n">089</span>
+              <span class="card-title">奚仲造车</span>
+              <span class="card-key">拈却两头</span>
+              <span class="card-src">《无门关·第八则》</span>
+            </a>
+            <a class="card" href="#k-sanhuan" data-go="89" data-slug="sanhuan">
+              <span class="card-n">090</span>
+              <span class="card-title">国师三唤</span>
+              <span class="card-key">辜负</span>
+              <span class="card-src">《无门关·第十七则》</span>
+            </a>
+            <a class="card" href="#k-simen" data-go="90" data-slug="simen">
+              <span class="card-n">091</span>
+              <span class="card-title">赵州四门</span>
+              <span class="card-key">东西南北</span>
+              <span class="card-src">《碧岩录·第九则》</span>
+            </a>
+            <a class="card" href="#k-luobo" data-go="91" data-slug="luobo">
+              <span class="card-n">092</span>
+              <span class="card-title">镇州萝卜</span>
+              <span class="card-key">承闻亲见</span>
+              <span class="card-src">《碧岩录·第三十则》</span>
+            </a>
+            <a class="card" href="#k-shiqiao" data-go="92" data-slug="shiqiao">
+              <span class="card-n">093</span>
+              <span class="card-title">赵州石桥</span>
+              <span class="card-key">渡驴渡马</span>
+              <span class="card-src">《碧岩录·第五十二则》</span>
+            </a>
+            <a class="card" href="#k-tiemo" data-go="93" data-slug="tiemo">
+              <span class="card-n">094</span>
+              <span class="card-title">刘铁磨</span>
+              <span class="card-key">放身便卧</span>
+              <span class="card-src">《碧岩录·第二十四则》</span>
+            </a>
+            <a class="card" href="#k-wuchanshi" data-go="94" data-slug="wuchanshi">
+              <span class="card-n">095</span>
+              <span class="card-title">大唐无禅师</span>
+              <span class="card-key">不道无禅</span>
+              <span class="card-src">《碧岩录·第十一则》</span>
+            </a>
+          </div>
         </div>
       </section>
       <section class="cat" id="cat-shengsi">
-        <div class="cat-hd">
-          <span class="cat-seal" aria-hidden="true">生</span>
-          <div class="cat-text">
-            <h2 class="cat-name">生死<span class="cat-gloss">无常与了生死</span></h2>
-            <p class="cat-note">生死事大，无常迅速，这八个字写在禅堂的板上。前面各路讲的道理，最后都要拿到闭眼那一刻去验。这一组公案不给安慰，也不许人靠一个不坏的东西过日子。</p>
+        <div class="cat-inner">
+          <div class="cat-hd">
+            <span class="cat-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="21" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"></circle><line x1="5" y1="31" x2="43" y2="31" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></line></svg></span>
+            <div class="cat-text">
+              <h2 class="cat-name">生死<span class="cat-gloss">无常与了生死</span></h2>
+              <p class="cat-note">生死事大，无常迅速，这八个字写在禅堂的板上。前面各路讲的道理，最后都要拿到闭眼那一刻去验。这一组公案不给安慰，也不许人靠一个不坏的东西过日子。</p>
+            </div>
+            <span class="cat-count" data-cat-count="shengsi">5 则</span>
           </div>
-          <span class="cat-count" data-cat-count="shengsi">5 则</span>
-        </div>
-        <div class="cards">
-          <a class="card" href="#k-shengye" data-go="95" data-slug="shengye">
-            <span class="card-n">096</span>
-            <span class="card-title">生也不道</span>
-            <span class="card-key">死也不道</span>
-            <span class="card-src">节自《碧岩录·第五十五则》</span>
-          </a>
-          <a class="card" href="#k-daside" data-go="96" data-slug="daside">
-            <span class="card-n">097</span>
-            <span class="card-title">大死底人</span>
-            <span class="card-key">投明须到</span>
-            <span class="card-src">《碧岩录·第四十一则》</span>
-          </a>
-          <a class="card" href="#k-doushuai" data-go="97" data-slug="doushuai">
-            <span class="card-n">098</span>
-            <span class="card-title">兜率三关</span>
-            <span class="card-key">脱得生死</span>
-            <span class="card-src">《无门关·第四十七则》</span>
-          </a>
-          <a class="card" href="#k-jiehuo" data-go="98" data-slug="jiehuo">
-            <span class="card-n">099</span>
-            <span class="card-title">劫火洞然</span>
-            <span class="card-key">随他去</span>
-            <span class="card-src">《碧岩录·第二十九则》</span>
-          </a>
-          <a class="card" href="#k-jiangu" data-go="99" data-slug="jiangu">
-            <span class="card-n">100</span>
-            <span class="card-title">坚固法身</span>
-            <span class="card-key">山花涧水</span>
-            <span class="card-src">《碧岩录·第八十二则》</span>
-          </a>
+          <div class="cards" style="--cols:5;">
+            <a class="card" href="#k-shengye" data-go="95" data-slug="shengye">
+              <span class="card-n">096</span>
+              <span class="card-title">生也不道</span>
+              <span class="card-key">死也不道</span>
+              <span class="card-src">节自《碧岩录·第五十五则》</span>
+            </a>
+            <a class="card" href="#k-daside" data-go="96" data-slug="daside">
+              <span class="card-n">097</span>
+              <span class="card-title">大死底人</span>
+              <span class="card-key">投明须到</span>
+              <span class="card-src">《碧岩录·第四十一则》</span>
+            </a>
+            <a class="card" href="#k-doushuai" data-go="97" data-slug="doushuai">
+              <span class="card-n">098</span>
+              <span class="card-title">兜率三关</span>
+              <span class="card-key">脱得生死</span>
+              <span class="card-src">《无门关·第四十七则》</span>
+            </a>
+            <a class="card" href="#k-jiehuo" data-go="98" data-slug="jiehuo">
+              <span class="card-n">099</span>
+              <span class="card-title">劫火洞然</span>
+              <span class="card-key">随他去</span>
+              <span class="card-src">《碧岩录·第二十九则》</span>
+            </a>
+            <a class="card" href="#k-jiangu" data-go="99" data-slug="jiangu">
+              <span class="card-n">100</span>
+              <span class="card-title">坚固法身</span>
+              <span class="card-key">山花涧水</span>
+              <span class="card-src">《碧岩录·第八十二则》</span>
+            </a>
+          </div>
         </div>
       </section>
     </div>
