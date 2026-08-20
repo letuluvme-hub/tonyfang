@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&amp;display=swap">
+  <style>
+    body { margin: 0; background: #E5E2DA; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #3F3D36; }
+    a { color: #B5442E; text-decoration: none; }
+    a:hover { color: #8F3423; }
+  </style>
+</helmet>
+<div style="width: 1160px; min-height: 900px; box-sizing: border-box; padding: 36px 40px 32px; background: #FAF9F6;">
+
+  <div style="display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px;">
+    <div style="width: 30px; height: 30px; background: #B5442E; color: #FAF9F6; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 900; font-size: 19px; display: flex; align-items: center; justify-content: center; align-self: center;">拓</div>
+    <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 26px; font-weight: 900; color: #26251F;">全站架构 · 以数学题库为主线</div>
+    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">2026-08-20 · 设计稿</div>
+  </div>
+  <div style="font-size: 13.5px; color: #6E6A62; line-height: 1.7; margin: 0 0 26px;">一条主线管「做题 → 数据」，读的、谈的内容一律旁列为参考。导航只留三项主线，第四项收所有参考。</div>
+
+  <div style="display: flex; gap: 28px; align-items: stretch;">
+
+    <div style="width: 300px; flex: none;">
+      <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #26251F; padding-bottom: 8px; border-bottom: 2px solid #26251F; margin-bottom: 14px;">用户路径</div>
+
+      <div style="border: 1px solid #E0DCD1; background: #FFFFFF; padding: 12px 14px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 14.5px; font-weight: 700; color: #26251F;">进站 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/</span></div>
+        <div style="font-size: 12px; color: #6E6A62; margin-top: 3px;">一句主张，两个动作</div>
+      </div>
+      <div style="text-align: center; color: #A9A296; font-size: 13px; line-height: 1; padding: 5px 0;">↓</div>
+
+      <div style="border: 1px solid #E0DCD1; background: #FFFFFF; padding: 12px 14px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 14.5px; font-weight: 700; color: #26251F;">诊断卷 20 题 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/zhenduan/</span></div>
+        <div style="font-size: 12px; color: #6E6A62; margin-top: 3px;">25 分钟，定位薄弱模块，给图谱打底</div>
+      </div>
+      <div style="text-align: center; color: #A9A296; font-size: 13px; line-height: 1; padding: 5px 0;">↓</div>
+
+      <div style="border: 1px solid #E0DCD1; background: #FFFFFF; padding: 12px 14px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 14.5px; font-weight: 700; color: #26251F;">题库逐点练 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/ti/</span></div>
+        <div style="font-size: 12px; color: #6E6A62; margin-top: 3px;">从红格子开始，一次一个知识点</div>
+      </div>
+      <div style="text-align: center; color: #A9A296; font-size: 13px; line-height: 1; padding: 5px 0;">↓</div>
+
+      <div style="border: 1.5px solid #26251F; background: #FFFFFF; padding: 12px 14px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 14.5px; font-weight: 900; color: #26251F;">我的看板 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/kanban/</span></div>
+        <div style="font-size: 12px; color: #6E6A62; margin-top: 3px;">个人数据库。各科掌握、薄弱点图谱、错题本、诊断记录都在这一页</div>
+        <div style="display: inline-block; margin-top: 7px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #4A9B6E; border: 1px solid #C5D6CE; background: #E7F0EC; padding: 2px 7px;">免费 · 不注册 · 本机存储</div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px; padding: 12px 0 10px;">
+        <div style="flex: 1; border-top: 1px dashed #C4BFB3;"></div>
+        <div style="font-size: 11.5px; color: #8B8578;">想要有人管 ↓</div>
+        <div style="flex: 1; border-top: 1px dashed #C4BFB3;"></div>
+      </div>
+
+      <div style="border: 1px solid #DCC9AE; background: #F5EDE2; padding: 12px 14px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 14.5px; font-weight: 700; color: #26251F;">错题管家 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/s/&lt;token&gt;</span></div>
+        <div style="font-size: 12px; color: #6E6A62; margin-top: 3px;">¥99 起/月。纸卷错题录入同一张图谱，每周安排重做，家长收周报</div>
+      </div>
+      <div style="text-align: center; color: #A9A296; font-size: 13px; line-height: 1; padding: 5px 0;">↓</div>
+      <div style="border: 1px solid #DCC9AE; background: #F5EDE2; padding: 12px 14px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 14.5px; font-weight: 700; color: #26251F;">一对一辅导 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/tutoring</span></div>
+        <div style="font-size: 12px; color: #6E6A62; margin-top: 3px;">高客单。看板与管家持续供给学情线索</div>
+      </div>
+    </div>
+
+    <div style="flex: 1;">
+      <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #26251F; padding-bottom: 8px; border-bottom: 2px solid #26251F; margin-bottom: 14px;">站点地图（改后）</div>
+
+      <div style="font-size: 13px; line-height: 1.5;">
+        <div style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECE8DF; align-items: baseline;">
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #26251F; width: 150px; flex: none;">/</div>
+          <div style="color: #3F3D36;">首页。主张 + 诊断卷入口 + 看板摘要 + 各科题库入口，底部一栏参考资料</div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECE8DF; align-items: baseline;">
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #26251F; width: 150px; flex: none;">/ti/</div>
+          <div style="color: #3F3D36;">题库总览，学科切换。<b>三个做题入口并成这一个</b></div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECE8DF; align-items: baseline;">
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6E6A62; width: 150px; flex: none;">&nbsp;├ /ti/math/</div>
+          <div style="color: #3F3D36;">数学 85 题 · 11 个知识点 · 考纲五模块<span style="color: #8B8578;">（现 /math/ 迁并，slug 不变做 301）</span></div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECE8DF; align-items: baseline;">
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6E6A62; width: 150px; flex: none;">&nbsp;│&nbsp;&nbsp;└ …/&lt;topic&gt;</div>
+          <div style="color: #3F3D36;">知识点练习页，判定 + 分步解析，答一题记一题</div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECE8DF; align-items: baseline;">
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #6E6A62; width: 150px; flex: none;">&nbsp;├ /ti/physics/ …</div>
+          <div style="color: #3F3D36;">物理、化学、英语、语文各一页<span style="color: #8B8578;">（现 /lianxi/ 44 份材料按科归位，读练记录并入同一进度模型）</span></div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECE8DF; align-items: baseline;">
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #26251F; width: 150px; flex: none;">/zhenduan/</div>
+          <div style="color: #3F3D36;">诊断卷与报告<span style="color: #8B8578;">（现 /math/diagnostic/，科目扩展后一科一卷）</span></div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECE8DF; align-items: baseline;">
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #26251F; width: 150px; flex: none;">/kanban/</div>
+          <div style="color: #3F3D36;"><b>我的看板，新增页。</b>聚合练题进度、错题本、诊断记录三处本机数据，是「个人数据库」的展示层</div>
+        </div>
+        <div style="display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid #ECE8DF; align-items: baseline;">
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #26251F; width: 150px; flex: none;">/s/&lt;token&gt;</div>
+          <div style="color: #3F3D36;">错题管家私有页，不变。图谱、格子、状态词与 /kanban/ 用同一套，付费只是「同一张看板换成有人替你维护」</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 20px; border: 1px solid #E0DCD1; background: #F3F1EA; padding: 14px 16px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13.5px; font-weight: 700; color: #26251F; margin-bottom: 8px;">统一进度模型（不加后端）</div>
+        <div style="font-size: 12.5px; color: #4A473F; line-height: 1.8;">
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;">ft_progress</span> 做题对错 ·
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;">ft_wrongbook</span> 错题 ·
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;">ft_diag</span> 诊断 ·
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px;">ft_practice_done</span> 材料完成
+          <br>四个 key 现在各管各的，看板统一读取聚合。阅读型材料算完成度，题库算正确率，口径分开写明，不混成一个假分数。
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; border: 1px solid #E0DCD1; background: #FFFFFF; padding: 14px 16px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13.5px; font-weight: 700; color: #26251F; margin-bottom: 8px;">导航（全站四页统一）</div>
+        <div style="display: flex; gap: 8px; align-items: center; font-size: 13px;">
+          <span style="border: 1px solid #26251F; background: #26251F; color: #FAF9F6; padding: 4px 12px;">题库</span>
+          <span style="border: 1px solid #C4BFB3; padding: 4px 12px;">诊断</span>
+          <span style="border: 1px solid #C4BFB3; padding: 4px 12px;">我的看板</span>
+          <span style="color: #C4BFB3;">｜</span>
+          <span style="border: 1px dashed #C4BFB3; color: #6E6A62; padding: 4px 12px;">参考</span>
+        </div>
+        <div style="font-size: 12px; color: #8B8578; margin-top: 8px; line-height: 1.7;">前三项是主线，第四项收全部参考内容。旧四入口「练 / 读 / 谈 / 归档」里的读与谈都落进「参考」。</div>
+      </div>
+    </div>
+
+    <div style="width: 290px; flex: none;">
+      <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #8B8578; padding-bottom: 8px; border-bottom: 2px dashed #C4BFB3; margin-bottom: 14px;">参考 · 旁列不进主线</div>
+
+      <div style="border: 1px dashed #C4BFB3; background: #F3F1EA; padding: 16px;">
+        <div style="font-size: 13px; line-height: 1.6;">
+          <div style="padding: 7px 0; border-bottom: 1px solid #E0DCD1;">
+            <div style="font-weight: 700; color: #3F3D36;">方法与升学 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/zhongkao</span></div>
+            <div style="font-size: 12px; color: #8B8578;">32 篇文章，五科自学方法目录在这里</div>
+          </div>
+          <div style="padding: 7px 0; border-bottom: 1px solid #E0DCD1;">
+            <div style="font-weight: 700; color: #3F3D36;">一对一辅导 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/tutoring</span></div>
+            <div style="font-size: 12px; color: #8B8578;">服务页，主线里只在看板与报告处出现入口</div>
+          </div>
+          <div style="padding: 7px 0; border-bottom: 1px solid #E0DCD1;">
+            <div style="font-weight: 700; color: #3F3D36;">全部文章 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B0A99B;">/blog/</span></div>
+            <div style="font-size: 12px; color: #8B8578;">47 篇归档</div>
+          </div>
+          <div style="padding: 7px 0;">
+            <div style="font-weight: 700; color: #3F3D36;">页脚层</div>
+            <div style="font-size: 12px; color: #8B8578;">论文 · 建站 · 调研 · 科普页，只在页脚，不占导航</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 14px; font-size: 12.5px; color: #6E6A62; line-height: 1.8; padding: 0 2px;">
+        参考内容在首页和各科题库页以「参考资料」栏出现，读完回到练。方法文章末尾的「去练这几篇」卡保留，指向对应知识点。
+      </div>
+
+      <div style="margin-top: 14px; border: 1px solid #E0DCD1; background: #FFFFFF; padding: 14px 16px;">
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13.5px; font-weight: 700; color: #26251F; margin-bottom: 8px;">这版并掉的割裂点</div>
+        <div style="font-size: 12px; color: #4A473F; line-height: 1.8;">
+          · /lianxi/ 44 份、/math/ 题库、/s/ 私有页三套进度互不相认 → 一个进度模型<br>
+          · 首页在练习列表与服务站之间摇摆 → 只做主线入口<br>
+          · /lianxitai/ 原型的「学习画像」并进 /kanban/，不再单独存在<br>
+          · 学科色分散 → 掌握状态只用红 / 金 / 绿三色，全站一套
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<script data-dc-script data-props='{"$preview": {"width": 1160, "height": 900}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
