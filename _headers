@@ -38,6 +38,10 @@
 /.agents/*
   X-Robots-Tag: noindex, nofollow
 
+# /design 画布的源稿，同样不是网站内容
+/.design-chan/*
+  X-Robots-Tag: noindex, nofollow
+
 /.claude/*
   X-Robots-Tag: noindex, nofollow
 

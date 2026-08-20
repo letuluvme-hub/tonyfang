@@ -1,0 +1,136 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    body { margin: 0; background: #F5F0E8; -webkit-font-smoothing: antialiased; }
+    a { color: #1F1D1A; text-decoration: none; }
+    a:hover { color: #9C3B2E; }
+    .card { display: flex; flex-direction: column; gap: 6px; padding: 15px 17px 14px;
+            border: 1px solid rgba(31,29,26,0.14); }
+    .n  { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          font-size: 11px; letter-spacing: 2px; color: #A79F91; }
+    .t  { font-family: 'LXGW WenKai', 'Kaiti SC', STKaiti, KaiTi, '楷体', serif;
+          font-size: 23px; letter-spacing: 0.1em; line-height: 1.3; color: #1F1D1A; }
+    .k  { font-family: 'Songti SC', 'Source Han Serif SC', SimSun, serif;
+          font-size: 12px; letter-spacing: 0.2em; color: #9C3B2E; }
+    .s  { font-family: 'Songti SC', 'Source Han Serif SC', SimSun, serif;
+          font-size: 11.5px; color: #A79F91; letter-spacing: 0.04em; }
+    .rail { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center;
+            gap: 18px; padding-right: 22px; border-right: 1px solid rgba(31,29,26,0.14); }
+    .seal { display: flex; align-items: center; justify-content: center; width: 38px; height: 38px;
+            border: 1px solid rgba(31,29,26,0.32);
+            font-family: 'LXGW WenKai','Kaiti SC',STKaiti,KaiTi,serif; font-size: 21px; color: #1F1D1A; }
+    .vname { writing-mode: vertical-rl; text-orientation: upright;
+             font-family: 'LXGW WenKai','Kaiti SC',STKaiti,KaiTi,serif; font-size: 33px;
+             letter-spacing: 0.22em; line-height: 1; color: #1F1D1A; }
+    .vgloss { writing-mode: vertical-rl; text-orientation: upright;
+              font-family: 'Songti SC', SimSun, serif; font-size: 12.5px;
+              letter-spacing: 0.34em; line-height: 1; color: #9C3B2E; padding-top: 4px; }
+    .vcnt { writing-mode: vertical-rl; font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+            font-size: 11px; letter-spacing: 2px; color: #A79F91; }
+    .note { margin: 0 0 20px; font-family: 'Songti SC', SimSun, serif; font-size: 13.5px;
+            line-height: 1.9; color: #6B665C; max-width: 700px; text-align: justify; text-wrap: pretty; }
+  </style>
+</helmet>
+
+<div style="width: 1180px; padding: 44px 50px 50px; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif;">
+
+  <div style="display: flex; align-items: baseline; gap: 14px; margin-bottom: 34px;">
+    <div style="font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 2px; color: #F5F0E8; background: #9C3B2E; padding: 4px 9px;">方向 C</div>
+    <div style="font-size: 15px; color: #1F1D1A; font-family: 'LXGW WenKai','Kaiti SC',KaiTi,serif; letter-spacing: 0.1em;">竖题</div>
+    <div style="font-size: 13px; color: #6B665C;">章题竖排走左栏，像线装书的版心；释义和卡片在右。窄屏要另出一套横排。</div>
+  </div>
+
+  <!-- ── 佛性 ───────────────────────────────────────── -->
+  <div style="display: flex; gap: 30px; margin-bottom: 46px;">
+    <div class="rail">
+      <span class="seal">佛</span>
+      <div style="display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 9px;">
+        <div class="vname">佛性</div>
+        <div class="vgloss">众生本具的觉性</div>
+      </div>
+      <div class="vcnt">14 则</div>
+    </div>
+    <div style="flex: 1; min-width: 0;">
+      <p class="note">佛性是每个人本来就有的觉性，不靠修出来，也丢不掉。禅宗把「如何是佛」这个问题反复摆到弟子面前，答案一次比一次不像答案，为的是拦住那个往外找的念头。</p>
+      <sc-if value="{{ showCards }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;">
+          <div class="card"><span class="n">001</span><span class="t">狗子佛性</span><span class="k">无</span><span class="s">《无门关·第一则》</span></div>
+          <div class="card"><span class="n">002</span><span class="t">即心是佛</span><span class="k">心即是佛</span><span class="s">《无门关·第三十则》</span></div>
+          <div class="card"><span class="n">003</span><span class="t">非心非佛</span><span class="k">连佛也放下</span><span class="s">《无门关·第三十三则》</span></div>
+          <div class="card"><span class="n">004</span><span class="t">麻三斤</span><span class="k">佛不在别处</span><span class="s">《无门关·第十八则》</span></div>
+          <div class="card"><span class="n">005</span><span class="t">干屎橛</span><span class="k">离净秽想</span><span class="s">《无门关·第二十一则》</span></div>
+          <div class="card"><span class="n">006</span><span class="t">汝是慧超</span><span class="k">问的人就是</span><span class="s">《碧岩录·第七则》</span></div>
+          <div class="card"><span class="n">007</span><span class="t">日面佛</span><span class="k">病中不改</span><span class="s">《碧岩录·第三则》</span></div>
+          <div class="card"><span class="n">008</span><span class="t">他是阿谁</span><span class="k">佛也是他的奴</span><span class="s">《无门关·第四十五则》</span></div>
+          <div class="card"><span class="n">009</span><span class="t">中有一宝</span><span class="k">秘在形山</span><span class="s">《碧岩录·第六十二则》</span></div>
+          <div class="card"><span class="n">010</span><span class="t">人人有光明</span><span class="k">厨库三门</span><span class="s">《碧岩录·第八十六则》</span></div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- ── 因果 ───────────────────────────────────────── -->
+  <div style="display: flex; gap: 30px; margin-bottom: 46px;">
+    <div class="rail">
+      <span class="seal">因</span>
+      <div style="display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 9px;">
+        <div class="vname">因果</div>
+        <div class="vgloss">业感与承担</div>
+      </div>
+      <div class="vcnt">4 则</div>
+    </div>
+    <div style="flex: 1; min-width: 0;">
+      <p class="note">因果是佛教的底盘，禅宗不谈玄的时候谈的就是这个。修行不能让人跳出因果，只能让人对它不再糊涂。攒够功夫就自动兑现，这种算法在这里不成立。</p>
+      <sc-if value="{{ showCards }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;">
+          <div class="card"><span class="n">040</span><span class="t">百丈野狐</span><span class="k">不昧因果</span><span class="s">节自《无门关·第二则》</span></div>
+          <div class="card"><span class="n">041</span><span class="t">大通智胜</span><span class="k">坐十劫不成佛</span><span class="s">《无门关·第九则》</span></div>
+          <div class="card"><span class="n">042</span><span class="t">一日不作</span><span class="k">一日不食</span><span class="s">《五灯会元·卷三》</span></div>
+          <div class="card"><span class="n">043</span><span class="t">大力量人</span><span class="k">抬脚不起</span><span class="s">《无门关·第二十则》</span></div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <!-- ── 生死 ───────────────────────────────────────── -->
+  <div style="display: flex; gap: 30px;">
+    <div class="rail">
+      <span class="seal">生</span>
+      <div style="display: flex; flex-direction: row-reverse; align-items: flex-start; gap: 9px;">
+        <div class="vname">生死</div>
+        <div class="vgloss">无常与了生死</div>
+      </div>
+      <div class="vcnt">5 则</div>
+    </div>
+    <div style="flex: 1; min-width: 0;">
+      <p class="note">生死事大，无常迅速，这八个字写在禅堂的板上。前面各路讲的道理，最后都要拿到闭眼那一刻去验。这一组公案不给安慰，也不许人靠一个不坏的东西过日子。</p>
+      <sc-if value="{{ showCards }}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px;">
+          <div class="card"><span class="n">096</span><span class="t">生也不道</span><span class="k">死也不道</span><span class="s">节自《碧岩录·第五十五则》</span></div>
+          <div class="card"><span class="n">097</span><span class="t">大死底人</span><span class="k">投明须到</span><span class="s">《碧岩录·第四十一则》</span></div>
+          <div class="card"><span class="n">098</span><span class="t">兜率三关</span><span class="k">脱得生死</span><span class="s">《无门关·第四十七则》</span></div>
+          <div class="card"><span class="n">099</span><span class="t">劫火洞然</span><span class="k">随他去</span><span class="s">《碧岩录·第二十九则》</span></div>
+          <div class="card"><span class="n">100</span><span class="t">坚固法身</span><span class="k">山花涧水</span><span class="s">《碧岩录·第八十二则》</span></div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script data-dc-script data-props='{"showCards":{"editor":"boolean","default":true,"tsType":"boolean","label":"显示卡片","section":"看板"}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { showCards: this.props.showCards !== false };
+  }
+}
+</script>
+</body>
+</html>
