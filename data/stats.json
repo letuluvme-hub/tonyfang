@@ -136,17 +136,22 @@
    "pv": 4
   },
   "2026-08-20": {
-   "pv": 3
+   "blog_click": 1,
+   "pv": 12,
+   "scroll_50": 3,
+   "scroll_90": 3,
+   "service_click": 1,
+   "wechat_view": 3
   }
  },
  "devices": {
-  "d": 55,
+  "d": 57,
   "m": 71
  },
- "lastPoll": 1787186294,
+ "lastPoll": 1787205611,
  "pages": {
-  "/": 183,
-  "/blog/": 13,
+  "/": 188,
+  "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
@@ -164,7 +169,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 6,
   "/blog/zhongkao-2026-chinese-review": 1,
-  "/blog/zhongkao-2026-crosssubject-questions": 7,
+  "/blog/zhongkao-2026-crosssubject-questions": 8,
   "/blog/zhongkao-2026-english-review": 1,
   "/blog/zhongkao-2026-math-questions": 4,
   "/blog/zhongkao-2026-math-review": 5,
@@ -195,24 +200,26 @@
   "/math/statistics/": 1,
   "/research": 2,
   "/thesis": 13,
-  "/tutoring": 15,
+  "/tutoring": 16,
   "/website": 5,
-  "/zhongkao": 4
+  "/zhongkao": 5
  },
  "referrers": {
   "bing.com": 4,
   "cn.bing.com": 8,
-  "fangtuo.top": 124,
+  "fangtuo.top": 132,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "B9ZHGDK5wudF"
+  "UgUpImhGktNd",
+  "bQ5Wzlzvy3BG",
+  "fxwaQMpgawKB"
  ],
  "sources": {
-  "direct": 191,
-  "internal": 124,
+  "direct": 192,
+  "internal": 132,
   "search:Bing": 13,
   "search:Google": 1,
   "social:微信": 7
@@ -220,22 +227,22 @@
  "totals": {
   "answer_reveal": 7,
   "article_read": 23,
-  "blog_click": 42,
+  "blog_click": 43,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 336,
-  "scroll_50": 71,
-  "scroll_90": 30,
-  "service_click": 12,
+  "pv": 345,
+  "scroll_50": 74,
+  "scroll_90": 33,
+  "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 70,
+  "wechat_view": 73,
   "word_tap": 1
  },
- "updatedAt": "2026-08-20 09:54",
+ "updatedAt": "2026-08-20 15:08",
  "visits": {
-  "new": 66,
-  "ret": 60,
-  "total": 126
+  "new": 67,
+  "ret": 61,
+  "total": 128
  }
 }
