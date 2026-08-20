@@ -89,10 +89,16 @@
     var txt = document.getElementById('lianxi-progress-text');
     var reset = document.getElementById('lianxi-reset');
     if (txt) {
-      var total = document.querySelectorAll('.seq-row').length;
-      var n = done.filter(function (s) {
-        return document.querySelector('.seq-row[data-slug="' + s + '"]');
-      }).length;
+      /* 网站首页只渲染 5 条，总数要从材料清单来，数 DOM 会报成「共 5 份」 */
+      var all = orderList();
+      var total = all ? all.length : document.querySelectorAll('.seq-row').length;
+      var n = all
+        ? done.filter(function (s) {
+            return all.some(function (o) { return o.s === s; });
+          }).length
+        : done.filter(function (s) {
+            return document.querySelector('.seq-row[data-slug="' + s + '"]');
+          }).length;
       /* 这行跟它下面那句大字挨着，别把同一件事说两遍：大字已经在讲「接着练下一份」，
          这里就只报数。静态 HTML 里写的是「共 N 份材料」，零进度时保持原样。 */
       if (n) {
@@ -127,11 +133,34 @@
      卡片和格子里的数字全部现从页面上的课程表算：列表是静态 HTML，卡片是它的
      一个视图，两处不会说不一样的话。练过哪些只存在本机（见上面的 KEY），
      不上报、不进 analytics。 */
+  /* 整份材料清单。网站首页只渲染 5 条材料，控制台却要报「已练 N / 44」、
+     还要挑出下一份没练的，数页面上的 .seq-row 只能数到 5，所以那边把清单
+     作为 JSON 放在页面上。/lianxi/ 整张表都在，读不到清单就退回数 DOM。 */
+  function orderList() {
+    var el = document.getElementById('lianxi-order');
+    if (!el) { return null; }
+    try {
+      var v = JSON.parse(el.textContent || '[]');
+      return Object.prototype.toString.call(v) === '[object Array]' && v.length ? v : null;
+    } catch (e) { return null; }
+  }
+
   function paintConsole() {
     var link = document.getElementById('lianxi-next-link');
     if (!link) { return; }
     var done = doneList();
-    var rows = document.querySelectorAll('.seq-row');
+    var order = orderList();
+    var rows = order
+      ? order.map(function (o) {
+          return {
+            getAttribute: function (k) {
+              return k === 'data-slug' ? o.s : '/lianxi/' + o.s;
+            },
+            querySelector: function () { return { textContent: o.t }; },
+            group: o.g
+          };
+        })
+      : document.querySelectorAll('.seq-row');
 
     /* 接着练：第一份没打过勾的。全练完了就把卡片收回到「都练过一遍了」，
        按钮仍指向第一份，想重练的人点得动。 */
@@ -156,13 +185,21 @@
     /* 每科的进度轨。科目格子的 data-sub 跟下面那一节的 id 是同一个 key，
        所以直接按 id 找到那一节，数里面的 .seq-row。 */
     Array.prototype.forEach.call(document.querySelectorAll('[data-sub]'), function (card) {
-      var sec = document.getElementById('lianxi-' + card.getAttribute('data-sub'));
-      if (!sec) { return; }
-      var mine = sec.querySelectorAll('.seq-row');
+      var key = card.getAttribute('data-sub');
+      var mine;
+      if (order) {
+        mine = order.filter(function (o) { return o.g === key; }).map(function (o) { return o.s; });
+      } else {
+        var sec = document.getElementById('lianxi-' + key);
+        if (!sec) { return; }
+        mine = Array.prototype.map.call(sec.querySelectorAll('.seq-row'), function (r) {
+          return r.getAttribute('data-slug');
+        });
+      }
       if (!mine.length) { return; }
       var n = 0;
-      Array.prototype.forEach.call(mine, function (r) {
-        if (done.indexOf(r.getAttribute('data-slug')) !== -1) { n++; }
+      mine.forEach(function (slug) {
+        if (done.indexOf(slug) !== -1) { n++; }
       });
       var bar = card.querySelector('.sub-bar');
       if (bar) { bar.style.width = Math.round(n / mine.length * 100) + '%'; }

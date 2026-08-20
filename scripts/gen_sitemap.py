@@ -30,6 +30,9 @@ PAGES = [
     ("website.html", "/website", "monthly", "0.9"),
     ("research.html", "/research", "monthly", "0.9"),
     ("blog/index.html", "/blog/", "weekly", "0.8"),
+    # 44 份练习材料的落地页。2026-08-20 从网站首页搬过来，
+    # 「上海中考练习材料」这个搜索意图现在落在这里，权重仅次于首页。
+    ("lianxi/index.html", "/lianxi/", "weekly", "0.9"),
 ]
 
 

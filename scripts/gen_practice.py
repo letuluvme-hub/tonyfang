@@ -146,7 +146,7 @@ TAIL = """{nav}  </article>
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;margin-bottom:6px;">{cta_h}</div>
       <div style="font-size:13px;color:var(--color-tutoring-deep);margin-bottom:16px;">{cta_p}</div>
       <a href="#wechat" data-cta="price" style="display:block;padding:13px 0;background:var(--color-brand);color:var(--color-paper);font-size:15.5px;font-weight:700;letter-spacing:2px;border-radius:10px;">先做免费学情诊断</a>
-      <div style="font-size:12.5px;color:var(--color-muted-2);margin-top:12px;">更多练习材料在<a href="/#lianxi" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">首页的练习区</a></div>
+      <div style="font-size:12.5px;color:var(--color-muted-2);margin-top:12px;">更多练习材料在<a href="/lianxi/" style="color:var(--color-tutoring);font-weight:600;border-bottom:1px solid var(--color-tutoring-border);">全部练习</a></div>
     </div>
   </div>
 
@@ -218,14 +218,17 @@ def meta_row(pairs):
 
 
 def crumb(it, sub):
-    """面包屑。前两级可点，科目锚回 zhongkao 版块，末级是当前知识点。
-    原来这里只有一条「← 边读边练」，读者看不出自己在整站的哪个位置。"""
+    """面包屑。前两级可点，科目锚到那一科的分节，末级是当前知识点。
+
+    第二三级 2026-08-20 从「/#lianxi」改到「/lianxi/」：44 条材料那天从网站
+    首页搬到了 /lianxi/，各科分节的锚点跟着走，再指首页就落在一个不存在的锚上。
+    """
     tail = it.get("point") or it.get("topic", "")
     sep = '<span style="color:var(--color-border-6);margin:0 5px;">›</span>'
     return ('    <nav style="font-size:12.5px;color:var(--color-muted-2);line-height:1.9;">'
             '<a href="/" style="color:var(--color-muted-2);">首页</a>%s'
-            '<a href="/#lianxi" style="color:var(--color-muted-2);">边读边练</a>%s'
-            '<a href="/#lianxi-%s" style="color:var(--color-tutoring);">%s</a>%s'
+            '<a href="/lianxi/" style="color:var(--color-muted-2);">全部练习</a>%s'
+            '<a href="/lianxi/#lianxi-%s" style="color:var(--color-tutoring);">%s</a>%s'
             '<span style="color:var(--color-muted-3);">%s</span></nav>'
             % (sep, sep, sub["slug"], esc(sub["short"]), sep, esc(tail)))
 
@@ -832,7 +835,7 @@ def chips(subjects, items):
     return out
 
 
-def build_console(subjects, items):
+def build_console(subjects, items, base=""):
     """首页顶上的「我的练习」。形制照 /lianxitai/ 那份练习台原型的首屏，
     但数字一个都不是编的：份数从 data/practice.json 数出来，进度是读者自己
     浏览器里的记录（practice.js 的 ft_practice_done），换台设备就没有。
@@ -893,9 +896,9 @@ def build_console(subjects, items):
     out.append('    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">')
     for key, name, subs in chips(subjects, items):
         n = sum(count(items, s) for s in subs)
-        out.append('      <a href="#lianxi-%s" data-sub="%s" style="display:block;'
+        out.append('      <a href="%s#lianxi-%s" data-sub="%s" style="display:block;'
                    'background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);'
-                   'border-radius:10px;padding:10px 12px;">' % (key, key))
+                   'border-radius:10px;padding:10px 12px;">' % (base, key, key))
         out.append('        <div style="display:flex;justify-content:space-between;align-items:baseline;'
                    'gap:6px;margin-bottom:6px;">')
         out.append('          <span style="font-family:%s;font-size:15px;font-weight:900;'
@@ -924,15 +927,16 @@ def build_console(subjects, items):
     return out
 
 
-def build_block(subjects, items):
-    """首页的「边读边练」课程表。按科分节、条目带序号和分量，进度由 practice.js 填。
+def build_table(subjects, items):
+    """按科分节的整张课程表，44 条全在。/lianxi/ 首页用它。
 
-    两处是为转发进来的人做的：顶上的学科条让人直接跳到自己要练的科，
-    每科只先露 %d 条、其余收进按钮，一屏之内七科都看得见。
-    收起是 JS 施加的（practice.js 的 [data-toggle]），关掉 JS 全部条目照样在页面上。
+    每科先露 %d 条、其余收进「还有 N 篇」，收起是 practice.js 的 [data-toggle]
+    施加的，关掉 JS 全部条目照样在页面上。
+
+    2026-08-20 前这张表长在网站首页上，一段 2243px、占掉整页一半。现在首页
+    只留控制台加每科一份，整张表搬到 /lianxi/，这个函数是那次拆分留下的共用件。
     """ % OPEN_ROWS
-    out = [START]
-    out += build_console(subjects, items)
+    out = []
 
     group_open = None
     for sub in subjects:
@@ -993,76 +997,200 @@ def build_block(subjects, items):
     if group_open:
         out.append("    </div>")
     out.append('    <div style="font-size:12.5px;color:var(--color-muted-2);padding:12px 0 0;border-top:1px solid var(--color-rule);">材料还在往里加。想先练哪个知识点，微信上说一声，我按需求排。</div>')
+    return out
+
+
+def build_order(subjects, items):
+    """给 practice.js 的材料清单（顺序、标题、归哪一科）。
+
+    首页只剩 5 条材料了，控制台却要报「已练 N / 44」、还要挑出下一份没练的，
+    靠数页面上的 .seq-row 只能数到 5。所以把整份清单作为数据放在页面上，
+    JS 优先读它。不渲染、不占版面，44 条约 2 KB。
+
+    /lianxi/ 那边整张表都在页面上，用不上这份清单，也就不发。
+    """
+    order = []
+    for sub in subjects:
+        key = sub.get("groupSlug") or sub["slug"]
+        for it in items:
+            if it["subject"] == sub["slug"]:
+                order.append({"s": it["slug"], "t": it["navTitle"], "g": key})
+    return ['    <script type="application/json" id="lianxi-order">%s</script>'
+            % json.dumps(order, ensure_ascii=False, separators=(",", ":"))]
+
+
+def build_block(subjects, items):
+    """网站首页的练习版块。控制台 + 每科一份 + 一个通往整张表的入口。
+
+    2026-08-20 之前这里是 44 条全铺开的课程表，一段 2243px，占掉整页一半，
+    访客要找的那一份埋在五屏里的某一屏。现在整张表在 /lianxi/，首页只留
+    「接着练什么」和每科的门面，其余一律不在首页罗列。
+    """
+    out = [START]
+    out += build_console(subjects, items, base="/lianxi/")
+
+    # 每科露一份。挑的是那一科的第一份，跟 /lianxi/ 上的排序一致，
+    # 点进去接着往下练不会跳序。
+    out.append('    <div style="display:flex;align-items:baseline;justify-content:space-between;'
+               'margin:18px 0 8px;">')
+    out.append('      <span style="font-family:%s;font-size:17px;font-weight:900;">每科先来一份</span>' % DISPLAY)
+    out.append('      <a href="/lianxi/" style="font-size:12.5px;color:var(--color-brand);">'
+               '全部 %d 份 →</a>' % len(items))
+    out.append("    </div>")
+    for key, name, subs in chips(subjects, items):
+        first = next((i for sb in subs for i in items if i["subject"] == sb["slug"]), None)
+        if not first:
+            continue
+        out.append('      <a href="/lianxi/%s" class="seq-row" data-slug="%s" style="display:flex;'
+                   'gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--color-rule);">'
+                   % (first["slug"], first["slug"]))
+        out.append('        <span class="seq-n" data-slug="%s" style="flex-shrink:0;width:34px;'
+                   'font-family:%s;font-size:13.5px;font-weight:900;color:var(--color-tutoring);'
+                   'padding-top:1px;">%s</span>' % (first["slug"], DISPLAY, esc(name)))
+        out.append('        <span style="flex:1;min-width:0;">')
+        out.append('          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;'
+                   'color:var(--color-ink-2);">%s</span>' % esc(first["navTitle"]))
+        out.append('          <span style="display:block;font-family:var(--font-mono);font-size:10.5px;'
+                   'line-height:1.6;color:var(--color-muted-3);">%s</span>' % esc(item_meta(first)))
+        out.append("        </span>")
+        out.append('        <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);'
+                   'font-size:13px;">→</span>')
+        out.append("      </a>")
+    out += build_order(subjects, items)
     out.append(END)
     return "\n".join(out)
 
 
-MAP_START = "  <!-- sitemap-block:start 由 scripts/gen_practice.py 生成，勿手改 -->"
-MAP_END = "  <!-- sitemap-block:end -->"
+# ── /lianxi/ 首页 ────────────────────────────────────────────────
+
+INDEX_OUT = os.path.join(OUT_DIR, "index.html")
+
+INDEX_HEAD = """<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
+<title>上海中考练习材料 · {n} 份免费 — 方拓工作室</title>
+<meta name="description" content="{desc}">
+<meta name="keywords" content="上海中考练习,中考英语阅读,中考文言文,中考数学例题,中考物理例题,中考化学例题,免费中考材料">
+<meta property="og:title" content="上海中考练习材料 · {n} 份免费 — 方拓工作室">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="{base}/lianxi/">
+<meta property="og:url" content="{base}/lianxi/">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="{base}/assets/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#FAF9F6">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<script type="application/ld+json">{ld}</script>
+<style>
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:{df};font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:{df};font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </header>
+
+  <main>
+  <div style="padding:10px 22px 2px;">
+    <nav class="sitenav" aria-label="站内导航">
+      <a href="/">首页</a>
+      <span aria-current="page">全部练习</span>
+      <a href="/zhongkao">方法与升学</a>
+      <a href="/tutoring">一对一辅导</a>
+    </nav>
+  </div>
+
+  <div style="padding:18px 22px 12px;">
+    <h1 style="margin:0 0 6px;font-family:{df};font-size:26px;line-height:1.35;font-weight:900;">全部练习材料</h1>
+    <p style="margin:0 0 12px;font-size:14px;color:var(--color-muted);line-height:1.7;">{desc}</p>
+"""
+
+INDEX_TAIL = """  </div>
+
+  <div style="padding:20px 22px 6px;">
+    <div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:14px;padding:22px 20px;text-align:center;">
+      <div style="font-family:{df};font-size:20px;font-weight:900;margin-bottom:6px;">练到卡住的地方，来问我。</div>
+      <div style="font-size:13px;color:var(--color-tutoring-deep);margin-bottom:16px;">材料照着练不花钱。第一次学情诊断也不花钱。</div>
+      <a href="#wechat" data-cta="price" style="display:block;padding:13px 0;background:var(--color-brand);color:var(--color-paper);font-size:15.5px;font-weight:700;letter-spacing:2px;border-radius:10px;">先做免费学情诊断</a>
+    </div>
+  </div>
+
+  <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:20px;">
+    <div style="position:absolute;left:-30px;bottom:-46px;font-family:{df};font-size:170px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
+    <div style="position:relative;">
+      <div style="font-family:{df};font-size:22px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">聊一下，不花钱。</div>
+      <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:18px;">长按识别二维码 · 备注「辅导」</div>
+      <div style="width:126px;margin:0 auto 12px;"><img src="../assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:126px;height:126px;border-radius:8px;background:var(--color-paper);"></div>
+      <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）</div>
+    </div>
+  </div>
+  </main>
+
+  <footer style="padding:20px 22px 32px;background:var(--color-paper-2);">
+    <div style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;">
+      <a href="/" style="color:var(--color-muted);">首页</a>
+      <a href="/zhongkao" style="color:var(--color-muted);">中考干货</a>
+      <a href="/tutoring" style="color:var(--color-muted);">辅导介绍</a>
+      <a href="/blog/" style="color:var(--color-muted);">实操笔记</a>
+    </div>
+    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+
+<script src="../assets/analytics.js" defer></script>
+<script src="../assets/contact.js" defer></script>
+<script src="../assets/cta-bar.js" defer></script>
+<script src="../assets/practice.js" defer></script>
+</body>
+</html>
+"""
 
 
-def build_map(subjects, items):
-    """首页练习清单下面那块「站上还有什么」。
+def build_lianxi_index(subjects, items):
+    """/lianxi/ 整页。44 条材料从网站首页搬过来之后的新家。
 
-    站上三样东西（练习、文章、辅导）本来只靠导航条上四个词区分，那四个词
-    既不说数量也不说里面装着什么。这块把三样各自有多少、分成哪几组一次写清，
-    数字全部从 data/practice.json 和 data/posts.json 算，不手写。
+    首页那边只留控制台和每科一份，整张表在这里，所以这一页才是「全部练习材料」
+    这个搜索意图的落地页，canonical 指自己，进 sitemap。
     """
-    posts = json.loads(read(os.path.join(ROOT, "data/posts.json")))
-    by_cat = {}
-    for p in posts["posts"]:
-        by_cat[p["cat"]] = by_cat.get(p["cat"], 0) + 1
-    by_group = {}
-    for p in posts["posts"]:
-        if p.get("group"):
-            by_group[p["group"]] = by_group.get(p["group"], 0) + 1
-    gname = {g["id"]: g["name"] for g in posts["groups"]}
-    cname = {c["slug"]: c["name"] for c in posts["categories"]}
-    total_posts = len(posts["posts"])
+    desc = ("语数英物化 %d 份中考练习材料，点开就能做，不用注册也不收费。"
+            "答案和解析收在按钮后面，先自己做完再对。" % len(items))
+    ld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "上海中考练习材料",
+        "description": desc,
+        "url": BASE + "/lianxi/",
+        "inLanguage": "zh-CN",
+        "isAccessibleForFree": True,
+        "author": {"@type": "Person", "name": "方拓", "url": BASE + "/"},
+        "publisher": {"@type": "Person", "name": "方拓", "url": BASE + "/"},
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(items),
+            "itemListElement": [
+                {"@type": "ListItem", "position": n,
+                 "name": it["title"], "url": "%s/lianxi/%s" % (BASE, it["slug"])}
+                for n, it in enumerate(items, 1)
+            ],
+        },
+    }, ensure_ascii=False, separators=(",", ":"))
 
-    prac = " · ".join("%s %d" % (name, sum(count(items, s) for s in subs))
-                      for _, name, subs in chips(subjects, items))
-
-    # 中考文章分四组，最后一组是没归到专题里的政策与规划
-    zk_groups = [g for g in posts["groups"] if g["cat"] == "tutor"]
-    # 组名在 zhongkao 页上带着「中考 / 上海」的前缀，放进这一行会重复三遍，
-    # 而这块的上下文已经写着「方法与升学」，前缀去掉更好扫
-    def short(n):
-        return re.sub(r"(上海中考|中考|上海)", "", n).strip()
-
-    zk_parts = ["%s %d" % (short(gname[g["id"]]), by_group.get(g["id"], 0)) for g in zk_groups]
-    loose = by_cat.get("tutor", 0) - sum(by_group.get(g["id"], 0) for g in zk_groups)
-    if loose:
-        zk_parts.append("政策与规划 %d" % loose)
-
-    others = " · ".join("%s %d" % (cname[c], by_cat.get(c, 0))
-                        for c in ("tutor", "thesis", "web", "data") if by_cat.get(c))
-
-    rows = [
-        ("/#lianxi", "练习", "%d 份" % len(items), prac),
-        ("/zhongkao", "方法与升学", "%d 篇" % by_cat.get("tutor", 0), " · ".join(zk_parts)),
-        ("/tutoring", "一对一辅导", "", "学情诊断、查漏补缺、升学规划。第一次诊断免费"),
-        ("/blog/", "全部文章", "%d 篇" % total_posts, others),
-    ]
-
-    out = [MAP_START,
-           '  <div style="padding:22px 22px 0;">',
-           '    <h2 style="margin:0 0 10px;font-family:%s;font-size:19px;font-weight:700;'
-           'letter-spacing:2px;">站上还有什么</h2>' % DISPLAY]
-    for k, (href, name, n, sub) in enumerate(rows):
-        top = "border-top:1px solid var(--color-rule);" if k else ""
-        out.append('    <a href="%s" style="display:block;padding:11px 0;%s">' % (href, top))
-        out.append('      <div style="display:flex;gap:10px;align-items:baseline;">')
-        out.append('        <span style="flex:1;min-width:0;font-size:14.5px;font-weight:700;">%s</span>' % name)
-        out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
-                   'color:var(--color-muted-3);">%s</span>' % n)
-        out.append('        <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>')
-        out.append("      </div>")
-        out.append('      <div style="font-size:12.5px;color:var(--color-muted-2);line-height:1.7;'
-                   'margin-top:2px;">%s</div>' % esc(sub))
-        out.append("    </a>")
-    out += ["  </div>", MAP_END]
-    return "\n".join(out)
+    head = INDEX_HEAD.format(n=len(items), desc=esc(desc), base=BASE, ld=ld, df=DISPLAY)
+    body = "\n".join(build_console(subjects, items) + build_table(subjects, items))
+    return head + body + INDEX_TAIL.format(df=DISPLAY)
 
 
 def build_brief(subjects, items):
@@ -1175,7 +1303,8 @@ def main():
 
     for it in items:
         write(os.path.join(OUT_DIR, it["slug"] + ".html"), render(it, subjects, items))
-    print("已生成 %d 个练习页" % len(items))
+    write(INDEX_OUT, build_lianxi_index(subjects, items))
+    print("已生成 %d 个练习页，外加 /lianxi/ 首页" % len(items))
 
     touched, missing_cards = write_blog_cards(items)
     if touched:
@@ -1188,9 +1317,8 @@ def main():
     # 从此交给脚本一起刷
     home = re.sub(r"\d+ 份(中考)?练习材料", lambda m: "%d 份%s练习材料" % (len(items), m.group(1) or ""), home)
     home = splice(home, START, END, build_block(subjects, items))
-    if MAP_START not in home:
-        sys.exit("index.html 里找不到 sitemap-block:start 标记，先手工加一次外壳")
-    home = splice(home, MAP_START, MAP_END, build_map(subjects, items))
+    # 「站上还有什么」2026-08-20 从首页去掉了，连同 build_map 一起：四个去处在
+    # 页脚导航和练习区的科目格子里各有一份，它是第三份，368px 全是重复。
     write(HOME, home)
 
     zk = read(ZHONGKAO)
@@ -1326,7 +1454,7 @@ def main():
 
     # 注册表外的孤儿页面。改过 slug 之后旧文件会留在目录里，线上就有一个
     # 谁都链不到、却被搜索引擎收录的死页。
-    known = {it["slug"] + ".html" for it in items}
+    known = {it["slug"] + ".html" for it in items} | {"index.html"}
     for f in sorted(os.listdir(OUT_DIR)):
         if f.endswith(".html") and f not in known:
             warn.append("lianxi/%s 不在注册表里（改过 slug？删掉或补进 data/practice.json）" % f)
