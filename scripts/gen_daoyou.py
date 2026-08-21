@@ -136,6 +136,7 @@ button{{font-family:inherit;}}
 
 NAV = [
     ("luxian", "学习路线", "/daoyou/"),
+    ("moni", "模拟卷", "/daoyou/moni/"),
     ("english", "英语现场", "/daoyou/english/"),
     ("oral", "问答闪卡", "/daoyou/oral/"),
     ("cuoti", "错题本", "/daoyou/cuoti/"),
@@ -818,6 +819,46 @@ def build_oral(oral):
     return "".join(out)
 
 
+# ——————————————————————— 模拟卷 ———————————————————————
+
+def build_mock(subjects):
+    n_q = sum(len(p["questions"]) for s in subjects for p in s["points"])
+    title = "导游证笔试模拟卷 — 随机组卷、计时、交卷出分｜方拓"
+    desc = ("从 %d 道题里随机组一张卷，计时作答，交卷后出分并按四科给正确率，"
+            "错题自动进错题本。免费，不用注册。" % n_q)
+    canon = BASE + "/daoyou/moni/"
+
+    out = [head(title, desc, canon, 2), shell_open(), sitenav("moni")]
+    out.append("""
+  <div style="padding:20px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:{serif};font-size:25px;line-height:1.45;font-weight:900;">模拟卷</h1>
+    <div style="font-size:14px;color:{muted};line-height:1.8;">一个知识点一个知识点地刷，刷完还是不知道自己什么水平。这里从全部 {nq} 道题里随机组一张卷，计时作答，交完卷出分，再按四科告诉你哪一科拖后腿。</div>
+  </div>
+
+  <div class="dy-mock" style="padding:16px 22px 0;"></div>
+
+  <noscript>
+    <div style="padding:16px 22px 0;">
+      <div style="background:{white};border:1px solid {rule};border-radius:12px;padding:15px 16px;font-size:13.5px;color:{muted};line-height:1.85;">模拟卷要计时、要随机抽题、要记你选了什么，这些都得开着 JavaScript 才能做。关掉 JS 的话，四科的题目连着解析都在各科页面上，一样能看。</div>
+    </div>
+  </noscript>
+
+  <div style="padding:20px 22px 0;">
+    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">这张卷子每题 1 分，60 分及格，多选题全对才算对。真实笔试的题型配比、分值和时长以当年考试说明为准，这里只用来看自己大概到了什么水平。</div>
+  </div>
+
+  <div style="padding:20px 22px 0;">
+    <div style="display:flex;gap:10px;">
+      <a href="/daoyou/" style="flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">回学习路线</a>
+      <a href="/daoyou/cuoti/" style="flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">错题本</a>
+    </div>
+  </div>
+""".format(serif=SERIF, muted=MUTED, muted2=MUTED2, nq=n_q, white=WHITE,
+           rule=RULE, chip=AC_CHIP))
+    out.append(shell_close(2))
+    return "".join(out)
+
+
 # ——————————————————————— 错题本 ———————————————————————
 
 def build_cuoti():
@@ -943,6 +984,7 @@ def main():
               build_spot(sp, spots[i - 1] if i else None,
                          spots[i + 1] if i + 1 < len(spots) else None))
     write(os.path.join(OUTDIR, "oral", "index.html"), build_oral(oral))
+    write(os.path.join(OUTDIR, "moni", "index.html"), build_mock(subjects))
     write(os.path.join(OUTDIR, "cuoti", "index.html"), build_cuoti())
     write(os.path.join(ROOT, "assets", "daoyou-bank.js"), build_bank(subjects, spots))
 
@@ -950,7 +992,7 @@ def main():
     n_pt = sum(len(s["points"]) for s in subjects)
     print("已生成 /daoyou/：%d 科 %d 个知识点 %d 题，%d 篇讲解词，%d 张闪卡，共 %d 页"
           % (len(subjects), n_pt, n_q, len(spots), len(oral["cards"]),
-             1 + len(subjects) + 1 + len(spots) + 2))
+             1 + len(subjects) + 1 + len(spots) + 3))
 
     if problems:
         print("\n自查没过：")

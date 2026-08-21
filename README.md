@@ -588,10 +588,22 @@ python3 scripts/gen_daoyou.py    # 连带跑 gen_css.py 和 gen_sitemap.py
 站头右上角是错题本而不是咨询按钮，页面里没有二维码、没有微信号、没有底部悬浮条。
 这是站长自己考证用的，也发给朋友学，`assets/contact.js` 和 `assets/cta-bar.js` 都不引。
 
+### 模拟卷
+
+`/daoyou/moni/` 从 `assets/daoyou-bank.js` 随机组卷，100 / 50 / 30 三种卷长，按四科在
+题库里的占比抽，同一张卷不重题。整个流程在浏览器里跑，页面本身只是个壳。
+
+答到一半刷新不丢，在途的卷子和已选答案存在 `ft_dy_mock`，成绩存 `ft_dy_mock_last`。
+交卷才判分，每题 1 分，60% 及格，多选题全对才算对。判完按四科给正确率、列错得最多的
+五个知识点，答错的写进错题本，没答的不计进度。
+
+这一页关掉 JS 就只剩一段说明，这是没办法的事，计时和随机组卷必须有 JS。检查脚本里
+`/daoyou/moni/` 和 `/daoyou/cuoti/` 一起豁免了「关掉 JS 内容仍可读」那条字数下限。
+
 ### 进度存在哪儿
 
-全在浏览器 localStorage，四个 key：`ft_dy_progress` 每个知识点做过和做对的题号、
-`ft_dy_wrong` 错题、`ft_dy_spot` 标记背过的讲解词、`ft_dy_card` 标记还不熟的闪卡。
+全在浏览器 localStorage，六个 key：`ft_dy_progress` 每个知识点做过和做对的题号、
+`ft_dy_wrong` 错题、`ft_dy_spot` 标记背过的讲解词、`ft_dy_card` 标记还不熟的闪卡、`ft_dy_mock` 在途的模拟卷、`ft_dy_mock_last` 上次成绩。
 不上传，不注册，换设备不同步。错题本页面读 `ft_dy_wrong` 再按 `daoyou-bank.js` 把题
 重画出来，所以那份索引是错题本能工作的前提。
 

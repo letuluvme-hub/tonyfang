@@ -22,6 +22,11 @@
     try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
   }
   function count(o) { return Object.keys(o || {}).length; }
+  function esc(t) {
+    return String(t).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
@@ -384,27 +389,27 @@
 
     Object.keys(groups).forEach(function (sub) {
       html += '<h2 style="font-family:\'Noto Serif SC\',serif;font-size:17px;font-weight:900;margin:16px 0 8px;">' +
-        sub + ' <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#B0A99B;font-weight:400;">' +
+        esc(sub) + ' <span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#B0A99B;font-weight:400;">' +
         groups[sub].length + ' 道</span></h2>';
       groups[sub].forEach(function (id) {
         var q = bank[id], ans = Array.isArray(q.a) ? q.a : [q.a];
         var opts = q.o.map(function (o, i) {
           return '<button type="button" class="dy-opt" data-i="' + i + '">' +
-            '<span class="dy-opt-k">' + KEYS[i] + '</span><span class="dy-opt-t">' + o +
+            '<span class="dy-opt-k">' + KEYS[i] + '</span><span class="dy-opt-t">' + esc(o) +
             '</span><span class="dy-opt-m" style="flex-shrink:0;font-size:14px;font-weight:700;margin-top:1px;"></span></button>';
         }).join('');
         html += '<div class="dy-q" data-q="' + id + '" data-type="' + q.t + '" data-answer="' +
           JSON.stringify(q.a).replace(/"/g, '&quot;') + '" data-subject="' + q.su + '" data-point="' + q.pu +
           '" style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:15px 16px;margin-bottom:10px;">' +
           '<div style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#A9A296;margin-bottom:10px;">' +
-          q.p + '</div>' +
-          '<div style="font-size:15.5px;line-height:1.7;font-weight:700;margin-bottom:12px;">' + q.q + '</div>' +
+          esc(q.p) + '</div>' +
+          '<div style="font-size:15.5px;line-height:1.7;font-weight:700;margin-bottom:12px;">' + esc(q.q) + '</div>' +
           '<div class="dy-opts">' + opts + '</div>' +
           '<button type="button" class="dy-submit">提交答案</button>' +
           '<div class="dy-why" style="border-top:1px solid #F3F1EA;margin-top:10px;padding-top:11px;">' +
           '<div style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#2E7D5B;font-weight:700;margin-bottom:6px;">答案 ' +
           ans.map(function (i) { return KEYS[i]; }).join('、') + '</div>' +
-          '<div style="font-size:13.5px;color:#3F3D36;line-height:1.85;">' + q.w + '</div></div></div>';
+          '<div style="font-size:13.5px;color:#3F3D36;line-height:1.85;">' + esc(q.w) + '</div></div></div>';
       });
     });
     cuoti.innerHTML = html;
@@ -426,4 +431,308 @@
       });
     });
   }
+
+  /* ── 模拟卷 ───────────────────────────────────────────
+     从题库随机组一张卷，计时作答，交卷才判。答到一半刷新不丢，
+     卷子和已选答案存在 ft_dy_mock 里；成绩存 ft_dy_mock_last。 */
+  var mockBox = $('.dy-mock');
+  if (mockBox && window.__dyBank) {
+    var BANK = window.__dyBank;
+    var MK = 'ft_dy_mock', MKL = 'ft_dy_mock_last';
+    var KEYS2 = 'ABCDEFGH';
+    var tick = null;
+
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+    function sample(arr, n) { return shuffle(arr.slice()).slice(0, n); }
+
+    /* 按四科在题库里的占比抽，抽不满就从剩下的补齐 */
+    function drawPaper(n) {
+      var bySub = {}, all = Object.keys(BANK);
+      all.forEach(function (id) { (bySub[BANK[id].su] || (bySub[BANK[id].su] = [])).push(id); });
+      var picked = [];
+      Object.keys(bySub).forEach(function (su) {
+        picked = picked.concat(sample(bySub[su], Math.round(n * bySub[su].length / all.length)));
+      });
+      if (picked.length < n) {
+        var rest = all.filter(function (id) { return picked.indexOf(id) === -1; });
+        picked = picked.concat(sample(rest, n - picked.length));
+      }
+      return shuffle(picked.slice(0, n));
+    }
+
+    function fmt(ms) {
+      var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
+      return (m < 10 ? '0' : '') + m + ':' + ((s % 60) < 10 ? '0' : '') + (s % 60);
+    }
+    function isRight(id, picked) {
+      if (picked === undefined || picked === null) { return false; }
+      var a = BANK[id].a, list = Array.isArray(a) ? a : [a];
+      var p = Array.isArray(picked) ? picked : [picked];
+      return p.length === list.length && p.every(function (i) { return list.indexOf(i) !== -1; });
+    }
+
+    var BTN_MAIN = 'display:block;width:100%;text-align:center;padding:14px;border:0;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;';
+    var BTN_SUB  = 'flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;color:#6E6A62;cursor:pointer;';
+    var CARD = 'background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:15px 16px;';
+
+    /* ── 开考前 ── */
+    function renderSetup() {
+      if (tick) { clearInterval(tick); tick = null; }
+      var run = read(MK), last = read(MKL), h = '';
+
+      if (run.ids && run.ids.length) {
+        var done = count(run.ans);
+        h += '<div style="' + CARD + 'margin-bottom:12px;border-color:#BCD2D8;background:#E5EFF1;">' +
+          '<div style="font-size:14px;color:#2B6D7C;font-weight:700;margin-bottom:6px;">有一张没做完的卷子</div>' +
+          '<div style="font-size:13px;color:#5C7A81;line-height:1.8;margin-bottom:12px;">' +
+          run.ids.length + ' 题，已答 ' + done + ' 题。</div>' +
+          '<button type="button" class="mk-resume" style="' + BTN_MAIN + '">接着做</button>' +
+          '<button type="button" class="mk-drop" style="' + BTN_SUB + 'margin-top:8px;width:100%;">扔掉重来</button></div>';
+      }
+
+      if (last.total) {
+        var pass = last.score >= Math.round(last.total * 0.6);
+        h += '<div style="' + CARD + 'margin-bottom:12px;">' +
+          '<div style="font-size:12px;color:#8B8578;margin-bottom:6px;">上一次</div>' +
+          '<div style="display:flex;align-items:baseline;gap:8px;">' +
+          '<span style="font-family:ui-monospace,Menlo,monospace;font-size:26px;font-weight:700;color:' +
+          (pass ? '#2E7D5B' : '#B5442E') + ';">' + last.score + '</span>' +
+          '<span style="font-size:13px;color:#8B8578;">/ ' + last.total + '　用时 ' + fmt(last.ms) + '</span></div></div>';
+      }
+
+      h += '<div style="' + CARD + '">' +
+        '<div style="font-size:13px;color:#6E6A62;line-height:1.8;margin-bottom:12px;">选卷长。整卷跟真实笔试一样是 100 题，快测 30 题用来看手感。</div>' +
+        '<div style="display:flex;gap:8px;margin-bottom:12px;">' +
+        '<button type="button" class="mk-start" data-n="100" style="' + BTN_SUB + '">100 题整卷</button>' +
+        '<button type="button" class="mk-start" data-n="50" style="' + BTN_SUB + '">50 题半卷</button>' +
+        '<button type="button" class="mk-start" data-n="30" style="' + BTN_SUB + '">30 题快测</button>' +
+        '</div><div style="font-size:12px;color:#A9A296;line-height:1.7;">题库现有 ' +
+        count(BANK) + ' 道，按四科占比抽，不重题。</div></div>';
+
+      mockBox.innerHTML = h;
+      $$('.mk-start', mockBox).forEach(function (b) {
+        b.addEventListener('click', function () { start(+b.getAttribute('data-n')); });
+      });
+      var r = $('.mk-resume', mockBox);
+      if (r) { r.addEventListener('click', function () { renderRun(read(MK).at || 0); }); }
+      var d = $('.mk-drop', mockBox);
+      if (d) { d.addEventListener('click', function () { save(MK, {}); renderSetup(); }); }
+    }
+
+    function start(n) {
+      var ids = drawPaper(Math.min(n, count(BANK)));
+      save(MK, { ids: ids, ans: {}, start: Date.now(), at: 0 });
+      renderRun(0);
+    }
+
+    /* ── 答题中 ── */
+    function renderRun(at) {
+      var run = read(MK);
+      if (!run.ids || !run.ids.length) { renderSetup(); return; }
+      at = Math.max(0, Math.min(at, run.ids.length - 1));
+      run.at = at; save(MK, run);
+
+      var id = run.ids[at], q = BANK[id];
+      var multi = q.t === 'multi';
+      var picked = run.ans[id];
+      var pickedArr = picked === undefined ? [] : (Array.isArray(picked) ? picked : [picked]);
+
+      var opts = q.o.map(function (o, i) {
+        var on = pickedArr.indexOf(i) !== -1;
+        return '<button type="button" class="dy-opt mk-opt' + (on ? ' is-pick' : '') +
+          '" data-i="' + i + '"><span class="dy-opt-k">' + KEYS2[i] +
+          '</span><span class="dy-opt-t">' + esc(o) + '</span></button>';
+      }).join('');
+
+      mockBox.innerHTML =
+        '<div style="position:sticky;top:54px;z-index:9;background:#FAF9F6;padding:8px 0 10px;margin-bottom:4px;">' +
+          '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">' +
+            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:13px;font-weight:700;">' +
+            (at + 1) + ' / ' + run.ids.length + '</span>' +
+            '<span class="mk-clock" style="font-family:ui-monospace,Menlo,monospace;font-size:13px;color:#6E6A62;"></span>' +
+            '<span style="display:flex;gap:6px;">' +
+            '<button type="button" class="mk-sheet" style="font-size:12.5px;line-height:1;padding:7px 11px;border-radius:999px;border:1px solid #E6E2D8;background:#FFFFFF;color:#6E6A62;cursor:pointer;">答题卡</button>' +
+            '<button type="button" class="mk-hand" style="font-size:12.5px;line-height:1;padding:7px 11px;border-radius:999px;border:0;background:#2B6D7C;color:#FAF9F6;font-weight:700;cursor:pointer;">交卷</button>' +
+            '</span></div>' +
+          '<div style="height:4px;background:#ECE8DF;border-radius:99px;overflow:hidden;"><span style="display:block;height:100%;background:#2B6D7C;width:' +
+          Math.round(count(run.ans) / run.ids.length * 100) + '%;"></span></div>' +
+        '</div>' +
+        '<div class="mk-sheet-panel" style="display:none;' + CARD + 'margin-bottom:12px;"></div>' +
+        '<div style="' + CARD + '">' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
+            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8B8578;background:#F3F1EA;border-radius:4px;padding:2px 8px;">' + esc(q.s) + '</span>' +
+            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#2B6D7C;background:#E5EFF1;border-radius:4px;padding:2px 8px;">' +
+            (multi ? '多选' : q.t === 'judge' ? '判断' : '单选') + '</span>' +
+          '</div>' +
+          '<div style="font-size:16px;line-height:1.7;font-weight:700;margin-bottom:14px;">' + esc(q.q) + '</div>' +
+          '<div class="mk-opts">' + opts + '</div>' +
+          (multi ? '<div style="font-size:12px;color:#A9A296;margin-top:2px;">多选题，选完直接翻下一题，全对才给分。</div>' : '') +
+        '</div>' +
+        '<div style="display:flex;gap:10px;margin-top:12px;">' +
+          '<button type="button" class="mk-prev" style="' + BTN_SUB + '">← 上一题</button>' +
+          '<button type="button" class="mk-next" style="' + BTN_SUB + '">下一题 →</button>' +
+        '</div>';
+
+      $$('.mk-opt', mockBox).forEach(function (b) {
+        b.addEventListener('click', function () {
+          var r2 = read(MK), i = +b.getAttribute('data-i');
+          if (multi) {
+            var cur = r2.ans[id] === undefined ? [] : [].concat(r2.ans[id]);
+            var k = cur.indexOf(i);
+            if (k === -1) { cur.push(i); } else { cur.splice(k, 1); }
+            cur.sort(function (x, y) { return x - y; });
+            if (cur.length) { r2.ans[id] = cur; } else { delete r2.ans[id]; }
+            save(MK, r2);
+            b.classList.toggle('is-pick');
+            return;
+          }
+          r2.ans[id] = i; save(MK, r2);
+          renderRun(at + 1 < r2.ids.length ? at + 1 : at);
+        });
+      });
+      $('.mk-prev', mockBox).addEventListener('click', function () { renderRun(at - 1); });
+      $('.mk-next', mockBox).addEventListener('click', function () { renderRun(at + 1); });
+      $('.mk-hand', mockBox).addEventListener('click', function () { confirmHand(); });
+      $('.mk-sheet', mockBox).addEventListener('click', function () { toggleSheet(at); });
+
+      var clock = $('.mk-clock', mockBox);
+      var paint = function () { clock.textContent = '用时 ' + fmt(Date.now() - run.start); };
+      paint();
+      if (tick) { clearInterval(tick); }
+      tick = setInterval(paint, 1000);
+    }
+
+    function toggleSheet(at) {
+      var panel = $('.mk-sheet-panel', mockBox);
+      if (panel.style.display !== 'none') { panel.style.display = 'none'; return; }
+      var run = read(MK);
+      var cells = run.ids.map(function (id, i) {
+        var done = run.ans[id] !== undefined;
+        return '<button type="button" class="mk-jump" data-i="' + i + '" style="aspect-ratio:1;font-family:ui-monospace,Menlo,monospace;font-size:11px;border-radius:6px;cursor:pointer;border:1px solid ' +
+          (i === at ? '#2B6D7C' : done ? '#BCD2D8' : '#E6E2D8') + ';background:' +
+          (done ? '#E5EFF1' : '#FFFFFF') + ';color:' + (done ? '#2B6D7C' : '#A9A296') +
+          ';font-weight:' + (i === at ? '700' : '400') + ';">' + (i + 1) + '</button>';
+      }).join('');
+      panel.innerHTML = '<div style="font-size:12px;color:#8B8578;margin-bottom:9px;">已答 ' +
+        count(run.ans) + ' / ' + run.ids.length + '，点格子跳过去</div>' +
+        '<div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;">' + cells + '</div>';
+      panel.style.display = '';
+      $$('.mk-jump', panel).forEach(function (b) {
+        b.addEventListener('click', function () { renderRun(+b.getAttribute('data-i')); });
+      });
+    }
+
+    function confirmHand() {
+      var run = read(MK), left = run.ids.length - count(run.ans);
+      if (left && !window.confirm('还有 ' + left + ' 题没答，没答的算错。确定交卷？')) { return; }
+      hand();
+    }
+
+    /* ── 交卷判分 ── */
+    function hand() {
+      var run = read(MK);
+      if (tick) { clearInterval(tick); tick = null; }
+      var ms = Date.now() - run.start;
+      var bySub = {}, byPoint = {}, score = 0;
+
+      run.ids.forEach(function (id) {
+        var q = BANK[id], right = isRight(id, run.ans[id]);
+        if (right) { score++; }
+        var a = bySub[q.s] || (bySub[q.s] = { n: 0, ok: 0 });
+        a.n++; if (right) { a.ok++; }
+        if (!right) {
+          var b = byPoint[q.p] || (byPoint[q.p] = { n: 0, sub: q.s, su: q.su, pu: q.pu });
+          b.n++;
+        }
+        /* 答过的都记进度；答错的进错题本，没答的不算做过 */
+        if (run.ans[id] !== undefined) {
+          var t = prog[q.pu] || (prog[q.pu] = { done: {}, correct: {} });
+          t.done[id] = 1;
+          if (right) { t.correct[id] = 1; delete wrong[id]; }
+          else { delete t.correct[id]; wrong[id] = Date.now(); }
+        }
+      });
+      save(K.prog, prog); save(K.wrong, wrong);
+      save(MKL, { score: score, total: run.ids.length, ms: ms, bySub: bySub, byPoint: byPoint,
+                  ids: run.ids, ans: run.ans });
+      save(MK, {});
+      renderResult();
+    }
+
+    /* ── 成绩单 ── */
+    function renderResult() {
+      var r = read(MKL);
+      var line = Math.round(r.total * 0.6), pass = r.score >= line;
+      var h = '<div style="' + CARD + 'text-align:center;padding:24px 16px;margin-bottom:12px;">' +
+        '<div style="font-family:ui-monospace,Menlo,monospace;font-size:52px;font-weight:700;line-height:1;color:' +
+        (pass ? '#2E7D5B' : '#B5442E') + ';">' + r.score + '</div>' +
+        '<div style="font-size:13px;color:#8B8578;margin-top:8px;">满分 ' + r.total +
+        '，及格线 ' + line + '，用时 ' + fmt(r.ms) + '</div>' +
+        '<div style="font-size:15px;font-weight:700;margin-top:12px;color:' +
+        (pass ? '#2E7D5B' : '#B5442E') + ';">' +
+        (pass ? '过线了' : '差 ' + (line - r.score) + ' 分到线') + '</div></div>';
+
+      h += '<div style="' + CARD + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:11px;">四科正确率</div>';
+      Object.keys(r.bySub).forEach(function (s) {
+        var a = r.bySub[s], pct = Math.round(a.ok / a.n * 100);
+        h += '<div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;">' +
+          '<span style="font-size:13.5px;">' + esc(s) + '</span>' +
+          '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#26251F;font-weight:700;">' +
+          a.ok + '/' + a.n + '　' + pct + '%</span></div>' +
+          '<div style="height:5px;background:#ECE8DF;border-radius:99px;overflow:hidden;"><span style="display:block;height:100%;width:' +
+          pct + '%;background:' + (pct >= 60 ? '#2E7D5B' : '#B5442E') + ';"></span></div></div>';
+      });
+      h += '</div>';
+
+      var weak = Object.keys(r.byPoint).sort(function (a, b) { return r.byPoint[b].n - r.byPoint[a].n; }).slice(0, 5);
+      if (weak.length) {
+        h += '<div style="' + CARD + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:10px;">错得最多的几个知识点</div>';
+        weak.forEach(function (p2) {
+          var b = r.byPoint[p2];
+          h += '<a href="/daoyou/' + b.su + '/#' + b.pu + '" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid #ECE8DF;">' +
+            '<span style="font-size:13.5px;color:#3F3D36;">' + esc(p2) + '</span>' +
+            '<span style="flex-shrink:0;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#B5442E;">错 ' + b.n + ' 题</span></a>';
+        });
+        h += '</div>';
+      }
+
+      h += '<div style="display:flex;gap:10px;margin-bottom:12px;">' +
+        '<a href="/daoyou/cuoti/" style="' + BTN_SUB + 'text-decoration:none;">去错题本</a>' +
+        '<button type="button" class="mk-again" style="' + BTN_SUB + '">再来一卷</button></div>';
+
+      h += '<button type="button" class="mk-review" style="' + BTN_SUB + 'width:100%;">逐题回顾</button>' +
+        '<div class="mk-review-body" style="display:none;margin-top:12px;"></div>';
+
+      mockBox.innerHTML = h;
+      $('.mk-again', mockBox).addEventListener('click', renderSetup);
+      $('.mk-review', mockBox).addEventListener('click', function () {
+        var body = $('.mk-review-body', mockBox);
+        if (body.style.display !== 'none') { body.style.display = 'none'; return; }
+        body.innerHTML = r.ids.map(function (id, i) {
+          var q = BANK[id], right = isRight(id, r.ans[id]);
+          var a = Array.isArray(q.a) ? q.a : [q.a];
+          var mine = r.ans[id] === undefined ? '没答' :
+            [].concat(r.ans[id]).map(function (x) { return KEYS2[x]; }).join('、');
+          return '<div style="' + CARD + 'margin-bottom:8px;border-color:' + (right ? '#C6DED2' : '#EBD3CC') + ';">' +
+            '<div style="display:flex;gap:8px;align-items:baseline;margin-bottom:7px;">' +
+            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#A9A296;">' + (i + 1) + '</span>' +
+            '<span style="font-size:12px;font-weight:700;color:' + (right ? '#2E7D5B' : '#B5442E') + ';">' +
+            (right ? '对' : '错') + '</span>' +
+            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8B8578;">你选 ' + mine +
+            '，答案 ' + a.map(function (x) { return KEYS2[x]; }).join('、') + '</span></div>' +
+            '<div style="font-size:14px;line-height:1.7;margin-bottom:7px;">' + esc(q.q) + '</div>' +
+            '<div style="font-size:13px;color:#6E6A62;line-height:1.8;">' + esc(q.w) + '</div></div>';
+        }).join('');
+        body.style.display = '';
+      });
+    }
+
+    renderSetup();
+  }
+
 })();
