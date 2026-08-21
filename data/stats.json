@@ -142,13 +142,17 @@
    "scroll_90": 5,
    "service_click": 1,
    "wechat_view": 5
+  },
+  "2026-08-21": {
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
   "d": 57,
   "m": 73
  },
- "lastPoll": 1787231676,
+ "lastPoll": 1787259968,
  "pages": {
   "/": 190,
   "/blog/": 14,
@@ -214,7 +218,7 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "5dHstKytg5Ts"
+  "zJqEzOoXlUJd"
  ],
  "sources": {
   "direct": 194,
@@ -231,14 +235,14 @@
   "problem_check": 1,
   "pv": 351,
   "scroll_50": 77,
-  "scroll_90": 35,
+  "scroll_90": 36,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 75,
+  "wechat_view": 76,
   "word_tap": 1
  },
- "updatedAt": "2026-08-21 03:02",
+ "updatedAt": "2026-08-21 09:59",
  "visits": {
   "new": 67,
   "ret": 63,
