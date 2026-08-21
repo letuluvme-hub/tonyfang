@@ -1,11 +1,53 @@
 {
   "artboards": [
-    { "file": "Main.dc.html",     "x": 0,    "y": 0,    "w": 390, "h": 1640, "title": "首页 · 学习路线 /daoyou/" },
-    { "file": "English.dc.html",  "x": 490,  "y": 0,    "w": 390, "h": 1900, "title": "英语现场总览 /daoyou/english/" },
-    { "file": "Speaking.dc.html", "x": 980,  "y": 0,    "w": 390, "h": 2560, "title": "景点讲解词 /english/bund/" },
-    { "file": "Subject.dc.html",  "x": 0,    "y": 2700, "w": 390, "h": 1720, "title": "科目四 /daoyou/shanghai/" },
-    { "file": "Quiz.dc.html",     "x": 490,  "y": 2700, "w": 390, "h": 1280, "title": "刷题 /daoyou/shuati/" },
-    { "file": "Oral.dc.html",     "x": 980,  "y": 2700, "w": 390, "h": 1560, "title": "问答闪卡 /daoyou/oral/" }
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 1800,
+      "title": "首页 · 学习路线 /daoyou/"
+    },
+    {
+      "file": "English.dc.html",
+      "x": 490,
+      "y": 0,
+      "w": 390,
+      "h": 2700,
+      "title": "英语现场总览 /daoyou/english/"
+    },
+    {
+      "file": "Speaking.dc.html",
+      "x": 980,
+      "y": 0,
+      "w": 390,
+      "h": 4150,
+      "title": "景点讲解词 /english/bund/"
+    },
+    {
+      "file": "Subject.dc.html",
+      "x": 0,
+      "y": 4290,
+      "w": 390,
+      "h": 1860,
+      "title": "科目四 /daoyou/shanghai/"
+    },
+    {
+      "file": "Quiz.dc.html",
+      "x": 490,
+      "y": 4290,
+      "w": 390,
+      "h": 1320,
+      "title": "刷题 /daoyou/shuati/"
+    },
+    {
+      "file": "Oral.dc.html",
+      "x": 980,
+      "y": 4290,
+      "w": 390,
+      "h": 1700,
+      "title": "问答闪卡 /daoyou/oral/"
+    }
   ],
   "annotations": [
     {
@@ -23,5 +65,7 @@
       "text": "报名和考期的月份都套在方括号里，等当年公告出来再填。\n\n景点清单按往年常考排的，正式篇目以上海考区当年考纲为准。\n\n题量、篇数、进度这些数字是设计占位，真做的时候按实际内容改。"
     }
   ],
-  "launch": { "view": "canvas" }
+  "launch": {
+    "view": "canvas"
+  }
 }

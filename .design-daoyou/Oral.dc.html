@@ -89,7 +89,7 @@
         <span style="font-size:13px;color:#6E6A62;">标了还不熟的</span>
         <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#26251F;font-weight:700;">{{unsureCount}} 张</span>
       </div>
-      <div style="font-size:12px;color:#A9A296;line-height:1.7;margin-top:6px;">应变题的分不在英语好不好，在处置顺序对不对。顺序背熟了，词卡壳也能救回来。</div>
+      <div style="font-size:12px;color:#A9A296;line-height:1.7;margin-top:6px;">应变题给分给在处置顺序上。顺序背熟了，词卡壳也能救回来。</div>
     </div>
   </div>
 
@@ -104,21 +104,22 @@
   </footer>
 </div>
 </x-dc>
-<script data-dc-script data-props='{"showCnHint":{"editor":"boolean","default":true,"section":"阅读"},"$preview":{"width":390,"height":1560}}'>
+<script data-dc-script data-props='{"showCnHint":{"editor":"boolean","default":true,"section":"阅读"},"$preview":{"width":390,"height":1700}}'>
 class Component extends DCLogic {
   renderVals() {
     const DECK = [
       {
         cat: '应变能力',
         q: 'A guest in your group loses their passport at the hotel. What do you do?',
-        hint: '安抚，确认丢失时间地点，报警开证明，陪同去领事馆补办，同时报告旅行社并调整行程。四步的先后不能乱。',
+        hint: '安抚，确认丢失时间地点，报警开证明，陪同去领事馆补办，再到出入境管理局把签证记录转到新证件上，同时报告旅行社。顺序不能乱。',
         steps: [
           { n: '1', text: 'First I would calm the guest down and confirm when and where the passport was last used.' },
           { n: '2', text: 'Then I would ask the hotel to search the room and the public areas, and report the loss at the local police station to obtain a written certificate.' },
-          { n: '3', text: 'With that certificate and the guest photographs, I would take the guest to their consulate in Shanghai to apply for a travel document.' },
-          { n: '4', text: 'At the same time I would report the case to my travel agency and adjust the itinerary so that the rest of the group is not held up.' }
+          { n: '3', text: 'With that certificate and the guest\'s photographs, I would take the guest to their consulate in Shanghai to apply for an emergency travel document.' },
+          { n: '4', text: 'We would then go to the Exit and Entry Administration of the Shanghai Public Security Bureau, so that the visa record is transferred to the new document before the guest leaves China.' },
+          { n: '5', text: 'At the same time I would report the case to my travel agency and adjust the itinerary so that the rest of the group is not held up.' }
         ],
-        note: '考官听的是顺序，不是词汇量。四句说完再停，别在第一句上铺陈。'
+        note: '评分表上勾的是处置顺序对不对。五句说完就停，别在第一句上铺陈。'
       },
       {
         cat: '应变能力',
@@ -128,7 +129,7 @@ class Component extends DCLogic {
           { n: '1', text: 'I would stop the tour at once, help the guest sit down in a quiet, shaded place, and loosen any tight clothing.' },
           { n: '2', text: 'I would call 120 for an ambulance immediately. I would not offer any medicine of my own.' },
           { n: '3', text: 'I would ask the team leader or a colleague to look after the rest of the group while I stay with the guest.' },
-          { n: '4', text: 'I would bring the guest documents and insurance details to the hospital, and report to the agency as soon as the guest is with a doctor.' }
+          { n: '4', text: 'I would bring the guest\'s documents and insurance details to the hospital, and report to the agency as soon as the guest is with a doctor.' }
         ],
         note: '不擅自给药这一条一定要说出口，是评分点。'
       },
@@ -139,8 +140,9 @@ class Component extends DCLogic {
         steps: [
           { n: '1', text: 'Good afternoon everyone. On behalf of Shanghai Fangtuo International Travel Service, I am very glad to meet you here.' },
           { n: '2', text: 'My name is Li Ming, your local guide for the next three days. This is Mr Wang, our driver, and our coach number is Hu A 12345.' },
-          { n: '3', text: 'Welcome to Shanghai. We will drive to your hotel first, and after a short rest we will start the tour of the Bund this evening.' },
-          { n: '4', text: 'If there is anything you need during the trip, please tell me at any time. I wish you all a pleasant stay in Shanghai.' }
+          { n: '3', text: 'Welcome to Shanghai, a city I hope you will enjoy as much as I do.' },
+          { n: '4', text: 'We will drive to your hotel first, and after a short rest we will start the tour of the Bund this evening.' },
+          { n: '5', text: 'If there is anything you need during the trip, please let me know at any time. I wish you all a pleasant stay in Shanghai.' }
         ],
         note: '车号和司机姓氏是规范里的硬项，漏掉直接扣分。旅行社名和车号考场上编一个就行。'
       },
@@ -149,9 +151,9 @@ class Component extends DCLogic {
         q: 'Why is Shanghai nicknamed the Magic City?',
         hint: '出处是 1924 年日本作家村松梢风的小说《魔都》。今天多用来讲这座城市天际线变得快。',
         steps: [
-          { n: '1', text: 'The nickname comes from a Japanese novel called Mato, the Magic City, published in 1924 by Muramatsu Shofu after he lived here.' },
-          { n: '2', text: 'In his book the word described a city where the foreign settlements and the Chinese town sat side by side, brilliant and confusing at the same time.' },
-          { n: '3', text: 'People use it much more lightly today, mostly for the speed at which Shanghai rebuilds its own skyline.' }
+          { n: '1', text: 'The nickname comes from a Japanese novel called Mato, the Magic City, published in 1924 by Muramatsu Shofu after a long stay in the city.' },
+          { n: '2', text: 'In his book the word described a city that was brilliant and confusing at the same time, where the foreign settlements and the Chinese town sat side by side.' },
+          { n: '3', text: 'People use it much more loosely today, mostly for the speed at which Shanghai rebuilds its own skyline.' }
         ],
         note: '出处说得出来就比别人多一层。年份和作者名要记准。'
       },
@@ -163,7 +165,8 @@ class Component extends DCLogic {
           { n: '1', text: 'Both are built around a courtyard, but they solve different problems.' },
           { n: '2', text: 'A siheyuan spreads out on one level, with four separate buildings around a large open yard, and it needs a lot of land.' },
           { n: '3', text: 'A shikumen is a two or three storey terraced house packed into a lane, and its courtyard, the tianjing, is only a few steps across.' },
-          { n: '4', text: 'The stone door frame that gives the shikumen its name carries Western decoration on a Chinese plan, which is why people call it a meeting of two building traditions.' }
+          { n: '4', text: 'The stone door frame is what gives the shikumen its name.' },
+          { n: '5', text: 'It sets Western decoration on a Chinese plan, and that is why people call it a meeting of two building traditions.' }
         ],
         note: '把用地和层数这两处差别讲出来，比只说中西合璧扎实。'
       }
@@ -179,8 +182,8 @@ class Component extends DCLogic {
     }));
 
     const deck = DECK.filter((c) => cat === '全部' || c.cat === cat);
-    const idx = Math.min(this.state.idx ?? 0, deck.length - 1);
-    const card = deck[idx];
+    const idx = Math.max(0, Math.min(this.state.idx ?? 0, deck.length - 1));
+    const card = deck[idx] ?? { cat: cat, q: '这一类还没有卡片。', hint: '', steps: [], note: '' };
     const flipped = this.state.flipped ?? false;
     const unsure = this.state.unsure ?? [];
     const isUnsure = unsure.indexOf(card.q) !== -1;
@@ -188,7 +191,7 @@ class Component extends DCLogic {
     return {
       cats, card, flipped,
       showHint: (this.props.showCnHint ?? true) && !flipped,
-      counter: (idx + 1) + ' / ' + deck.length,
+      counter: deck.length ? (idx + 1) + ' / ' + deck.length : '0 / 0',
       unsureCount: unsure.length,
       flipBtn: flipped
         ? { label: '收起答案', bd: '#ECE8DF', bg: '#FFFFFF', fg: '#6E6A62' }

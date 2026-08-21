@@ -33,7 +33,7 @@
 
   <div style="padding:14px 22px 6px;">
     <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;line-height:1.45;font-weight:900;">英语现场考试<br>要开口的那几分钟</h1>
-    <div style="font-size:14px;color:#6E6A62;line-height:1.8;">抽签、讲解、问答，全程英文。评分表上有六项，景点讲解词只占其中一项，剩下五项都是当场看你怎么应对。</div>
+    <div style="font-size:14px;color:#6E6A62;line-height:1.8;">抽签、讲解、问答，全程英文。评分表上有六项，背熟的讲解词只管得住其中一项，剩下五项从你进门那一刻就开始算分。</div>
   </div>
 
   <div style="padding:16px 22px 0;">
@@ -117,7 +117,7 @@
   </footer>
 </div>
 </x-dc>
-<script data-dc-script data-props='{"accent":{"editor":"color","default":"#2B6D7C","options":["#2B6D7C","#A8763E","#3D5A80","#4A7A6B"],"section":"配色"},"$preview":{"width":390,"height":1900}}'>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#2B6D7C","options":["#2B6D7C","#A8763E","#3D5A80","#4A7A6B"],"section":"配色"},"$preview":{"width":390,"height":2700}}'>
 class Component extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#2B6D7C';
@@ -126,13 +126,13 @@ class Component extends DCLogic {
     const ALL = [
       { en: 'The Bund',    cn: '外滩',     slug: 'bund',      state: '已背', hint: '从堤岸这个名字起头，再进万国建筑，最后转身讲对岸。' },
       { en: 'Yu Garden',   cn: '豫园',     slug: 'yuyuan',    state: '在练', hint: '明代私家园林，讲潘允端和他父亲那条线最好记。' },
-      { en: 'Oriental Pearl Tower', cn: '东方明珠', slug: 'pearl', state: '在练', hint: '球体和高度是抓手，别一上来就报数字。' },
+      { en: 'Oriental Pearl Tower', cn: '东方明珠', slug: 'pearl', state: '在练', hint: '先讲三个球体各自的用处，别一上来就报高度。' },
       { en: 'Shanghai Museum', cn: '上海博物馆', slug: 'museum', state: '没动', hint: '青铜、陶瓷、书画三个馆挑一个讲深，别平铺。' },
-      { en: 'Nanjing Road Pedestrian Street', cn: '南京路步行街', slug: 'nanjing-road', state: '没动', hint: '老字号和霓虹是两个抓手，容易讲得有画面。' },
+      { en: 'Nanjing Road Pedestrian Street', cn: '南京路步行街', slug: 'nanjing-road', state: '没动', hint: '从老字号和霓虹讲起，画面感最足。' },
       { en: 'Zhujiajiao Water Town', cn: '朱家角古镇', slug: 'zhujiajiao', state: '没动', hint: '放生桥、课植园、北大街，一条水路串起来。' },
       { en: 'Site of the First CPC National Congress', cn: '中共一大会址', slug: 'yida', state: '没动', hint: '史实要准，年份和人名不能含糊。' },
       { en: 'Xintiandi and the Shikumen Houses', cn: '新天地与石库门', slug: 'xintiandi', state: '没动', hint: '石库门的门头是讲解的支点，中西合璧那句别说空。' },
-      { en: 'Jing an Temple', cn: '静安寺', slug: 'jingan', state: '没动', hint: '闹市里的寺庙，反差就是最好的开场。' },
+      { en: 'Jing\'an Temple', cn: '静安寺', slug: 'jingan', state: '没动', hint: '闹市里的寺庙，反差就是最好的开场。' },
       { en: 'Shanghai Tower', cn: '上海中心大厦', slug: 'tower', state: '没动', hint: '双层幕墙和螺旋外形，讲工程比讲高度有意思。' },
       { en: 'City God Temple', cn: '上海城隍庙', slug: 'chenghuang', state: '没动', hint: '庙、园、市三层关系讲清楚，游客最容易混。' },
       { en: 'Sheshan National Forest Park', cn: '佘山', slug: 'sheshan', state: '没动', hint: '天文台和大教堂，一座山两条故事线。' }
