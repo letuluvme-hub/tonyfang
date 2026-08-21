@@ -25,7 +25,7 @@
       <div style="width: 26px; height: 26px; background: #B5442E; color: #FAF9F6; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; border-radius: 7px;">拓</div>
       <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 17px; font-weight: 900; color: #26251F; letter-spacing: 0.5px;">边读边练</div>
     </div>
-    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #A8763E; background: #F5EDE2; border: 1px solid #E6DCC8; border-radius: 999px; padding: 4px 10px;">练完 6 / 44</div>
+    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #A8763E; background: #F5EDE2; border: 1px solid #E6DCC8; border-radius: 999px; padding: 4px 10px;">练完 9 / 44</div>
   </div>
 
   <!-- 内容区（可滚动） -->
@@ -299,7 +299,18 @@ class Component extends DCLogic {
       pick: () => this.setState({ sub: c[0] })
     }));
 
-    const picked = sub === 'all' ? ALL : ALL.filter((r) => r[0] === sub);
+    // ALL 按科归堆，直接切前 12 条会整屏都是英语。「全部」这一档按科轮流取，
+    // 跟现在首页「每科先来一份」的排法一致。
+    const GROUPS = ['english', 'yuwen', 'math', 'physics', 'chem'];
+    const byGroup = {};
+    GROUPS.forEach((g) => { byGroup[g] = ALL.filter((r) => r[0] === g); });
+    const woven = [];
+    for (let i = 0, more = true; more; i++) {
+      more = false;
+      GROUPS.forEach((g) => { if (byGroup[g][i]) { woven.push(byGroup[g][i]); more = true; } });
+    }
+
+    const picked = sub === 'all' ? woven : byGroup[sub];
     const rows = picked.slice(0, 12).map((r) => ({
       sub: r[1], title: r[2], meta: r[3],
       tagStyle: 'flex: none; width: 32px; font-family: \'Noto Serif SC\', \'Songti SC\', \'SimSun\', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;',
