@@ -46,6 +46,12 @@ LLMS_FULL = os.path.join(ROOT, "llms-full.txt")
 # zhongkao 只留一张精简入口卡，专心做 32 篇文章的目录，两页内容不重复。
 START = "  <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->"
 END = "  <!-- practice:end -->"
+# 首页「题库」标签里那张考纲模块表。数字必须从 data/questions/ 数出来 ——
+# 之前它写死在脚本里（「11 个知识点各 8 道，88 题」），题库涨到 12 个知识点
+# 108 题之后首页整整落后了一轮，没有任何一处会报错。
+TIKU_START = "  <!-- tiku:start 由 scripts/gen_practice.py 生成，勿手改 -->"
+TIKU_END = "  <!-- tiku:end -->"
+MODULES = ["数与运算", "方程与代数", "函数与分析", "图形与几何", "数据整理与概率统计"]
 BRIEF_START = "  <!-- practice-brief:start 由 scripts/gen_practice.py 生成，勿手改 -->"
 BRIEF_END = "  <!-- practice-brief:end -->"
 
@@ -885,46 +891,41 @@ def build_console(subjects, items, base=""):
                'line-height:1.6;margin-bottom:12px;">%s</div>' % esc(first["navTitle"]))
     # 不写 data-cta：analytics.js 只在 href 是 #wechat 时才读它，这个按钮指向
     # 练习材料，带上等于放一个永远不触发的属性。
-    out.append('        <a id="lianxi-next-link" href="/lianxi/%s" '
+    out.append('        <div style="display:flex;align-items:center;gap:12px;">')
+    out.append('          <a id="lianxi-next-link" href="/lianxi/%s" '
                'style="display:inline-block;background:var(--color-brand);color:var(--color-paper);'
-               'padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700;">开始练习 →</a>'
-               % first["slug"])
+               'padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;line-height:1;">'
+               '接着练 →</a>' % first["slug"])
+    # 「换一份」在没有 JS 时就是一条通往整张表的链接，点了能自己挑；
+    # JS 起来之后由首页那段脚本接管，原地换成同一科的下一份。
+    out.append('          <a id="lianxi-next-swap" href="/lianxi/" '
+               'style="font-size:12.5px;color:var(--color-border-6);">换一份</a>')
+    out.append("        </div>")
     out.append("      </div>")
     out.append("    </div>")
 
-    # 选科目。原来这里是一排药丸学科条，只有科名和篇数；换成两列卡片之后
-    # 每科多一条进度轨，练过多少一眼看得见，也跟下面的分节锚点是同一套。
-    out.append('    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">')
+    # 选科目。两列进度卡换成一排横向药丸：标签栏进来之后首屏要先让「接着练」
+    # 和材料清单站住，六张带进度轨的卡片在中间占掉 150px，把清单顶到折线以下。
+    # 每科练到哪从这里挪去「看板」标签，那边整版都在讲进度。
+    #
+    # 药丸带 data-sub，JS 起来后就地筛下面的清单；关掉 JS 它们仍是通往
+    # /lianxi/ 各科锚点的普通链接，点了照样到得了那一科。
+    out.append('    <div class="sub-chips" style="display:flex;gap:7px;overflow-x:auto;'
+               'padding:2px 0 4px;margin-bottom:2px;">')
+    out.append('      <a href="%s" data-sub-all="1" aria-current="true" style="flex-shrink:0;display:flex;'
+               'align-items:baseline;gap:5px;padding:7px 12px;border-radius:999px;background:var(--color-ink);'
+               'border:1px solid var(--color-ink);color:var(--color-paper);font-size:13px;line-height:1.2;'
+               'white-space:nowrap;">全部<span style="font-family:var(--font-mono);font-size:10.5px;'
+               'color:var(--color-muted-5);">%d</span></a>' % (base or "/lianxi/", len(items)))
     for key, name, subs in chips(subjects, items):
         n = sum(count(items, s) for s in subs)
-        out.append('      <a href="%s#lianxi-%s" data-sub="%s" style="display:block;'
-                   'background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);'
-                   'border-radius:10px;padding:10px 12px;">' % (base, key, key))
-        out.append('        <div style="display:flex;justify-content:space-between;align-items:baseline;'
-                   'gap:6px;margin-bottom:6px;">')
-        out.append('          <span style="font-family:%s;font-size:15px;font-weight:900;'
-                   'color:var(--color-tutoring);">%s</span>' % (DISPLAY, esc(name)))
-        out.append('          <span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;'
-                   'color:var(--color-tutoring);">%d 份</span>' % n)
-        out.append("        </div>")
-        out.append('        <div style="height:4px;border-radius:2px;background:rgba(38,37,31,0.10);'
-                   'overflow:hidden;"><div class="sub-bar" style="height:100%;width:0;'
-                   'background:var(--color-tutoring);border-radius:2px;"></div></div>')
-        out.append("      </a>")
-    # 数学题库是站上唯一能逐题判对错的东西（11 个知识点各 8 道），本来只有
-    # 十篇博客链得到，首页一直没有入口。练习既然做成入口，它该在这儿露面。
-    out.append('      <a href="/math/" style="display:block;background:var(--color-paper-2);'
-               'border:1px solid var(--color-border);border-radius:10px;padding:10px 12px;">')
-    out.append('        <div style="display:flex;justify-content:space-between;align-items:baseline;'
-               'gap:6px;margin-bottom:6px;">')
-    out.append('          <span style="font-family:%s;font-size:15px;font-weight:900;">数学题库</span>' % DISPLAY)
-    out.append('          <span style="font-family:var(--font-mono);font-size:10.5px;'
-               'color:var(--color-muted-3);">88 题</span>')
-    out.append("        </div>")
-    out.append('        <div style="font-size:11.5px;color:var(--color-muted-2);line-height:1.5;">'
-               '填答案即判对错</div>')
-    out.append("      </a>")
-    out.append("    </div>")
+        out.append('      <a href="%s#lianxi-%s" data-sub="%s" style="flex-shrink:0;display:flex;'
+                   'align-items:baseline;gap:5px;padding:7px 12px;border-radius:999px;'
+                   'background:var(--color-white);border:1px solid var(--color-border-2);'
+                   'color:var(--color-muted);font-size:13px;line-height:1.2;white-space:nowrap;">%s'
+                   '<span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;'
+                   'color:var(--color-muted-3);">%d</span></a>' % (base, key, key, esc(name), n))
+    out.append('    </div>')
     return out
 
 
@@ -1020,6 +1021,144 @@ def build_order(subjects, items):
             % json.dumps(order, ensure_ascii=False, separators=(",", ":"))]
 
 
+def weave(subjects, items):
+    """按科轮流取，语文那三块合成一科。
+
+    注册表是按科归堆的，直接切前 N 条会整屏都是英语（光英语就有 15 份）。
+    轮流取一遍，第一屏五科都在，跟改版前「每科先来一份」是同一个意思，
+    只是往后能一直翻下去。
+    """
+    groups = []
+    for key, name, subs in chips(subjects, items):
+        mine = [i for sb in subs for i in items if i["subject"] == sb["slug"]]
+        if mine:
+            groups.append((key, name, mine))
+    out = []
+    i = 0
+    while True:
+        more = False
+        for key, name, mine in groups:
+            if i < len(mine):
+                out.append((key, name, mine[i]))
+                more = True
+        if not more:
+            return out
+        i += 1
+
+
+def home_row(key, name, it):
+    """首页清单的一行。跟 /lianxi/ 的 seq_row 分两份写，是因为两处的左槽不是
+    一回事：那边是小节内的序号圆圈，练过打勾；这边跨科混排，左槽得写科名，
+    打勾要是打在科名上，「英语」会变成一个绿勾，科目信息就没了。
+    所以状态挪到行尾 .seq-mark，静态是箭头，practice.js 读到记录才换成「已练」。
+    """
+    return [
+        '      <a href="/lianxi/%s" class="seq-row" data-slug="%s" data-group="%s" '
+        'style="display:flex;gap:10px;align-items:flex-start;padding:11px 0;'
+        'border-top:1px solid var(--color-rule);">' % (it["slug"], it["slug"], key),
+        '        <span style="flex-shrink:0;width:32px;font-family:%s;font-size:13px;font-weight:900;'
+        'color:var(--color-tutoring);padding-top:1px;">%s</span>' % (DISPLAY, esc(name)),
+        '        <span style="flex:1;min-width:0;">',
+        '          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;'
+        'color:var(--color-ink-2);">%s</span>' % esc(it["navTitle"]),
+        '          <span style="display:block;font-family:var(--font-mono);font-size:10.5px;'
+        'line-height:1.6;color:var(--color-muted-3);">%s</span>' % esc(item_meta(it)),
+        "        </span>",
+        '        <span class="seq-mark" style="flex-shrink:0;line-height:1.5;'
+        'color:var(--color-muted-5);font-size:13px;">→</span>',
+        "      </a>",
+    ]
+
+
+def build_home_rows(subjects, items):
+    """首页「练习」标签里的整份清单，44 条全在 DOM 里，一条不藏。
+
+    全在 DOM 里药丸才筛得动，关掉 JS 也是一整份能读的清单。默认只露前 12 条
+    这件事交给 index.html 里那段脚本做（它同时管筛选，收起和筛选搅在一起只能
+    由一处管），所以这里不用 practice.js 的 [data-toggle] —— 两边各改一半状态
+    必然打架，露几条这个数字也不在这边留副本。
+    """
+    out = ['    <div id="lianxi-home-list">']
+    for key, name, it in weave(subjects, items):
+        out += home_row(key, name, it)
+    out.append("    </div>")
+    return out
+
+
+def load_bank():
+    """按考纲模块汇总 data/questions/。返回 [(模块名, 题数, 知识点名列表)]。"""
+    import glob
+
+    mods = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "questions", "*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
+        m = d.get("module", "")
+        mods.setdefault(m, [0, []])
+        mods[m][0] += len(d.get("questions", []))
+        mods[m][1].append(d.get("title", d.get("topic", "")))
+    order = [m for m in MODULES if m in mods] + [m for m in mods if m not in MODULES]
+    return [(m, mods[m][0], mods[m][1]) for m in order]
+
+
+def build_tiku():
+    """首页「题库」标签。诊断卷入口 + 按考纲模块的知识点表 + 错题本。
+
+    整块只是 /math/ 的目录视图，题目本身在那边。放首页是因为标签栏给了它一格，
+    读者点「题库」得看到东西，不能一格点过去只有一条链接。
+    """
+    bank = load_bank()
+    total = sum(n for _, n, _ in bank)
+    topics = sum(len(ts) for _, _, ts in bank)
+
+    out = [TIKU_START]
+    out.append('    <a href="/math/diagnostic/" style="display:block;background:var(--color-ink);'
+               'border-radius:14px;padding:16px 18px;color:var(--color-paper);margin-bottom:14px;">')
+    out.append('      <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:1px;'
+               'color:var(--color-muted-3);margin-bottom:6px;">先测一份</div>')
+    out.append('      <div style="font-family:%s;font-size:20px;font-weight:900;line-height:1.35;'
+               'margin-bottom:3px;">数学诊断卷</div>' % DISPLAY)
+    out.append('      <div style="font-size:12.5px;color:var(--color-border-6);line-height:1.6;">'
+               '20 题约 25 分钟，交卷就知道哪几块薄弱</div>')
+    out.append("    </a>")
+
+    out.append('    <div style="display:flex;align-items:baseline;justify-content:space-between;'
+               'margin-bottom:2px;">')
+    # 标题不写「按考纲模块」：标题字体是自托管子集，「纲」不在里面，一行标题
+    # 会出现两种字体（源字体 24 MB 不进仓库，多数会话重新子集化不了）。
+    # 「考纲」这个词在下面的正文里照写，正文用系统无衬线体，什么字都排得出来。
+    out.append('      <span style="font-family:%s;font-size:16px;font-weight:900;">按模块分</span>' % DISPLAY)
+    out.append('      <span style="font-family:var(--font-mono);font-size:10.5px;'
+               'color:var(--color-muted-3);">%d 题 · %d 个知识点</span>' % (total, topics))
+    out.append("    </div>")
+    for name, n, ts in bank:
+        out.append('      <a href="/math/" style="display:flex;gap:10px;align-items:flex-start;'
+                   'padding:11px 0;border-top:1px solid var(--color-rule);">')
+        out.append('        <span style="flex:1;min-width:0;">')
+        out.append('          <span style="display:block;font-size:13.5px;line-height:1.5;'
+                   'color:var(--color-ink-2);">%s</span>' % esc(name))
+        out.append('          <span style="display:block;font-family:var(--font-mono);font-size:10.5px;'
+                   'line-height:1.6;color:var(--color-muted-3);">%s</span>' % esc(" · ".join(ts)))
+        out.append("        </span>")
+        out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
+                   'color:var(--color-muted-2);padding-top:3px;">%d 题</span>' % n)
+        out.append("      </a>")
+
+    out.append('    <a href="/math/review/" style="display:flex;align-items:center;'
+               'justify-content:space-between;gap:10px;margin-top:16px;background:var(--color-white);'
+               'border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;">')
+    out.append('      <span style="min-width:0;">')
+    out.append('        <span style="display:block;font-family:%s;font-size:15px;font-weight:900;'
+               'margin-bottom:2px;">错题本</span>' % DISPLAY)
+    out.append('        <span style="display:block;font-size:12px;color:var(--color-muted-2);'
+               'line-height:1.6;">做错的题自动收进来，随时能挑出来重做</span>')
+    out.append("      </span>")
+    out.append('      <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>')
+    out.append("    </a>")
+    out.append(TIKU_END)
+    return "\n".join(out)
+
+
 def build_block(subjects, items):
     """网站首页的练习版块。控制台 + 每科一份 + 一个通往整张表的入口。
 
@@ -1030,33 +1169,14 @@ def build_block(subjects, items):
     out = [START]
     out += build_console(subjects, items, base="/lianxi/")
 
-    # 每科露一份。挑的是那一科的第一份，跟 /lianxi/ 上的排序一致，
-    # 点进去接着往下练不会跳序。
     out.append('    <div style="display:flex;align-items:baseline;justify-content:space-between;'
-               'margin:18px 0 8px;">')
-    out.append('      <span style="font-family:%s;font-size:17px;font-weight:900;">每科先来一份</span>' % DISPLAY)
+               'margin:16px 0 2px;">')
+    out.append('      <span id="lianxi-list-title" style="font-family:%s;font-size:16px;'
+               'font-weight:900;">全部材料</span>' % DISPLAY)
     out.append('      <a href="/lianxi/" style="font-size:12.5px;color:var(--color-brand);">'
-               '全部 %d 份 →</a>' % len(items))
+               '按科分节 →</a>')
     out.append("    </div>")
-    for key, name, subs in chips(subjects, items):
-        first = next((i for sb in subs for i in items if i["subject"] == sb["slug"]), None)
-        if not first:
-            continue
-        out.append('      <a href="/lianxi/%s" class="seq-row" data-slug="%s" style="display:flex;'
-                   'gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--color-rule);">'
-                   % (first["slug"], first["slug"]))
-        out.append('        <span class="seq-n" data-slug="%s" style="flex-shrink:0;width:34px;'
-                   'font-family:%s;font-size:13.5px;font-weight:900;color:var(--color-tutoring);'
-                   'padding-top:1px;">%s</span>' % (first["slug"], DISPLAY, esc(name)))
-        out.append('        <span style="flex:1;min-width:0;">')
-        out.append('          <span class="seq-t" style="display:block;font-size:13.5px;line-height:1.5;'
-                   'color:var(--color-ink-2);">%s</span>' % esc(first["navTitle"]))
-        out.append('          <span style="display:block;font-family:var(--font-mono);font-size:10.5px;'
-                   'line-height:1.6;color:var(--color-muted-3);">%s</span>' % esc(item_meta(first)))
-        out.append("        </span>")
-        out.append('        <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);'
-                   'font-size:13px;">→</span>')
-        out.append("      </a>")
+    out += build_home_rows(subjects, items)
     out += build_order(subjects, items)
     out.append(END)
     return "\n".join(out)
@@ -1319,6 +1439,9 @@ def main():
     # 从此交给脚本一起刷
     home = re.sub(r"\d+ 份(中考)?练习材料", lambda m: "%d 份%s练习材料" % (len(items), m.group(1) or ""), home)
     home = splice(home, START, END, build_block(subjects, items))
+    if TIKU_START not in home:
+        sys.exit("index.html 里找不到 tiku:start 标记，先手工加一次版块外壳")
+    home = splice(home, TIKU_START, TIKU_END, build_tiku())
     # 「站上还有什么」2026-08-20 从首页去掉了，连同 build_map 一起：四个去处在
     # 页脚导航和练习区的科目格子里各有一份，它是第三份，368px 全是重复。
     write(HOME, home)

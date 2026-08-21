@@ -1,0 +1,80 @@
+/* 方拓工作室 · 底部标签栏（唯一真源）
+ *
+ * 只发给带 class="tabbar" 的页面，眼下就首页一个。跟 assets/practice.css 一样
+ * 走按需内联：这一份约 1.4 KB，全站 100 个 shell 页面都塞一份等于发 140 KB
+ * 用不上的规则。由 scripts/gen_css.py 内联，改完跑：
+ *
+ *   python3 scripts/gen_css.py
+ */
+/* ── 底部标签栏（只有首页有）─────────────────────── */
+/* 首页 2026-08-21 改成四个标签：练习 / 题库 / 看板 / 我的。标签栏常驻底部，
+   宽度跟 .shell 的正文列走、不跟视口 —— 桌面上正文列只有 640px，让标签栏
+   横贯 1920px 的屏幕，四个图标会散在天边。这条跟 #ft-cta-bar-inner 是同一个
+   做法：外层负责居中，内层限宽。
+   首页本来就不挂悬浮咨询条（cta-bar.js 里那条注释记着），两者不会打架。 */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  /* 外层横贯整屏只为居中，别挡住底下的正文 */
+  pointer-events: none;
+}
+
+.tabbar-inner {
+  pointer-events: auto;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--shell-w-mobile);
+  display: flex;
+  background: rgba(250, 249, 246, 0.98);
+  border-top: 1px solid var(--color-rule);
+  /* iPhone 底部那道横条压在标签上，安全区之外再垫 10px。env() 在桌面是 0，
+     所以基数写在 calc 里，不要写成 env(safe-area-inset-bottom, 10px) —— 那样
+     桌面拿到的是 0，标签会贴着窗口下沿。 */
+  padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+}
+
+/* 44px 是移动端点击区的下限，四项各 93×52 都过得去（375 ÷ 4 = 93.75） */
+.tabbar-inner > a {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 52px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--color-muted-2);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 图标用 stroke="currentColor"，选中态换色时跟着走，不用各写一遍 */
+.tabbar-inner > a[aria-current="true"] {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+.tabbar-inner > a:hover { color: var(--color-brand); }
+
+/* 正文末尾垫出标签栏的高度，否则页脚最后一行被压在栏底下 */
+.shell-tabbed { padding-bottom: 74px; }
+
+/* 四个标签面板。base.css 里 section 显式声明了 display:block，那条会盖过
+   [hidden] 的 display:none，所以这里要再压一次 —— 少了它四块内容会同时铺开。 */
+.tabpanel[hidden] { display: none; }
+
+@media (min-width: 768px) {
+  .tabbar-inner { max-width: var(--shell-w-tablet); }
+}
+
+@media (min-width: 900px) {
+  .tabbar-inner {
+    max-width: var(--shell-w-desktop);
+    border-radius: 14px 14px 0 0;
+  }
+}

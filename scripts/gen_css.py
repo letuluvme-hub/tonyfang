@@ -68,12 +68,14 @@ def strip_header(css):
     return re.sub(r"\A\s*/\*.*?\*/\s*", "", css, count=1, flags=re.DOTALL).strip()
 
 
-def build_block(tokens, fonts, base, shell, practice, with_shell, with_practice, with_fonts):
+def build_block(tokens, fonts, base, shell, practice, tabbar, with_shell, with_practice, with_fonts, with_tabbar):
     parts = [START, tokens] + ([fonts] if with_fonts else []) + [base]
     if with_shell:
         parts.append(shell)
     if with_practice:
         parts.append(practice)
+    if with_tabbar:
+        parts.append(tabbar)
     parts.append(END)
     return "\n".join(parts)
 
@@ -83,13 +85,14 @@ def main():
     base = strip_header((ROOT / "assets" / "base.css").read_text(encoding="utf-8"))
     shell = strip_header((ROOT / "assets" / "shell.css").read_text(encoding="utf-8"))
     practice = strip_header((ROOT / "assets" / "practice.css").read_text(encoding="utf-8"))
+    tabbar = strip_header((ROOT / "assets" / "tabbar.css").read_text(encoding="utf-8"))
     fonts_path = ROOT / "assets" / "fonts.css"
     fonts = strip_header(fonts_path.read_text(encoding="utf-8")) if fonts_path.exists() else ""
 
     files = sorted(
         p
         for p in ROOT.rglob("*.html")
-        if not {".agents", ".claude", ".design-chan", ".design-tiku-kanban"} & set(p.parts)
+        if not {".agents", ".claude", ".design-chan", ".design-tiku-kanban", ".design-home-app"} & set(p.parts)
     )
 
     written = skipped = 0
@@ -103,11 +106,22 @@ def main():
             continue
 
         # .shell 外壳的页面才需要 shell.css（版心与断点）；base.css 人人有份
-        with_shell = 'class="shell"' in text
+        # 认 class 列表里的 shell，不是认字面量 'class="shell"'：首页 2026-08-21
+        # 起写成 class="shell shell-tabbed"（底部标签栏要给正文垫出高度），
+        # 字面量比对当场判它不需要 shell.css，整页版心和断点一起消失，
+        # 而脚本照样打印「写入成功」。\b 挡住 shell-tabbed 这类前缀撞名。
+        with_shell = re.search(r'class="[^"]*\bshell\b', text) is not None
         # 生词卡、词表、解答块只有练习页用得上，不发给其余四十多个页面
         with_practice = rel.parts[0] == "lianxi"
+        # 底部标签栏眼下只有首页有，跟 practice.css 一样按需发。
+        # 判据认的是 .tabbar-inner 不是 .tabbar：/lianxitai/ 那个练习台原型自己
+        # 就有一个 class="tabbar"（结构不一样，没有内层），按 .tabbar 判会把
+        # 这份样式发过去，把它那条静态的 tab 条变成 position:fixed 且穿透点击。
+        # 内层是本站这套标签栏独有的标记，原型没有。
+        with_tabbar = 'class="tabbar-inner"' in text
         with_fonts = rel.as_posix() not in SELF_CONTAINED
-        block = build_block(tokens, fonts, base, shell, practice, with_shell, with_practice, with_fonts)
+        block = build_block(tokens, fonts, base, shell, practice, tabbar,
+                            with_shell, with_practice, with_fonts, with_tabbar)
 
         if START in text:
             # 已有标记：整段换掉
@@ -136,6 +150,8 @@ def main():
             path.write_text(text, encoding="utf-8")
             written += 1
             tag = "+shell" if with_shell else "base only"
+            if with_tabbar:
+                tag += " +tabbar"
             if with_practice:
                 tag += " +practice"
             print(f"  {str(rel):50} {tag}")

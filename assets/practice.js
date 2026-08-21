@@ -83,7 +83,26 @@
 
     Array.prototype.forEach.call(document.querySelectorAll('.seq-row'), function (r) {
       var on = done.indexOf(r.getAttribute('data-slug')) !== -1;
-      r.style.opacity = on ? '0.72' : '';
+      /* 首页的行跨科混排，左槽写的是科名不是序号，勾没处打，状态改挂行尾的
+         .seq-mark（箭头换成「已练」）。/lianxi/ 的行没有这个槽，仍按老办法
+         把序号圆圈打成勾、整行压淡一档。两种记号只出一种，别叠着用 —— 压淡
+         之后那个绿色的「已练」也跟着灰掉，等于把刚加的状态又抹了。 */
+      var mark = r.querySelector('.seq-mark');
+      r.style.opacity = (on && !mark) ? '0.72' : '';
+      if (!mark) { return; }
+      if (on) {
+        mark.textContent = '已练';
+        mark.style.fontFamily = 'var(--font-mono)';
+        mark.style.fontSize = '10.5px';
+        mark.style.color = 'var(--color-ok)';
+        mark.style.paddingTop = '3px';
+      } else {
+        mark.textContent = '→';
+        mark.style.fontFamily = '';
+        mark.style.fontSize = '';
+        mark.style.color = '';
+        mark.style.paddingTop = '';
+      }
     });
 
     var txt = document.getElementById('lianxi-progress-text');
@@ -174,7 +193,7 @@
       if (lead) { lead.textContent = done.length ? '接着练下一份' : '从第一份开始'; }
       if (title) { title.textContent = next.querySelector('.seq-t').textContent; }
       link.setAttribute('href', next.getAttribute('href'));
-      link.textContent = '开始练习 →';
+      link.textContent = '接着练 →';
     } else if (rows.length) {
       /* 全练完了。按钮仍指向第一份，想重练的人点得动。 */
       if (lead) { lead.textContent = '都练过一遍了'; }
