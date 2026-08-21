@@ -207,6 +207,8 @@ def tail(depth, title, sub):
 }})();
 </script>
 <script src="{up}assets/analytics.js" defer></script>
+<script src="{up}assets/power-table.js" defer></script>
+<script src="{up}assets/power.js" defer></script>
 <script src="{up}assets/math-practice.js" defer></script>
 <script src="{up}assets/contact.js" defer></script>
 <script src="{up}assets/cta-bar.js" defer></script>
@@ -243,7 +245,7 @@ def question_card(q, seq):
 <div {attrs} style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px;margin:0 0 16px;">
   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;">
     <span style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;">第 {seq} 题</span>
-    <span style="font-size:10.5px;color:#B0A99B;letter-spacing:1px;">{badge}</span>
+    <span style="font-size:10.5px;color:#B0A99B;letter-spacing:1px;">{badge}<span class="ft-worth"></span></span>
   </div>
   <div class="ft-stem" style="font-size:14.5px;color:#3F3D36;line-height:1.85;">{stem}</div>
   <details style="margin-top:12px;">
@@ -408,6 +410,7 @@ def build_index(topics, diag_n):
 
   <div style="padding:6px 22px 8px;">
     <div class="ft-overall" style="display:none;background:#F5EDE2;border:1px solid #E4D8C4;border-radius:10px;padding:13px 15px;margin:14px 0 4px;font-size:13px;color:#6E6A62;line-height:1.8;"></div>
+    <a class="ft-power-line" href="/kanban/" style="display:none;align-items:baseline;justify-content:space-between;gap:10px;border:1px solid #ECE8DF;background:#FFFFFF;border-radius:10px;padding:12px 15px;margin:8px 0 4px;"></a>
 @@GROUPS@@
   </div>
 
@@ -449,6 +452,23 @@ def build_index(topics, diag_n):
       '</b> 道' + (wc ? '，错题本里还有 <b>' + wc + '</b> 道等着重做。' : '。');
   }
 })();
+// 战力那一行等 power.js（defer）加载完再填，所以单独挂一次
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.__ftPower) { return; }
+  var p = window.__ftPower.compute();
+  if (!p || !p.tested) { return; }
+  var line = document.querySelector('.ft-power-line');
+  line.style.display = 'flex';
+  if (p.enough) {
+    window.__ftPower.snapshot(p.score);
+    line.innerHTML = '<span style="font-size:13px;color:#6E6A62;">数学战力 <b style="font-size:17px;color:#26251F;">' +
+      p.score + '</b> <span style="color:#8B8578;">· ' + p.rank.name + '</span></span>' +
+      '<span style="font-size:12.5px;color:#B5442E;flex:none;">看板 →</span>';
+  } else {
+    line.innerHTML = '<span style="font-size:13px;color:#6E6A62;">已测 ' + p.tested + ' / ' + p.total +
+      '，再做 ' + p.need + ' 道出第一次战力</span><span style="font-size:12.5px;color:#B5442E;flex:none;">看板 →</span>';
+  }
+});
 </script>
 """.replace("@@TOTAL@@", str(total)).replace("@@GROUPS@@", "".join(groups)) \
         .replace("@@DIAGN@@", str(diag_n))
@@ -613,11 +633,28 @@ var FT_DIAG_MODULE = {modmap};
     render(byMod);
   }}
 
+  // 交卷时把这一轮的结果写进 ft_diag，看板的「诊断记录」读的就是它。
+  // 存成数组保留最近 10 次，一次一条，模块用 {{right, total}} 对象，
+  // 跟 gen_kanban.py 的读取口径对齐。
+  function persist(byMod) {{
+    var out = {{}};
+    Object.keys(byMod).forEach(function (m) {{
+      out[m] = {{ right: byMod[m][1], total: byMod[m][0] }};
+    }});
+    var hist;
+    try {{ hist = JSON.parse(localStorage.getItem('ft_diag') || '[]'); }} catch (e) {{ hist = []; }}
+    if (!(hist instanceof Array)) {{ hist = hist && hist.ts ? [hist] : []; }}  // 兼容早先的单条对象
+    hist.push({{ ts: Date.now(), byModule: out, ids: ids.slice() }});
+    if (hist.length > 10) {{ hist = hist.slice(hist.length - 10); }}
+    try {{ localStorage.setItem('ft_diag', JSON.stringify(hist)); }} catch (e) {{}}
+  }}
+
   function render(byMod) {{
     var box = document.getElementById('ft-diag-report');
     if (box.dataset.done) {{ return; }}
     box.dataset.done = '1';
     box.style.display = '';
+    persist(byMod);
     if (window.__ftTrack) {{ window.__ftTrack('diag_done'); }}
     var rows = '', weak = [];
     order.forEach(function (m) {{
@@ -685,6 +722,51 @@ def audit(topics):
     return problems
 
 
+# ——————————————————————— 战力权重表 ———————————————————————
+
+# 每题的满分权重 = w(难度) × c(证据强度)。这两个系数和段位门槛都在这里实算，
+# 写成 assets/power-table.js 发给前端，**前端不许硬编码满分权重**：
+# 以后给解答题补了客观空、或者加了题，重跑这个脚本，所有分值自动跟着变。
+DIFF_W = {1: 1.0, 2: 2.0, 3: 4.0}      # 一道压轴顶四道基础
+EVIDENCE_C = {"fill": 1.0}             # 机器判得准的算满分
+SELF_C = 0.7                           # 解答题只能学生自评，打七折
+MIN_TESTED = 15                        # 做够这些题才给数字，不够就说不够
+
+
+def power_table(topics):
+    """段位门槛不是拍的，是几个能说清楚的里程碑实算出来的。"""
+    q, by_diff = {}, {1: 0.0, 2: 0.0, 3: 0.0}
+    for t in topics:
+        for it in t["questions"]:
+            w = DIFF_W[it["difficulty"]]
+            c = EVIDENCE_C.get(it["type"], SELF_C)
+            q[it["id"]] = [w, c, t["topic"], t["module"]]
+            by_diff[it["difficulty"]] += w * c
+    total = sum(by_diff.values())
+
+    def pt(x):
+        return int(round(x / total * 1000)) if total else 0
+
+    ranks = [
+        [0, "起步"],
+        [pt(by_diff[1]), "基础稳"],                              # 基础题全拿下
+        [pt(by_diff[1] + by_diff[2] * 0.5), "中档能拿"],          # 中档过半
+        [pt(by_diff[1] + by_diff[2]), "压轴有戏"],               # 基础中档全对，开始啃压轴
+        [pt(by_diff[1] + by_diff[2] + by_diff[3] * 0.75), "全卷在手"],
+    ]
+    return {"max": round(total, 4), "min": MIN_TESTED, "ranks": ranks, "q": q}
+
+
+def write_power_table(topics):
+    tb = power_table(topics)
+    js = ("/* 由 scripts/gen_math.py 从 data/questions/*.json 实算生成，勿手改。\n"
+          "   每题一条 [w 难度权重, c 证据强度, 知识点, 考纲模块]，算法见 assets/power.js。 */\n"
+          "window.__ftPowerTable = %s;\n" % json.dumps(tb, ensure_ascii=False,
+                                                       separators=(",", ":")))
+    write(os.path.join(ROOT, "assets", "power-table.js"), js)
+    return tb
+
+
 def main():
     topics = load_topics()
     if not topics:
@@ -709,8 +791,12 @@ def main():
     for t in topics:
         for q in t["questions"]:
             kinds[q["type"]] = kinds.get(q["type"], 0) + 1
+    tb = write_power_table(topics)
     print("生成 %d 个知识点页 + 首页/错题本/诊断卷" % len(topics))
     print("题库：%d 题 %s" % (total, kinds))
+    print("战力满分权重 %.1f，一分 = %.4f 权重；段位门槛 %s"
+          % (tb["max"], tb["max"] / 1000.0,
+             " / ".join("%s %d" % (r[1], r[0]) for r in tb["ranks"])))
 
     sitemap = os.path.join(ROOT, "scripts", "gen_sitemap.py")
     if os.path.exists(sitemap):

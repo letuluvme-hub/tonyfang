@@ -39,7 +39,11 @@ KNOWN = {"pv", "cta_click", "wechat_view", "wechat_copy", "article_read",
          # answer_reveal 只说明读者点开了解答，这个说明他真的动手写了答案。
          "problem_check",
          # 英语朗读（assets/tts.js），label 区分 passage / sentence / vocab / vocab_example
-         "tts_play"}
+         "tts_play",
+         # 数学题库（/math/）那条线。q_answer 的 label 带知识点、难度和对错
+         # （functions:2:no），是全站信息量最大的一条做题事件；这四个原先
+         # 漏在 KNOWN 外面，聚合时被整条丢掉，服务端一条数学数据都没留下。
+         "q_answer", "topic_done", "diag_start", "diag_done"}
 
 # 老版本 analytics.js 不带 s 字段（浏览器缓存里可能还留着），这里按 referrer 兜底判一次，
 # 规则与 assets/analytics.js 保持一致。

@@ -44,6 +44,163 @@ PRACTICE_SUBJECTS = [
 ]
 
 
+# ——————————————————————— 战力那几块的运行时脚本 ———————————————————————
+
+# 公式一律走 assets/power.js，这里只管把算出来的数画到页面上。
+# 权重表由 gen_math.py 写成 assets/power-table.js，两个脚本都要引，顺序不能反。
+POWER_JS = """
+<script src="../assets/power-table.js" defer></script>
+<script src="../assets/power.js" defer></script>
+<script>
+(function () {
+  function boot() {
+    if (!window.__ftPower) { return; }
+    var p = window.__ftPower.compute();
+    if (!p) { return; }
+    var tb = window.__ftPowerTable;
+
+    var testedLine = '已测 ' + p.tested + ' / ' + p.total + ' 题 · 没做的题按 0 分算';
+    if (!p.tested) { testedLine = '战力按你做过的题算，没做过的题不给分'; }
+    document.getElementById('ft-power-tested').textContent = testedLine;
+
+    if (p.enough) {
+      window.__ftPower.snapshot(p.score);
+      var score = document.getElementById('ft-power-score');
+      score.textContent = p.score;
+      score.style.color = 'var(--color-ink)';
+      document.getElementById('ft-power-max').style.display = '';
+      document.getElementById('ft-power-rank').textContent = p.rank.name;
+      document.getElementById('ft-power-next').textContent =
+        p.next ? ('再 ' + p.next.gap + ' 分到' + p.next.name) : '题库里的题基本都拿下了';
+      document.getElementById('ft-power-barwrap').style.display = '';
+      document.getElementById('ft-power-bar').style.width = (p.score / 10) + '%';
+      // 刻度按真实门槛分段，不是五等分
+      var scale = document.getElementById('ft-power-scale'), html = '';
+      tb.ranks.forEach(function (r, i) {
+        var next = tb.ranks[i + 1] ? tb.ranks[i + 1][0] : 1000;
+        var w = (next - r[0]) / 10;
+        html += '<span style="width:' + w + '%;white-space:nowrap;' +
+          (i === tb.ranks.length - 1 ? 'text-align:right;' : '') +
+          (p.rank.at === r[0] ? 'color:var(--color-ink);' : '') + '">' + r[1] + '</span>';
+      });
+      scale.innerHTML = html;
+    } else if (p.tested) {
+      document.getElementById('ft-power-score').textContent = '还在测';
+      document.getElementById('ft-power-rank').textContent = '';
+      document.getElementById('ft-power-next').textContent = '再做 ' + p.need + ' 道出第一次战力';
+    }
+
+    // 得分来源
+    var b = p.breakdown;
+    if (p.tested) {
+      document.getElementById('ft-power-detail').innerHTML =
+        '<div>首次就做对 <b>' + b.first + '</b> 道，错过又重做通过 <b>' + b.again +
+        '</b> 道，做过还错着 <b>' + b.wrong + '</b> 道，还没做 <b>' + b.untouched + '</b> 道。</div>' +
+        '<div style="color:var(--color-muted-2);margin-top:6px;">满分权重 ' + tb.max.toFixed(1) +
+        '，由脚本按 ' + p.total + ' 道题逐题算出来。</div>';
+    }
+
+    // 成长曲线
+    var hist = window.__ftPower.history();
+    if (hist.length >= 2) {
+      var vals = hist.map(function (h) { return h.p; });
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      var span = Math.max(hi - lo, 40), W = 300, H = 70;
+      var pts = hist.map(function (h, i) {
+        var x = hist.length > 1 ? (i / (hist.length - 1)) * W : 0;
+        var y = H - (h.p - lo) / span * (H - 10) - 5;
+        return Math.round(x * 10) / 10 + ',' + Math.round(y * 10) / 10;
+      }).join(' ');
+      var last = hist[hist.length - 1], first = hist[0];
+      document.getElementById('ft-power-chart').innerHTML =
+        '<svg viewBox="0 0 ' + W + ' ' + (H + 16) + '" width="100%" height="86" role="img" aria-label="战力从 ' +
+        first.p + ' 到 ' + last.p + ' 的折线"><polyline points="' + pts +
+        '" fill="none" stroke="#26251F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></polyline>' +
+        '<text x="0" y="' + (H + 14) + '" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#B0A99B">' +
+        first.d.slice(5) + ' · ' + first.p + '</text>' +
+        '<text x="' + W + '" y="' + (H + 14) + '" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#B0A99B">今天 ' +
+        last.p + '</text></svg>';
+      var delta = last.p - first.p;
+      document.getElementById('ft-power-trend').textContent =
+        (delta >= 0 ? '+' : '') + delta + ' · ' + hist.length + ' 天';
+    } else if (p.enough) {
+      document.getElementById('ft-power-chart').textContent = '从今天开始记，明天再来就有线了。';
+    }
+
+    // 五个模块
+    if (p.tested) {
+      // 红色只给最弱的那一个模块。全标红等于没标，红色也就不值钱了
+      var weakest = null;
+      p.byModule.forEach(function (m) {
+        if (!m.tested) { return; }
+        if (!weakest || m.score < weakest.score) { weakest = m; }
+      });
+      var rows = p.byModule.map(function (m) {
+        var weak = weakest && m.name === weakest.name && p.byModule.length > 1;
+        return '<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--color-rule);">' +
+          '<span style="width:96px;flex:none;font-size:12.5px;line-height:1.5;' +
+          (weak ? 'color:var(--color-brand);font-weight:700;' : '') + '">' + m.name + '</span>' +
+          '<span style="flex:1;height:7px;border-radius:4px;background:var(--color-rule);overflow:hidden;">' +
+          '<span style="display:block;height:7px;width:' + (m.score / 10) + '%;background:' +
+          (weak ? '#B5442E' : 'var(--color-ink-3)') + ';"></span></span>' +
+          '<span style="width:74px;flex:none;text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--color-muted);">' +
+          m.score + ' · ' + m.n + ' 题</span></div>';
+      }).join('');
+      document.getElementById('ft-power-mods').innerHTML = rows +
+        '<div style="font-size:11.5px;color:var(--color-muted-3);margin-top:8px;line-height:1.7;">' +
+        '每个模块的题数不一样，所以后面写着题数。做过的题少，这一格就低。</div>';
+    }
+
+    // —— 战力卡：够门槛才露出入口 ——
+    if (p.enough) {
+      document.getElementById('ft-card-wrap').removeAttribute('hidden');
+      document.getElementById('ft-card-btn').addEventListener('click', function () {
+        var card = document.getElementById('ft-card');
+        if (!card.hasAttribute('hidden')) { card.setAttribute('hidden', ''); this.textContent = '生成'; return; }
+        document.getElementById('ft-card-total').textContent = p.total;
+        document.getElementById('ft-card-score').textContent = p.score;
+        document.getElementById('ft-card-rank').textContent = p.rank.name + ' · 已测 ' + p.tested + ' / ' + p.total;
+        document.getElementById('ft-card-bar').style.width = (p.score / 10) + '%';
+        document.getElementById('ft-card-stats').innerHTML =
+          [['一次做对', b.first], ['错了又补上', b.again], ['还欠着', b.wrong]].map(function (c) {
+            return '<div style="border-top:1px solid rgba(250,249,246,0.16);padding-top:8px;">' +
+              '<div style="font-family:var(--font-mono);font-size:17px;color:var(--color-paper);">' + c[1] + '</div>' +
+              '<div style="font-size:11px;color:var(--color-muted-3);margin-top:1px;">' + c[0] + '</div></div>';
+          }).join('');
+        card.removeAttribute('hidden');
+        this.textContent = '收起';
+        card.scrollIntoView({ block: 'nearest' });
+      });
+
+      // 卡是给人截图的，底部那条悬浮咨询条正好压住二维码，展开期间让它避开
+      var bar = document.getElementById('ft-cta-bar-inner');
+      var obs = function () {
+        var b2 = document.getElementById('ft-cta-bar-inner');
+        if (!b2 || !b2.parentNode) { return; }
+        b2.parentNode.style.display =
+          document.getElementById('ft-card').hasAttribute('hidden') ? '' : 'none';
+      };
+      document.getElementById('ft-card-btn').addEventListener('click', function () {
+        setTimeout(obs, 0);
+      });
+      if (bar) { obs(); }
+    }
+
+    var how = document.getElementById('ft-power-how'), model = document.getElementById('ft-power-model');
+    how.addEventListener('click', function () {
+      var open = model.hasAttribute('hidden');
+      if (open) { model.removeAttribute('hidden'); } else { model.setAttribute('hidden', ''); }
+      how.setAttribute('aria-expanded', open ? 'true' : 'false');
+      how.textContent = open ? '收起' : '怎么算的';
+    });
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); }
+  else { boot(); }
+})();
+</script>
+"""
+
+
 def practice_counts():
     """按科目数出 /lianxi/ 的材料份数，语文三块合成一科。"""
     reg = json.load(io.open(os.path.join(ROOT, "data", "practice.json"),
@@ -123,6 +280,65 @@ def build():
     <div id="ft-kanban-meta" style="font-family:var(--font-mono);font-size:11.5px;color:var(--color-muted-5);">还没有记录</div>
   </div>
 
+  <!-- 战力主卡。静态 HTML 里一个数字都没有，全部由 assets/power.js 在运行时填；
+       关掉 JS 剩下的是一句说得通的话，跟站里练习进度的老规矩一致。 -->
+  <div style="padding:8px 22px 0;">
+    <div style="border:1.5px solid var(--color-ink);background:var(--color-white);padding:18px 18px 16px;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-size:12px;color:var(--color-muted-2);margin-bottom:2px;">数学战力</div>
+          <div style="display:flex;align-items:baseline;gap:8px;">
+            <div id="ft-power-score" style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:52px;font-weight:900;color:var(--color-border-7);line-height:1;">还没有</div>
+            <div id="ft-power-max" style="font-family:var(--font-mono);font-size:13px;color:var(--color-muted-2);display:none;">/ 1000</div>
+          </div>
+        </div>
+        <div style="text-align:right;padding-bottom:4px;">
+          <div id="ft-power-rank" style="font-size:15px;font-weight:700;color:var(--color-ink);"></div>
+          <div id="ft-power-next" style="font-size:11.5px;color:var(--color-muted-2);margin-top:2px;"></div>
+        </div>
+      </div>
+
+      <div id="ft-power-barwrap" style="display:none;">
+        <div style="margin-top:14px;height:8px;background:var(--color-rule);border-radius:4px;overflow:hidden;">
+          <div id="ft-power-bar" style="width:0;height:8px;background:var(--color-ink);"></div>
+        </div>
+        <div id="ft-power-scale" style="display:flex;font-family:var(--font-mono);font-size:10px;color:var(--color-muted-5);margin-top:5px;"></div>
+      </div>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--color-rule);display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div id="ft-power-tested" style="font-size:12.5px;color:var(--color-muted);">战力按你做过的题算，没做过的题不给分</div>
+        <button type="button" id="ft-power-how" aria-expanded="false" aria-controls="ft-power-model" style="flex:none;font-family:inherit;font-size:12.5px;background:transparent;border:0;color:var(--color-brand);cursor:pointer;padding:0;text-decoration:underline;">怎么算的</button>
+      </div>
+
+      <div id="ft-power-model" hidden style="margin-top:12px;padding-top:12px;border-top:1px solid var(--color-rule);font-size:12.5px;color:var(--color-ink-3);line-height:1.9;">
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--color-ink);margin-bottom:8px;">题满分 = 难度 × 证据强度<br>题得分 = 题满分 × 完成质量 × 新鲜度</div>
+        <div><b>难度</b>　基础 1，中档 2，压轴 4。一道压轴顶四道基础</div>
+        <div><b>证据强度</b>　填空题机器判分算满分，解答题只能自评，打七折</div>
+        <div><b>完成质量</b>　首次做对给满分，错了又重做通过给八成五，还错着和没做都是 0</div>
+        <div><b>新鲜度</b>　60 天内不打折，之后逐档降到八成，有地板不清零</div>
+        <div id="ft-power-detail" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--color-rule);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+      <h2 style="margin:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;">战力这条线</h2>
+      <span id="ft-power-trend" style="font-family:var(--font-mono);font-size:11px;color:var(--color-muted-5);"></span>
+    </div>
+    <div style="border:1px solid var(--color-border-2);background:var(--color-white);padding:14px 16px 10px;">
+      <div id="ft-power-chart" style="font-size:12px;color:var(--color-muted-3);line-height:1.8;">做完第一批题这里就开始画线，一天记一个点。</div>
+    </div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+      <h2 style="margin:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;">五个模块</h2>
+      <span style="font-family:var(--font-mono);font-size:11px;color:var(--color-muted-5);">题数不等，各算各的</span>
+    </div>
+    <div id="ft-power-mods" style="border:1px solid var(--color-border-2);background:var(--color-white);padding:14px 16px;font-size:12.5px;color:var(--color-muted-3);line-height:1.8;">每个模块的战力单独算，做过题之后这里会列出来。</div>
+  </div>
+
   <div style="padding:8px 22px 0;">
     <div id="ft-portrait" style="border:1px solid var(--color-border-2);background:var(--color-white);border-radius:12px;padding:16px 18px;">
       <div id="ft-portrait-title" style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:5px;">先做一份诊断卷</div>
@@ -173,6 +389,42 @@ def build():
     <div id="ft-diag-list" style="font-size:13px;color:var(--color-muted);line-height:1.8;">还没做过诊断卷。<a href="/math/diagnostic/" style="color:var(--color-brand);font-weight:700;">现在做一份 →</a></div>
   </div>
 
+  <!-- 战力卡：点一下就地展开，学生自己截图发出去。卡上只有自己的数，不跟别人比，
+       站里没有账号，做不出真实的排行榜，编一个假的不如不做。 -->
+  <div id="ft-card-wrap" hidden style="padding:16px 22px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--color-border-2);background:var(--color-paper-2);padding:14px 16px;">
+      <div>
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14.5px;font-weight:700;">把战力发出去</div>
+        <div style="font-size:12px;color:var(--color-muted-2);margin-top:2px;">生成一张卡，截图就能发</div>
+      </div>
+      <button type="button" id="ft-card-btn" style="flex:none;font-family:inherit;font-size:13px;border:1px solid var(--color-border-7);background:var(--color-white);color:var(--color-ink-2);padding:9px 14px;border-radius:10px;cursor:pointer;">生成</button>
+    </div>
+    <div id="ft-card" hidden style="margin-top:12px;background:var(--color-ink);padding:24px 22px 20px;position:relative;overflow:hidden;">
+      <div aria-hidden="true" style="position:absolute;right:-20px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:150px;font-weight:900;color:rgba(250,249,246,0.05);line-height:1;pointer-events:none;">数</div>
+      <div style="position:relative;">
+        <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:2px;color:var(--color-muted-3);margin-bottom:16px;">上海中考数学 · <span id="ft-card-total"></span> 题题库</div>
+        <div style="font-size:12.5px;color:var(--color-muted-3);margin-bottom:4px;">我的数学战力</div>
+        <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:4px;">
+          <div id="ft-card-score" style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:60px;font-weight:900;color:var(--color-paper);line-height:1;"></div>
+          <div style="font-family:var(--font-mono);font-size:14px;color:var(--color-muted-2);">/ 1000</div>
+        </div>
+        <div id="ft-card-rank" style="font-size:15px;font-weight:700;color:var(--color-paper);margin-bottom:16px;"></div>
+        <div style="height:8px;background:rgba(250,249,246,0.14);border-radius:4px;overflow:hidden;margin-bottom:18px;">
+          <div id="ft-card-bar" style="width:0;height:8px;background:var(--color-brand);"></div>
+        </div>
+        <div id="ft-card-stats" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px;"></div>
+        <div style="display:flex;align-items:center;gap:14px;border-top:1px solid rgba(250,249,246,0.16);padding-top:14px;">
+          <img src="../assets/power-qr.png" alt="扫码打开上海中考数学题库" width="62" height="62" loading="lazy" decoding="async" style="display:block;width:62px;height:62px;background:var(--color-white);padding:2px;box-sizing:border-box;flex:none;">
+          <div style="flex:1;">
+            <div style="font-size:13px;color:var(--color-paper);line-height:1.6;">扫码测你自己的</div>
+            <div style="font-family:var(--font-mono);font-size:11px;color:var(--color-muted-2);margin-top:3px;">fangtuo.top/math</div>
+            <div style="font-size:11px;color:var(--color-muted-2);margin-top:2px;">免费，不用注册</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div style="padding:18px 22px 0;">
     <div style="border:1px solid var(--color-tutoring-border);background:var(--color-tutoring-tint);border-radius:12px;padding:16px;">
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;margin-bottom:6px;">这张看板还缺一块</div>
@@ -188,6 +440,7 @@ def build():
 <script>
 (function () {
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }
+  function readAny(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function readList(k) { try { var v = JSON.parse(localStorage.getItem(k) || '[]'); return v instanceof Array ? v : []; } catch (e) { return []; } }
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]; }); }
@@ -197,7 +450,8 @@ def build():
     return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
   }
 
-  var prog = read('ft_progress'), wrong = read('ft_wrongbook'), diag = read('ft_diag');
+  var prog = read('ft_progress'), wrong = read('ft_wrongbook');
+  var diag = readAny('ft_diag');
   var done = readList('ft_practice_done');
 
   // ——— 数学：按题算 ———
@@ -261,9 +515,16 @@ def build():
   // ——— 画像与顶部一行 ———
   var meta = document.getElementById('ft-kanban-meta');
   var bits = [];
-  if (mathDone) { bits.push('做过 ' + mathDone + ' 道题'); }
+  // 题数直接数 ft_math_log，跟战力卡的「已测 N / 88」同一个来源。
+  // 这段是内联脚本，跑在 defer 的 power.js 之前，所以不去调它，自己数一遍。
+  var logged = 0;
+  var mlog = read('ft_math_log');
+  Object.keys(mlog).forEach(function (id) { if (mlog[id] && mlog[id].n) { logged++; } });
+  var qCount = logged || mathDone;
+  if (qCount) { bits.push('做过 ' + qCount + ' 道题'); }
   if (done.length) { bits.push('练完 ' + done.length + ' 份材料'); }
-  var diagList = diag && diag.ts ? [diag] : [];
+  // 诊断卷现在写成数组保留最近 10 次（早先是一条对象，这里兼容着读），最新的排在前面
+  var diagList = diag instanceof Array ? diag.slice().reverse() : (diag && diag.ts ? [diag] : []);
   if (diagList.length) { bits.push('做过 ' + diagList.length + ' 次诊断'); }
   if (bits.length) { meta.textContent = bits.join(' · '); }
 
@@ -309,7 +570,7 @@ def build():
 
   // ——— 诊断记录 ———
   if (diagList.length) {
-    var rows = diagList.map(function (d) {
+    var rows = diagList.slice(0, 3).map(function (d) {
       var right = 0, all = 0;
       Object.keys(d.byModule || {}).forEach(function (m) {
         right += (d.byModule[m] || {}).right || 0;
@@ -345,6 +606,7 @@ def build():
             {k: v for k, v in slugs.items()
              if k in [s[0] for s in PRACTICE_SUBJECTS]},
             ensure_ascii=False, separators=(",", ":")), 1)
+    html += POWER_JS
     html += gen_math.tail(1, "看板上红着的那几块",
                           "带上最近的卷子，30 分钟给你一份补漏顺序")
     return html

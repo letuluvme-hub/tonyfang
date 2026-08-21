@@ -8,8 +8,12 @@
  *
  * 进度与错题存在 localStorage（换设备会丢，这是免费层的边界；错题管家的数据在服务端）：
  *   ft_progress  { "<topic>": { done:{id:1}, correct:{id:1} } }
- *   ft_wrongbook { "<id>": { topic, tags, ts, times } }
- *   ft_diag      { ts, byModule:{...} }        诊断卷结果，由 diagnostic 页写入
+ *   ft_wrongbook { "<id>": { topic, tags, ts, times, pass:[ts] } }
+ *   ft_diag      [ { ts, byModule:{模块:{right,total}}, ids:[] } ]  诊断卷历次结果
+ *   ft_math_log  逐题作答明细，战力的唯一输入，写在 assets/power.js 里
+ *
+ * 错题要重做通过两次才销号，跟错题管家私有页的 state_of() 一个规矩：
+ * 做对一次只说明这次会了，隔几天再对一次才算真过。
  *
  * 埋点走 analytics.js 暴露的 window.__ftTrack，事件名见 collect_stats.py 的 KNOWN 集合。
  */
@@ -67,20 +71,64 @@
     write('ft_progress', prog);
 
     var wb = read('ft_wrongbook');
+    var prev = wb[q.id];
     if (correct) {
-      if (wb[q.id]) { delete wb[q.id]; }
+      if (prev) {
+        var pass = (prev.pass || []).concat(Date.now());
+        // 通过两次才销号；只过一次的留在本子里，标着「还差一次」
+        if (pass.length >= 2) { delete wb[q.id]; }
+        else { prev.pass = pass; prev.ts = Date.now(); }
+      }
     } else {
-      var prev = wb[q.id];
       wb[q.id] = {
         topic: q.topic, topicTitle: q.topicTitle, tags: q.tags,
         stem: q.stemText, href: location.pathname,
-        ts: Date.now(), times: (prev && prev.times || 0) + 1
+        ts: Date.now(), times: (prev && prev.times || 0) + 1,
+        pass: (prev && prev.pass) || []
       };
     }
     write('ft_wrongbook', wb);
 
+    if (window.__ftPower) { window.__ftPower.record(q.id, q.topic, correct); }
+
     track('q_answer', q.topic + ':' + q.diff + ':' + (correct ? 'ok' : 'no'));
     refreshProgress();
+  }
+
+  // —— 战力：判完之后就地报一个变化，跨段位再多说一句 ——
+  function powerNow() {
+    if (!window.__ftPower) { return null; }
+    return window.__ftPower.compute();
+  }
+
+  function powerNote(before, after) {
+    if (!before || !after) { return null; }
+    var box = el('div', 'margin-top:12px;padding-top:11px;border-top:1px solid ' + C.line + ';' +
+      'opacity:0;transition:opacity .4s var(--ease-out, cubic-bezier(0.16,1,0.3,1));');
+    var delta = after.score - before.score;
+    if (!after.enough) {
+      box.innerHTML = '<div style="font-size:12.5px;color:' + C.sub + ';line-height:1.75;">' +
+        '已测 ' + after.tested + ' / ' + after.total + '，再做 ' + after.need + ' 道出第一次战力</div>';
+    } else {
+      var head = '<div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;">' +
+        '<span style="font-size:14px;font-weight:700;">战力 ' + after.score + '</span>' +
+        '<span style="font-family:var(--font-mono,monospace);font-size:13px;font-weight:700;color:' +
+        (delta >= 0 ? C.ok : C.bad) + ';">' + (delta >= 0 ? '+' : '') + delta + '</span></div>';
+      var tailLine = '';
+      if (before.enough && after.rank.name !== before.rank.name) {
+        tailLine = '<div style="font-size:12.5px;color:' + C.ink + ';margin-top:4px;">段位到了' +
+          after.rank.name + '</div>';
+      } else if (after.next) {
+        tailLine = '<div style="font-size:12px;color:' + C.sub + ';margin-top:4px;">再 ' +
+          after.next.gap + ' 分到' + after.next.name + '</div>';
+      }
+      box.innerHTML = head + tailLine;
+    }
+    // 只动透明度，不做回弹；开了减弱动效就直接显示
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still) { box.style.transition = 'none'; box.style.opacity = '1'; }
+    else { setTimeout(function () { box.style.opacity = '1'; }, 30); }
+    return box;
   }
 
   // —— 小工具 ——
@@ -139,7 +187,14 @@
       var sum = q.details.querySelector('summary');
       if (sum) { sum.textContent = '解题过程'; }
     }
+    var before = powerNow();
     record(q, correct);
+    var after = powerNow();
+    if (after) {
+      var note = powerNote(before, after);
+      if (note) { q.ctrl.appendChild(note); }
+      window.__ftPower.snapshot(after.score);
+    }
     renderReport();
     // 诊断卷页靠这个事件统计「本页这一轮」的作答，不去读全局进度
     // （否则学生先在知识点页做过同一道题，一进诊断卷就会直接弹出旧报告）
@@ -224,6 +279,11 @@
   function enhance(node) {
     var q = parseQ(node);
     if (!q.id || !q.type) { return; }
+    var slot = node.querySelector('.ft-worth');
+    if (slot && window.__ftPower) {
+      var w = window.__ftPower.worth(q.id);
+      if (w) { slot.textContent = ' · 做对 +' + w + ' 战力'; }
+    }
     q.ctrl = el('div', '');
     var builder = q.type === 'fill' ? buildFill : (q.type === 'choice' ? buildChoice : buildSolve);
     q.ctrl.appendChild(builder(q));
@@ -245,7 +305,8 @@
     bar.style.width = pct + '%';
     barText.textContent = '已做 ' + done + '/' + questions.length +
       (done ? '　通过 ' + ok + ' 道' : '');
-    if (done === questions.length && questions.length) {
+    if (done === questions.length && questions.length && !refreshProgress.reported) {
+      refreshProgress.reported = true;   // 每刷新一次进度条就报一遍的话，一页会重复上报
       track('topic_done', questions[0].topic);
     }
   }

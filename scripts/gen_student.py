@@ -228,6 +228,30 @@ a{color:#26251F;text-decoration:none;}
     <div style="font-size:13px;color:#6E6A62;line-height:1.8;">收录 <b>%(total)d</b> 道，已过关 <b>%(passed)d</b> 道　·　自 %(since)s 起</div>
   </div>
 %(weekly)s
+  <!-- 题库战力：读的是同域 localStorage，所以只有孩子自己这台设备上有数。
+       家长在自己手机上打开看不到，这一点必须写在脸上，不能让人误以为没练。 -->
+  <div id="ft-power-box" hidden style="padding:18px 22px 0;">
+    <div style="border:1px solid #E0DCD1;background:#FFFFFF;padding:15px 16px;">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px;">
+        <div>
+          <div style="font-size:12px;color:#8B8578;margin-bottom:2px;">题库战力</div>
+          <div style="display:flex;align-items:baseline;gap:7px;">
+            <div id="ft-power-score" style="font-family:'Noto Serif SC',serif;font-size:36px;font-weight:900;color:#26251F;line-height:1;"></div>
+            <div style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#8B8578;">/ 1000</div>
+          </div>
+        </div>
+        <div style="text-align:right;padding-bottom:3px;">
+          <div id="ft-power-rank" style="font-size:14px;font-weight:700;color:#26251F;"></div>
+          <div id="ft-power-tested" style="font-size:11px;color:#8B8578;margin-top:2px;"></div>
+        </div>
+      </div>
+      <div style="margin-top:11px;height:7px;background:#ECE8DF;border-radius:4px;overflow:hidden;">
+        <div id="ft-power-bar" style="width:0;height:7px;background:#26251F;"></div>
+      </div>
+      <div style="font-size:11.5px;color:#A9A296;line-height:1.7;margin-top:9px;">这是<b>这台设备</b>上在公共题库里做题攒下的分。换台手机打开这一页看不到，下面的错题图谱不受影响。</div>
+    </div>
+  </div>
+
   <div style="padding:18px 22px 0;">
     <h2 style="font-family:'Noto Serif SC',serif;font-size:17px;font-weight:900;margin:0 0 4px;">薄弱点图谱</h2>
     <div style="font-size:12px;color:#8B8578;margin-bottom:13px;line-height:1.7;">红色是还没过关的知识点，<b>点开就是对应的练习题</b>；两次重做都通过才变绿。</div>
@@ -258,6 +282,20 @@ a{color:#26251F;text-decoration:none;}
     这是 %(nick)s 的专属页面，链接请不要外传。<br>© 2026 方拓个人工作室 · 错题管家
   </div>
 </div>
+<script src="/assets/power-table.js" defer></script>
+<script src="/assets/power.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.__ftPower) { return; }
+  var p = window.__ftPower.compute();
+  if (!p || !p.enough) { return; }       // 没做够题就整块不出现，不摆一个空槽
+  document.getElementById('ft-power-box').removeAttribute('hidden');
+  document.getElementById('ft-power-score').textContent = p.score;
+  document.getElementById('ft-power-rank').textContent = p.rank.name;
+  document.getElementById('ft-power-tested').textContent = '已测 ' + p.tested + ' / ' + p.total;
+  document.getElementById('ft-power-bar').style.width = (p.score / 10) + '%%';
+});
+</script>
 </body>
 </html>
 """ % {

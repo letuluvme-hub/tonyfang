@@ -148,6 +148,7 @@ git push origin <功能分支>:claude/tonyfang-top-deployment-j1ogbk
 | 练习材料 `data/practice/` | `python3 scripts/gen_practice.py`（连带 sitemap 和 css） |
 | 题库 `data/questions/` | `python3 scripts/gen_math.py` 后跟 `python3 scripts/gen_css.py` |
 | 我的看板 / 导航名单 | `python3 scripts/gen_kanban.py` 后跟 `python3 scripts/gen_css.py` |
+| 战力模型 `assets/power.js` / 权重系数 | `python3 scripts/gen_math.py`（重算 `assets/power-table.js`）后跟 `gen_kanban.py`、`gen_css.py` |
 | 博客 `data/posts.json` | `python3 scripts/gen_blog.py`（连带 sitemap） |
 | 参禅公案 `data/chan.json` | `python3 scripts/gen_chan.py`（连带 css；页面不进 sitemap） |
 | 只改固定页面 | `python3 scripts/gen_sitemap.py` |
