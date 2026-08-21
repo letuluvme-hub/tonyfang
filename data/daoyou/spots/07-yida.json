@@ -1,0 +1,34 @@
+{
+  "slug": "yida", "en": "The Site of the First National Congress of the CPC", "cn": "中共一大会址", "order": 7, "minutes": 3,
+  "skeleton": ["一幢普通的石库门", "1921 年七月", "为什么选这里", "转移到嘉兴南湖", "参观须知"],
+  "tip": "这一处史实必须准，年份、人数、地址一个都不能含糊。语气平实，把事情讲清楚就好，不需要抬高声调。",
+  "paragraphs": [
+    {
+      "label": "开场与建筑",
+      "en": "The house in front of you was built in 1920 as an ordinary [1|residence], one unit in a row of shikumen lane houses. The address at the time was number 106 Wangzhi Road. The road was renamed after 1949, so today it is number 76 Xingye Road. Nothing about the outside was meant to attract attention, and that was exactly the point.",
+      "cn": "你们面前这幢房子建于 1920 年，本是一处普通住宅，一排石库门里弄中的一个单元。当时的地址是望志路 106 号。1949 年以后路名改了，今天叫兴业路 76 号。它的外观没有一处是为了引人注意，而这正是当初看中它的地方。"
+    },
+    {
+      "label": "1921 年七月",
+      "en": "In July 1921, thirteen [2|delegates] met in the ground floor room on your left. They represented about fifty members from several cities, and the meeting they held was the First National Congress of the Communist Party of China. The room is small. There is a table, a set of chairs, and a tea set laid out as it was described by people who were there. When you go in, you will see that the whole [3|founding] meeting of what became the governing party of this country took place in a space about the size of a family dining room.",
+      "cn": "1921 年七月，十三位代表在你左手边的底层那间屋子里开会。他们代表来自几个城市的约五十名党员，这次会议就是中国共产党第一次全国代表大会。屋子不大。里面一张桌子、一套椅子和一副茶具，按当事人的回忆摆放。进去以后你会看到，后来成为这个国家执政党的组织，它的成立会议是在一间大小相当于普通人家饭厅的屋子里开完的。"
+    },
+    {
+      "label": "转移与南湖",
+      "en": "The congress did not finish here. On the evening of the final session a stranger walked into the room and left again, and the delegates judged that the meeting had been discovered. They dispersed within minutes. The remaining business was completed a few days later on a hired boat on South Lake in Jiaxing, about a hundred kilometres from here, in Zhejiang Province. That is why the boat appears in so many paintings of this event.",
+      "cn": "会议不是在这里结束的。最后一次会议的晚上，一个陌生人走进屋子又出去了，代表们判断会议已经暴露，几分钟内就散了。剩下的议程几天后在浙江嘉兴南湖一条租来的船上完成，那里距这里约一百公里。这就是为什么那条船会出现在这么多与此事有关的画里。"
+    },
+    {
+      "label": "参观须知与收尾",
+      "en": "The site became a museum in the 1950s and the house itself was carefully [4|restored] to its 1921 appearance. A much larger [5|exhibition] hall opened next door in 2021, the hundredth anniversary, and it holds the documents and objects. Photography is not allowed in the meeting room itself. Please keep your voice low, take your hat off inside, and stay with the group; the rooms are small and it is easy to lose each other. We will need about an hour.",
+      "cn": "这里在五十年代辟为纪念馆，房子本身按 1921 年的样子作了细致修复。旁边一座大得多的展览馆 2021 年建党一百周年时开放，文献和实物都在那边。会议室内不许拍照。请压低声音，进门脱帽，跟紧队伍，屋子小，容易走散。这里大约需要一小时。"
+    }
+  ],
+  "words": [
+    {"w":"residence","ipa":"/ˈrezɪdəns/","pos":"n.","cn":"住宅，宅邸","note":"比 house 正式，讲名人故居用 former residence，这个搭配现场考试很常用。","eg":"The house was built in 1920 as an ordinary residence."},
+    {"w":"delegate","ipa":"/ˈdelɪɡət/","pos":"n.","cn":"代表","note":"注意名词读 /ˈdelɪɡət/，动词委派读 /ˈdelɪɡeɪt/，重音位置不变但尾音不同。","eg":"In July 1921, thirteen delegates met in the ground floor room."},
+    {"w":"founding","ipa":"/ˈfaʊndɪŋ/","pos":"adj./n.","cn":"创立的；创建","note":"the founding meeting 成立大会，founder 创始人。讲各类机构的起源都用得上。","eg":"the whole founding meeting took place in a small room"},
+    {"w":"restore","ipa":"/rɪˈstɔː/","pos":"v.","cn":"修复，复原","note":"讲文物建筑必备。名词 restoration，按原样修复 restore to its original appearance。","eg":"The house itself was carefully restored to its 1921 appearance."},
+    {"w":"exhibition","ipa":"/ˌeksɪˈbɪʃn/","pos":"n.","cn":"展览","note":"展厅 exhibition hall，展品 exhibit，常设展 permanent exhibition。博物馆讲解高频词。","eg":"A much larger exhibition hall opened next door in 2021."}
+  ]
+}

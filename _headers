@@ -48,6 +48,9 @@
 /.design-home-app/*
   X-Robots-Tag: noindex, nofollow
 
+/.design-daoyou/*
+  X-Robots-Tag: noindex, nofollow
+
 /.claude/*
   X-Robots-Tag: noindex, nofollow
 

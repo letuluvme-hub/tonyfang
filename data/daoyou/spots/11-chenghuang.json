@@ -1,0 +1,34 @@
+{
+  "slug": "chenghuang", "en": "The City God Temple", "cn": "上海城隍庙", "order": 11, "minutes": 3,
+  "skeleton": ["城隍两个字什么意思", "一庙三城隍", "庙、园、市三层", "为什么和豫园连在一起", "怎么逛"],
+  "tip": "游客最容易把城隍庙、豫园、豫园商城混成一个地方。开口第一件事就是把这三样分开，后面才讲得清楚。",
+  "paragraphs": [
+    {
+      "label": "城隍是什么",
+      "en": "Start with the name, because it explains the building. Cheng means a city wall and huang means the dry [1|moat] outside it. Put them together and you have the god who guards a walled city. Every walled city in imperial China had one, and the god was thought of as an official: he had a rank, a jurisdiction and a desk, and people brought him the kind of complaint they would otherwise take to the magistrate.",
+      "cn": "先从名字讲起，因为名字把这座建筑解释清楚了。城是城墙，隍是城墙外面那道干壕。两个字合起来，就是守护一座有城墙的城市的神。中国古代每座有城墙的城市都有一位，人们把这位神当官看待，他有品级、有辖区、有公案，百姓拿到他面前的，正是那些本该递到县衙去的状子。"
+    },
+    {
+      "label": "一庙三城隍",
+      "en": "This temple is unusual because it holds three of them. The first is Huo Guang, a general of the Han dynasty. The second is Qin Yubo, a Ming [2|official] from this area who refused to serve the new emperor until he was ordered three times, and who was made city god after his death. The third is Chen Huacheng, a Qing commander who died in 1842 defending the Wusong forts against the British fleet. Shanghai people added him because they wanted a protector who had actually defended the place.",
+      "cn": "这座庙特别之处在于供了三位。第一位是霍光，汉代的将军。第二位是秦裕伯，本地出身的明代官员，新朝三次下诏他才出仕，死后被封为本城城隍。第三位是陈化成，清军将领，1842 年在吴淞炮台抵御英国舰队时阵亡。上海人把他添进来，是因为想要一位真的守过这地方的保护神。"
+    },
+    {
+      "label": "庙、园、市",
+      "en": "Now let me separate three things that visitors always merge. This building is the temple, and it is [3|Taoist]. Behind it, through a separate entrance, is Yu Garden, a private Ming garden that has nothing to do with the temple except that it is next door. Around both of them is the bazaar, which is neither; it grew up because a busy temple attracts stalls, and the stalls became shops, and the shops became the [4|bazaar] you are standing in.",
+      "cn": "现在把游客总是混在一起的三样东西分开。这幢是庙，属道教。它后面，另有一个入口，是豫园，明代的私家园林，除了紧挨着以外跟庙没有关系。围着这两处的是商城，两样都不是；它是因为香火旺的庙会招来摊贩，摊贩变成店铺，店铺变成你现在站着的这片市集。"
+    },
+    {
+      "label": "怎么逛与收尾",
+      "en": "The bazaar looks old and is mostly not; the buildings are twentieth century imitations of Ming and Qing style, which does not make them bad, only younger than they look. Two things here are genuinely worth your time. Inside the temple, look at the [5|plaques] hung by people whose prayers were answered, some of them recent. And in the bazaar, the Nanxiang shop by the Nine-Zigzag Bridge is where the soup dumpling became famous. The queue is long. Take the takeaway window, not the dining room, if you are short of time. We meet at the bridge in ninety minutes.",
+      "cn": "这片商城看着老，多半不是；房子是二十世纪仿明清做的，这并不使它们变差，只是比看上去年轻。这里真正值得花时间的有两样。庙里，看看那些还愿的人挂上去的匾额，有些是近年的。商城里，九曲桥边那家南翔馒头店，小笼就是从那里出的名。队很长。时间紧的话走外卖窗口，别进堂吃。九十分钟后我们在桥头集合。"
+    }
+  ],
+  "words": [
+    {"w":"moat","ipa":"/məʊt/","pos":"n.","cn":"护城河，城壕","note":"讲城隍两个字的来历必用。有水的叫 moat，干的可以说 dry moat，正好对上「隍」。","eg":"Huang means the dry moat outside the city wall."},
+    {"w":"official","ipa":"/əˈfɪʃl/","pos":"n./adj.","cn":"官员；官方的","note":"讲历史人物身份最常用的词。科举 the imperial examination、朝廷 the court，一起记。","eg":"Qin Yubo, a Ming official from this area"},
+    {"w":"Taoist","ipa":"/ˈtaʊɪst/","pos":"adj./n.","cn":"道教的；道士","note":"也拼作 Daoist，两种都通行。道教 Taoism，道观 Taoist temple。跟 Buddhist 对照着背。","eg":"This building is the temple, and it is Taoist."},
+    {"w":"bazaar","ipa":"/bəˈzɑː/","pos":"n.","cn":"集市，商城","note":"豫园商城的常见译法就是 the Yuyuan Bazaar。比 market 更有旧市集的味道。","eg":"the bazaar you are standing in"},
+    {"w":"plaque","ipa":"/plɑːk/","pos":"n.","cn":"匾额，牌匾","note":"讲寺庙、老字号、名人故居都用得上。挂匾 hang a plaque，注意读音不发 que 的音。","eg":"look at the plaques hung by people whose prayers were answered"}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "slug": "xintiandi", "en": "Xintiandi and the Shikumen Houses", "cn": "新天地与石库门", "order": 8, "minutes": 3,
+  "skeleton": ["石库门是什么", "门头为什么中西合璧", "屋里厢与亭子间", "新天地怎么改的", "争议与收尾"],
+  "tip": "这一处讲的是一种住法，不是一片商业区。先把石库门讲清楚，新天地才有意思。反过来讲，游客只会觉得是个吃饭的地方。",
+  "paragraphs": [
+    {
+      "label": "石库门是什么",
+      "en": "Before we walk in, look at the doorway. This kind of house is called shikumen, which means stone hoop gate, and the name comes from the heavy stone frame around a pair of thick black wooden doors. Houses like this went up from the 1870s onwards, in their thousands, because the settlements needed to house a great many people on very little land. They are [1|terraced], two or three storeys, arranged in rows along narrow lanes.",
+      "cn": "进去之前，先看这道门。这种房子叫石库门，意思是用石头箍住的门，名字就来自那对厚重黑漆木门四周的石门框。这样的房子从十九世纪七十年代起成千上万地盖起来，因为租界要在很小的地面上安置很多人。它们是联排的，两到三层，沿着窄巷一排排排开。"
+    },
+    {
+      "label": "门头与格局",
+      "en": "The doorway is where two building traditions meet. The plan behind it is Chinese, a small courtyard called tianjing, then the main room, then the stairs. But the [2|frame] around the door often carries Western [3|ornament], a Baroque scroll or a Greek pediment, copied from whatever the builder had seen. Inside, the room over the kitchen and under the roof terrace is the tingzijian. It faces north, it is cold in winter and hot in summer, and it was the cheapest thing you could rent in Shanghai, which is why so many young writers lived in one in the 1930s.",
+      "cn": "门头正是两种建筑传统碰头的地方。门后的格局是中国的，先一方小院叫天井，再是客堂间，然后是楼梯。可门框上常带着西式装饰，巴洛克的涡卷或者希腊式的山花，照着营造商见过的样子仿。屋里，灶披间之上、晒台之下那一间是亭子间。它朝北，冬冷夏热，是当年上海最便宜的租处，所以三十年代那么多年轻作家都住过一间。"
+    },
+    {
+      "label": "新天地怎么改的",
+      "en": "Now for what happened to this particular block. In the late 1990s the whole neighbourhood was cleared and rebuilt as Xintiandi, which opened in 2001. The [4|facades] and the lane pattern were kept, brick by brick in places, but everything behind them was taken out and replaced with restaurants, shops and offices. So what you are about to walk through has the shape of a 1920s lane and the contents of a shopping street.",
+      "cn": "再说这一片后来怎么了。九十年代末，整个街区被清空重建成新天地，2001 年开放。立面和弄堂的走向留了下来，有些地方是一块砖一块砖照原样砌回去的，但立面后面的一切都掏空了，换成餐厅、商店和写字楼。所以你们接下来要走过的，外形是二十年代的弄堂，内容是一条商业街。"
+    },
+    {
+      "label": "争议与收尾",
+      "en": "People argue about whether this counts as [5|preservation]. One side says the lanes would have been demolished entirely without this project, and at least the street pattern survives. The other side says a neighbourhood is its residents, and they are gone. Both are fair. If you want to see the inside as it was, there is a small museum in the lane called Wulixiang, a shikumen house furnished as a family would have had it. That takes twenty minutes and it is the part I would not skip. We meet at the north entrance in an hour and a half.",
+      "cn": "这算不算保护，一直有争论。一种说法是，没有这个项目，这些弄堂早被整片拆掉了，至少街巷格局留住了。另一种说法是，一个街区就是住在里面的人，而人已经不在了。两边都有道理。想看看当年屋里的样子，弄堂里有个小馆子叫屋里厢，是一幢按住家原样布置的石库门。看它二十分钟，这一段我不建议跳过。一个半小时后我们在北口集合。"
+    }
+  ],
+  "words": [
+    {"w":"terraced","ipa":"/ˈterəst/","pos":"adj.","cn":"联排的","note":"英式说法，联排住宅 terraced house，美式叫 row house。讲石库门和里弄最贴切的词。","eg":"They are terraced, two or three storeys."},
+    {"w":"frame","ipa":"/freɪm/","pos":"n.","cn":"框，门框","note":"石门框 stone frame，窗框 window frame。石库门讲解的核心名词。","eg":"The frame around the door often carries Western ornament."},
+    {"w":"ornament","ipa":"/ˈɔːnəmənt/","pos":"n.","cn":"装饰，纹样","note":"形容词 ornamental。讲建筑细部时比 decoration 更书面，外滩讲解也用得上。","eg":"a Baroque scroll or a Greek pediment"},
+    {"w":"facade","ipa":"/fəˈsɑːd/","pos":"n.","cn":"立面，外墙","note":"讲外滩、新天地、老建筑改造的必备词。保留立面 keep the facade。注意重音在后。","eg":"The facades and the lane pattern were kept."},
+    {"w":"preservation","ipa":"/ˌprezəˈveɪʃn/","pos":"n.","cn":"保护，保存","note":"动词 preserve。与 restoration 修复、conservation 保育三个词分工不同，讲遗产话题时常一起出现。","eg":"People argue about whether this counts as preservation."}
+  ]
+}

@@ -92,7 +92,8 @@ def main():
     files = sorted(
         p
         for p in ROOT.rglob("*.html")
-        if not {".agents", ".claude", ".design-chan", ".design-tiku-kanban", ".design-home-app"} & set(p.parts)
+        if not {".agents", ".claude", ".design-chan", ".design-tiku-kanban",
+                ".design-home-app", ".design-daoyou"} & set(p.parts)
     )
 
     written = skipped = 0

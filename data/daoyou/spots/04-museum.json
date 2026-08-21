@@ -1,0 +1,36 @@
+{
+  "slug": "museum", "en": "The Shanghai Museum", "cn": "上海博物馆", "order": 4, "minutes": 3,
+  "skeleton": ["建筑就是一件展品", "天圆地方与鼎", "四个强项挑一个讲深", "大克鼎的故事", "东馆与参观建议"],
+  "tip": "四个馆别平铺，挑青铜讲深，其余一句带过。游客能记住的只有一件东西，那就让它是大克鼎。",
+  "paragraphs": [
+    {
+      "label": "开场与建筑",
+      "en": "Before we go in, take a look at the building itself, because it is the first exhibit. The base is square and the top is round. That comes from an old Chinese idea about the shape of the world: heaven is round and the earth is square. Look again and you will see something more specific. The round top with two handles rising from it is the shape of a [1|tripod] cooking vessel, a ding, which is the most important form in Chinese [2|bronze].",
+      "cn": "进去之前，先看一眼这幢楼本身，因为它就是第一件展品。底座是方的，顶是圆的。这取自中国人对天地形状的老说法，天圆地方。再看一眼，还能看出更具体的东西。圆顶上翻出两只耳朵，那是一只鼎的形状，鼎是中国青铜器里最要紧的器形。"
+    },
+    {
+      "label": "馆藏与四个强项",
+      "en": "The museum was founded in 1952 and moved into this building in 1996. It holds about a million objects, and four categories are considered world class: bronze, [3|ceramics], painting and [4|calligraphy], and [5|seals]. We will not try to see everything. In two hours you can do two galleries properly, or you can walk past all eleven and remember nothing. My advice is to start with the bronze gallery on the ground floor.",
+      "cn": "博物馆 1952 年成立，1996 年搬进这幢楼。馆藏约百万件，其中四类公认是世界一流的，青铜器、陶瓷、书画和玺印。我们不打算全看。两个小时能把两个馆看透，也能把十一个馆走一遍然后什么都不记得。我的建议是从一楼的青铜馆开始。"
+    },
+    {
+      "label": "大克鼎",
+      "en": "In that gallery there is one object I want you to find. It is called the Da Ke Ding, a large ritual vessel cast in the middle of the Western Zhou period, about two thousand eight hundred years ago. Inside the wall of the vessel there is a long [6|inscription], and that text is why it matters. Bronzes of this rank were not tableware. They were records, and the words cast into them are among the earliest Chinese documents we still have.",
+      "cn": "那个馆里有一件东西，我希望你们找到它。它叫大克鼎，是西周中期铸造的大型礼器，距今约两千八百年。器壁内侧有一篇长铭文，它的分量正在这篇文字上。这个等级的青铜器不是餐具，是档案，铸在上面的字属于我们今天还能读到的最早的中国文献。"
+    },
+    {
+      "label": "捐赠与东馆，收尾",
+      "en": "The Da Ke Ding also has a family behind it. It was kept by the Pan family of Suzhou for generations. During the war they buried it under the floor of their own house to keep it out of Japanese hands, and in 1951 Pan Dayu [7|donated] it to the state. She asked for nothing in return. If you want more, the museum opened a second, much larger building in Pudong in 2024. Admission to both is free, but you need to book online. We meet back at this entrance in two hours. Please keep your voice down inside, and no flash photography.",
+      "cn": "大克鼎背后还有一家人。它在苏州潘家传了几代。战争年代，潘家把它埋在自家地板底下，不让它落到日本人手里，1951 年潘达于把它捐给了国家，什么都没要。想看得更多的话，博物馆 2024 年在浦东开了第二座，比这里大得多。两馆都免费，但要网上预约。两小时后我们在这个门口集合。馆内请压低声音，不要用闪光灯。"
+    }
+  ],
+  "words": [
+    {"w":"tripod","ipa":"/ˈtraɪpɒd/","pos":"n.","cn":"三足器，鼎","note":"讲鼎最省事的说法是 a tripod cooking vessel called a ding，先给类别再给中文名。上博建筑和大克鼎都要用。","eg":"the shape of a tripod cooking vessel, a ding"},
+    {"w":"bronze","ipa":"/brɒnz/","pos":"n.","cn":"青铜","note":"外滩篇讲铜狮子也是它。上博青铜馆说 the bronze gallery，青铜时代 the Bronze Age。","eg":"the most important form in Chinese bronze"},
+    {"w":"ceramics","ipa":"/səˈræmɪks/","pos":"n.","cn":"陶瓷","note":"作学科和门类时用复数。单件瓷器说 a piece of porcelain，瓷 porcelain 和陶 pottery 分得更细。","eg":"bronze, ceramics, painting and calligraphy, and seals"},
+    {"w":"calligraphy","ipa":"/kəˈlɪɡrəfi/","pos":"n.","cn":"书法","note":"科目三讲书法五体也是这个词。书法家 calligrapher，讲王羲之时会用到。","eg":"painting and calligraphy"},
+    {"w":"seal","ipa":"/siːl/","pos":"n.","cn":"印章，玺印","note":"上博四大强项之一。讲书画上的收藏印可以说 collectors seals，外国游客对这个细节特别有兴趣。","eg":"bronze, ceramics, painting and calligraphy, and seals"},
+    {"w":"inscription","ipa":"/ɪnˈskrɪpʃn/","pos":"n.","cn":"铭文，题记","note":"讲青铜器、碑刻、匾额都用它。动词 inscribe，铸在器上可以说 cast into the vessel。","eg":"Inside the wall of the vessel there is a long inscription."},
+    {"w":"donate","ipa":"/dəʊˈneɪt/","pos":"v.","cn":"捐赠","note":"名词 donation、捐赠者 donor。上博许多重器是私人捐的，这个词在讲解里出现频率很高。","eg":"In 1951 Pan Dayu donated it to the state."}
+  ]
+}

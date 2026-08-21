@@ -1,0 +1,36 @@
+{
+  "slug": "pearl", "en": "The Oriental Pearl Tower", "cn": "东方明珠", "order": 3, "minutes": 3,
+  "skeleton": ["名字从一句唐诗来", "十一个球的结构", "两个观光层", "脚下的城市史陈列馆", "对岸的外滩"],
+  "tip": "别一上来报高度。先讲那句唐诗，再讲球，最后才给数字。数字放在最后，游客反而记得住。",
+  "paragraphs": [
+    {
+      "label": "开场与名字",
+      "en": "In front of you is the Oriental Pearl Tower, the building that put Pudong on the map. The name comes from a line of Tang poetry written more than a thousand years before the tower existed. The poet Bai Juyi described the sound of a lute as large pearls and small pearls falling on a plate of jade. The architect, Jiang Huancheng, took that image and turned it into a [1|structure]: eleven [2|spheres] of different sizes, strung along three great columns.",
+      "cn": "你们面前这座是东方明珠，把浦东带上地图的就是它。名字出自一句唐诗，比这座塔早了一千多年。诗人白居易形容琵琶声，说是大珠小珠落玉盘。建筑师江欢成把这个画面变成了一座建筑，十一个大小不一的球体，串在三根巨柱上。"
+    },
+    {
+      "label": "结构与高度",
+      "en": "The tower was completed in 1994 and stands four hundred and sixty-eight metres high. For more than a decade after that, nothing in China was taller. The three columns are each nine metres across, and they carry two very large spheres, one at ninety metres and one at two hundred and fifty metres, with a small sphere near the top. Because the spheres are hollow, the whole tower weighs far less than it looks, and it is built to sway a little in a [3|typhoon] rather than resist it.",
+      "cn": "塔 1994 年建成，高四百六十八米。此后十多年里，中国没有比它更高的建筑。三根立柱每根直径九米，托起两个大球，一个在九十米处，一个在两百五十米处，接近顶端还有一个小球。球是空心的，所以整座塔远比看上去轻，遇到台风它靠的是晃一晃，而不是硬扛。"
+    },
+    {
+      "label": "观光层与脚下的展馆",
+      "en": "There are two levels open to visitors. The one at two hundred and fifty-nine metres has a [4|glass-floored] walkway running right around the sphere, and I promise you that the first step onto it is the hardest. The higher [5|observation deck], at three hundred and fifty-one metres, gives you the whole [6|skyline] in one turn. If the weather is poor and the view is grey, the basement is worth your time instead. The Shanghai Municipal History Museum sits under the tower, and its street scenes of old Shanghai are full size, so you can walk into them.",
+      "cn": "对游客开放的有两层。两百五十九米那层有一圈玻璃地板的走道绕着球体，我保证第一步最难迈。更高的观光层在三百五十一米，转一圈就把整条天际线看完。要是天气不好，看出去灰蒙蒙的，那就把时间花在地下。上海市历史发展陈列馆就在塔底，里面老上海的街景做成了真实大小，人能走进去。"
+    },
+    {
+      "label": "转身讲外滩，收尾",
+      "en": "Before we go up, turn around once and look across the river. What you see is the Bund, and almost every building over there is older than any of us. Thirty years ago the ground under your feet was farmland and [7|warehouses]. Two banks, one hundred years apart, four hundred metres of water in between. We have about ninety minutes here, including the queue for the lift. Please keep your ticket, you will need it again on the way down.",
+      "cn": "上去之前，先转过身看一眼对岸。那是外滩，那边几乎每一幢楼都比我们在座任何人年长。三十年前，你脚下这块地还是农田和仓库。两岸相隔一百年，中间隔着四百米江面。我们在这里大约停九十分钟，含排队等电梯的时间。票请收好，下来的时候还要用。"
+    }
+  ],
+  "words": [
+    {"w":"structure","ipa":"/ˈstrʌktʃə/","pos":"n.","cn":"建筑物，结构","note":"比 building 宽，塔、桥、纪念碑都能用。讲高度排名时说 the tallest structure 比 the tallest building 稳妥。","eg":"The architect turned that image into a structure."},
+    {"w":"sphere","ipa":"/sfɪə/","pos":"n.","cn":"球体","note":"东方明珠的讲解核心词。形容词 spherical。十一个球是这座塔最好记的抓点。","eg":"eleven spheres of different sizes, strung along three great columns"},
+    {"w":"typhoon","ipa":"/taɪˈfuːn/","pos":"n.","cn":"台风","note":"讲上海的高层建筑和夏季天气都用得上。词源就是中文的大风，可以顺口提一句。","eg":"It is built to sway a little in a typhoon."},
+    {"w":"glass-floored","ipa":"/ɡlɑːs flɔːd/","pos":"adj.","cn":"玻璃地板的","note":"讲两百五十九米那圈走道时用。名词说法是 glass-floored walkway 或 glass skywalk。","eg":"a glass-floored walkway running right around the sphere"},
+    {"w":"observation deck","ipa":"/ˌɒbzəˈveɪʃn dek/","pos":"n.","cn":"观光层，观景台","note":"上海中心、金茂、环球金融中心讲解通用。也可以说 observatory 或 viewing platform。","eg":"The higher observation deck is at three hundred and fifty-one metres."},
+    {"w":"skyline","ipa":"/ˈskaɪlaɪn/","pos":"n.","cn":"天际线","note":"讲陆家嘴一定会用。搭配 the city skyline、change the skyline，讲上海三十年变化时很顺。","eg":"It gives you the whole skyline in one turn."},
+    {"w":"warehouse","ipa":"/ˈweəhaʊs/","pos":"n.","cn":"仓库","note":"跟外滩那篇是同一个词，讲浦东前后对比全靠它，背一次两处都能用。","eg":"Thirty years ago the ground under your feet was farmland and warehouses."}
+  ]
+}

@@ -546,6 +546,68 @@ npm i -g playwright && npx playwright install chromium   # 仓库本身不带 no
 node scripts/test_tts.js
 ```
 
+## 导游证子站：笔试四科加英语现场
+
+`/daoyou/` 是一条独立的学习线，跟中考那条互不相干，走的是自己的一套数据和脚本。
+内容源在 `data/daoyou/`，页面全部由 `scripts/gen_daoyou.py` 生成，别手改 `daoyou/` 下的 HTML。
+
+```bash
+python3 scripts/gen_daoyou.py    # 连带跑 gen_css.py 和 gen_sitemap.py
+```
+
+### 数据放哪儿
+
+| 路径 | 内容 |
+|---|---|
+| `data/daoyou/subjects/*.json` | 笔试四科。文件名前缀是排序，`order` 字段才是真正的排序依据 |
+| `data/daoyou/spots/*.json` | 景点英文讲解词，一处一个文件 |
+| `data/daoyou/oral.json` | 英文问答闪卡，按 `cat` 分三类 |
+
+加一科、加一处景点、加一批题，都只改这三处，脚本会自己把页面、sitemap 和题库索引
+`assets/daoyou-bank.js` 一起更新。
+
+### 题的四个字段
+
+`type` 只认 `single`、`multi`、`judge` 三种。`options` 是选项数组，`answer` 是下标，
+多选题写成数组。`why` 是解析，不能空。脚本跑完会自查题号唯一、下标不越界、多选题
+至少两个答案、每个知识点至少三题，有一条不过就非 0 退出，不会生成半成品。
+
+### 讲解词里的词条角标
+
+正文英文里写 `[3|embankment]`，脚本渲染成带下划线和上标 3 的词，跟 `words` 数组第三条
+对上。角标必须从 1 连到 `words` 的长度，断号或多号都会在自查里报出来。
+
+### 页面为什么不靠 JS 也能读
+
+题干、选项、解析全部静态渲染，讲解词的中英两段都在 HTML 里。`<body>` 顶上一行内联
+脚本给 `<html>` 挂 `dy-live`，样式据此把解析收起来、把折叠打开，所以不会先闪一下答案。
+关掉 JS 就是一份带答案的复习资料，爬虫看到的也是全文。
+
+### 这条线不放引流入口
+
+站头右上角是错题本而不是咨询按钮，页面里没有二维码、没有微信号、没有底部悬浮条。
+这是站长自己考证用的，也发给朋友学，`assets/contact.js` 和 `assets/cta-bar.js` 都不引。
+
+### 进度存在哪儿
+
+全在浏览器 localStorage，四个 key：`ft_dy_progress` 每个知识点做过和做对的题号、
+`ft_dy_wrong` 错题、`ft_dy_spot` 标记背过的讲解词、`ft_dy_card` 标记还不熟的闪卡。
+不上传，不注册，换设备不同步。错题本页面读 `ft_dy_wrong` 再按 `daoyou-bank.js` 把题
+重画出来，所以那份索引是错题本能工作的前提。
+
+### 配色
+
+这条线在 `assets/tokens.css` 的四条服务线之外，用 oklch 排在 website 绿（H=172）和
+thesis 蓝（H=255）中间的空档上，同明度同彩度。主色 `#2B6D7C` 压在纸面 `#FAF9F6` 上
+5.57:1。目前这五个值写在 `gen_daoyou.py` 顶部而不是 tokens.css，因为子站页面是
+自包含的内联样式，不吃 `var(--color-*)`；哪天要并进 tokens.css，记得同步改脚本。
+
+### 改内容之后必须过的两条
+
+标题字体是自托管子集，新增中文标题后跑 `python3 scripts/check_font_coverage.py`，
+报缺字就重新子集化或改写标题。面向读者的中文跑
+`python3 .claude/skills/human-writing/scripts/check_prose.py`，冒号只用来引原话。
+
 ## 两个 Pages 项目
 
 同一个仓库、同一个生产分支，在 Cloudflare 上挂了两个 Pages 项目：

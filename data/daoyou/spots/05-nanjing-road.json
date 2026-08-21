@@ -1,0 +1,34 @@
+{
+  "slug": "nanjing-road", "en": "Nanjing Road Pedestrian Street", "cn": "南京路步行街", "order": 5, "minutes": 3,
+  "skeleton": ["上海第一条马路", "为什么修到这里", "四大公司", "霓虹与老字号", "两头各是什么"],
+  "tip": "这条街没有单体建筑可讲，抓手是「变」。一百多年里它一直是上海最热闹的一条街，讲清楚每个年代热闹在什么地方就够了。",
+  "paragraphs": [
+    {
+      "label": "开场与由来",
+      "en": "We are standing on the oldest shopping street in Shanghai. The British settlement laid it out in the 1850s, and for years local people simply called it Big Horse Road, because it was built so that people could ride out to the racecourse at the western end. The racecourse is gone. It became People’s Square, which is where this street still ends today.",
+      "cn": "我们站的是上海最老的一条商业街。英租界在十九世纪五十年代辟出这条路，本地人有很多年就管它叫大马路，因为修它本来是为了骑马去西头的跑马场。跑马场没有了，那块地变成了人民广场，这条街今天仍旧在那里到头。"
+    },
+    {
+      "label": "四大公司",
+      "en": "In the early twentieth century this street became the place where China learned modern retail. Four great [1|department] stores opened within twenty years of one another: Sincere in 1917, Wing On in 1918, Sun Sun in 1926 and The Sun in 1936. They were not only shops. They had roof gardens, restaurants, hotels and theatres stacked above the [2|counters], and they were the first buildings in the city where an ordinary family could spend a whole day indoors. Three of the four are still trading, under different names.",
+      "cn": "二十世纪初，中国的现代零售业是在这条街上学会的。四家大百货公司在二十年间先后开张，先施 1917 年，永安 1918 年，新新 1926 年，大新 1936 年。它们不只是商店。柜台之上还叠着屋顶花园、餐厅、旅馆和剧场，这是这座城市里头一批能让普通人家在室内待上一整天的房子。四家里有三家今天还在营业，换了名字。"
+    },
+    {
+      "label": "步行街与霓虹",
+      "en": "The [3|pedestrian] section we are on opened in 1999 and runs about one kilometre, from Henan Road in the east to Xizang Road in the west. If you come back after dark you will see why people photograph it. The [4|neon] here is not a recent decoration. Shanghai had neon signs from the 1930s, the city was famous for them, and the modern ones are deliberately built in that spirit. There is also a [5|tram] that runs the length of the street if anyone would rather ride than walk.",
+      "cn": "我们脚下这段步行街 1999 年开通，全长约一公里，东起河南路，西到西藏路。要是天黑以后再来，你就明白大家为什么都在这儿拍照。这里的霓虹不是近年才装上的装饰。上海从三十年代起就有霓虹招牌，这座城市因此出名，今天这些是照着那股劲头做的。街上还有一趟观光车，谁不想走可以坐。"
+    },
+    {
+      "label": "两头与收尾",
+      "en": "Keep your bearings by the two ends. Walk east and you reach the Bund and the Peace Hotel. Walk west and you reach People’s Square, with the Shanghai Museum and the Grand Theatre on it. One end is the old waterfront, the other is the city’s living room. Watch your bags in the crowd, and please be careful of the tram, it is quieter than you expect. We meet at the Xizang Road end in one hour.",
+      "cn": "认方向就认两头。往东走到底是外滩和和平饭店，往西走到底是人民广场，上海博物馆和大剧院都在广场上。一头是老江岸，另一头是这座城市的客厅。人多，包看好，另外留意那趟观光车，它比你以为的安静。一小时后我们在西藏路那头集合。"
+    }
+  ],
+  "words": [
+    {"w":"department store","ipa":"/dɪˈpɑːtmənt stɔː/","pos":"n.","cn":"百货公司","note":"讲四大公司必用。连锁店 chain store，购物中心 shopping mall，三个词分清楚。","eg":"Four great department stores opened within twenty years of one another."},
+    {"w":"counter","ipa":"/ˈkaʊntə/","pos":"n.","cn":"柜台","note":"讲老百货的格局时用。前台也叫 counter，办入住 check-in counter，带团天天要说。","eg":"restaurants, hotels and theatres stacked above the counters"},
+    {"w":"pedestrian","ipa":"/pəˈdestriən/","pos":"adj./n.","cn":"步行的；行人","note":"步行街 pedestrian street，人行道 pavement 或 sidewalk。提醒游客走人行道时用得上。","eg":"The pedestrian section we are on opened in 1999."},
+    {"w":"neon","ipa":"/ˈniːɒn/","pos":"n.","cn":"霓虹","note":"讲夜景的关键词。霓虹招牌 neon sign，被霓虹照亮 lit up by neon。","eg":"The neon here is not a recent decoration."},
+    {"w":"tram","ipa":"/træm/","pos":"n.","cn":"有轨电车","note":"英式说法，美式叫 streetcar。老上海的电车是讲城市交通史的好切口。","eg":"There is also a tram that runs the length of the street."}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "yuyuan", "en": "Yu Garden", "cn": "豫园", "order": 2, "minutes": 3,
+  "skeleton": ["一个儿子造给父亲", "名字的意思", "假山与龙墙", "玉玲珑", "点春堂与收尾"],
+  "tip": "这篇的主线是一对父子，不是一串景点。先把潘允端和潘恩讲住，后面每一处都能挂回这条线上，游客也记得住。",
+  "paragraphs": [
+    {
+      "label": "开场与建园缘由",
+      "en": "Welcome to Yu Garden. This is a Ming dynasty [1|private] garden, and it began with a son who wanted to please his father. In 1559 an official named Pan Yunduan started building it for his father Pan En, who had retired from a senior post in Beijing. The work stopped and started for almost twenty years, and by the time the garden was finished, Pan Yunduan had spent most of the family fortune on it.",
+      "cn": "欢迎来到豫园。这是一座明代的私家园林，起因是一个儿子想让父亲高兴。1559 年，一位叫潘允端的官员开始为父亲潘恩造这座园子，潘恩当时刚从北京的高位上退下来。园子造造停停将近二十年，等到落成的时候，潘允端已经把家里的积蓄花得差不多了。"
+    },
+    {
+      "label": "名字的意思与格局",
+      "en": "The name explains everything. Yu means to comfort and please one’s aged parents, so Yu Garden is, quite literally, the garden that makes the old man happy. It covers about two hectares, which sounds small, but the designer divided it into six scenic areas with walls, water and [2|rockeries], so that you never see the whole garden at once. This is the central idea of a Jiangnan garden: a small place made to feel endless.",
+      "cn": "名字就把来历说尽了。豫是让年迈的双亲开心的意思，豫园直译过来就是让老人家高兴的园子。全园大约两公顷，听着不大，但造园的人用墙、水和假山把它分成六个景区，你在任何一处都看不到全貌。这正是江南园林最核心的一招，把不大的地方做出走不完的感觉。"
+    },
+    {
+      "label": "大假山与龙墙",
+      "en": "In front of you is the Great Rockery, piled up from yellow stone by Zhang Nanyang, the best rockery master of his time. It is about fourteen metres high, and the path through it is deliberately narrow and dark, so that the view from the top comes as a surprise. Look along the tops of the walls and you will see [3|dragons] running over the [4|tiles]. Five of these dragon walls divide the garden. Their heads are turned to look back, which keeps each courtyard feeling separate.",
+      "cn": "你面前这座是大假山，用黄石堆成，出自当时最好的叠山名家张南阳之手。假山高约十四米，山中的路故意做得又窄又暗，为的是让登顶后的视野来得突然。再顺着墙头看过去，会看到龙在瓦上游走。园里有五道这样的龙墙，把各个院落隔开。龙头都是回望的姿势，每个院子因此各自成境。"
+    },
+    {
+      "label": "玉玲珑与点春堂，收尾",
+      "en": "The tall pierced stone ahead is the Exquisite Jade Rock, one of the three most famous rocks south of the Yangtze. Chinese connoisseurs judge such stones by four words: wrinkled, [5|porous], slender and translucent. Light a stick of incense at the foot of this one and the smoke will rise out of every hole. The hall to the east is Dianchun Hall. In 1853 it became the [6|headquarters] of the Small Swords Society during their uprising, and some of their weapons and documents are still on show inside. We will walk through in about forty minutes and come out at the bazaar, where the Nine-Zigzag Bridge and the tea house are waiting. Please stay together, the paths here are narrow.",
+      "cn": "前面这块高高的多孔石头是玉玲珑，江南三大名石之一。中国人相石看四个字，皱、漏、瘦、透。在它脚下点一炷香，烟会从每一个孔里冒出来。东边那座厅堂是点春堂。1853 年小刀会起义时，这里做过指挥部，堂内至今陈列着当年的兵器和文书。我们大约四十分钟走完，从豫园商城那头出去，九曲桥和湖心亭茶楼就在外面。请大家跟紧一点，这里的路很窄。"
+    }
+  ],
+  "words": [
+    {"w":"private garden","ipa":"/ˈpraɪvət ˈɡɑːdn/","pos":"n.","cn":"私家园林","note":"跟 imperial garden 皇家园林、temple garden 寺观园林三分。开口第一句给出类别，游客立刻有框架。","eg":"This is a Ming dynasty private garden."},
+    {"w":"rockery","ipa":"/ˈrɒkəri/","pos":"n.","cn":"假山","note":"江南园林绕不开的词。堆假山叫 pile up a rockery，叠山名家可以说 rockery master。","eg":"The designer divided it with walls, water and rockeries."},
+    {"w":"dragon","ipa":"/ˈdræɡən/","pos":"n.","cn":"龙","note":"讲龙墙时用。可以补一句 the dragon here has three claws, not five，五爪是皇家专用，这是外国游客最爱听的细节。","eg":"You will see dragons running over the tiles."},
+    {"w":"tile","ipa":"/taɪl/","pos":"n.","cn":"瓦，瓦片","note":"讲屋顶和墙头都要用。glazed tile 琉璃瓦，讲故宫和寺庙时会再遇到。","eg":"You will see dragons running over the tiles."},
+    {"w":"porous","ipa":"/ˈpɔːrəs/","pos":"adj.","cn":"多孔的","note":"相石四字里的「漏」。另外三个可以说 wrinkled 皱、slender 瘦、translucent 透，四个词一起背。","eg":"wrinkled, porous, slender and translucent"},
+    {"w":"headquarters","ipa":"/ˌhedˈkwɔːtəz/","pos":"n.","cn":"总部，指挥部","note":"讲点春堂、四行仓库、一大会址都用得上。这个词单复数同形，别加成 headquarter。","eg":"It became the headquarters of the Small Swords Society."}
+  ]
+}

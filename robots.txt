@@ -23,6 +23,7 @@ Disallow: /.agents/
 Disallow: /.design-chan/
 Disallow: /.design-tiku-kanban/
 Disallow: /.design-home-app/
+Disallow: /.design-daoyou/
 Disallow: /.claude/
 Disallow: /.github/
 Disallow: /scripts/

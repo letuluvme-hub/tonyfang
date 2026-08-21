@@ -76,6 +76,29 @@ def math_pages():
     return out
 
 
+def daoyou_pages():
+    """导游证子站读 data/daoyou/，加科目或加讲解词都不用改本文件。改完跑 gen_daoyou.py。
+
+    /daoyou/cuoti/ 是读 localStorage 的错题本，页面自己带 noindex，不进 sitemap。
+    """
+    import glob
+    ddir = os.path.join(ROOT, "data/daoyou")
+    if not os.path.isdir(ddir):
+        return []
+    out = [("daoyou/index.html", "/daoyou/", "weekly", "0.9"),
+           ("daoyou/english/index.html", "/daoyou/english/", "weekly", "0.9"),
+           ("daoyou/oral/index.html", "/daoyou/oral/", "monthly", "0.8")]
+    for path in sorted(glob.glob(os.path.join(ddir, "subjects/*.json"))):
+        d = json.loads(io.open(path, encoding="utf-8").read())
+        out.append(("daoyou/%s/index.html" % d["slug"],
+                    "/daoyou/%s/" % d["slug"], "monthly", "0.8"))
+    for path in sorted(glob.glob(os.path.join(ddir, "spots/*.json"))):
+        d = json.loads(io.open(path, encoding="utf-8").read())
+        out.append(("daoyou/english/%s/index.html" % d["slug"],
+                    "/daoyou/english/%s/" % d["slug"], "monthly", "0.7"))
+    return out
+
+
 def lastmod(path):
     """取该文件最后一次提交的日期；拿不到（新文件未提交）就用文件 mtime。"""
     try:
@@ -97,7 +120,8 @@ def main():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     missing = []
-    for src, url, freq, prio in PAGES + blog_pages() + practice_pages() + math_pages():
+    for src, url, freq, prio in (PAGES + blog_pages() + practice_pages()
+                                 + math_pages() + daoyou_pages()):
         if not os.path.exists(os.path.join(ROOT, src)):
             missing.append(src)
             continue
