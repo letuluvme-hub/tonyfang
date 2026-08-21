@@ -1,0 +1,146 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&amp;display=swap">
+  <style>
+    body { margin: 0; background: #FAF9F6; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #3F3D36; }
+    a { color: #B5442E; text-decoration: none; }
+    a:hover { color: #8F3423; }
+    .rowlink { display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; border-top: 1px solid #ECE8DF; }
+  </style>
+</helmet>
+
+<div style="width: 375px; height: 812px; box-sizing: border-box; background: #FAF9F6; position: relative; display: flex; flex-direction: column; overflow: hidden;">
+
+  <!-- 顶栏：站点 header 不动，只把段控贴在它下面 -->
+  <div style="flex: none; background: #FAF9F6;">
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 18px 10px;">
+      <div style="display: flex; align-items: center; gap: 9px;">
+        <div style="width: 26px; height: 26px; background: #B5442E; color: #FAF9F6; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center;">拓</div>
+        <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 17px; font-weight: 700; color: #26251F; letter-spacing: 2px;">方拓</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 5px; align-items: flex-end; padding: 8px 0 8px 4px;">
+        <div style="width: 20px; height: 1.5px; background: #26251F;"></div>
+        <div style="width: 13px; height: 1.5px; background: #26251F;"></div>
+      </div>
+    </div>
+    <!-- 段控：粘在顶栏下沿，滚动时不走 -->
+    <div style="display: flex; gap: 6px; overflow-x: auto; padding: 2px 18px 10px; border-bottom: 1px solid #ECE8DF;">
+      <div style="flex: none; padding: 7px 13px; border-radius: 999px; background: #26251F; border: 1px solid #26251F; color: #FAF9F6; font-size: 13px; line-height: 1.2;">练习</div>
+      <div style="flex: none; padding: 7px 13px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E0DCD1; color: #6E6A62; font-size: 13px; line-height: 1.2;">题库</div>
+      <div style="flex: none; padding: 7px 13px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E0DCD1; color: #6E6A62; font-size: 13px; line-height: 1.2;">诊断</div>
+      <div style="flex: none; padding: 7px 13px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E0DCD1; color: #6E6A62; font-size: 13px; line-height: 1.2;">看板</div>
+      <div style="flex: none; padding: 7px 13px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E0DCD1; color: #6E6A62; font-size: 13px; line-height: 1.2;">参考</div>
+    </div>
+  </div>
+
+  <!-- 正文仍是现在这张长页，一路滚到底 -->
+  <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 0 18px;">
+    <div style="padding: 16px 0 10px;">
+      <h1 style="margin: 0 0 6px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 26px; line-height: 1.35; font-weight: 900; color: #26251F;">上海中考边读边练</h1>
+      <p style="margin: 0; font-size: 13.5px; color: #6E6A62; line-height: 1.75;">语数英物化五科的练习材料放在这里，点开就能做，不用注册也不收费。</p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;">
+      <div style="background: #F5EDE2; border: 1px solid #E6DCC8; border-radius: 10px; padding: 10px 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 6px;">
+          <span style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #A8763E;">英语</span>
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A8763E;">6 / 15</span>
+        </div>
+        <div style="height: 4px; border-radius: 2px; background: rgba(38,37,31,0.10); overflow: hidden;"><div style="height: 4px; width: 40%; background: #A8763E; border-radius: 2px;"></div></div>
+      </div>
+      <div style="background: #F5EDE2; border: 1px solid #E6DCC8; border-radius: 10px; padding: 10px 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 6px;">
+          <span style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #A8763E;">语文</span>
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A8763E;">1 / 8</span>
+        </div>
+        <div style="height: 4px; border-radius: 2px; background: rgba(38,37,31,0.10); overflow: hidden;"><div style="height: 4px; width: 13%; background: #A8763E; border-radius: 2px;"></div></div>
+      </div>
+      <div style="background: #F5EDE2; border: 1px solid #E6DCC8; border-radius: 10px; padding: 10px 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 6px;">
+          <span style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #A8763E;">数学</span>
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A8763E;">2 / 8</span>
+        </div>
+        <div style="height: 4px; border-radius: 2px; background: rgba(38,37,31,0.10); overflow: hidden;"><div style="height: 4px; width: 25%; background: #A8763E; border-radius: 2px;"></div></div>
+      </div>
+      <div style="background: #F3F1EA; border: 1px solid #E6E2D8; border-radius: 10px; padding: 10px 12px;">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 6px;">
+          <span style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #26251F;">数学题库</span>
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A9A296;">88 题</span>
+        </div>
+        <div style="font-size: 11.5px; color: #8B8578; line-height: 1.5;">填答案即判对错</div>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin: 4px 0 2px;">
+      <span style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 16px; font-weight: 900; color: #26251F;">每科先来一份</span>
+      <span style="font-size: 12.5px; color: #B5442E;">全部 44 份 →</span>
+    </div>
+    <div class="rowlink">
+      <span style="flex: none; width: 32px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;">英语</span>
+      <span style="flex: 1; min-width: 0;">
+        <span style="display: block; font-size: 13.5px; line-height: 1.5;">电竞队长</span>
+        <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">318 词 · 16 生词 · 3 题</span>
+      </span>
+      <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #4A9B6E; padding-top: 3px;">已练</span>
+    </div>
+    <div class="rowlink">
+      <span style="flex: none; width: 32px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;">语文</span>
+      <span style="flex: 1; min-width: 0;">
+        <span style="display: block; font-size: 13.5px; line-height: 1.5;">杨震却金</span>
+        <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">92 字 · 11 实词 · 3 题 · 人物短传</span>
+      </span>
+      <span style="flex: none; font-size: 13px; color: #B0A99B; line-height: 1.5;">→</span>
+    </div>
+    <div class="rowlink">
+      <span style="flex: none; width: 32px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;">数学</span>
+      <span style="flex: 1; min-width: 0;">
+        <span style="display: block; font-size: 13.5px; line-height: 1.5;">二次函数最值</span>
+        <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">3 道例题 · 上海中考 24 / 25 题高频</span>
+      </span>
+      <span style="flex: none; font-size: 13px; color: #B0A99B; line-height: 1.5;">→</span>
+    </div>
+    <div class="rowlink">
+      <span style="flex: none; width: 32px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;">物理</span>
+      <span style="flex: 1; min-width: 0;">
+        <span style="display: block; font-size: 13.5px; line-height: 1.5;">压强与浮力</span>
+        <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">3 道例题 · 上海中考压轴计算常考</span>
+      </span>
+      <span style="flex: none; font-size: 13px; color: #B0A99B; line-height: 1.5;">→</span>
+    </div>
+    <div class="rowlink" style="border-bottom: 1px solid #ECE8DF;">
+      <span style="flex: none; width: 32px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;">化学</span>
+      <span style="flex: 1; min-width: 0;">
+        <span style="display: block; font-size: 13.5px; line-height: 1.5;">化学用语</span>
+        <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">3 道例题 · 记忆堆的地基</span>
+      </span>
+      <span style="flex: none; font-size: 13px; color: #B0A99B; line-height: 1.5;">→</span>
+    </div>
+    <div style="height: 90px;"></div>
+  </div>
+
+  <!-- 续练条：常驻底部，取代现在滚一段才冒出来的悬浮咨询条 -->
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px 16px; background: linear-gradient(to top, rgba(250,249,246,0.99) 62%, rgba(250,249,246,0));">
+    <div style="display: flex; align-items: center; gap: 12px; background: #26251F; border-radius: 14px; padding: 11px 14px; box-shadow: 0 8px 24px rgba(38,37,31,0.22);">
+      <div style="flex: 1; min-width: 0;">
+        <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; letter-spacing: 1px; color: #A9A296; margin-bottom: 2px;">上次练到</div>
+        <div style="font-size: 13.5px; color: #FAF9F6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">英语 · 猫为什么摔不坏</div>
+      </div>
+      <div style="flex: none; background: #B5442E; color: #FAF9F6; font-size: 13.5px; font-weight: 700; padding: 9px 16px; border-radius: 999px; line-height: 1;">接着练</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview":{"width":375,"height":812}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

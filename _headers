@@ -42,6 +42,12 @@
 /.design-chan/*
   X-Robots-Tag: noindex, nofollow
 
+/.design-tiku-kanban/*
+  X-Robots-Tag: noindex, nofollow
+
+/.design-home-app/*
+  X-Robots-Tag: noindex, nofollow
+
 /.claude/*
   X-Robots-Tag: noindex, nofollow
 

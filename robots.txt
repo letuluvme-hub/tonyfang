@@ -21,6 +21,8 @@ Disallow: /data/
 # 所以 _headers 里另有一层 X-Robots-Tag: noindex 兜着。
 Disallow: /.agents/
 Disallow: /.design-chan/
+Disallow: /.design-tiku-kanban/
+Disallow: /.design-home-app/
 Disallow: /.claude/
 Disallow: /.github/
 Disallow: /scripts/

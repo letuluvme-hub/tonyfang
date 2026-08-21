@@ -1,0 +1,144 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&amp;display=swap">
+  <style>
+    body { margin: 0; background: #FAF9F6; font-family: -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #3F3D36; }
+    a { color: #B5442E; text-decoration: none; }
+    a:hover { color: #8F3423; }
+    .k { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: #6E6A62; }
+    .h { font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 17px; font-weight: 900; color: #26251F; margin: 0 0 10px; }
+    .cell { border: 1px solid #E0DCD1; background: #FFFFFF; border-radius: 12px; padding: 16px 18px; }
+    td { padding: 6px 14px 6px 0; vertical-align: top; }
+  </style>
+</helmet>
+
+<div style="width: 720px; min-height: 1010px; box-sizing: border-box; background: #FAF9F6; padding: 30px 34px 34px;">
+
+  <div style="margin-bottom: 22px;">
+    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 1.5px; color: #A9A296; margin-bottom: 6px;">新增构件</div>
+    <h1 style="margin: 0 0 8px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 26px; font-weight: 900; color: #26251F;">首页 app 化要落的四个构件</h1>
+    <p style="margin: 0; font-size: 13.5px; line-height: 1.85; color: #4A473F; max-width: 560px;">颜色、字体、圆角、发丝线全部沿用 assets/tokens.css，没有新配色。下面四个是站里现在没有的东西，尺寸按 375px 版心量好，直接照着写内联样式即可。</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+
+    <div class="cell">
+      <h2 class="h">底部标签栏</h2>
+      <div style="border: 1px solid #ECE8DF; border-radius: 10px; overflow: hidden; margin-bottom: 12px;">
+        <div style="height: 46px; background: #F3F1EA;"></div>
+        <div style="display: flex; background: #FAF9F6; border-top: 1px solid #ECE8DF;">
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 52px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B5442E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5Z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5Z"></path></svg>
+            <span style="font-size: 11px; line-height: 1; color: #B5442E; font-weight: 700;">练习</span>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 52px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B8578" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"></rect><rect x="13" y="4" width="7" height="7" rx="1.6"></rect><rect x="4" y="13" width="7" height="7" rx="1.6"></rect><rect x="13" y="13" width="7" height="7" rx="1.6"></rect></svg>
+            <span style="font-size: 11px; line-height: 1; color: #8B8578;">题库</span>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 52px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B8578" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V11"></path><path d="M10 20V5"></path><path d="M16 20v-6"></path><path d="M22 20H2"></path></svg>
+            <span style="font-size: 11px; line-height: 1; color: #8B8578;">看板</span>
+          </div>
+          <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 52px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8B8578" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg>
+            <span style="font-size: 11px; line-height: 1; color: #8B8578;">我的</span>
+          </div>
+        </div>
+      </div>
+      <table style="border-collapse: collapse; width: 100%;">
+        <tr><td class="k" style="width: 92px;">高度</td><td class="k" style="color: #26251F;">52px + 10px 安全区</td></tr>
+        <tr><td class="k">点击区</td><td class="k" style="color: #26251F;">93 × 52，四项均分 375</td></tr>
+        <tr><td class="k">图标</td><td class="k" style="color: #26251F;">22px，stroke 1.6，24 网格</td></tr>
+        <tr><td class="k">当前项</td><td class="k" style="color: #26251F;">#B5442E，标签 700</td></tr>
+        <tr><td class="k">其余</td><td class="k" style="color: #26251F;">#8B8578，标签 400</td></tr>
+        <tr><td class="k">底与线</td><td class="k" style="color: #26251F;">纸色 98% + 上边 #ECE8DF</td></tr>
+      </table>
+      <div style="margin-top: 11px; font-size: 12.5px; color: #6E6A62; line-height: 1.75;">跟着 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;">.shell</span> 的列宽走，不跟视口。桌面这一档顶角 14px，和现在的悬浮咨询条同一条规则。</div>
+    </div>
+
+    <div class="cell">
+      <h2 class="h">继续练卡</h2>
+      <div style="background: #26251F; border-radius: 14px; padding: 15px 16px 16px; color: #FAF9F6; position: relative; overflow: hidden; margin-bottom: 12px;">
+        <div aria-hidden="true" style="position: absolute; right: -12px; bottom: -30px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 96px; font-weight: 900; color: rgba(250,249,246,0.05); line-height: 1;">练</div>
+        <div style="position: relative;">
+          <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 5px;">
+            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 1px; color: #A9A296;">继续</span>
+            <span style="font-size: 12px; color: #A9A296;">英语 · 第 7 份</span>
+          </div>
+          <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 20px; font-weight: 900; line-height: 1.35;">猫为什么摔不坏</div>
+          <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #CFCABD; margin-bottom: 13px;">336 词 · 16 生词 · 3 题</div>
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span style="background: #B5442E; color: #FAF9F6; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1;">接着练 →</span>
+            <span style="font-size: 12.5px; color: #CFCABD;">换一份</span>
+          </div>
+        </div>
+      </div>
+      <div style="font-size: 12.5px; color: #6E6A62; line-height: 1.8;">现在那张「我的练习」卡改的。标题从「从第一份开始」换成真正的下一份材料，按钮从「开始练习」换成「接着练」，再补一个「换一份」的出口。取的还是 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;">practice.js</span> 已经在算的那份下一材料，不加新数据。没有任何记录时退回现在的写法，关掉 JS 也是通顺的一句。</div>
+    </div>
+
+    <div class="cell">
+      <h2 class="h">科目分段</h2>
+      <div style="display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 12px;">
+        <div style="padding: 7px 12px; border-radius: 999px; background: #26251F; border: 1px solid #26251F; color: #FAF9F6; font-size: 13px; line-height: 1.2;">全部 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #B0A99B;">44</span></div>
+        <div style="padding: 7px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E0DCD1; color: #6E6A62; font-size: 13px; line-height: 1.2;">英语 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A9A296;">15</span></div>
+        <div style="padding: 7px 12px; border-radius: 999px; background: #FFFFFF; border: 1px solid #E0DCD1; color: #6E6A62; font-size: 13px; line-height: 1.2;">语文 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A9A296;">8</span></div>
+      </div>
+      <table style="border-collapse: collapse; width: 100%;">
+        <tr><td class="k" style="width: 92px;">药丸</td><td class="k" style="color: #26251F;">padding 7 / 12，圆角 999</td></tr>
+        <tr><td class="k">选中</td><td class="k" style="color: #26251F;">底 #26251F，字 #FAF9F6</td></tr>
+        <tr><td class="k">未选</td><td class="k" style="color: #26251F;">底 #FFFFFF，边 #E0DCD1</td></tr>
+        <tr><td class="k">数字</td><td class="k" style="color: #26251F;">等宽 10.5px</td></tr>
+      </table>
+      <div style="margin-top: 11px; font-size: 12.5px; color: #6E6A62; line-height: 1.75;">横向可滚，不换行。跟站内导航条 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;">.sitenav</span> 是同一套药丸，只是这里的选中态用墨色实底，好跟导航条的当前页态分开。</div>
+    </div>
+
+    <div class="cell">
+      <h2 class="h">清单行的状态位</h2>
+      <div style="border-top: 1px solid #ECE8DF; display: flex; gap: 10px; align-items: flex-start; padding: 11px 0;">
+        <span style="flex: none; width: 32px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;">英语</span>
+        <span style="flex: 1; min-width: 0;">
+          <span style="display: block; font-size: 13.5px; line-height: 1.5;">电竞队长</span>
+          <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">318 词 · 16 生词 · 3 题</span>
+        </span>
+        <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #4A9B6E; padding-top: 3px;">已练</span>
+      </div>
+      <div style="border-top: 1px solid #ECE8DF; border-bottom: 1px solid #ECE8DF; display: flex; gap: 10px; align-items: flex-start; padding: 11px 0; margin-bottom: 12px;">
+        <span style="flex: none; width: 32px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;">数学</span>
+        <span style="flex: 1; min-width: 0;">
+          <span style="display: block; font-size: 13.5px; line-height: 1.5;">圆与切线</span>
+          <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">3 道例题 · 上海中考 22 / 23 题常考</span>
+        </span>
+        <span style="flex: none; font-size: 13px; color: #B0A99B; line-height: 1.5;">→</span>
+      </div>
+      <div style="font-size: 12.5px; color: #6E6A62; line-height: 1.8;">行的排版一个像素没动，右端那个箭头在练过之后换成「已练」，用现有的 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;">--color-ok</span> #4A9B6E。practice.js 现在已经在读 <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px;">ft_practice_done</span> 给行加标记，把标记挪到右端就行。</div>
+    </div>
+
+  </div>
+
+  <div class="cell" style="background: #F3F1EA;">
+    <h2 class="h" style="margin-bottom: 8px;">落地时动到哪些文件</h2>
+    <table style="border-collapse: collapse; width: 100%;">
+      <tr><td class="k" style="width: 210px; color: #26251F;">index.html</td><td class="k">header 换成应用栏，四块内容按标签分节，底部加标签栏</td></tr>
+      <tr><td class="k" style="color: #26251F;">scripts/gen_practice.py</td><td class="k">两个 practice 标记之间的清单要出「已练」状态位，科目分段的计数也从这里生成</td></tr>
+      <tr><td class="k" style="color: #26251F;">assets/practice.js</td><td class="k">下一份材料已经在算，补一个「换一份」；清单标记挪到行尾</td></tr>
+      <tr><td class="k" style="color: #26251F;">assets/shell.css</td><td class="k">加 .tabbar，跟 .shell 同宽，桌面档顶角 14px（照抄 #ft-cta-bar-inner 那条）</td></tr>
+      <tr><td class="k" style="color: #26251F;">assets/cta-bar.js</td><td class="k">首页本来就不挂悬浮条，标签栏不会跟它打架；其余页面不动</td></tr>
+    </table>
+    <div style="margin-top: 12px; font-size: 12.5px; color: #6E6A62; line-height: 1.8;">关掉 JS 时四块内容全在页面上，标签栏退成四个锚点链接，跟现在的长页读起来一样。h1「上海中考边读边练」和正文文字都留在 DOM 里，标签不改 URL，收录不受影响。</div>
+  </div>
+
+</div>
+</x-dc>
+
+<script data-dc-script data-props='{"$preview":{"width":720,"height":1010}}'>
+class Component extends DCLogic {}
+</script>
+</body>
+</html>

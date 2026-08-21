@@ -9,3 +9,6 @@ assets/fonts/src/
 # canvas.json，改完重新 seed 一份就有，不必进仓库。
 .design-chan/*.html
 !.design-chan/*.dc.html
+
+.design-home-app/*.html
+!.design-home-app/*.dc.html
