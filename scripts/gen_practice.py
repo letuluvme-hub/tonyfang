@@ -842,7 +842,7 @@ def chips(subjects, items):
     return out
 
 
-def build_console(subjects, items, base=""):
+def build_console(subjects, items, base="", filters=False):
     """首页顶上的「我的练习」。形制照 /lianxitai/ 那份练习台原型的首屏，
     但数字一个都不是编的：份数从 data/practice.json 数出来，进度是读者自己
     浏览器里的记录（practice.js 的 ft_practice_done），换台设备就没有。
@@ -896,10 +896,13 @@ def build_console(subjects, items, base=""):
                'style="display:inline-block;background:var(--color-brand);color:var(--color-paper);'
                'padding:10px 20px;border-radius:999px;font-size:14px;font-weight:700;line-height:1;">'
                '接着练 →</a>' % first["slug"])
-    # 「换一份」在没有 JS 时就是一条通往整张表的链接，点了能自己挑；
-    # JS 起来之后由首页那段脚本接管，原地换成同一科的下一份。
-    out.append('          <a id="lianxi-next-swap" href="/lianxi/" '
-               'style="font-size:12.5px;color:var(--color-border-6);">换一份</a>')
+    # 「换一份」是原地换卡上那份材料，不是去别处，所以写成 button 不写成
+    # <a href="/lianxi/">。写成链接的话跟药丸一个毛病：点一下不跳（JS 拦下），
+    # 长按或新标签打开却真跳走。没 JS 时它什么也做不了，所以先 hidden，
+    # 由首页那段脚本放出来；那时候下面 44 条清单全摊着，本来就能自己挑。
+    out.append('          <button type="button" id="lianxi-next-swap" hidden '
+               'style="font-family:inherit;font-size:12.5px;color:var(--color-border-6);'
+               'background:transparent;border:0;padding:0;cursor:pointer;">换一份</button>')
     out.append("        </div>")
     out.append("      </div>")
     out.append("    </div>")
@@ -908,15 +911,41 @@ def build_console(subjects, items, base=""):
     # 和材料清单站住，六张带进度轨的卡片在中间占掉 150px，把清单顶到折线以下。
     # 每科练到哪从这里挪去「看板」标签，那边整版都在讲进度。
     #
-    # 药丸带 data-sub，JS 起来后就地筛下面的清单；关掉 JS 它们仍是通往
-    # /lianxi/ 各科锚点的普通链接，点了照样到得了那一科。
+    # 首页和 /lianxi/ 这排药丸长得一样，干的事不是一回事，所以标记也不一样：
+    #
+    #   首页（filters=True）  <button>，点了就地筛下面那 44 条，不跳页
+    #   /lianxi/（默认）       <a>，锚点跳到本页对应那一科的小节
+    #
+    # 首页那版原来也是 <a href="/lianxi/#lianxi-english">，JS 再 preventDefault
+    # 拦下来就地筛。一个元素两种身份：点一下是筛选，长按或中键新标签打开却真的
+    # 跳走，鼠标悬停状态栏还显示一个不会去的地址。改成 button 就没这回事了。
+    # button 没 JS 时是个死控件，所以整行先 hidden，由首页那段脚本放出来；
+    # 关掉 JS 看到的是下面 44 条全摊开的清单，本来就不需要筛。
+    if filters:
+        out.append('    <div class="sub-chips" hidden style="display:flex;gap:7px;overflow-x:auto;'
+                   'padding:2px 0 4px;margin-bottom:2px;">')
+        out.append('      <button type="button" data-sub-all="1" aria-pressed="true" '
+                   'style="flex-shrink:0;display:flex;align-items:baseline;gap:5px;padding:7px 12px;'
+                   'border-radius:999px;background:var(--color-ink);border:1px solid var(--color-ink);'
+                   'color:var(--color-paper);font-family:inherit;font-size:13px;line-height:1.2;'
+                   'white-space:nowrap;cursor:pointer;-webkit-appearance:none;appearance:none;">全部'
+                   '<span style="font-family:var(--font-mono);font-size:10.5px;'
+                   'color:var(--color-muted-5);">%d</span></button>' % len(items))
+        for key, name, subs in chips(subjects, items):
+            n = sum(count(items, s) for s in subs)
+            out.append('      <button type="button" data-sub="%s" aria-pressed="false" '
+                       'style="flex-shrink:0;display:flex;align-items:baseline;gap:5px;padding:7px 12px;'
+                       'border-radius:999px;background:var(--color-white);'
+                       'border:1px solid var(--color-border-2);color:var(--color-muted);'
+                       'font-family:inherit;font-size:13px;line-height:1.2;white-space:nowrap;'
+                       'cursor:pointer;-webkit-appearance:none;appearance:none;">%s'
+                       '<span class="sub-stat" style="font-family:var(--font-mono);font-size:10.5px;'
+                       'color:var(--color-muted-3);">%d</span></button>' % (key, esc(name), n))
+        out.append('    </div>')
+        return out
+
     out.append('    <div class="sub-chips" style="display:flex;gap:7px;overflow-x:auto;'
                'padding:2px 0 4px;margin-bottom:2px;">')
-    out.append('      <a href="%s" data-sub-all="1" aria-current="true" style="flex-shrink:0;display:flex;'
-               'align-items:baseline;gap:5px;padding:7px 12px;border-radius:999px;background:var(--color-ink);'
-               'border:1px solid var(--color-ink);color:var(--color-paper);font-size:13px;line-height:1.2;'
-               'white-space:nowrap;">全部<span style="font-family:var(--font-mono);font-size:10.5px;'
-               'color:var(--color-muted-5);">%d</span></a>' % (base or "/lianxi/", len(items)))
     for key, name, subs in chips(subjects, items):
         n = sum(count(items, s) for s in subs)
         out.append('      <a href="%s#lianxi-%s" data-sub="%s" style="flex-shrink:0;display:flex;'
@@ -1086,7 +1115,12 @@ def build_home_rows(subjects, items):
 
 
 def load_bank():
-    """按考纲模块汇总 data/questions/。返回 [(模块名, 题数, 知识点名列表)]。"""
+    """按考纲模块汇总 data/questions/。
+
+    返回 [(模块名, 模块题数, [(知识点 slug, 知识点名, 题数), ...])]。
+    slug 要带出来 —— 首页题库那一格原来五行都指 /math/，五行看着是五个去处，
+    点哪行都落到同一页。有 slug 才能各指各的 /math/<topic>/。
+    """
     import glob
 
     mods = {}
@@ -1094,11 +1128,11 @@ def load_bank():
         with open(f, encoding="utf-8") as fh:
             d = json.load(fh)
         m = d.get("module", "")
-        mods.setdefault(m, [0, []])
-        mods[m][0] += len(d.get("questions", []))
-        mods[m][1].append(d.get("title", d.get("topic", "")))
+        topic = d.get("topic") or os.path.splitext(os.path.basename(f))[0]
+        mods.setdefault(m, [])
+        mods[m].append((topic, d.get("title", topic), len(d.get("questions", []))))
     order = [m for m in MODULES if m in mods] + [m for m in mods if m not in MODULES]
-    return [(m, mods[m][0], mods[m][1]) for m in order]
+    return [(m, sum(n for _, _, n in mods[m]), mods[m]) for m in order]
 
 
 def build_tiku():
@@ -1131,30 +1165,24 @@ def build_tiku():
     out.append('      <span style="font-family:var(--font-mono);font-size:10.5px;'
                'color:var(--color-muted-3);">%d 题 · %d 个知识点</span>' % (total, topics))
     out.append("    </div>")
-    for name, n, ts in bank:
-        out.append('      <a href="/math/" style="display:flex;gap:10px;align-items:flex-start;'
-                   'padding:11px 0;border-top:1px solid var(--color-rule);">')
-        out.append('        <span style="flex:1;min-width:0;">')
-        out.append('          <span style="display:block;font-size:13.5px;line-height:1.5;'
-                   'color:var(--color-ink-2);">%s</span>' % esc(name))
-        out.append('          <span style="display:block;font-family:var(--font-mono);font-size:10.5px;'
-                   'line-height:1.6;color:var(--color-muted-3);">%s</span>' % esc(" · ".join(ts)))
-        out.append("        </span>")
-        out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
-                   'color:var(--color-muted-2);padding-top:3px;">%d 题</span>' % n)
-        out.append("      </a>")
+    for name, n, topics in bank:
+        out.append('    <div style="display:flex;align-items:baseline;justify-content:space-between;'
+                   'gap:10px;padding:14px 0 4px;border-top:1px solid var(--color-border-2);">')
+        out.append('      <span style="font-size:13px;color:var(--color-muted);">%s</span>' % esc(name))
+        out.append('      <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
+                   'color:var(--color-muted-3);">%d 题</span>' % n)
+        out.append("    </div>")
+        for topic, title, tn in topics:
+            out.append('      <a href="/math/%s/" style="display:flex;gap:10px;align-items:flex-start;'
+                       'padding:10px 0;border-top:1px solid var(--color-rule);">' % topic)
+            out.append('        <span style="flex:1;min-width:0;font-size:13.5px;line-height:1.5;'
+                       'color:var(--color-ink-2);">%s</span>' % esc(title))
+            out.append('        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;'
+                       'color:var(--color-muted-3);padding-top:2px;">%d 题</span>' % tn)
+            out.append('        <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);'
+                       'font-size:13px;">→</span>')
+            out.append("      </a>")
 
-    out.append('    <a href="/math/review/" style="display:flex;align-items:center;'
-               'justify-content:space-between;gap:10px;margin-top:16px;background:var(--color-white);'
-               'border:1px solid var(--color-border);border-radius:12px;padding:13px 15px;">')
-    out.append('      <span style="min-width:0;">')
-    out.append('        <span style="display:block;font-family:%s;font-size:15px;font-weight:900;'
-               'margin-bottom:2px;">错题本</span>' % DISPLAY)
-    out.append('        <span style="display:block;font-size:12px;color:var(--color-muted-2);'
-               'line-height:1.6;">做错的题自动收进来，随时能挑出来重做</span>')
-    out.append("      </span>")
-    out.append('      <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>')
-    out.append("    </a>")
     out.append(TIKU_END)
     return "\n".join(out)
 
@@ -1167,16 +1195,22 @@ def build_block(subjects, items):
     「接着练什么」和每科的门面，其余一律不在首页罗列。
     """
     out = [START]
-    out += build_console(subjects, items, base="/lianxi/")
+    out += build_console(subjects, items, base="/lianxi/", filters=True)
 
     out.append('    <div style="display:flex;align-items:baseline;justify-content:space-between;'
                'margin:16px 0 2px;">')
     out.append('      <span id="lianxi-list-title" style="font-family:%s;font-size:16px;'
                'font-weight:900;">全部材料</span>' % DISPLAY)
-    out.append('      <a href="/lianxi/" style="font-size:12.5px;color:var(--color-brand);">'
-               '按科分节 →</a>')
     out.append("    </div>")
     out += build_home_rows(subjects, items)
+    # 通往 /lianxi/ 的唯一出口。原来它在清单表头，跟「换一份」「全部 44」
+    # 三个措辞挤在首屏、指同一个地方；挪到清单末尾，翻完了才问要不要换个翻法。
+    out.append('    <a href="/lianxi/" style="display:flex;align-items:center;'
+               'justify-content:space-between;gap:10px;margin-top:14px;padding:12px 14px;'
+               'background:var(--color-paper-2);border:1px solid var(--color-border);'
+               'border-radius:12px;font-size:13px;color:var(--color-ink-2);">'
+               '<span>按科分节看全部 %d 份</span>'
+               '<span style="flex-shrink:0;color:var(--color-muted-5);">→</span></a>' % len(items))
     out += build_order(subjects, items)
     out.append(END)
     return "\n".join(out)
