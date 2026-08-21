@@ -42,15 +42,29 @@
     s = String(s).replace(/[！-～]/g, function (ch) {
       return String.fromCharCode(ch.charCodeAt(0) - 0xFEE0);
     });
-    return s
+    s = s
       .replace(/\s+/g, '')
+      .replace(/^答[:：]?/, '')
+      .replace(/[。．.]+$/, '')
       .replace(/[，、；;]/g, ',')
       .replace(/[：]/g, ':')
       .replace(/[−–—]/g, '-')
       .replace(/[×✕]/g, '*')
       .replace(/[÷]/g, '/')
-      .replace(/。$/, '')
+      .replace(/根号|sqrt/gi, '√')
+      .replace(/派|pi/gi, 'π')
+      .replace(/<=/g, '≤')
+      .replace(/>=/g, '≥')
+      .replace(/度$/, '°')
       .toLowerCase();
+    // 「r=4」和「4」算同一个答案，等号右边才是要判的量。
+    // 这一段连同上面五条都是从 assets/practice.js 的 normAnswer 搬过来的：
+    // 同一个学生写「根号3」，不该在练习页判对、在题库判错。
+    if (s.indexOf('=') > -1 && s.split('=').length === 2) {
+      var rhs = s.split('=')[1];
+      if (rhs) { return rhs; }
+    }
+    return s;
   }
 
   function matches(input, accept) {
@@ -132,6 +146,11 @@
   }
 
   // —— 小工具 ——
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c];
+    });
+  }
   function el(tag, style, html) {
     var n = document.createElement(tag);
     if (style) { n.setAttribute('style', style); }
@@ -153,6 +172,8 @@
     try { accept = JSON.parse(node.getAttribute('data-accept') || '[]'); } catch (e) {}
     var options = [];
     try { options = JSON.parse(node.getAttribute('data-options') || '[]'); } catch (e) {}
+    var check = [];
+    try { check = JSON.parse(node.getAttribute('data-check') || '[]'); } catch (e) {}
     var stemNode = node.querySelector('.ft-stem');
     return {
       node: node,
@@ -165,6 +186,8 @@
       answer: node.getAttribute('data-answer') || '',
       accept: accept,
       options: options,
+      check: check,
+      checkTip: node.getAttribute('data-check-tip') || '',
       stemText: stemNode ? (stemNode.textContent || '').trim().slice(0, 120) : '',
       details: node.querySelector('details'),
       answered: false
@@ -257,7 +280,64 @@
     return box;
   }
 
+  // 解答题带 check 时，先填最终答案让机器判，判不了的（证明、说理）才退回自评。
+  // 形状跟 /lianxi/ 的例题一样：check: [{label, accept}]，一问一个空。
+  function buildSolveCheck(q) {
+    var wrap = el('div', 'margin-top:12px;');
+    wrap.appendChild(el('div', 'font-size:12.5px;color:' + C.sub + ';margin-bottom:8px;',
+      '先自己算，把结果填进来'));
+    var inputs = [];
+    q.check.forEach(function (b) {
+      var row = el('div', 'display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap;');
+      row.appendChild(el('span', 'font-size:13px;color:' + C.sub + ';flex:none;', esc(b.label || '答案')));
+      var input = el('input', 'flex:1;min-width:120px;font:inherit;font-size:15px;padding:8px 11px;' +
+        'border:1px solid ' + C.line + ';border-radius:8px;background:' + C.paper + ';color:' + C.ink + ';');
+      input.type = 'text';
+      input.setAttribute('inputmode', 'text');
+      row.appendChild(input);
+      inputs.push({ el: input, accept: b.accept || [], label: b.label || '答案' });
+      wrap.appendChild(row);
+    });
+
+    var row2 = el('div', 'display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;');
+    var go = btn('对答案', 'background:' + C.ink + ';color:#FAF9F6;border-color:' + C.ink + ';font-weight:700;');
+    var give = btn('不会，看解析', 'color:' + C.sub + ';');
+
+    function judge() {
+      var right = 0, miss = [];
+      inputs.forEach(function (b) {
+        var ok = matches(b.el.value, b.accept);
+        b.el.disabled = true;
+        b.el.style.borderColor = ok ? C.ok : C.bad;
+        if (ok) { right++; }
+        else { miss.push(b.label + ' ' + (b.accept[0] || '')); }
+      });
+      go.disabled = true; give.disabled = true;
+      var all = right === inputs.length;
+      settle(q, all, all ? (inputs.length > 1 ? inputs.length + ' 问全对 ✓' : '答对了 ✓')
+                         : '对 ' + right + ' / ' + inputs.length + '　正确答案：' + miss.join('；'));
+    }
+    go.onclick = judge;
+    give.onclick = function () {
+      inputs.forEach(function (b) { b.el.disabled = true; });
+      go.disabled = true; give.disabled = true;
+      settle(q, false, '这道进错题本了，过几天再做一次');
+    };
+    inputs.forEach(function (b) {
+      b.el.addEventListener('keydown', function (e) { if (e.key === 'Enter') { judge(); } });
+    });
+
+    row2.appendChild(go); row2.appendChild(give);
+    wrap.appendChild(row2);
+    if (q.checkTip) {
+      wrap.appendChild(el('div', 'font-size:11.5px;color:' + C.sub + ';margin-top:8px;line-height:1.7;',
+        esc(q.checkTip)));
+    }
+    return wrap;
+  }
+
   function buildSolve(q) {
+    if (q.check && q.check.length) { return buildSolveCheck(q); }
     var wrap = el('div', 'margin-top:12px;');
     var hint = el('div', 'font-size:12.5px;color:' + C.sub + ';margin-bottom:8px;',
       '先在草稿纸上做完，再展开解析对照，然后如实选一个：');

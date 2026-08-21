@@ -382,6 +382,8 @@
       .replace(/[÷]/g, '/')
       .replace(/根号|sqrt/gi, '√')
       .replace(/派|pi/gi, 'π')
+      .replace(/<=/g, '≤')
+      .replace(/>=/g, '≥')
       .replace(/度$/, '°')
       .toLowerCase();
     /* 「r=4」和「4」算同一个答案：等号右边才是要判的量 */

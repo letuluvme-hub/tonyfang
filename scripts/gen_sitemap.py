@@ -56,6 +56,26 @@ def practice_pages():
             for i in reg["items"]]
 
 
+def math_pages():
+    """数学题库读 data/questions/*.json，加题不用改本文件。
+
+    这些页面本来就返回 200，也是 11 篇博客数学帖 canonical 指向的规范页，
+    只是一直没进 sitemap，等于做好了没提交。/math/review/ 是 noindex 的
+    错题本，不进。
+    """
+    import glob
+    qdir = os.path.join(ROOT, "data/questions")
+    if not os.path.isdir(qdir):
+        return []
+    out = [("math/index.html", "/math/", "weekly", "0.9"),
+           ("math/diagnostic/index.html", "/math/diagnostic/", "monthly", "0.8")]
+    for path in sorted(glob.glob(os.path.join(qdir, "*.json"))):
+        t = json.loads(io.open(path, encoding="utf-8").read())
+        out.append(("math/%s/index.html" % t["topic"],
+                    "/math/%s/" % t["topic"], "monthly", "0.7"))
+    return out
+
+
 def lastmod(path):
     """取该文件最后一次提交的日期；拿不到（新文件未提交）就用文件 mtime。"""
     try:
@@ -77,7 +97,7 @@ def main():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     missing = []
-    for src, url, freq, prio in PAGES + blog_pages() + practice_pages():
+    for src, url, freq, prio in PAGES + blog_pages() + practice_pages() + math_pages():
         if not os.path.exists(os.path.join(ROOT, src)):
             missing.append(src)
             continue

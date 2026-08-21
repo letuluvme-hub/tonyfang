@@ -235,6 +235,12 @@ def question_card(q, seq):
     elif q["type"] == "choice":
         attrs.append('data-answer="%s"' % esc(q.get("answer", "")))
         attrs.append("data-options='%s'" % attr_json(q.get("options", [])))
+    elif q["type"] == "solve" and q.get("check"):
+        # 解答题也能客观判的那部分：一问一个空，形状跟 /lianxi/ 的例题一样。
+        # 证明题、要讲道理的问答不要加 check，机器判不了，硬判把对的判成错更糟。
+        attrs.append("data-check='%s'" % attr_json(q["check"]))
+        if q.get("checkTip"):
+            attrs.append('data-check-tip="%s"' % esc(q["checkTip"]))
 
     steps = "".join(
         '<p style="margin:0 0 7px;">%s</p>' % s for s in q.get("analysis", []))
@@ -711,6 +717,16 @@ def audit(topics):
                 problems.append("%s：缺题干" % qid)
             if not q.get("analysis"):
                 problems.append("%s：缺解析" % qid)
+            if q.get("difficulty") not in DIFF_W:
+                problems.append("%s：difficulty 只能是 1/2/3，现在是 %r"
+                                % (qid, q.get("difficulty")))
+            for k, b in enumerate(q.get("check") or []):
+                if not isinstance(b, dict) or not b.get("accept"):
+                    problems.append("%s：check 第 %d 空缺 accept" % (qid, k + 1))
+                elif any(not str(a).strip() for a in b["accept"]):
+                    problems.append("%s：check 第 %d 空的 accept 里有空串" % (qid, k + 1))
+            if q["type"] != "solve" and q.get("check"):
+                problems.append("%s：check 只给解答题用，填空题写 accept" % qid)
             if q["type"] == "fill" and not q.get("accept"):
                 problems.append("%s：填空题缺 accept 列表" % qid)
             if q["type"] == "choice" and not q.get("options"):
@@ -728,9 +744,20 @@ def audit(topics):
 # 写成 assets/power-table.js 发给前端，**前端不许硬编码满分权重**：
 # 以后给解答题补了客观空、或者加了题，重跑这个脚本，所有分值自动跟着变。
 DIFF_W = {1: 1.0, 2: 2.0, 3: 4.0}      # 一道压轴顶四道基础
-EVIDENCE_C = {"fill": 1.0}             # 机器判得准的算满分
-SELF_C = 0.7                           # 解答题只能学生自评，打七折
+OBJECTIVE_C = 1.0                      # 机器判得准的算满分
+SELF_C = 0.7                           # 只能学生自评的打七折
 MIN_TESTED = 15                        # 做够这些题才给数字，不够就说不够
+
+
+def evidence_c(q):
+    """这道题机器判得了吗。判据是「有没有客观空」，不是题型。
+
+    填空和选择天然判得了；解答题补上 check 之后也判得了，那一道当场从 0.7 升到 1.0。
+    所以给压轴题补客观空是能直接提分的活儿，补一道升一道，前端一行不用改。
+    """
+    if q["type"] in ("fill", "choice"):
+        return OBJECTIVE_C
+    return OBJECTIVE_C if q.get("check") else SELF_C
 
 
 def power_table(topics):
@@ -739,7 +766,7 @@ def power_table(topics):
     for t in topics:
         for it in t["questions"]:
             w = DIFF_W[it["difficulty"]]
-            c = EVIDENCE_C.get(it["type"], SELF_C)
+            c = evidence_c(it)
             q[it["id"]] = [w, c, t["topic"], t["module"]]
             by_diff[it["difficulty"]] += w * c
     total = sum(by_diff.values())
