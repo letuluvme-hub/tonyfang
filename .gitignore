@@ -11,5 +11,7 @@ assets/fonts/src/
 !.design-chan/*.dc.html
 .design-home-app/*.html
 !.design-home-app/*.dc.html
+# 版式核对时 Playwright 截的图，看完就没用了
+.design-home-app/shot-*.png
 .design-daoyou/*.html
 !.design-daoyou/*.dc.html
