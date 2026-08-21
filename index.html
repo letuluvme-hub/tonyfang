@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 fill=%27%23B5442E%27/%3E%3Ctext x=%2750%27 y=%2774%27 font-size=%2764%27 text-anchor=%27middle%27 fill=%27%23FAF9F6%27 font-family=%27serif%27 font-weight=%27900%27%3E拓%3C/text%3E%3C/svg%3E">
 <title>上海中考边读边练 · 44 份练习材料免费用 · 方拓工作室</title>
-<meta name="description" content="方拓一人工作室（上海）：44 份中考练习材料免费用，文言文和英语点词看注释，数理化例题先自己做再看分步解答。五科复习方法 16 篇全部公开，照着练不花钱。练不动的地方再找我，第一次学情诊断免费。">
+<meta name="description" content="语数英物化 44 份上海中考练习材料加 88 道数学题库，点开就能做，不用注册也不收费。文言文和英语点词看注释，数理化例题先自己做再展开分步解答，数学题填了答案当场判对错，练过的都汇总在我的看板。">
 <meta name="keywords" content="上海中考,中考练习材料,文言文阅读练习,中考英语阅读,初中数理化例题,初中化学练习,上海中考辅导,初三一对一,中考学习方法,方拓">
 <meta property="og:title" content="上海中考边读边练 · 44 份练习材料免费用 · 方拓工作室">
-<meta property="og:description" content="文言文、英语晨读和数理化例题，点开就能练，不用注册；五科复习方法全部公开。练不动的地方带上卷子来，第一次学情诊断免费。">
+<meta property="og:description" content="44 份练习材料加 88 道数学题库，点开就能做，不用注册也不收费。答案和解析收在按钮后面，先自己做完再对，做过的都汇总在我的看板。">
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://fangtuo.top/">
@@ -342,23 +342,10 @@ table,
 /* 页脚「业务之外写的」那行：安静地待着，hover 才亮起来 */
 .aside-link{transition:color var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out);}
 .aside-link:hover{color:var(--color-tutoring) !important;border-bottom-color:var(--color-tutoring) !important;}
-@keyframes pulse-cta{0%,100%{transform:scale(1);}50%{transform:scale(1.02);}}
-
-/* 评价轮播的指示点与暂停键。
-   指示点原来是三个带 transition:all 0.3s 的 <div> —— all 会把焦点环一起animate，
-   而且 div 键盘根本够不到。现在是 <button>，过渡写明属性。
-   这里动的是 width 不是 transform：选中的点要从 6px 圆点抻成 18px 长条，
-   scaleX 会把 3px 圆角一起拉成椭圆，形状就变了。三个 6px 元素的重排可以忽略。 */
-.review-dot{width:6px;height:6px;padding:0;border:0;border-radius:3px;background:var(--color-border-5);cursor:pointer;
-  transition:width var(--dur-base) var(--ease-out),background-color var(--dur-base) var(--ease-out);}
-.review-dot[aria-current="true"]{width:18px;background:var(--color-brand);}
-.review-toggle{display:flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:0;
-  border-radius:50%;background:none;color:var(--color-muted-3);cursor:pointer;
-  transition:color var(--dur-base) var(--ease-out);}
-.review-toggle:hover{color:var(--color-brand);}
-
-/* .symptoms 那张「你正卡在哪」的清单随辅导板块一起搬去 /tutoring 了，
-   首页只留一句话加一个入口，所以这里的样式也删掉。tutoring.html 有自己的一份。 */
+/* 首页正文只讲产品，评价轮播和转发钩子 2026-08-21 一起删了，它们的样式
+   （.review-dot、.review-toggle、@keyframes pulse-cta）也跟着删。
+   .symptoms 那张「你正卡在哪」的清单更早随辅导板块搬去 /tutoring，
+   tutoring.html 有自己的一份。 */
 </style>
 </head>
 <body>
@@ -370,7 +357,6 @@ table,
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</div>
     </div>
     <div style="display:flex;align-items:center;gap:14px;">
-      <a href="#wechat" data-cta="nav" style="font-size:13px;background:var(--color-ink);color:var(--color-paper);padding:7px 14px;border-radius:999px;">免费咨询</a>
       <button type="button" id="menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="menu-panel" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;cursor:pointer;padding:8px 0 8px 4px;background:none;border:0;">
         <div style="width:20px;height:1.5px;background:var(--color-ink);"></div>
         <div style="width:13px;height:1.5px;background:var(--color-ink);"></div>
@@ -408,8 +394,25 @@ table,
        关掉 JS 三十四条全在页面上。 -->
   <div id="lianxi" style="scroll-margin-top:64px;padding:18px 22px 12px;">
     <h1 style="margin:0 0 6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;line-height:1.35;font-weight:900;">上海中考边读边练</h1>
-    <p style="margin:0 0 4px;font-size:14px;color:var(--color-muted);line-height:1.7;">语数英物化的练习材料，点开就能做，不用注册也不收费。答案和解析收在按钮后面，先自己做完再对。</p>
-    <p style="margin:0 0 12px;font-size:12.5px;color:var(--color-muted-3);line-height:1.7;">练不动的地方我来带，<a href="#wechat" data-cta="hero" style="color:var(--color-brand);font-weight:700;">第一次学情诊断免费</a>。</p>
+    <p style="margin:0 0 12px;font-size:14px;color:var(--color-muted);line-height:1.7;">语数英物化五科的练习材料放在这里，点开就能做，不用注册也不收费。</p>
+
+    <!-- 怎么用：首屏第一件事是把产品讲清楚。三步对应下面三块可点的东西
+         （诊断卡 / 课程表 / 看板卡），读者照着往下滑就能走完一遍。 -->
+    <div style="border:1px solid var(--color-border-2);background:var(--color-white);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
+      <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:1px;color:var(--color-muted-3);margin-bottom:8px;">怎么用</div>
+      <div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--color-rule);">
+        <span aria-hidden="true" style="flex-shrink:0;font-family:var(--font-mono);font-size:11px;color:var(--color-brand);line-height:1.9;">1</span>
+        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-ink-2);line-height:1.75;">先做一份数学诊断。20 题约 25 分钟，交卷就知道哪几块薄弱。</span>
+      </div>
+      <div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--color-rule);">
+        <span aria-hidden="true" style="flex-shrink:0;font-family:var(--font-mono);font-size:11px;color:var(--color-brand);line-height:1.9;">2</span>
+        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-ink-2);line-height:1.75;">按科挑材料做。英语和文言文点一下词就出注释，数理化例题的分步解答收在按钮后面，自己做完再展开，数学题库填了答案当场判对错。</span>
+      </div>
+      <div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid var(--color-rule);">
+        <span aria-hidden="true" style="flex-shrink:0;font-family:var(--font-mono);font-size:11px;color:var(--color-brand);line-height:1.9;">3</span>
+        <span style="flex:1;min-width:0;font-size:13px;color:var(--color-ink-2);line-height:1.75;">做过的题和练过的材料记在这台设备上，回到我的看板能看到每科练到哪了。</span>
+      </div>
+    </div>
 
     <!-- 诊断 → 练 → 看板，这三步是站里的主线，所以放在课程表前面。
          右边那张卡的数字由页尾的脚本读 localStorage 填，没记录时它写「还没有记录」，
@@ -540,10 +543,6 @@ table,
         <span style="font-size:13.5px;color:var(--color-ink-2);">五科自学方法与升学</span>
         <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">32 篇</span>
       </a>
-      <a href="/tutoring" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--color-border-2);">
-        <span style="font-size:13.5px;color:var(--color-ink-2);">一对一辅导</span>
-        <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">服务页</span>
-      </a>
       <a href="/blog/" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid var(--color-border-2);">
         <span style="font-size:13.5px;color:var(--color-ink-2);">全部文章</span>
         <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">47 篇</span>
@@ -551,61 +550,37 @@ table,
     </div>
   </div>
 
-  <div style="padding:26px 22px 0;">
-    <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:20px;font-weight:900;line-height:1.45;">初中这几年，先教会孩子自己学。</div>
-    <div style="font-size:13px;color:var(--color-muted-2);margin-top:6px;">材料照着练不花钱。练到卡住的地方，再找我。</div>
-  </div>
+  <!-- 用过之后再讲人和服务：首页正文只讲产品，「我是谁」和辅导入口一律排在
+       课程表、参考资料后面。读者先把材料用起来，练到卡住再往下看这一节。
+       2026-08-21 之前这里是主张一句 + 我是谁卡 + 评价轮播 + 转发钩子四块，
+       评价和转发钩子是冲着转化去的，跟「先把产品讲清楚」拧着，一起删了。 -->
+  <div style="padding:30px 22px 0;">
+    <div style="border-top:1px solid var(--color-border-2);padding-top:20px;">
+      <h2 style="margin:0 0 6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:900;line-height:1.45;">练不动的地方</h2>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--color-muted-2);line-height:1.75;">这些材料是我一个人写的。照着练不花钱，练到卡住的地方可以来问我。</p>
 
-  <!-- 我是谁：首页只留这一张入口卡。学历、中考成绩、证书、合作方式原来都摊在这里，
-       2026-08-21 整体搬去 /about。首页先把练习材料给出去，想知道背后是谁的人点进去看。 -->
-  <div style="padding:22px 22px 0;">
-    <a href="/about" data-cta="about" style="display:flex;gap:12px;align-items:center;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px 16px;">
-      <span style="flex:1;min-width:0;">
-        <span style="display:block;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15.5px;font-weight:900;margin-bottom:3px;">我是谁</span>
-        <span style="display:block;font-size:12.5px;color:var(--color-muted-2);line-height:1.6;">这些材料是我一个人写的。想看我自己怎么考过来的、平时接哪几类活，点进来。</span>
-      </span>
-      <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
-    </a>
-  </div>
+      <a href="/about" data-cta="about" style="display:flex;gap:12px;align-items:center;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px 16px;margin-bottom:8px;">
+        <span style="flex:1;min-width:0;">
+          <span style="display:block;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15.5px;font-weight:900;margin-bottom:3px;">我是谁</span>
+          <span style="display:block;font-size:12.5px;color:var(--color-muted-2);line-height:1.6;">我自己怎么考过来的、平时接哪几类活，都写在这页。</span>
+        </span>
+        <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
 
-  <div style="padding:8px 22px 30px;">
-    <section id="reviews" aria-roledescription="轮播" aria-label="客户评价" style="background:var(--color-paper-2);border-radius:12px;padding:20px 20px 16px;position:relative;">
-      <div aria-hidden="true" style="position:absolute;right:14px;top:14px;width:24px;height:24px;border:1px solid #D9BFB6;color:var(--color-brand);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:11px;display:flex;align-items:center;justify-content:center;">印</div>
-      <p id="review-text" style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16.5px;color:#3A3831;line-height:1.7;padding-right:30px;">孩子数学从 70 分提到 92 分，还学会了自己安排复习。</p>
-      <!-- 加了暂停键之后这一行在 320px 下会顶到署名换行，所以间距收紧并改成底对齐：
-           万一署名真换了两行，指示点和暂停键仍贴着最后一行，不会飘在中间。 -->
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:8px;">
-        <div id="review-who" style="font-size:12.5px;color:var(--color-muted-3);min-width:0;"><span id="review-tag" style="display:inline-block;font-size:10.5px;color:var(--color-tutoring);background:#EDE4D6;border-radius:4px;padding:1px 6px;margin-right:6px;">数学</span>—— 初二学生家长</div>
-        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;padding-bottom:2px;">
-          <div id="review-dots" style="display:flex;gap:6px;">
-            <button type="button" class="review-dot" aria-current="true" aria-label="第 1 条，共 3 条"></button>
-            <button type="button" class="review-dot" aria-label="第 2 条，共 3 条"></button>
-            <button type="button" class="review-dot" aria-label="第 3 条，共 3 条"></button>
-          </div>
-          <button type="button" id="review-toggle" class="review-toggle" aria-label="暂停自动播放">
-            <svg width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/></svg>
-          </button>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- 转发钩子：流量几乎全部来自微信里被转发，给转发这个动作一个明确入口 -->
-  <div style="padding:8px 22px 4px;">
-    <div style="background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:12px;padding:16px 18px;display:flex;align-items:center;gap:14px;">
-      <div style="flex:1;">
-        <div style="font-size:14.5px;font-weight:700;margin-bottom:3px;">身边有正为中考发愁的家长？</div>
-        <div style="font-size:12.5px;color:var(--color-tutoring-deep);line-height:1.6;">转给他，五科方法和免费学情诊断都在这。</div>
-      </div>
-      <button id="share-btn" type="button" style="flex-shrink:0;background:var(--color-tutoring);color:var(--color-paper);border:0;border-radius:999px;padding:10px 16px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;">转发</button>
+      <a href="/tutoring" data-cta="tutoring" style="display:flex;gap:12px;align-items:center;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px 16px;">
+        <span style="flex:1;min-width:0;">
+          <span style="display:block;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15.5px;font-weight:900;margin-bottom:3px;">一对一辅导</span>
+          <span style="display:block;font-size:12.5px;color:var(--color-muted-2);line-height:1.6;">带着做题和讲卷子，怎么排课、怎么收费写在服务页，第一次学情诊断免费。</span>
+        </span>
+        <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
+      </a>
     </div>
-    <div id="share-tip" style="display:none;font-size:12px;color:var(--color-tutoring);text-align:center;margin-top:8px;"></div>
   </div>
 
   <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:36px 22px;text-align:center;position:relative;overflow:hidden;">
     <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:180px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
     <div style="position:relative;">
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:24px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">聊一下，不花钱。</div>
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">带上卷子来问我</div>
       <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:20px;">长按识别二维码 · 备注来意</div>
       <div style="width:132px;margin:0 auto 14px;"><img src="assets/wechat-qr.png" alt="微信二维码" loading="lazy" decoding="async" style="display:block;width:132px;height:132px;border-radius:8px;background:var(--color-paper);" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="display:none;width:132px;height:132px;background:repeating-linear-gradient(45deg,var(--color-paper),var(--color-paper) 6px,var(--color-border-2) 6px,var(--color-border-2) 12px);border-radius:8px;align-items:center;justify-content:center;"><span style="font-family:monospace;font-size:11px;color:var(--color-muted-2);">微信二维码</span></div></div>
       <div style="font-size:13px;color:var(--color-border-6);margin-bottom:6px;">微信号：<span style="color:var(--color-paper);font-weight:700;letter-spacing:1px;">15900858511</span>（同手机号）<button class="copy-wx" style="margin-left:8px;font-size:11.5px;font-family:inherit;background:transparent;border:1px solid var(--color-muted);color:var(--color-border-6);padding:2px 10px;border-radius:999px;cursor:pointer;">复制</button></div>
@@ -666,75 +641,6 @@ table,
       toggle.focus();
     }
   });
-
-  // 首页整页只讲中考，三条评价也都收在中考里，论文和建站那两条挪走了。
-  // 标签换成这条评价说的是哪件事（科目 / 择校），家长扫一眼就知道跟自己家的情况对不对得上。
-  // 标签留两个字：320px 下三个字的标签会把署名挤到第二行，卡片高度跟着跳。
-  var reviews = [
-    { tag: '数学', text: '孩子数学从 70 分提到 92 分，还学会了自己安排复习。', who: '初二学生家长' },
-    { tag: '作文', text: '作文一直卡在 40 分上下，改了三次结构，一模考出 48。', who: '初三学生家长' },
-    { tag: '择校', text: '名额分配该报哪几所，他拿孩子的排名一条条算了一遍。', who: '初三学生家长' }
-  ];
-  var ri = 0;
-  var box = document.getElementById('reviews');
-  var textEl = document.getElementById('review-text');
-  var whoEl = document.getElementById('review-who');
-  var dots = document.getElementById('review-dots').children;
-  var toggle = document.getElementById('review-toggle');
-  var PAUSE_ICON = '<rect x="2" y="1.5" width="3" height="9" rx="1"/><rect x="7" y="1.5" width="3" height="9" rx="1"/>';
-  var PLAY_ICON = '<path d="M3 1.5 L10.5 6 L3 10.5 Z"/>';
-
-  function show(i) {
-    ri = i;
-    textEl.textContent = reviews[i].text;
-    whoEl.innerHTML = '<span style="display:inline-block;font-size:10.5px;color:var(--color-tutoring);background:#EDE4D6;border-radius:4px;padding:1px 6px;margin-right:6px;">' + reviews[i].tag + '</span>—— ' + reviews[i].who;
-    for (var k = 0; k < dots.length; k++) {
-      // 宽度和颜色交给 CSS 的 [aria-current] 选择器，这里只管状态，不写样式
-      if (k === i) { dots[k].setAttribute('aria-current', 'true'); }
-      else { dots[k].removeAttribute('aria-current'); }
-    }
-  }
-  function next() { show((ri + 1) % reviews.length); }
-
-  // WCAG 2.2.2：自动播放超过 5 秒的内容必须给读者一个停下来的办法。
-  // 三层：① 暂停键（真正的开关，点了就一直停着）② 鼠标悬停暂停
-  // ③ 键盘焦点进到卡片里暂停 —— 不然 Tab 到指示点时内容还在自己翻。
-  // 自动轮播是 JS 驱动的，CSS 的 prefers-reduced-motion 管不到，所以这里读一次：
-  // 系统开了「减弱动态效果」就默认停着，读者想看再自己点播放。
-  var userPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var timer = null;
-
-  function held() {
-    // 暂停键本身不算「读者正在看内容」：它在卡片内，点了播放焦点就落在它身上，
-    // 若把它也算进焦点暂停，按钮会显示成播放态却一直不动。
-    var f = document.activeElement;
-    var reading = box.contains(f) && f !== toggle;
-    return userPaused || box.matches(':hover') || reading;
-  }
-  function sync() {
-    clearInterval(timer);
-    timer = held() ? null : setInterval(next, 4500);
-    // 自动翻页时不播报，否则每 4.5 秒打断一次读屏；停下来之后由读者主导，
-    // 这时候的切换才值得播报。
-    textEl.setAttribute('aria-live', userPaused ? 'polite' : 'off');
-    toggle.setAttribute('aria-label', userPaused ? '播放自动轮播' : '暂停自动播放');
-    toggle.querySelector('svg').innerHTML = userPaused ? PLAY_ICON : PAUSE_ICON;
-  }
-
-  toggle.addEventListener('click', function () { userPaused = !userPaused; sync(); });
-  ['mouseenter', 'mouseleave', 'focusin', 'focusout'].forEach(function (ev) {
-    // focusout 先于新目标的 focusin 触发，直接读 activeElement 会短暂读到 body，
-    // 于是在卡片内部 Tab 时轮播会闪一下重启。放到下一个任务里再判就没这个问题。
-    box.addEventListener(ev, function () { setTimeout(sync, 0); });
-  });
-
-  for (var k = 0; k < dots.length; k++) {
-    (function (i) {
-      dots[i].addEventListener('click', function () { show(i); sync(); });
-    })(k);
-  }
-  show(0);
-  sync();
 })();
 </script>
 <script>
@@ -753,33 +659,6 @@ table,
         navigator.clipboard.writeText(t).then(done, fallback);
       } else { fallback(); }
     });
-  });
-})();
-</script>
-<script>
-/* 转发按钮：微信里没法用 JS 直接调起转发面板，只能引导点右上角「···」；
-   微信外优先用系统分享面板，再退回复制链接。 */
-(function () {
-  var btn = document.getElementById('share-btn');
-  var tip = document.getElementById('share-tip');
-  if (!btn) return;
-  var url = 'https://fangtuo.top/';
-  var title = '方拓 · 上海中考辅导：五科复习方法全部公开，第一次学情诊断免费';
-  function say(msg) { tip.textContent = msg; tip.style.display = 'block'; }
-  btn.addEventListener('click', function () {
-    if (window.__ftTrack) { window.__ftTrack('share_click'); }
-    if (/MicroMessenger/i.test(navigator.userAgent)) {
-      say('点右上角「···」→ 发送给朋友 / 分享到朋友圈');
-      return;
-    }
-    if (navigator.share) {
-      navigator.share({ title: title, url: url }).catch(function () {});
-      return;
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { say('网站链接已复制，粘贴发给朋友就行'); },
-        function () { say(url); });
-    } else { say(url); }
   });
 })();
 </script>
@@ -805,7 +684,6 @@ table,
 </script>
 <script src="assets/analytics.js" defer></script>
 <script src="assets/contact.js" defer></script>
-<script src="assets/cta-bar.js" defer></script>
 <script src="assets/practice.js" defer></script>
 </body>
 </html>

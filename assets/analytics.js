@@ -14,7 +14,7 @@
  *   wechat_open   —— 微信外点「打开微信」唤起 App
  *   tel_click     —— 点「直接打电话」
  *   qr_press      —— 长按二维码（想加但可能没加成）
- *   share_click   —— 点「转发给需要的人」
+ *   share_click   —— 点「转发给需要的人」（首页转发钩子 2026-08-21 已删，暂时没有页面在发这个事件）
  *   scroll_50 / scroll_90 —— 页面滚动深度
  *   article_read  —— 博客文章读完 75%
  *   service_click / blog_click —— 站内导流

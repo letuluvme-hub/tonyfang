@@ -43,7 +43,8 @@
     else if (/xiaohongshu|data/.test(path)) { m = msgs.research; }
     else { m = { t: '有类似的问题？', s: '聊 30 分钟，不花钱' }; }
   }
-  // 首页主推中考辅导，悬浮条跟着 hero 的口径走
+  // 首页 2026-08-21 起不引用本文件（首页正文只讲产品，不挂悬浮咨询条），
+  // 这条分支现在走不到，留着是防以后又有别的入口把首页路径带进来
   else if (path === '/' || /(^|\/)index\.html$/.test(path)) { m = msgs.tutoring; }
   else { m = { t: '先聊清楚再谈钱', s: '咨询免费 · 不合适不接单' }; }
 
