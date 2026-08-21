@@ -22,9 +22,9 @@
 <div style="width: 720px; min-height: 1280px; box-sizing: border-box; background: #FAF9F6; padding: 30px 34px 34px;">
 
   <div style="margin-bottom: 22px;">
-    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 1.5px; color: #A9A296; margin-bottom: 6px;">新增构件</div>
-    <h1 style="margin: 0 0 8px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 26px; font-weight: 900; color: #26251F;">首页 app 化要落的四个构件</h1>
-    <p style="margin: 0; font-size: 13.5px; line-height: 1.85; color: #4A473F; max-width: 560px;">颜色、字体、圆角、发丝线全部沿用 assets/tokens.css，没有新配色。下面四个是站里现在没有的东西，尺寸按 375px 版心量好，直接照着写内联样式即可。</p>
+    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 1.5px; color: #A9A296; margin-bottom: 6px;">已上线 · 2026-08-21</div>
+    <h1 style="margin: 0 0 8px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 26px; font-weight: 900; color: #26251F;">已上线的四个构件</h1>
+    <p style="margin: 0; font-size: 13.5px; line-height: 1.85; color: #4A473F; max-width: 560px;">方案 A 已经上线，下面四个构件是这次新加的东西，尺寸按 375px 版心量好。颜色、字体、圆角、发丝线全部沿用 assets/tokens.css，没有新配色。</p>
   </div>
 
   <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
@@ -123,13 +123,13 @@
   </div>
 
   <div class="cell" style="background: #F3F1EA;">
-    <h2 class="h" style="margin-bottom: 8px;">落地时动到哪些文件</h2>
+    <h2 class="h" style="margin-bottom: 8px;">实际动了哪些文件</h2>
     <table style="border-collapse: collapse; width: 100%;">
       <tr><td class="k" style="width: 210px; color: #26251F;">index.html</td><td class="k">header 换成应用栏，四块内容按标签分节，底部加标签栏</td></tr>
-      <tr><td class="k" style="color: #26251F;">scripts/gen_practice.py</td><td class="k">两个 practice 标记之间的清单要出「已练」状态位，科目分段的计数也从这里生成</td></tr>
+      <tr><td class="k" style="color: #26251F;">scripts/gen_practice.py</td><td class="k">清单改成 44 条按科轮流、行尾出「已练」；科目药丸和题库那张模块表也从这里生成</td></tr>
       <tr><td class="k" style="color: #26251F;">assets/practice.js</td><td class="k">下一份材料已经在算，补一个「换一份」；清单标记挪到行尾</td></tr>
-      <tr><td class="k" style="color: #26251F;">assets/shell.css</td><td class="k">加 .tabbar，跟 .shell 同宽，桌面档顶角 14px（照抄 #ft-cta-bar-inner 那条）</td></tr>
-      <tr><td class="k" style="color: #26251F;">assets/cta-bar.js</td><td class="k">首页本来就不挂悬浮条，标签栏不会跟它打架；其余页面不动</td></tr>
+      <tr><td class="k" style="color: #26251F;">assets/shell.css</td><td class="k">加 .tabbar / .shell-tabbed，跟 .shell 同宽，桌面档顶角 14px（照抄 #ft-cta-bar-inner 那条）</td></tr>
+      <tr><td class="k" style="color: #26251F;">assets/tabbar.css</td><td class="k">新增。按需内联，只发给带 .tabbar-inner 的页面，眼下就首页一个</td></tr><tr><td class="k" style="color: #26251F;">scripts/gen_css.py</td><td class="k">认版心从字面量 class="shell" 改成认 class 列表；新增 tabbar.css 的按需内联</td></tr>
     </table>
     <div style="margin-top: 12px; font-size: 12.5px; color: #6E6A62; line-height: 1.8;">关掉 JS 时四块内容全在页面上，标签栏退成四个锚点链接，跟现在的长页读起来一样。h1「上海中考边读边练」和正文文字都留在 DOM 里，标签不改 URL，收录不受影响。</div>
   </div>

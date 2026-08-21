@@ -39,12 +39,15 @@
         <div style="background: #26251F; border-radius: 14px; padding: 16px 18px 17px; color: #FAF9F6; position: relative; overflow: hidden;">
           <div aria-hidden="true" style="position: absolute; right: -14px; bottom: -34px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 108px; font-weight: 900; color: rgba(250,249,246,0.05); line-height: 1; pointer-events: none;">练</div>
           <div style="position: relative;">
-            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
-              <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 1px; color: #A9A296;">继续</span>
-              <span style="font-size: 12px; color: #A9A296;">英语 · 第 7 份</span>
+            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 5px;">
+              <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 1px; color: #A9A296;">我的练习</span>
+              <span style="font-size: 12px; color: #A9A296;">已练 9 / 44</span>
+              <span style="margin-left: auto; font-size: 11.5px; color: #A9A296; text-decoration: underline;">清空记录</span>
             </div>
-            <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 21px; font-weight: 900; line-height: 1.35; margin-bottom: 3px;">猫为什么摔不坏</div>
-            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #CFCABD; margin-bottom: 14px;">336 词 · 16 生词 · 3 题</div>
+            <!-- 大字只放固定短语，会变的材料名另起一行走正文字体：标题字体是自托管
+                 子集，44 个材料名里有 13 个带子集外的字，放进标题会一行两种字体 -->
+            <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 20px; font-weight: 900; line-height: 1.4;">接着练下一份</div>
+            <div style="font-size: 14px; color: #CFCABD; line-height: 1.6; margin-bottom: 13px;">猫为什么摔不坏</div>
             <div style="display: flex; align-items: center; gap: 10px;">
               <a href="#" style="display: inline-block; background: #B5442E; color: #FAF9F6; padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700; line-height: 1;">接着练 →</a>
               <a href="#" style="font-size: 12.5px; color: #CFCABD;">换一份</a>
@@ -93,8 +96,8 @@
       </a>
 
       <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px;">
-        <span style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 16px; font-weight: 900; color: #26251F;">按考纲模块</span>
-        <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #A9A296;">88 题 · 11 个知识点</span>
+        <span style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 16px; font-weight: 900; color: #26251F;">按模块分</span>
+        <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #A9A296;">108 题 · 12 个知识点</span>
       </div>
       <sc-for list="{{ modules }}" as="mod" hint-placeholder-count="5">
         <a href="#" class="rowlink">
@@ -122,45 +125,59 @@
     <!-- ── 看板 ─────────────────────────────── -->
     <sc-if value="{{ showKanban }}" hint-placeholder-val="{{ true }}">
     <div style="padding: 14px 18px 20px;">
+      <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 19px; font-weight: 900; color: #26251F; margin-bottom: 4px;">练到哪了</div>
+      <div style="font-size: 13px; color: #6E6A62; line-height: 1.75; margin-bottom: 14px;">做过的题和练过的材料记在这台设备上，不用注册，也没有账号。</div>
+
       <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px;">
         <sc-for list="{{ stats }}" as="st" hint-placeholder-count="3">
-          <div style="background: #FFFFFF; border: 1px solid #E0DCD1; border-radius: 12px; padding: 12px 10px 11px; text-align: center;">
-            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; font-weight: 600; color: #26251F; line-height: 1.1;">{{ st.n }}</div>
+          <div style="background: #FFFFFF; border: 1px solid #E0DCD1; border-radius: 12px; padding: 12px 8px 11px; text-align: center;">
+            <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; color: #26251F; line-height: 1.1;">{{ st.n }}</div>
             <div style="font-size: 11.5px; color: #8B8578; margin-top: 3px;">{{ st.label }}</div>
           </div>
         </sc-for>
       </div>
 
       <div style="background: #FFFFFF; border: 1px solid #E0DCD1; border-radius: 12px; padding: 14px 16px 12px; margin-bottom: 14px;">
-        <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 1px; color: #A9A296; margin-bottom: 10px;">各科练到哪了</div>
+        <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 1px; color: #A9A296; margin-bottom: 8px;">各科练到哪了</div>
         <sc-for list="{{ subjects }}" as="s" hint-placeholder-count="5">
           <div style="display: flex; align-items: center; gap: 9px; padding: 5px 0;">
             <span style="flex: none; width: 30px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 13px; font-weight: 900; color: #A8763E;">{{ s.name }}</span>
             <span style="flex: 1; height: 5px; border-radius: 3px; background: #ECE8DF; overflow: hidden; display: block;"><span style="{{ s.barStyle }}"></span></span>
-            <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #8B8578; width: 34px; text-align: right;">{{ s.n }}</span>
+            <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #8B8578; width: 38px; text-align: right;">{{ s.n }}</span>
           </div>
         </sc-for>
       </div>
 
-      <div style="background: #FFFFFF; border: 1px solid #E0DCD1; border-radius: 12px; padding: 14px 16px 4px;">
-        <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 1px; color: #A9A296; margin-bottom: 4px;">最近做的</div>
-        <sc-for list="{{ recent }}" as="r" hint-placeholder-count="3">
-          <a href="#" class="rowlink">
-            <span style="flex: 1; min-width: 0;">
-              <span style="display: block; font-size: 13px; line-height: 1.5; color: #3F3D36;">{{ r.title }}</span>
-              <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">{{ r.meta }}</span>
-            </span>
-            <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #B0A99B; padding-top: 2px;">{{ r.when }}</span>
-          </a>
-        </sc-for>
-      </div>
-      <div style="font-size: 11.5px; color: #A9A296; margin-top: 9px; padding: 0 2px; line-height: 1.7;">记录只存在这台设备上，换手机或清了浏览器数据就没了。不用注册，也没有账号。</div>
+      <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF; border: 1px solid #ECE8DF; border-radius: 12px; padding: 13px 15px; margin-bottom: 8px;">
+        <span style="min-width: 0;">
+          <span style="display: block; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #26251F; margin-bottom: 2px;">完整看板</span>
+          <span style="display: block; font-size: 12px; color: #8B8578; line-height: 1.6;">逐题的对错、每个知识点的战力分都在那页</span>
+        </span>
+        <span style="flex: none; color: #B0A99B; font-size: 13px;">→</span>
+      </a>
+      <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFFFFF; border: 1px solid #ECE8DF; border-radius: 12px; padding: 13px 15px;">
+        <span style="min-width: 0;">
+          <span style="display: block; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #26251F; margin-bottom: 2px;">错题本</span>
+          <span style="display: block; font-size: 12px; color: #8B8578; line-height: 1.6;">做错的题挑出来重做</span>
+        </span>
+        <span style="flex: none; color: #B0A99B; font-size: 13px;">→</span>
+      </a>
     </div>
     </sc-if>
 
     <!-- ── 我的 ─────────────────────────────── -->
     <sc-if value="{{ showWode }}" hint-placeholder-val="{{ true }}">
     <div style="padding: 14px 18px 20px;">
+      <div style="background: #FFFFFF; border: 1px solid #E0DCD1; border-radius: 12px; padding: 14px 16px; margin-bottom: 14px;">
+        <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; letter-spacing: 1px; color: #A9A296; margin-bottom: 8px;">怎么用</div>
+        <sc-for list="{{ steps }}" as="step" hint-placeholder-count="3">
+          <div style="display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid #ECE8DF;">
+            <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #B5442E; line-height: 1.9;">{{ step.n }}</span>
+            <span style="flex: 1; min-width: 0; font-size: 13px; color: #3F3D36; line-height: 1.75;">{{ step.t }}</span>
+          </div>
+        </sc-for>
+      </div>
+
       <div style="background: #FFFFFF; border: 1px solid #E6E2D8; border-radius: 12px; padding: 15px 16px; margin-bottom: 14px;">
         <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 16px; font-weight: 900; color: #26251F; margin-bottom: 5px;">这些材料是我一个人写的</div>
         <div style="font-size: 12.5px; color: #6E6A62; line-height: 1.8;">照着练不花钱，也不用注册。练到卡住的地方可以带着卷子来问我。</div>
@@ -320,12 +337,13 @@ class Component extends DCLogic {
         : 'flex: none; font-size: 13px; color: #B0A99B; line-height: 1.5;'
     }));
 
+    // 模块、知识点、题数取自 data/questions/，跟线上一致（108 题 / 12 个知识点）
     const MODULES = [
-      ['数与运算', '平方根立方根与实数 · 二次根式', 16, 6],
-      ['方程与代数', '整式与分式 · 代数与方程 · 列方程解应用题', 24, 8],
-      ['函数与分析', '函数', 8, 2],
-      ['图形与几何', '几何 · 相似与向量 · 勾股与三角比 · 图形运动', 32, 5],
-      ['数据整理与概率统计', '统计与概率', 8, 0]
+      ['数与运算', '二次根式 · 平方根、立方根与实数', 16, 6],
+      ['方程与代数', '代数与方程 · 方程组与列方程解应用题 · 整式、因式分解与分式', 24, 8],
+      ['函数与分析', '函数 · 二次函数', 24, 5],
+      ['图形与几何', '几何 · 相似三角形与平面向量 · 图形运动 · 勾股定理与锐角三角比', 32, 5],
+      ['数据整理与概率统计', '统计与概率', 12, 0]
     ];
     const modules = MODULES.map((m) => ({
       name: m[0], topics: m[1], n: m[3] + '/' + m[2],
@@ -354,12 +372,12 @@ class Component extends DCLogic {
       listTitle: sub === 'all' ? '全部材料' : chips.filter((c) => c.key === sub)[0].label,
       listCount: picked.length > 12 ? '前 12 份 · 共 ' + picked.length + ' 份' : '共 ' + picked.length + ' 份',
       stats: [{ n: '9', label: '练完材料' }, { n: '31', label: '做过题' }, { n: '5', label: '错题' }],
-      recent: [
-        { title: '相似三角形三模型', meta: '数学 · 3 道例题全展开', when: '今天' },
-        { title: '打游戏伤不伤脑子', meta: '英语 · 3 题全对', when: '昨天' },
-        { title: '杨震却金', meta: '语文 · 3 题错 1', when: '3 天前' }
-      ],
       refs: [{ name: '五科自学方法与升学', n: '32 篇' }, { name: '全部文章', n: '47 篇' }],
+      steps: [
+        { n: '1', t: '先做一份数学诊断。20 题约 25 分钟，交卷就知道哪几块薄弱。' },
+        { n: '2', t: '按科挑材料做。英语和文言文点一下词就出注释，数理化例题的分步解答收在按钮后面，数学题库填了答案当场判对错。' },
+        { n: '3', t: '做过的题和练过的材料记在这台设备上，回到看板能看到每科练到哪了。' }
+      ],
       goLianxi: () => this.setState({ tab: 'lianxi' }),
       goTiku: () => this.setState({ tab: 'tiku' }),
       goKanban: () => this.setState({ tab: 'kanban' }),
