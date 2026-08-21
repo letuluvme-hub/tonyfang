@@ -1,6 +1,16 @@
 {
-  "slug": "nanjing-road", "en": "Nanjing Road Pedestrian Street", "cn": "南京路步行街", "order": 5, "minutes": 3,
-  "skeleton": ["上海第一条马路", "为什么修到这里", "四大公司", "霓虹与老字号", "两头各是什么"],
+  "slug": "nanjing-road",
+  "en": "Nanjing Road Pedestrian Street",
+  "cn": "南京路步行街",
+  "order": 5,
+  "minutes": 3,
+  "skeleton": [
+    "上海第一条马路",
+    "为什么修到这里",
+    "四大公司",
+    "霓虹与老字号",
+    "两头各是什么"
+  ],
   "tip": "这条街没有单体建筑可讲，抓手是「变」。一百多年里它一直是上海最热闹的一条街，讲清楚每个年代热闹在什么地方就够了。",
   "paragraphs": [
     {
@@ -25,10 +35,48 @@
     }
   ],
   "words": [
-    {"w":"department store","ipa":"/dɪˈpɑːtmənt stɔː/","pos":"n.","cn":"百货公司","note":"讲四大公司必用。连锁店 chain store，购物中心 shopping mall，三个词分清楚。","eg":"Four great department stores opened within twenty years of one another."},
-    {"w":"counter","ipa":"/ˈkaʊntə/","pos":"n.","cn":"柜台","note":"讲老百货的格局时用。前台也叫 counter，办入住 check-in counter，带团天天要说。","eg":"restaurants, hotels and theatres stacked above the counters"},
-    {"w":"pedestrian","ipa":"/pəˈdestriən/","pos":"adj./n.","cn":"步行的；行人","note":"步行街 pedestrian street，人行道 pavement 或 sidewalk。提醒游客走人行道时用得上。","eg":"The pedestrian section we are on opened in 1999."},
-    {"w":"neon","ipa":"/ˈniːɒn/","pos":"n.","cn":"霓虹","note":"讲夜景的关键词。霓虹招牌 neon sign，被霓虹照亮 lit up by neon。","eg":"The neon here is not a recent decoration."},
-    {"w":"tram","ipa":"/træm/","pos":"n.","cn":"有轨电车","note":"英式说法，美式叫 streetcar。老上海的电车是讲城市交通史的好切口。","eg":"There is also a tram that runs the length of the street."}
-  ]
+    {
+      "w": "department store",
+      "ipa": "/dɪˈpɑːtmənt stɔː/",
+      "pos": "n.",
+      "cn": "百货公司",
+      "note": "讲四大公司必用。连锁店 chain store，购物中心 shopping mall，三个词分清楚。",
+      "eg": "Four great department stores opened within twenty years of one another."
+    },
+    {
+      "w": "counter",
+      "ipa": "/ˈkaʊntə/",
+      "pos": "n.",
+      "cn": "柜台",
+      "note": "讲老百货的格局时用。前台也叫 counter，办入住 check-in counter，带团天天要说。",
+      "eg": "restaurants, hotels and theatres stacked above the counters"
+    },
+    {
+      "w": "pedestrian",
+      "ipa": "/pəˈdestriən/",
+      "pos": "adj./n.",
+      "cn": "步行的；行人",
+      "note": "步行街 pedestrian street，人行道 pavement 或 sidewalk。提醒游客走人行道时用得上。",
+      "eg": "The pedestrian section we are on opened in 1999."
+    },
+    {
+      "w": "neon",
+      "ipa": "/ˈniːɒn/",
+      "pos": "n.",
+      "cn": "霓虹",
+      "note": "讲夜景的关键词。霓虹招牌 neon sign，被霓虹照亮 lit up by neon。",
+      "eg": "The neon here is not a recent decoration."
+    },
+    {
+      "w": "tram",
+      "ipa": "/træm/",
+      "pos": "n.",
+      "cn": "有轨电车",
+      "note": "英式说法，美式叫 streetcar。老上海的电车是讲城市交通史的好切口。",
+      "eg": "There is also a tram that runs the length of the street."
+    }
+  ],
+  "area": "",
+  "scope": "综合知识",
+  "scopeNote": "英语类现场考试把它放在综合知识问答的范围里，不在景点讲解的五个景区内。问答只有 1 题 5 分，讲三五句说清楚就够，不用按三分钟讲解准备。"
 }

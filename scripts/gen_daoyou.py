@@ -346,9 +346,14 @@ def build_subject(subj, subjects):
         out.append("""
   <div style="padding:26px 22px 0;">
     <h2 id="{ps}" style="scroll-margin-top:64px;font-family:{serif};font-size:19px;font-weight:900;margin:0 0 3px;">{i}. {pn}</h2>
-    <div style="font-family:{mono};font-size:11px;color:{muted3};margin-bottom:12px;">{nq} 题</div>
+    <div style="font-family:{mono};font-size:11px;color:{muted3};margin-bottom:12px;">{meta}</div>
 {facts}""".format(ps=esc(p["slug"]), serif=SERIF, mono=MONO, i=i, pn=esc(p["name"]),
-                  nq=len(p["questions"]), muted3=MUTED3, facts=facts_card(p["facts"])))
+                  meta=("没有题" if p.get("noQuiz") else "%d 题" % len(p["questions"])),
+                  muted3=MUTED3, facts=facts_card(p["facts"])))
+        if p.get("noQuiz"):
+            out.append("""
+      <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;margin-bottom:4px;">{why}</div>
+""".format(chip=AC_CHIP, muted2=MUTED2, why=esc(p.get("noQuizWhy", "这一节不出题。"))))
         for q in p["questions"]:
             seq += 1
             out.append(question_card(q, seq, slug, p["slug"]))
@@ -472,7 +477,7 @@ def build_index(subjects, spots, oral):
           <span style="font-family:{serif};font-size:16.5px;font-weight:700;">英语现场考试</span>
           <span class="dy-mod-n" style="font-family:{mono};font-size:11px;color:{muted5};flex-shrink:0;">{ns} 篇</span>
         </div>
-        <div style="font-size:12.5px;color:{muted2};margin-top:4px;line-height:1.6;">{ns} 篇上海景点英文讲解词、{nc} 张问答闪卡、评分六项拆解</div>
+        <div style="font-size:12.5px;color:{muted2};margin-top:4px;line-height:1.6;">机考流程、九项分值、{ns} 篇讲解词、{nc} 张问答闪卡</div>
         <div style="height:4px;background:{rule};border-radius:99px;margin-top:10px;overflow:hidden;"><span class="dy-mod-bar" style="display:block;height:100%;width:0;background:{ac};"></span></div>
       </a>""".format(ns=len(spots), nc=len(oral["cards"]), white=WHITE, rule=RULE,
                      serif=SERIF, mono=MONO, muted5=MUTED5, muted2=MUTED2, ac=AC))
@@ -512,20 +517,25 @@ def build_index(subjects, spots, oral):
 
 # ——————————————————————— 英语现场总览 ———————————————————————
 
+# 2026 年上海现场考试大纲（英语类）的分值构成。出处见 docs/daoyou-kaogang-2026.md。
 CRITERIA = [
-    ("礼仪规范", "Appearance and manners", "进门、问好、站姿，考官第一眼就在打分。"),
-    ("语言表达", "Language competence", "发音、连贯、用词准不准，比句子花不花哨重要。"),
-    ("景点讲解", "Site commentary", "抽签定题，英文讲，讲到点上还要收得住。"),
-    ("导游服务规范", "Service procedure", "接团、行程、送站的标准动作，用英文说出来。"),
-    ("应变能力", "Problem handling", "游客走丢、证件丢了、行程临时改，当场给处置顺序。"),
-    ("综合知识", "General knowledge", "上海和中国的常识，问到什么答什么，不知道也别硬编。"),
+    ("上海城市概况讲解", "1 题", "10 分", "城市定位、地理环境、历史沿革、面积人口、行政区划、市标市花、旅游资源、城市精神"),
+    ("上海文化旅游概况讲解", "1 题", "10 分", "红色文化、海派文化、江南文化三选一，讲总体概况就行，不用细讲某个知识点"),
+    ("景点讲解", "2 题", "20 分", "从外滩、人民广场、陆家嘴、豫园、玉佛寺五个景区里抽"),
+    ("综合知识问答", "1 题", "5 分", "一江一河、南京路步行街、徐家汇源、朱家角古镇、上海国际旅游度假区、石库门建筑等"),
+    ("导游服务规范", "1 题", "10 分", "地陪全陪领队的服务程序、讲解方法、各类团的接待技巧、集体间的合作"),
+    ("特殊问题处理与应变能力", "1 题", "5 分", "游客的个性化要求，以及漏接、误机、走失、丢证件、患病这类旅游故障"),
+    ("礼貌礼仪", "全程考核", "5 分", "礼貌用语、态度、着装、举止，从进场那一刻就开始算"),
+    ("口译", "中译外、外译中各 1 题", "20 分", "外译中要先朗读后口译，占五分之一，最容易被忽略"),
+    ("语言表达能力", "不单独出题", "25 分", "其中 10 分已计入讲解题，另 15 分是其他题目的语言综合得分"),
 ]
 
+AREAS = ["外滩景区", "人民广场景区", "陆家嘴景区", "豫园景区", "玉佛寺景区"]
 
 def build_english(spots, oral):
-    title = "英语导游现场考试 — 12 篇上海景点英文讲解词｜方拓"
-    desc = ("外语类导游资格现场考试怎么准备：评分六项逐条拆开，%d 篇上海景点英文讲解词"
-            "中英对照带词条，%d 张英文问答闪卡。免费，不用注册。"
+    title = "英语导游现场考试 — 机考流程、分值构成与景点讲解词｜方拓"
+    desc = ("2026 年上海现场考试外语类怎么考：机考流程、九项分值构成逐条拆开，"
+            "%d 篇上海景点英文讲解词中英对照带词条，%d 张英文问答闪卡。免费，不用注册。"
             % (len(spots), len(oral["cards"])))
     canon = BASE + "/daoyou/english/"
 
@@ -533,16 +543,49 @@ def build_english(spots, oral):
 
     out.append("""
   <div style="padding:20px 22px 6px;">
-    <h1 style="margin:0 0 10px;font-family:{serif};font-size:25px;line-height:1.45;font-weight:900;">英语现场考试<br>要开口的那几分钟</h1>
-    <div style="font-size:14px;color:{muted};line-height:1.8;">抽签、讲解、问答，全程英文。评分表上有六项，背熟的讲解词只管得住其中一项，剩下五项从你进门那一刻就开始算分。</div>
+    <h1 style="margin:0 0 10px;font-family:{serif};font-size:25px;line-height:1.45;font-weight:900;">英语现场考试<br>对着麦克风讲的那 25 分钟</h1>
+    <div style="font-size:14px;color:{muted};line-height:1.8;">按 2026 年上海现场考试大纲，这一科是机考。全程录制视频，考生佩戴收声麦克风，站立在指定区域读题并答题，题目当天由机考系统抽取。外语类答题时间不少于 25 分钟，满分 100 分，全程用英语作答。</div>
   </div>
-""".format(serif=SERIF, muted=MUTED))
 
-    out.append("""
   <div style="padding:16px 22px 0;">
     <div style="background:{tint};border:1px solid {chip};border-radius:12px;padding:16px;">
-      <div style="font-family:{serif};font-size:16px;font-weight:900;margin-bottom:4px;">抽签模拟</div>
-      <div style="font-size:12.5px;color:{deep};line-height:1.7;margin-bottom:12px;">按下去随机抽一个景点，掐三分钟，别看稿。</div>
+      <div style="font-family:{serif};font-size:16px;font-weight:900;margin-bottom:9px;">这一科怎么进行</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.8;color:{deep};"><span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:{ac};margin-top:10px;"></span><span style="flex:1;">机考，不是面对考官问答。屏幕上出题，你对着麦克风讲。</span></div>
+        <div style="display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.8;color:{deep};"><span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:{ac};margin-top:10px;"></span><span style="flex:1;">全程录像，站立答题，礼貌礼仪从进场那一刻就开始算分。</span></div>
+        <div style="display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.8;color:{deep};"><span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:{ac};margin-top:10px;"></span><span style="flex:1;">答题时间不少于 25 分钟，备考景区不少于 5 个。</span></div>
+        <div style="display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.8;color:{deep};"><span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:{ac};margin-top:10px;"></span><span style="flex:1;">考前用全国导游资格考试网上报名系统上海首页的在线模拟练习功能走一遍流程。</span></div>
+      </div>
+    </div>
+  </div>
+""".format(serif=SERIF, muted=MUTED, tint=AC_TINT, chip=AC_CHIP, deep=AC_DEEP, ac=AC))
+
+    rows = []
+    for cn, n, score, note in CRITERIA:
+        rows.append("""
+      <div style="background:{white};border:1px solid {rule};border-radius:10px;padding:12px 14px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+          <span style="font-size:14.5px;font-weight:700;line-height:1.5;">{cn}</span>
+          <span style="flex-shrink:0;font-family:{mono};font-size:12.5px;color:{ac};font-weight:700;">{score}</span>
+        </div>
+        <div style="font-family:{mono};font-size:11px;color:{muted3};line-height:1.5;margin-top:2px;">{n}</div>
+        <div style="font-size:12.5px;color:{muted};line-height:1.7;margin-top:6px;">{note}</div>
+      </div>""".format(white=WHITE, rule=RULE, mono=MONO, ac=AC, muted3=MUTED3, muted=MUTED,
+                       cn=esc(cn), n=esc(n), score=esc(score), note=esc(note)))
+    out.append("""
+  <div style="padding:24px 22px 0;">
+    <h2 style="font-family:{serif};font-size:18px;font-weight:900;margin:0 0 4px;">100 分是怎么分的</h2>
+    <div style="font-size:12.5px;color:{muted2};line-height:1.7;margin-bottom:12px;">照 2026 年上海现场考试大纲英语类的分值抄的。口译 20 分，两块概况讲解合起来 20 分，这三项加起来比景点讲解还多。</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">{rows}
+    </div>
+  </div>
+""".format(serif=SERIF, muted2=MUTED2, rows="".join(rows)))
+
+    out.append("""
+  <div style="padding:20px 22px 0;">
+    <div style="background:{tint};border:1px solid {chip};border-radius:12px;padding:16px;">
+      <div style="font-family:{serif};font-size:16px;font-weight:900;margin-bottom:4px;">抽一处练</div>
+      <div style="font-size:12.5px;color:{deep};line-height:1.7;margin-bottom:12px;">景点讲解 2 题从五个景区里抽。按下去随机给一处，掐三分钟，别看稿。</div>
       <div class="dy-draw-out" style="display:none;background:{white};border:1px solid {bd};border-radius:10px;padding:14px 16px;margin-bottom:10px;"></div>
       <button type="button" class="dy-draw dy-fold" style="width:100%;text-align:center;padding:12px;border:0;border-radius:8px;background:{ac};color:{paper};font-size:14.5px;font-weight:700;letter-spacing:1px;cursor:pointer;">抽一个景点</button>
     </div>
@@ -550,62 +593,89 @@ def build_english(spots, oral):
 """.format(tint=AC_TINT, chip=AC_CHIP, deep=AC_DEEP, white=WHITE, bd=AC_BD,
            ac=AC, paper=PAPER, serif=SERIF))
 
-    rows = []
-    for i, (cn, en, note) in enumerate(CRITERIA, 1):
-        rows.append("""
-      <div style="display:flex;gap:12px;align-items:flex-start;background:{white};border:1px solid {rule};border-radius:10px;padding:12px 14px;">
-        <span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;background:{tint};color:{ac};font-family:{mono};font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;">{i}</span>
-        <div style="flex:1;min-width:0;">
-          <div style="font-size:14.5px;font-weight:700;line-height:1.5;">{cn}</div>
-          <div style="font-size:12px;color:{muted3};line-height:1.5;margin-top:1px;">{en}</div>
-          <div style="font-size:12.5px;color:{muted};line-height:1.7;margin-top:5px;">{note}</div>
-        </div>
-      </div>""".format(white=WHITE, rule=RULE, tint=AC_TINT, ac=AC, mono=MONO,
-                       i=i, cn=cn, en=en, note=esc(note), muted3=MUTED3, muted=MUTED))
-    out.append("""
-  <div style="padding:24px 22px 0;">
-    <h2 style="font-family:{serif};font-size:18px;font-weight:900;margin:0 0 4px;">评分表上的六项</h2>
-    <div style="font-size:12.5px;color:{muted2};line-height:1.7;margin-bottom:12px;">各项占比以当年《导游服务能力》评分标准为准，这里只排了先后。</div>
-    <div style="display:flex;flex-direction:column;gap:8px;">{rows}
-    </div>
-  </div>
-""".format(serif=SERIF, muted2=MUTED2, rows="".join(rows)))
-
-    cards = []
-    for s in spots:
-        cards.append("""
-      <a href="/daoyou/english/{slug}/" class="dy-spot" data-spot="{slug}" style="display:flex;align-items:center;gap:12px;background:{white};border:1px solid {rule};border-radius:10px;padding:12px 14px;">
-        <span class="dy-spot-mark" style="flex-shrink:0;width:3px;height:34px;border-radius:2px;background:{bd2};"></span>
-        <span style="flex:1;min-width:0;">
-          <span style="display:block;font-size:14.5px;font-weight:700;line-height:1.45;">{en}</span>
-          <span style="display:block;font-size:13px;color:{muted2};line-height:1.5;">{cn}</span>
-        </span>
-        <span class="dy-spot-state" style="flex-shrink:0;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:{paper2};color:{muted3};">没动</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{border6}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"></polyline></svg>
-      </a>""".format(slug=esc(s["slug"]), white=WHITE, rule=RULE, bd2="#E0DCD1",
-                     en=esc(s["en"]), cn=esc(s["cn"]), serif=SERIF, muted2=MUTED2,
-                     paper2=PAPER2, muted3=MUTED3, border6=BORDER6))
+    def spot_card(sp):
+        return """
+        <a href="/daoyou/english/{slug}/" class="dy-spot" data-spot="{slug}" style="display:flex;align-items:center;gap:12px;background:{white};border:1px solid {rule};border-radius:10px;padding:12px 14px;">
+          <span class="dy-spot-mark" style="flex-shrink:0;width:3px;height:34px;border-radius:2px;background:#E0DCD1;"></span>
+          <span style="flex:1;min-width:0;">
+            <span style="display:block;font-size:14.5px;font-weight:700;line-height:1.45;">{en}</span>
+            <span style="display:block;font-size:13px;color:{muted2};line-height:1.5;">{cn}</span>
+          </span>
+          <span class="dy-spot-state" style="flex-shrink:0;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:{paper2};color:{muted3};">没动</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{border6}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>""".format(slug=esc(sp["slug"]), white=WHITE, rule=RULE, en=esc(sp["en"]),
+                       cn=esc(sp["cn"]), muted2=MUTED2, paper2=PAPER2, muted3=MUTED3,
+                       border6=BORDER6)
 
     out.append("""
   <div style="padding:26px 22px 0;">
-    <h2 style="font-family:{serif};font-size:18px;font-weight:900;margin:0 0 10px;">上海景点讲解词</h2>
+    <h2 style="font-family:{serif};font-size:18px;font-weight:900;margin:0 0 4px;">景点讲解的五个景区</h2>
+    <div style="font-size:12.5px;color:{muted2};line-height:1.7;margin-bottom:14px;">大纲给英语类划的就是这五个，2 题 20 分从这里出。</div>
     <div class="dy-spot-filter dy-fold" style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;"></div>
-    <div class="dy-spot-list" style="display:flex;flex-direction:column;gap:8px;">{cards}
+""".format(serif=SERIF, muted2=MUTED2))
+
+    in_scope = [sp for sp in spots if sp.get("scope") == "景点讲解"]
+    for area in AREAS:
+        got = [sp for sp in in_scope if sp.get("area") == area]
+        cards = "".join(spot_card(sp) for sp in got) or (
+            '\n        <div style="font-size:12.5px;color:%s;line-height:1.7;background:%s;'
+            'border:1px dashed %s;border-radius:10px;padding:12px 14px;">这个景区的讲解词还没写。</div>'
+            % (MUTED3, PAPER2, BORDER6))
+        out.append("""
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;">
+        <span style="font-family:{serif};font-size:15px;font-weight:700;">{area}</span>
+        <span style="flex-shrink:0;font-family:{mono};font-size:11px;color:{muted5};">{n}</span>
+      </div>
+      <div class="dy-spot-list" style="display:flex;flex-direction:column;gap:8px;">{cards}
+      </div>
     </div>
-    <div style="font-size:11.5px;color:{muted3};line-height:1.7;margin-top:12px;">这份清单照往年常考景点排的，报名后要拿当年上海考区的正式篇目对一遍再背。</div>
-  </div>
-""".format(serif=SERIF, cards="".join(cards), muted3=MUTED3))
+""".format(serif=SERIF, mono=MONO, muted5=MUTED5, area=esc(area),
+           n=("%d 篇" % len(got)) if got else "还没写", cards=cards))
+    out.append("  </div>\n")
+
+    by = {}
+    for sp in spots:
+        if sp.get("scope") != "景点讲解":
+            by.setdefault(sp.get("scope", "课外"), []).append(sp)
+    if by:
+        out.append("""
+  <div style="padding:14px 22px 0;">
+    <h2 style="font-family:{serif};font-size:18px;font-weight:900;margin:0 0 12px;">不在景点讲解范围里的</h2>
+""".format(serif=SERIF))
+        for scope, label in [("综合知识", "属于综合知识问答的范围，那一项只有 1 题 5 分，讲三五句说清楚就够"),
+                             ("课外", "英语类不考这几处，中文类考区的范围更宽。留着当背景知识和练口语的材料")]:
+            got = by.get(scope) or []
+            if not got:
+                continue
+            out.append("""
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;">
+        <span style="font-family:{serif};font-size:15px;font-weight:700;">{scope}</span>
+        <span style="flex-shrink:0;font-family:{mono};font-size:11px;color:{muted5};">{n} 篇</span>
+      </div>
+      <div style="font-size:12px;color:{muted3};line-height:1.65;margin-bottom:8px;">{label}</div>
+      <div class="dy-spot-list" style="display:flex;flex-direction:column;gap:8px;">{cards}
+      </div>
+    </div>
+""".format(serif=SERIF, mono=MONO, muted5=MUTED5, muted3=MUTED3, scope=esc(scope),
+           label=esc(label), n=len(got), cards="".join(spot_card(sp) for sp in got)))
+        out.append("  </div>\n")
 
     out.append("""
-  <div style="padding:24px 22px 0;">
+  <div style="padding:14px 22px 0;">
+    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">景区和篇目照 2026 年上海现场考试大纲英语类抄的。每年报名后要拿当年的大纲再对一遍。</div>
+  </div>
+
+  <div style="padding:20px 22px 0;">
     <a href="/daoyou/oral/" style="display:block;background:{ink};border-radius:12px;padding:18px;color:{paper};">
-      <div style="font-family:{serif};font-size:17px;font-weight:900;margin-bottom:8px;">讲完之后还有问答</div>
-      <div style="font-size:13px;color:{border6};line-height:1.8;margin-bottom:14px;">考官会顺着你讲的往下问，也会问跟景点没关系的。{n} 张闪卡按应变能力、服务规范、综合知识分好了，先自己答再翻参考。</div>
+      <div style="font-family:{serif};font-size:17px;font-weight:900;margin-bottom:8px;">服务规范加应变，一共 15 分</div>
+      <div style="font-size:13px;color:{border6};line-height:1.8;margin-bottom:14px;">导游服务规范 1 题 10 分，特殊问题处理与应变能力 1 题 5 分。{n} 张闪卡按类分好了，先自己答再翻参考。</div>
       <span style="display:block;text-align:center;padding:11px;border-radius:8px;background:{brand};color:{paper};font-size:14px;font-weight:700;">去看问答闪卡</span>
     </a>
   </div>
-""".format(ink=INK, paper=PAPER, serif=SERIF, border6=BORDER6, brand=BRAND,
-           n=len(oral["cards"])))
+""".format(chip=AC_CHIP, muted2=MUTED2, ink=INK, paper=PAPER, serif=SERIF,
+           border6=BORDER6, brand=BRAND, n=len(oral["cards"])))
 
     out.append(shell_close(2))
     return "".join(out)
@@ -650,15 +720,26 @@ def build_spot(spot, prev_s, next_s):
       <span style="background:{tint};border-radius:4px;padding:3px 9px;">建议 {min} 分钟</span>
       <span style="background:{tint};border-radius:4px;padding:3px 9px;">{wc} words</span>
       <span style="background:{tint};border-radius:4px;padding:3px 9px;">{nw} 个词条</span>
+      <span style="background:{scopeBg};color:{scopeFg};border-radius:4px;padding:3px 9px;">{scopeTag}</span>
     </div>
   </div>
 """.format(en=esc(spot["en"]), cn=esc(spot["cn"]), serif=SERIF, muted=MUTED,
            mono=MONO, ac=AC, tint=AC_TINT, min=spot.get("minutes", 3), wc=wc,
-           nw=len(spot["words"])))
+           nw=len(spot["words"]),
+           scopeTag=esc((spot.get("area") or spot.get("scope") or "").replace("景区", "") or "课外"),
+           scopeBg=(AC_TINT if spot.get("scope") == "景点讲解" else PAPER2),
+           scopeFg=(AC if spot.get("scope") == "景点讲解" else MUTED3)))
 
     sk = "".join('<span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;'
                  'background:%s;color:%s;">%s</span>' % (PAPER2, INK3, esc(k))
                  for k in spot["skeleton"])
+    if spot.get("scopeNote"):
+        out.append("""
+  <div style="padding:14px 22px 0;">
+    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">{note}</div>
+  </div>
+""".format(chip=AC_CHIP, muted2=MUTED2, note=esc(spot["scopeNote"])))
+
     out.append("""
   <div style="padding:16px 22px 0;">
     <div style="background:{white};border:1px solid {rule};border-radius:12px;padding:14px 16px;">
@@ -824,27 +905,27 @@ def build_oral(oral):
 def build_mock(subjects):
     n_q = sum(len(p["questions"]) for s in subjects for p in s["points"])
     title = "导游证笔试模拟卷 — 随机组卷、计时、交卷出分｜方拓"
-    desc = ("从 %d 道题里随机组一张卷，计时作答，交卷后出分并按四科给正确率，"
-            "错题自动进错题本。免费，不用注册。" % n_q)
+    desc = ("按 2026 年笔试大纲的题型配比组卷，判断 40、单选 90、多选 35，"
+            "满分 100 分，交卷出分并给出两科与三种题型的正确率。免费，不用注册。")
     canon = BASE + "/daoyou/moni/"
 
     out = [head(title, desc, canon, 2), shell_open(), sitenav("moni")]
     out.append("""
   <div style="padding:20px 22px 6px;">
     <h1 style="margin:0 0 10px;font-family:{serif};font-size:25px;line-height:1.45;font-weight:900;">模拟卷</h1>
-    <div style="font-size:14px;color:{muted};line-height:1.8;">一个知识点一个知识点地刷，刷完还是不知道自己什么水平。这里从全部 {nq} 道题里随机组一张卷，计时作答，交完卷出分，再按四科告诉你哪一科拖后腿。</div>
+    <div style="font-size:14px;color:{muted};line-height:1.8;">笔试是两张卷。卷一考科目一加科目二，卷二考科目三加科目四，两科各占 50%。每张卷 165 题、90 分钟、100 分。这里按真实卷面的题型配比从 {nq} 道题里组卷，交完出分，再告诉你哪一科、哪种题型拖后腿。</div>
   </div>
 
   <div class="dy-mock" style="padding:16px 22px 0;"></div>
 
   <noscript>
     <div style="padding:16px 22px 0;">
-      <div style="background:{white};border:1px solid {rule};border-radius:12px;padding:15px 16px;font-size:13.5px;color:{muted};line-height:1.85;">模拟卷要计时、要随机抽题、要记你选了什么，这些都得开着 JavaScript 才能做。关掉 JS 的话，四科的题目连着解析都在各科页面上，一样能看。</div>
+      <div style="background:{white};border:1px solid {rule};border-radius:12px;padding:15px 16px;font-size:13.5px;color:{muted};line-height:1.85;">模拟卷要计时、要按配比组卷、要记你选了什么，这些都得开着 JavaScript 才能做。关掉 JS 的话，四科的题目连着解析都在各科页面上，一样能看。</div>
     </div>
   </noscript>
 
   <div style="padding:20px 22px 0;">
-    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">这张卷子每题 1 分，60 分及格，多选题全对才算对。真实笔试的题型配比、分值和时长以当年考试说明为准，这里只用来看自己大概到了什么水平。</div>
+    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">分值照 2026 年笔试大纲：判断题 40 题各 0.5 分，单项选择题 90 题各 0.5 分，多项选择题 35 题各 1 分，满分 100，60 分及格。多选题全对才给分。短卷按同一比例缩，及格线还是 60%。</div>
   </div>
 
   <div style="padding:20px 22px 0;">
@@ -901,7 +982,9 @@ def build_bank(subjects, spots):
                     "q": q["stem"], "o": q["options"], "a": q["answer"],
                     "w": q["why"],
                 }
-    meta = {"spots": [{"slug": s["slug"], "en": s["en"], "cn": s["cn"]} for s in spots]}
+    meta = {"spots": [{"slug": s["slug"], "en": s["en"], "cn": s["cn"],
+                       "area": s.get("area", "")}
+                      for s in spots if s.get("scope") == "景点讲解"]}
     return ("/* 由 scripts/gen_daoyou.py 生成，勿手改。改题请改 data/daoyou/。\n"
             "   错题本和抽签靠这份索引把内容找回来。 */\n"
             "window.__dyBank = %s;\nwindow.__dyMeta = %s;\n"
@@ -917,7 +1000,10 @@ def audit(subjects, spots, oral):
             problems.append("%s 没有知识点" % s["slug"])
         for p in s["points"]:
             n = len(p["questions"])
-            if n < 3:
+            if p.get("noQuiz"):
+                if n:
+                    problems.append("%s/%s 标了 noQuiz 却带着 %d 题" % (s["slug"], p["slug"], n))
+            elif n < 3:
                 problems.append("%s/%s 只有 %d 题，至少 3 题" % (s["slug"], p["slug"], n))
             if not p.get("facts"):
                 problems.append("%s/%s 没有速记卡" % (s["slug"], p["slug"]))

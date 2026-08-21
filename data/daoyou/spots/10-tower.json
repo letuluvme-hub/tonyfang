@@ -1,6 +1,16 @@
 {
-  "slug": "tower", "en": "Shanghai Tower", "cn": "上海中心大厦", "order": 10, "minutes": 3,
-  "skeleton": ["三座塔站在一起", "为什么要拧", "双层幕墙与空中花园", "电梯和观光层", "看什么与收尾"],
+  "slug": "tower",
+  "en": "Shanghai Tower",
+  "cn": "上海中心大厦",
+  "order": 10,
+  "minutes": 3,
+  "skeleton": [
+    "三座塔站在一起",
+    "为什么要拧",
+    "双层幕墙与空中花园",
+    "电梯和观光层",
+    "看什么与收尾"
+  ],
   "tip": "讲高度不如讲工程。为什么拧、为什么两层玻璃，这两个问题回答好了，六百三十二米这个数字才有分量。",
   "paragraphs": [
     {
@@ -25,10 +35,47 @@
     }
   ],
   "words": [
-    {"w":"spiral","ipa":"/ˈspaɪrəl/","pos":"adj./n.","cn":"螺旋的；螺旋","note":"讲上海中心的外形核心词。也可以说 the building twists，动词更口语。","eg":"a spiral shape breaks up the vortices"},
-    {"w":"wind load","ipa":"/wɪnd ləʊd/","pos":"n.","cn":"风荷载","note":"工程词，讲超高层时用一次就够，说完立刻用日常话解释，不然游客跟不上。","eg":"This cut the wind load by roughly a quarter."},
-    {"w":"atrium","ipa":"/ˈeɪtriəm/","pos":"n.","cn":"中庭","note":"复数 atriums 或 atria 都可以。讲现代建筑的内部空间时常用。","eg":"It opens out at nine points into atriums planted with trees."},
-    {"w":"lift","ipa":"/lɪft/","pos":"n.","cn":"电梯","note":"英式 lift，美式 elevator。中国的电梯标识多写 elevator，跟英国客人说 lift 更自然。","eg":"The lifts here were the fastest in the world when they opened."},
-    {"w":"view","ipa":"/vjuː/","pos":"n.","cn":"景观，视野","note":"最常用的一个词。a clear view 视野好，the view is blocked 被挡住，讲天气影响观景时天天用。","eg":"If the top is in cloud, the view is not worth the ticket."}
-  ]
+    {
+      "w": "spiral",
+      "ipa": "/ˈspaɪrəl/",
+      "pos": "adj./n.",
+      "cn": "螺旋的；螺旋",
+      "note": "讲上海中心的外形核心词。也可以说 the building twists，动词更口语。",
+      "eg": "a spiral shape breaks up the vortices"
+    },
+    {
+      "w": "wind load",
+      "ipa": "/wɪnd ləʊd/",
+      "pos": "n.",
+      "cn": "风荷载",
+      "note": "工程词，讲超高层时用一次就够，说完立刻用日常话解释，不然游客跟不上。",
+      "eg": "This cut the wind load by roughly a quarter."
+    },
+    {
+      "w": "atrium",
+      "ipa": "/ˈeɪtriəm/",
+      "pos": "n.",
+      "cn": "中庭",
+      "note": "复数 atriums 或 atria 都可以。讲现代建筑的内部空间时常用。",
+      "eg": "It opens out at nine points into atriums planted with trees."
+    },
+    {
+      "w": "lift",
+      "ipa": "/lɪft/",
+      "pos": "n.",
+      "cn": "电梯",
+      "note": "英式 lift，美式 elevator。中国的电梯标识多写 elevator，跟英国客人说 lift 更自然。",
+      "eg": "The lifts here were the fastest in the world when they opened."
+    },
+    {
+      "w": "view",
+      "ipa": "/vjuː/",
+      "pos": "n.",
+      "cn": "景观，视野",
+      "note": "最常用的一个词。a clear view 视野好，the view is blocked 被挡住，讲天气影响观景时天天用。",
+      "eg": "If the top is in cloud, the view is not worth the ticket."
+    }
+  ],
+  "area": "陆家嘴景区",
+  "scope": "景点讲解"
 }

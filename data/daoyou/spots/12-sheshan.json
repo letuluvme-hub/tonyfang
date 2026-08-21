@@ -1,6 +1,16 @@
 {
-  "slug": "sheshan", "en": "Sheshan", "cn": "佘山", "order": 12, "minutes": 3,
-  "skeleton": ["一座山两条故事线", "圣母大殿", "为什么建在山顶", "天文台与那台望远镜", "怎么走"],
+  "slug": "sheshan",
+  "en": "Sheshan",
+  "cn": "佘山",
+  "order": 12,
+  "minutes": 3,
+  "skeleton": [
+    "一座山两条故事线",
+    "圣母大殿",
+    "为什么建在山顶",
+    "天文台与那台望远镜",
+    "怎么走"
+  ],
   "tip": "佘山的抓手是「一座小山上放了两样很大的东西」。教堂和天文台各讲一半，最后合到同一批人身上，故事就圆了。",
   "paragraphs": [
     {
@@ -25,10 +35,48 @@
     }
   ],
   "words": [
-    {"w":"observatory","ipa":"/əbˈzɜːvətri/","pos":"n.","cn":"天文台","note":"跟东方明珠那篇的 observation deck 是同源词，一个看星一个看城，放一起记不容易混。","eg":"an observatory that was for decades the most important in the country"},
-    {"w":"basilica","ipa":"/bəˈzɪlɪkə/","pos":"n.","cn":"宗座圣殿","note":"乙级宗座圣殿 minor basilica。这个头衔是佘山讲解的独门信息，读音重音在第二音节。","eg":"the Vatican gave it the rank of minor basilica"},
-    {"w":"pilgrim","ipa":"/ˈpɪlɡrɪm/","pos":"n.","cn":"朝圣者","note":"朝圣 pilgrimage。讲佘山、九华山、普陀山都用得上，是宗教旅游的通用词。","eg":"Every May it draws pilgrims from across the country."},
-    {"w":"deliberate","ipa":"/dɪˈlɪbərət/","pos":"adj.","cn":"刻意的，有意为之的","note":"形容设计意图时很好用，比 on purpose 书面。形容词重音在第二音节，动词读 /dɪˈlɪbəreɪt/。","eg":"that is a piece of deliberate design worth noticing"},
-    {"w":"telescope","ipa":"/ˈtelɪskəʊp/","pos":"n.","cn":"望远镜","note":"天文望远镜 astronomical telescope，双筒的观剧镜是 binoculars，两者别混。","eg":"Its forty centimetre double telescope was the largest in Asia."}
-  ]
+    {
+      "w": "observatory",
+      "ipa": "/əbˈzɜːvətri/",
+      "pos": "n.",
+      "cn": "天文台",
+      "note": "跟东方明珠那篇的 observation deck 是同源词，一个看星一个看城，放一起记不容易混。",
+      "eg": "an observatory that was for decades the most important in the country"
+    },
+    {
+      "w": "basilica",
+      "ipa": "/bəˈzɪlɪkə/",
+      "pos": "n.",
+      "cn": "宗座圣殿",
+      "note": "乙级宗座圣殿 minor basilica。这个头衔是佘山讲解的独门信息，读音重音在第二音节。",
+      "eg": "the Vatican gave it the rank of minor basilica"
+    },
+    {
+      "w": "pilgrim",
+      "ipa": "/ˈpɪlɡrɪm/",
+      "pos": "n.",
+      "cn": "朝圣者",
+      "note": "朝圣 pilgrimage。讲佘山、九华山、普陀山都用得上，是宗教旅游的通用词。",
+      "eg": "Every May it draws pilgrims from across the country."
+    },
+    {
+      "w": "deliberate",
+      "ipa": "/dɪˈlɪbərət/",
+      "pos": "adj.",
+      "cn": "刻意的，有意为之的",
+      "note": "形容设计意图时很好用，比 on purpose 书面。形容词重音在第二音节，动词读 /dɪˈlɪbəreɪt/。",
+      "eg": "that is a piece of deliberate design worth noticing"
+    },
+    {
+      "w": "telescope",
+      "ipa": "/ˈtelɪskəʊp/",
+      "pos": "n.",
+      "cn": "望远镜",
+      "note": "天文望远镜 astronomical telescope，双筒的观剧镜是 binoculars，两者别混。",
+      "eg": "Its forty centimetre double telescope was the largest in Asia."
+    }
+  ],
+  "area": "",
+  "scope": "课外",
+  "scopeNote": "英语类现场考试不考这一处（中文类考区的范围更宽，含这一类）。留着当背景知识和练口语的材料，别占正经复习时间。"
 }

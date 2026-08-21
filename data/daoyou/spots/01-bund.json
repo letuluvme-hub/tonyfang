@@ -1,6 +1,16 @@
 {
-  "slug": "bund", "en": "The Bund", "cn": "外滩", "order": 1, "minutes": 3,
-  "skeleton": ["名字从哪来", "你站在哪", "身后五十二幢", "汇丰与陈毅", "转身看对岸"],
+  "slug": "bund",
+  "en": "The Bund",
+  "cn": "外滩",
+  "order": 1,
+  "minutes": 3,
+  "skeleton": [
+    "名字从哪来",
+    "你站在哪",
+    "身后五十二幢",
+    "汇丰与陈毅",
+    "转身看对岸"
+  ],
   "tip": "别从第一句开始背。先把上面那五个骨架词记住，再往每个词底下挂两三句。考场上真忘了词，骨架还在，你就还能往下走。",
   "paragraphs": [
     {
@@ -25,15 +35,87 @@
     }
   ],
   "words": [
-    {"w":"bund","ipa":"/bʌnd/","pos":"n.","cn":"堤岸","note":"外滩英文名的来源，本身就是考点。词从印地语来，指沿江或沿河筑起的堤。开场讲这个词的来历，比直接报名字抓人。","eg":"The word bund came from Hindi, where it means an embankment."},
-    {"w":"embankment","ipa":"/ɪmˈbæŋkmənt/","pos":"n.","cn":"堤，路堤","note":"解释 bund 的时候要用到它。讲苏州河、黄浦江、防汛墙都用得上。","eg":"You are standing on a raised embankment along the west side of the river."},
-    {"w":"colonial","ipa":"/kəˈləʊniəl/","pos":"adj.","cn":"殖民地的","note":"讲外滩历史绕不开的词。名词 colony 殖民地，讲租界背景时跟 concession 一起出现。","eg":"British merchants carried the word here from colonial India."},
-    {"w":"spire","ipa":"/ˈspaɪə/","pos":"n.","cn":"尖顶，尖塔","note":"哥特式建筑的标志。讲徐家汇天主堂、佘山大教堂也是这个词。","eg":"Within a few hundred metres you can find Gothic spires and Baroque scrolls."},
-    {"w":"Art Deco","ipa":"/ɑːt ˈdekəʊ/","pos":"n.","cn":"装饰艺术风格","note":"上海存量全球数一数二，和平饭店、国际饭店、百乐门都是。发音别读成中文腔的德科。","eg":"the stepped lines of Art Deco"},
-    {"w":"clock tower","ipa":"/klɒk ˈtaʊə/","pos":"n.","cn":"钟楼","note":"江海关大楼的标志。补一句 the bell still marks the hour，游客会抬头。","eg":"The clock tower beside it belongs to the Custom House."},
-    {"w":"dome","ipa":"/dəʊm/","pos":"n.","cn":"圆顶，穹顶","note":"汇丰大楼的顶。形容词 domed，the domed building 也常用。","eg":"The building with the dome on my left was built in 1923."},
-    {"w":"bronze","ipa":"/brɒnz/","pos":"n.","cn":"青铜","note":"铜狮子用它。科目三讲青铜器、上博青铜馆同一个词，一次背两处用。","eg":"The two bronze lions at the door are copies."},
-    {"w":"warehouse","ipa":"/ˈweəhaʊs/","pos":"n.","cn":"仓库","note":"讲陆家嘴、杨浦滨江、老码头改造都用得上，前后对比全靠它。","eg":"Thirty years ago the far bank was farmland and warehouses."},
-    {"w":"attention","ipa":"/əˈtenʃn/","pos":"n.","cn":"注意，关注","note":"Thank you for your attention 是收尾的固定说法。开场的 May I have your attention please 同一个词。","eg":"Thank you for your attention."}
-  ]
+    {
+      "w": "bund",
+      "ipa": "/bʌnd/",
+      "pos": "n.",
+      "cn": "堤岸",
+      "note": "外滩英文名的来源，本身就是考点。词从印地语来，指沿江或沿河筑起的堤。开场讲这个词的来历，比直接报名字抓人。",
+      "eg": "The word bund came from Hindi, where it means an embankment."
+    },
+    {
+      "w": "embankment",
+      "ipa": "/ɪmˈbæŋkmənt/",
+      "pos": "n.",
+      "cn": "堤，路堤",
+      "note": "解释 bund 的时候要用到它。讲苏州河、黄浦江、防汛墙都用得上。",
+      "eg": "You are standing on a raised embankment along the west side of the river."
+    },
+    {
+      "w": "colonial",
+      "ipa": "/kəˈləʊniəl/",
+      "pos": "adj.",
+      "cn": "殖民地的",
+      "note": "讲外滩历史绕不开的词。名词 colony 殖民地，讲租界背景时跟 concession 一起出现。",
+      "eg": "British merchants carried the word here from colonial India."
+    },
+    {
+      "w": "spire",
+      "ipa": "/ˈspaɪə/",
+      "pos": "n.",
+      "cn": "尖顶，尖塔",
+      "note": "哥特式建筑的标志。讲徐家汇天主堂、佘山大教堂也是这个词。",
+      "eg": "Within a few hundred metres you can find Gothic spires and Baroque scrolls."
+    },
+    {
+      "w": "Art Deco",
+      "ipa": "/ɑːt ˈdekəʊ/",
+      "pos": "n.",
+      "cn": "装饰艺术风格",
+      "note": "上海存量全球数一数二，和平饭店、国际饭店、百乐门都是。发音别读成中文腔的德科。",
+      "eg": "the stepped lines of Art Deco"
+    },
+    {
+      "w": "clock tower",
+      "ipa": "/klɒk ˈtaʊə/",
+      "pos": "n.",
+      "cn": "钟楼",
+      "note": "江海关大楼的标志。补一句 the bell still marks the hour，游客会抬头。",
+      "eg": "The clock tower beside it belongs to the Custom House."
+    },
+    {
+      "w": "dome",
+      "ipa": "/dəʊm/",
+      "pos": "n.",
+      "cn": "圆顶，穹顶",
+      "note": "汇丰大楼的顶。形容词 domed，the domed building 也常用。",
+      "eg": "The building with the dome on my left was built in 1923."
+    },
+    {
+      "w": "bronze",
+      "ipa": "/brɒnz/",
+      "pos": "n.",
+      "cn": "青铜",
+      "note": "铜狮子用它。科目三讲青铜器、上博青铜馆同一个词，一次背两处用。",
+      "eg": "The two bronze lions at the door are copies."
+    },
+    {
+      "w": "warehouse",
+      "ipa": "/ˈweəhaʊs/",
+      "pos": "n.",
+      "cn": "仓库",
+      "note": "讲陆家嘴、杨浦滨江、老码头改造都用得上，前后对比全靠它。",
+      "eg": "Thirty years ago the far bank was farmland and warehouses."
+    },
+    {
+      "w": "attention",
+      "ipa": "/əˈtenʃn/",
+      "pos": "n.",
+      "cn": "注意，关注",
+      "note": "Thank you for your attention 是收尾的固定说法。开场的 May I have your attention please 同一个词。",
+      "eg": "Thank you for your attention."
+    }
+  ],
+  "area": "外滩景区",
+  "scope": "景点讲解"
 }

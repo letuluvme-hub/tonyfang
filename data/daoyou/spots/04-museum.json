@@ -1,6 +1,16 @@
 {
-  "slug": "museum", "en": "The Shanghai Museum", "cn": "上海博物馆", "order": 4, "minutes": 3,
-  "skeleton": ["建筑就是一件展品", "天圆地方与鼎", "四个强项挑一个讲深", "大克鼎的故事", "东馆与参观建议"],
+  "slug": "museum",
+  "en": "The Shanghai Museum",
+  "cn": "上海博物馆",
+  "order": 4,
+  "minutes": 3,
+  "skeleton": [
+    "建筑就是一件展品",
+    "天圆地方与鼎",
+    "四个强项挑一个讲深",
+    "大克鼎的故事",
+    "东馆与参观建议"
+  ],
   "tip": "四个馆别平铺，挑青铜讲深，其余一句带过。游客能记住的只有一件东西，那就让它是大克鼎。",
   "paragraphs": [
     {
@@ -25,12 +35,63 @@
     }
   ],
   "words": [
-    {"w":"tripod","ipa":"/ˈtraɪpɒd/","pos":"n.","cn":"三足器，鼎","note":"讲鼎最省事的说法是 a tripod cooking vessel called a ding，先给类别再给中文名。上博建筑和大克鼎都要用。","eg":"the shape of a tripod cooking vessel, a ding"},
-    {"w":"bronze","ipa":"/brɒnz/","pos":"n.","cn":"青铜","note":"外滩篇讲铜狮子也是它。上博青铜馆说 the bronze gallery，青铜时代 the Bronze Age。","eg":"the most important form in Chinese bronze"},
-    {"w":"ceramics","ipa":"/səˈræmɪks/","pos":"n.","cn":"陶瓷","note":"作学科和门类时用复数。单件瓷器说 a piece of porcelain，瓷 porcelain 和陶 pottery 分得更细。","eg":"bronze, ceramics, painting and calligraphy, and seals"},
-    {"w":"calligraphy","ipa":"/kəˈlɪɡrəfi/","pos":"n.","cn":"书法","note":"科目三讲书法五体也是这个词。书法家 calligrapher，讲王羲之时会用到。","eg":"painting and calligraphy"},
-    {"w":"seal","ipa":"/siːl/","pos":"n.","cn":"印章，玺印","note":"上博四大强项之一。讲书画上的收藏印可以说 collectors seals，外国游客对这个细节特别有兴趣。","eg":"bronze, ceramics, painting and calligraphy, and seals"},
-    {"w":"inscription","ipa":"/ɪnˈskrɪpʃn/","pos":"n.","cn":"铭文，题记","note":"讲青铜器、碑刻、匾额都用它。动词 inscribe，铸在器上可以说 cast into the vessel。","eg":"Inside the wall of the vessel there is a long inscription."},
-    {"w":"donate","ipa":"/dəʊˈneɪt/","pos":"v.","cn":"捐赠","note":"名词 donation、捐赠者 donor。上博许多重器是私人捐的，这个词在讲解里出现频率很高。","eg":"In 1951 Pan Dayu donated it to the state."}
-  ]
+    {
+      "w": "tripod",
+      "ipa": "/ˈtraɪpɒd/",
+      "pos": "n.",
+      "cn": "三足器，鼎",
+      "note": "讲鼎最省事的说法是 a tripod cooking vessel called a ding，先给类别再给中文名。上博建筑和大克鼎都要用。",
+      "eg": "the shape of a tripod cooking vessel, a ding"
+    },
+    {
+      "w": "bronze",
+      "ipa": "/brɒnz/",
+      "pos": "n.",
+      "cn": "青铜",
+      "note": "外滩篇讲铜狮子也是它。上博青铜馆说 the bronze gallery，青铜时代 the Bronze Age。",
+      "eg": "the most important form in Chinese bronze"
+    },
+    {
+      "w": "ceramics",
+      "ipa": "/səˈræmɪks/",
+      "pos": "n.",
+      "cn": "陶瓷",
+      "note": "作学科和门类时用复数。单件瓷器说 a piece of porcelain，瓷 porcelain 和陶 pottery 分得更细。",
+      "eg": "bronze, ceramics, painting and calligraphy, and seals"
+    },
+    {
+      "w": "calligraphy",
+      "ipa": "/kəˈlɪɡrəfi/",
+      "pos": "n.",
+      "cn": "书法",
+      "note": "科目三讲书法五体也是这个词。书法家 calligrapher，讲王羲之时会用到。",
+      "eg": "painting and calligraphy"
+    },
+    {
+      "w": "seal",
+      "ipa": "/siːl/",
+      "pos": "n.",
+      "cn": "印章，玺印",
+      "note": "上博四大强项之一。讲书画上的收藏印可以说 collectors seals，外国游客对这个细节特别有兴趣。",
+      "eg": "bronze, ceramics, painting and calligraphy, and seals"
+    },
+    {
+      "w": "inscription",
+      "ipa": "/ɪnˈskrɪpʃn/",
+      "pos": "n.",
+      "cn": "铭文，题记",
+      "note": "讲青铜器、碑刻、匾额都用它。动词 inscribe，铸在器上可以说 cast into the vessel。",
+      "eg": "Inside the wall of the vessel there is a long inscription."
+    },
+    {
+      "w": "donate",
+      "ipa": "/dəʊˈneɪt/",
+      "pos": "v.",
+      "cn": "捐赠",
+      "note": "名词 donation、捐赠者 donor。上博许多重器是私人捐的，这个词在讲解里出现频率很高。",
+      "eg": "In 1951 Pan Dayu donated it to the state."
+    }
+  ],
+  "area": "人民广场景区",
+  "scope": "景点讲解"
 }

@@ -238,8 +238,9 @@
   /* ── 英语总览：景点状态、筛选、抽签 ───────────────────── */
   var spotList = $('.dy-spot-list');
   if (spotList) {
+    /* 景区分组后页面上有好几个 .dy-spot-list，状态和筛选要按整页的 .dy-spot 来做 */
     var paintSpots = function (filter) {
-      $$('.dy-spot', spotList).forEach(function (a) {
+      $$('.dy-spot').forEach(function (a) {
         var s = a.getAttribute('data-spot'), on = !!spots[s];
         var state = on ? '已背' : '没动';
         var tag = $('.dy-spot-state', a), mark = $('.dy-spot-mark', a);
@@ -280,8 +281,9 @@
       lastDraw = s;
       var out = $('.dy-draw-out');
       out.style.display = '';
-      out.innerHTML = '<div style="font-size:19px;font-weight:700;line-height:1.4;">' + s.en + '</div>' +
-        '<div style="font-family:\'Noto Serif SC\',serif;font-size:15px;color:#6E6A62;margin-top:2px;">' + s.cn + '</div>' +
+      out.innerHTML = (s.area ? '<div style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#2B6D7C;background:#E5EFF1;border-radius:4px;padding:2px 8px;display:inline-block;margin-bottom:7px;">' + esc(s.area) + '</div>' : '') +
+        '<div style="font-size:19px;font-weight:700;line-height:1.4;">' + esc(s.en) + '</div>' +
+        '<div style="font-size:15px;color:#6E6A62;margin-top:2px;">' + esc(s.cn) + '</div>' +
         '<a href="/daoyou/english/' + s.slug + '/" style="display:inline-block;font-size:12.5px;color:#2B6D7C;' +
         'margin-top:10px;border-bottom:1px solid #BCD2D8;">讲不下去就翻讲解词 →</a>';
       drawBtn.textContent = '再抽一个';
@@ -433,13 +435,28 @@
   }
 
   /* ── 模拟卷 ───────────────────────────────────────────
-     从题库随机组一张卷，计时作答，交卷才判。答到一半刷新不丢，
-     卷子和已选答案存在 ft_dy_mock 里；成绩存 ft_dy_mock_last。 */
+     按 2026 年笔试大纲组卷。笔试是两张卷：卷一考科目一加科目二，卷二考
+     科目三加科目四，两科各占 50%。每张卷 165 题 90 分钟 100 分，判断 40
+     题各 0.5 分，单选 90 题各 0.5 分，多选 35 题各 1 分。
+     答到一半刷新不丢，在途卷子存 ft_dy_mock，成绩存 ft_dy_mock_last。 */
   var mockBox = $('.dy-mock');
   if (mockBox && window.__dyBank) {
     var BANK = window.__dyBank;
     var MK = 'ft_dy_mock', MKL = 'ft_dy_mock_last';
     var KEYS2 = 'ABCDEFGH';
+    var W = { judge: 0.5, single: 0.5, multi: 1 };
+    var TYPE_CN = { judge: '判断', single: '单选', multi: '多选' };
+    var PAPERS = {
+      A: { name: '卷一', subs: ['zhengce', 'yewu'], label: '政策与法律法规 + 导游业务' },
+      B: { name: '卷二', subs: ['jichu', 'shanghai'], label: '全国导游基础知识 + 地方导游基础知识' }
+    };
+    /* 真实卷面的题型配比，短卷按同一比例缩 */
+    var FULL = { judge: 40, single: 90, multi: 35 };
+    var LENGTHS = [
+      { k: 'full', label: '整卷 165 题', q: FULL },
+      { k: 'half', label: '半卷 83 题', q: { judge: 20, single: 45, multi: 18 } },
+      { k: 'quick', label: '快测 33 题', q: { judge: 8, single: 18, multi: 7 } }
+    ];
     var tick = null;
 
     function shuffle(a) {
@@ -448,89 +465,114 @@
       }
       return a;
     }
-    function sample(arr, n) { return shuffle(arr.slice()).slice(0, n); }
-
-    /* 按四科在题库里的占比抽，抽不满就从剩下的补齐 */
-    function drawPaper(n) {
-      var bySub = {}, all = Object.keys(BANK);
-      all.forEach(function (id) { (bySub[BANK[id].su] || (bySub[BANK[id].su] = [])).push(id); });
-      var picked = [];
-      Object.keys(bySub).forEach(function (su) {
-        picked = picked.concat(sample(bySub[su], Math.round(n * bySub[su].length / all.length)));
+    function pool(paper, type) {
+      var subs = PAPERS[paper].subs, out = [];
+      Object.keys(BANK).forEach(function (id) {
+        if (BANK[id].t === type && subs.indexOf(BANK[id].su) !== -1) { out.push(id); }
       });
-      if (picked.length < n) {
-        var rest = all.filter(function (id) { return picked.indexOf(id) === -1; });
-        picked = picked.concat(sample(rest, n - picked.length));
-      }
-      return shuffle(picked.slice(0, n));
+      return out;
     }
-
+    /* 每种题型各取一半来自本卷的两科，取不满就从另一科补 */
+    function drawPaper(paper, quota) {
+      var subs = PAPERS[paper].subs, picked = [];
+      Object.keys(quota).forEach(function (type) {
+        var want = quota[type], got = [];
+        var per = Math.floor(want / subs.length);
+        subs.forEach(function (su) {
+          var p2 = shuffle(pool(paper, type).filter(function (id) { return BANK[id].su === su; }));
+          got = got.concat(p2.slice(0, per));
+        });
+        if (got.length < want) {
+          var rest = shuffle(pool(paper, type).filter(function (id) { return got.indexOf(id) === -1; }));
+          got = got.concat(rest.slice(0, want - got.length));
+        }
+        picked = picked.concat(got.slice(0, want));
+      });
+      return shuffle(picked);
+    }
+    function maxScore(ids) {
+      return ids.reduce(function (s2, id) { return s2 + W[BANK[id].t]; }, 0);
+    }
     function fmt(ms) {
-      var s = Math.floor(ms / 1000), m = Math.floor(s / 60);
-      return (m < 10 ? '0' : '') + m + ':' + ((s % 60) < 10 ? '0' : '') + (s % 60);
+      var s2 = Math.floor(ms / 1000), m = Math.floor(s2 / 60);
+      return (m < 10 ? '0' : '') + m + ':' + ((s2 % 60) < 10 ? '0' : '') + (s2 % 60);
     }
     function isRight(id, picked) {
       if (picked === undefined || picked === null) { return false; }
       var a = BANK[id].a, list = Array.isArray(a) ? a : [a];
-      var p = Array.isArray(picked) ? picked : [picked];
-      return p.length === list.length && p.every(function (i) { return list.indexOf(i) !== -1; });
+      var p2 = Array.isArray(picked) ? picked : [picked];
+      return p2.length === list.length && p2.every(function (i) { return list.indexOf(i) !== -1; });
     }
+    function round1(n) { return Math.round(n * 10) / 10; }
 
     var BTN_MAIN = 'display:block;width:100%;text-align:center;padding:14px;border:0;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;';
-    var BTN_SUB  = 'flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;color:#6E6A62;cursor:pointer;';
+    var BTN_SUB = 'flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;color:#6E6A62;cursor:pointer;';
     var CARD = 'background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:15px 16px;';
+    var ONP = 'flex:1;padding:12px 10px;border-radius:10px;cursor:pointer;border:1px solid #BCD2D8;background:#E5EFF1;color:#2B6D7C;font-weight:700;font-size:13.5px;';
+    var OFFP = 'flex:1;padding:12px 10px;border-radius:10px;cursor:pointer;border:1px solid #ECE8DF;background:#FFFFFF;color:#6E6A62;font-size:13.5px;';
 
-    /* ── 开考前 ── */
+    var setupPaper = 'A';
+
     function renderSetup() {
       if (tick) { clearInterval(tick); tick = null; }
       var run = read(MK), last = read(MKL), h = '';
 
       if (run.ids && run.ids.length) {
-        var done = count(run.ans);
         h += '<div style="' + CARD + 'margin-bottom:12px;border-color:#BCD2D8;background:#E5EFF1;">' +
           '<div style="font-size:14px;color:#2B6D7C;font-weight:700;margin-bottom:6px;">有一张没做完的卷子</div>' +
           '<div style="font-size:13px;color:#5C7A81;line-height:1.8;margin-bottom:12px;">' +
-          run.ids.length + ' 题，已答 ' + done + ' 题。</div>' +
+          (PAPERS[run.paper] ? PAPERS[run.paper].name + '，' : '') + run.ids.length + ' 题，已答 ' +
+          count(run.ans) + ' 题。</div>' +
           '<button type="button" class="mk-resume" style="' + BTN_MAIN + '">接着做</button>' +
           '<button type="button" class="mk-drop" style="' + BTN_SUB + 'margin-top:8px;width:100%;">扔掉重来</button></div>';
       }
-
       if (last.total) {
-        var pass = last.score >= Math.round(last.total * 0.6);
+        var pass = last.score >= last.line;
         h += '<div style="' + CARD + 'margin-bottom:12px;">' +
-          '<div style="font-size:12px;color:#8B8578;margin-bottom:6px;">上一次</div>' +
+          '<div style="font-size:12px;color:#8B8578;margin-bottom:6px;">上一次 ' + esc(last.paperName || '') + '</div>' +
           '<div style="display:flex;align-items:baseline;gap:8px;">' +
           '<span style="font-family:ui-monospace,Menlo,monospace;font-size:26px;font-weight:700;color:' +
           (pass ? '#2E7D5B' : '#B5442E') + ';">' + last.score + '</span>' +
-          '<span style="font-size:13px;color:#8B8578;">/ ' + last.total + '　用时 ' + fmt(last.ms) + '</span></div></div>';
+          '<span style="font-size:13px;color:#8B8578;">/ ' + last.full + '　用时 ' + fmt(last.ms) + '</span></div></div>';
       }
 
       h += '<div style="' + CARD + '">' +
-        '<div style="font-size:13px;color:#6E6A62;line-height:1.8;margin-bottom:12px;">选卷长。整卷跟真实笔试一样是 100 题，快测 30 题用来看手感。</div>' +
+        '<div style="font-size:12px;color:#8B8578;margin-bottom:9px;">先选考哪张卷</div>' +
+        '<div class="mk-papers" style="display:flex;gap:8px;margin-bottom:14px;">' +
+        Object.keys(PAPERS).map(function (k) {
+          return '<button type="button" class="mk-paper" data-p="' + k + '" style="' +
+            (k === setupPaper ? ONP : OFFP) + '">' + PAPERS[k].name +
+            '<span style="display:block;font-size:11px;font-weight:400;margin-top:3px;line-height:1.4;">' +
+            esc(PAPERS[k].label) + '</span></button>';
+        }).join('') + '</div>' +
+        '<div style="font-size:12px;color:#8B8578;margin-bottom:9px;">再选卷长</div>' +
         '<div style="display:flex;gap:8px;margin-bottom:12px;">' +
-        '<button type="button" class="mk-start" data-n="100" style="' + BTN_SUB + '">100 题整卷</button>' +
-        '<button type="button" class="mk-start" data-n="50" style="' + BTN_SUB + '">50 题半卷</button>' +
-        '<button type="button" class="mk-start" data-n="30" style="' + BTN_SUB + '">30 题快测</button>' +
-        '</div><div style="font-size:12px;color:#A9A296;line-height:1.7;">题库现有 ' +
-        count(BANK) + ' 道，按四科占比抽，不重题。</div></div>';
+        LENGTHS.map(function (l) {
+          return '<button type="button" class="mk-start" data-k="' + l.k + '" style="' + BTN_SUB + '">' +
+            esc(l.label) + '</button>';
+        }).join('') + '</div>' +
+        '<div style="font-size:12px;color:#A9A296;line-height:1.75;">整卷跟真题一样是 165 题：判断 40 题各 0.5 分，单选 90 题各 0.5 分，多选 35 题各 1 分，满分 100，60 分及格。短卷按同一比例缩，及格线还是 60%。</div></div>';
 
       mockBox.innerHTML = h;
+      $$('.mk-paper', mockBox).forEach(function (b) {
+        b.addEventListener('click', function () { setupPaper = b.getAttribute('data-p'); renderSetup(); });
+      });
       $$('.mk-start', mockBox).forEach(function (b) {
-        b.addEventListener('click', function () { start(+b.getAttribute('data-n')); });
+        b.addEventListener('click', function () { start(setupPaper, b.getAttribute('data-k')); });
       });
       var r = $('.mk-resume', mockBox);
       if (r) { r.addEventListener('click', function () { renderRun(read(MK).at || 0); }); }
-      var d = $('.mk-drop', mockBox);
-      if (d) { d.addEventListener('click', function () { save(MK, {}); renderSetup(); }); }
+      var dp = $('.mk-drop', mockBox);
+      if (dp) { dp.addEventListener('click', function () { save(MK, {}); renderSetup(); }); }
     }
 
-    function start(n) {
-      var ids = drawPaper(Math.min(n, count(BANK)));
-      save(MK, { ids: ids, ans: {}, start: Date.now(), at: 0 });
+    function start(paper, kind) {
+      var len = LENGTHS.filter(function (l) { return l.k === kind; })[0] || LENGTHS[0];
+      var ids = drawPaper(paper, len.q);
+      save(MK, { paper: paper, ids: ids, ans: {}, start: Date.now(), at: 0 });
       renderRun(0);
     }
 
-    /* ── 答题中 ── */
     function renderRun(at) {
       var run = read(MK);
       if (!run.ids || !run.ids.length) { renderSetup(); return; }
@@ -567,7 +609,7 @@
           '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">' +
             '<span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#8B8578;background:#F3F1EA;border-radius:4px;padding:2px 8px;">' + esc(q.s) + '</span>' +
             '<span style="font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:#2B6D7C;background:#E5EFF1;border-radius:4px;padding:2px 8px;">' +
-            (multi ? '多选' : q.t === 'judge' ? '判断' : '单选') + '</span>' +
+            TYPE_CN[q.t] + ' ' + W[q.t] + ' 分</span>' +
           '</div>' +
           '<div style="font-size:16px;line-height:1.7;font-weight:700;margin-bottom:14px;">' + esc(q.q) + '</div>' +
           '<div class="mk-opts">' + opts + '</div>' +
@@ -633,23 +675,23 @@
       hand();
     }
 
-    /* ── 交卷判分 ── */
     function hand() {
       var run = read(MK);
       if (tick) { clearInterval(tick); tick = null; }
       var ms = Date.now() - run.start;
-      var bySub = {}, byPoint = {}, score = 0;
+      var bySub = {}, byPoint = {}, byType = {}, score = 0;
 
       run.ids.forEach(function (id) {
-        var q = BANK[id], right = isRight(id, run.ans[id]);
-        if (right) { score++; }
-        var a = bySub[q.s] || (bySub[q.s] = { n: 0, ok: 0 });
-        a.n++; if (right) { a.ok++; }
+        var q = BANK[id], right = isRight(id, run.ans[id]), w = W[q.t];
+        if (right) { score += w; }
+        var a = bySub[q.s] || (bySub[q.s] = { n: 0, ok: 0, pts: 0, got: 0 });
+        a.n++; a.pts += w; if (right) { a.ok++; a.got += w; }
+        var ty = byType[q.t] || (byType[q.t] = { n: 0, ok: 0 });
+        ty.n++; if (right) { ty.ok++; }
         if (!right) {
-          var b = byPoint[q.p] || (byPoint[q.p] = { n: 0, sub: q.s, su: q.su, pu: q.pu });
+          var b = byPoint[q.p] || (byPoint[q.p] = { n: 0, su: q.su, pu: q.pu });
           b.n++;
         }
-        /* 答过的都记进度；答错的进错题本，没答的不算做过 */
         if (run.ans[id] !== undefined) {
           var t = prog[q.pu] || (prog[q.pu] = { done: {}, correct: {} });
           t.done[id] = 1;
@@ -658,40 +700,54 @@
         }
       });
       save(K.prog, prog); save(K.wrong, wrong);
-      save(MKL, { score: score, total: run.ids.length, ms: ms, bySub: bySub, byPoint: byPoint,
-                  ids: run.ids, ans: run.ans });
+      var full = round1(maxScore(run.ids));
+      save(MKL, { score: round1(score), full: full, line: round1(full * 0.6), total: run.ids.length,
+                  ms: ms, bySub: bySub, byPoint: byPoint, byType: byType,
+                  paper: run.paper, paperName: (PAPERS[run.paper] || {}).name || '',
+                  ids: run.ids, ans: run.ans, at: Date.now() });
       save(MK, {});
       renderResult();
     }
 
-    /* ── 成绩单 ── */
     function renderResult() {
       var r = read(MKL);
-      var line = Math.round(r.total * 0.6), pass = r.score >= line;
+      var pass = r.score >= r.line;
       var h = '<div style="' + CARD + 'text-align:center;padding:24px 16px;margin-bottom:12px;">' +
+        '<div style="font-size:12px;color:#8B8578;margin-bottom:6px;">' + esc(r.paperName) + '　' + r.total + ' 题</div>' +
         '<div style="font-family:ui-monospace,Menlo,monospace;font-size:52px;font-weight:700;line-height:1;color:' +
         (pass ? '#2E7D5B' : '#B5442E') + ';">' + r.score + '</div>' +
-        '<div style="font-size:13px;color:#8B8578;margin-top:8px;">满分 ' + r.total +
-        '，及格线 ' + line + '，用时 ' + fmt(r.ms) + '</div>' +
+        '<div style="font-size:13px;color:#8B8578;margin-top:8px;">满分 ' + r.full +
+        '，及格线 ' + r.line + '，用时 ' + fmt(r.ms) + '</div>' +
         '<div style="font-size:15px;font-weight:700;margin-top:12px;color:' +
         (pass ? '#2E7D5B' : '#B5442E') + ';">' +
-        (pass ? '过线了' : '差 ' + (line - r.score) + ' 分到线') + '</div></div>';
+        (pass ? '过线了' : '差 ' + round1(r.line - r.score) + ' 分到线') + '</div></div>';
 
-      h += '<div style="' + CARD + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:11px;">四科正确率</div>';
-      Object.keys(r.bySub).forEach(function (s) {
-        var a = r.bySub[s], pct = Math.round(a.ok / a.n * 100);
+      h += '<div style="' + CARD + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:11px;">两科各自的得分</div>';
+      Object.keys(r.bySub).forEach(function (s2) {
+        var a = r.bySub[s2], pct = Math.round(a.got / a.pts * 100);
         h += '<div style="margin-bottom:11px;"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;">' +
-          '<span style="font-size:13.5px;">' + esc(s) + '</span>' +
+          '<span style="font-size:13.5px;">' + esc(s2) + '</span>' +
           '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#26251F;font-weight:700;">' +
-          a.ok + '/' + a.n + '　' + pct + '%</span></div>' +
+          round1(a.got) + '/' + round1(a.pts) + ' 分　' + pct + '%</span></div>' +
           '<div style="height:5px;background:#ECE8DF;border-radius:99px;overflow:hidden;"><span style="display:block;height:100%;width:' +
           pct + '%;background:' + (pct >= 60 ? '#2E7D5B' : '#B5442E') + ';"></span></div></div>';
       });
       h += '</div>';
 
-      var weak = Object.keys(r.byPoint).sort(function (a, b) { return r.byPoint[b].n - r.byPoint[a].n; }).slice(0, 5);
+      h += '<div style="' + CARD + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:10px;">三种题型的正确率</div>';
+      ['judge', 'single', 'multi'].forEach(function (t) {
+        var a = r.byType[t]; if (!a) { return; }
+        var pct = Math.round(a.ok / a.n * 100);
+        h += '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid #ECE8DF;">' +
+          '<span style="font-size:13.5px;">' + TYPE_CN[t] + '题</span>' +
+          '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:' +
+          (pct >= 60 ? '#26251F' : '#B5442E') + ';font-weight:700;">' + a.ok + '/' + a.n + '　' + pct + '%</span></div>';
+      });
+      h += '<div style="font-size:11.5px;color:#A9A296;line-height:1.7;margin-top:10px;">多选题每题 1 分，判断和单选各 0.5 分。多选丢分最伤，全对才给分。</div></div>';
+
+      var weak = Object.keys(r.byPoint).sort(function (a, b) { return r.byPoint[b].n - r.byPoint[a].n; }).slice(0, 6);
       if (weak.length) {
-        h += '<div style="' + CARD + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:10px;">错得最多的几个知识点</div>';
+        h += '<div style="' + CARD + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:10px;">错得最多的几节</div>';
         weak.forEach(function (p2) {
           var b = r.byPoint[p2];
           h += '<a href="/daoyou/' + b.su + '/#' + b.pu + '" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid #ECE8DF;">' +
@@ -704,7 +760,6 @@
       h += '<div style="display:flex;gap:10px;margin-bottom:12px;">' +
         '<a href="/daoyou/cuoti/" style="' + BTN_SUB + 'text-decoration:none;">去错题本</a>' +
         '<button type="button" class="mk-again" style="' + BTN_SUB + '">再来一卷</button></div>';
-
       h += '<button type="button" class="mk-review" style="' + BTN_SUB + 'width:100%;">逐题回顾</button>' +
         '<div class="mk-review-body" style="display:none;margin-top:12px;"></div>';
 
@@ -719,11 +774,12 @@
           var mine = r.ans[id] === undefined ? '没答' :
             [].concat(r.ans[id]).map(function (x) { return KEYS2[x]; }).join('、');
           return '<div style="' + CARD + 'margin-bottom:8px;border-color:' + (right ? '#C6DED2' : '#EBD3CC') + ';">' +
-            '<div style="display:flex;gap:8px;align-items:baseline;margin-bottom:7px;">' +
+            '<div style="display:flex;gap:8px;align-items:baseline;margin-bottom:7px;flex-wrap:wrap;">' +
             '<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#A9A296;">' + (i + 1) + '</span>' +
             '<span style="font-size:12px;font-weight:700;color:' + (right ? '#2E7D5B' : '#B5442E') + ';">' +
             (right ? '对' : '错') + '</span>' +
-            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8B8578;">你选 ' + mine +
+            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#8B8578;">' +
+            TYPE_CN[q.t] + ' ' + W[q.t] + ' 分　你选 ' + mine +
             '，答案 ' + a.map(function (x) { return KEYS2[x]; }).join('、') + '</span></div>' +
             '<div style="font-size:14px;line-height:1.7;margin-bottom:7px;">' + esc(q.q) + '</div>' +
             '<div style="font-size:13px;color:#6E6A62;line-height:1.8;">' + esc(q.w) + '</div></div>';

@@ -1,6 +1,16 @@
 {
-  "slug": "chenghuang", "en": "The City God Temple", "cn": "上海城隍庙", "order": 11, "minutes": 3,
-  "skeleton": ["城隍两个字什么意思", "一庙三城隍", "庙、园、市三层", "为什么和豫园连在一起", "怎么逛"],
+  "slug": "chenghuang",
+  "en": "The City God Temple",
+  "cn": "上海城隍庙",
+  "order": 11,
+  "minutes": 3,
+  "skeleton": [
+    "城隍两个字什么意思",
+    "一庙三城隍",
+    "庙、园、市三层",
+    "为什么和豫园连在一起",
+    "怎么逛"
+  ],
   "tip": "游客最容易把城隍庙、豫园、豫园商城混成一个地方。开口第一件事就是把这三样分开，后面才讲得清楚。",
   "paragraphs": [
     {
@@ -25,10 +35,48 @@
     }
   ],
   "words": [
-    {"w":"moat","ipa":"/məʊt/","pos":"n.","cn":"护城河，城壕","note":"讲城隍两个字的来历必用。有水的叫 moat，干的可以说 dry moat，正好对上「隍」。","eg":"Huang means the dry moat outside the city wall."},
-    {"w":"official","ipa":"/əˈfɪʃl/","pos":"n./adj.","cn":"官员；官方的","note":"讲历史人物身份最常用的词。科举 the imperial examination、朝廷 the court，一起记。","eg":"Qin Yubo, a Ming official from this area"},
-    {"w":"Taoist","ipa":"/ˈtaʊɪst/","pos":"adj./n.","cn":"道教的；道士","note":"也拼作 Daoist，两种都通行。道教 Taoism，道观 Taoist temple。跟 Buddhist 对照着背。","eg":"This building is the temple, and it is Taoist."},
-    {"w":"bazaar","ipa":"/bəˈzɑː/","pos":"n.","cn":"集市，商城","note":"豫园商城的常见译法就是 the Yuyuan Bazaar。比 market 更有旧市集的味道。","eg":"the bazaar you are standing in"},
-    {"w":"plaque","ipa":"/plɑːk/","pos":"n.","cn":"匾额，牌匾","note":"讲寺庙、老字号、名人故居都用得上。挂匾 hang a plaque，注意读音不发 que 的音。","eg":"look at the plaques hung by people whose prayers were answered"}
-  ]
+    {
+      "w": "moat",
+      "ipa": "/məʊt/",
+      "pos": "n.",
+      "cn": "护城河，城壕",
+      "note": "讲城隍两个字的来历必用。有水的叫 moat，干的可以说 dry moat，正好对上「隍」。",
+      "eg": "Huang means the dry moat outside the city wall."
+    },
+    {
+      "w": "official",
+      "ipa": "/əˈfɪʃl/",
+      "pos": "n./adj.",
+      "cn": "官员；官方的",
+      "note": "讲历史人物身份最常用的词。科举 the imperial examination、朝廷 the court，一起记。",
+      "eg": "Qin Yubo, a Ming official from this area"
+    },
+    {
+      "w": "Taoist",
+      "ipa": "/ˈtaʊɪst/",
+      "pos": "adj./n.",
+      "cn": "道教的；道士",
+      "note": "也拼作 Daoist，两种都通行。道教 Taoism，道观 Taoist temple。跟 Buddhist 对照着背。",
+      "eg": "This building is the temple, and it is Taoist."
+    },
+    {
+      "w": "bazaar",
+      "ipa": "/bəˈzɑː/",
+      "pos": "n.",
+      "cn": "集市，商城",
+      "note": "豫园商城的常见译法就是 the Yuyuan Bazaar。比 market 更有旧市集的味道。",
+      "eg": "the bazaar you are standing in"
+    },
+    {
+      "w": "plaque",
+      "ipa": "/plɑːk/",
+      "pos": "n.",
+      "cn": "匾额，牌匾",
+      "note": "讲寺庙、老字号、名人故居都用得上。挂匾 hang a plaque，注意读音不发 que 的音。",
+      "eg": "look at the plaques hung by people whose prayers were answered"
+    }
+  ],
+  "area": "",
+  "scope": "课外",
+  "scopeNote": "英语类现场考试不考这一处（中文类考区的范围更宽，含这一类）。留着当背景知识和练口语的材料，别占正经复习时间。"
 }

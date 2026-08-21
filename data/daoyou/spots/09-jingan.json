@@ -1,6 +1,16 @@
 {
-  "slug": "jingan", "en": "Jing'an Temple", "cn": "静安寺", "order": 9, "minutes": 3,
-  "skeleton": ["闹市里的反差", "从吴淞江边搬来", "金顶与银佛", "地铁站在脚下", "参观礼仪"],
+  "slug": "jingan",
+  "en": "Jing'an Temple",
+  "cn": "静安寺",
+  "order": 9,
+  "minutes": 3,
+  "skeleton": [
+    "闹市里的反差",
+    "从吴淞江边搬来",
+    "金顶与银佛",
+    "地铁站在脚下",
+    "参观礼仪"
+  ],
   "tip": "这一处最好的开场是反差。先让游客抬头看金顶，再让他们回头看写字楼，一句话不用说，气氛就到了。",
   "paragraphs": [
     {
@@ -25,10 +35,48 @@
     }
   ],
   "words": [
-    {"w":"metro","ipa":"/ˈmetrəʊ/","pos":"n.","cn":"地铁","note":"上海地铁官方英文就是 Metro。英式 underground、美式 subway，跟客人说 the Metro 最不会误会。","eg":"with a metro station directly underneath it"},
-    {"w":"monastery","ipa":"/ˈmɒnəstri/","pos":"n.","cn":"寺院，修道院","note":"指僧团居住的寺院整体，比 temple 更强调建制。龙华寺、玉佛寺讲解都能用。","eg":"The monastery traces itself back to the year 247."},
-    {"w":"incense","ipa":"/ˈɪnsens/","pos":"n.","cn":"香","note":"上香 offer incense，香炉 incense burner。注意名词重音在前，动词激怒重音在后。","eg":"The incense burner in the courtyard is where most people stop."},
-    {"w":"hall","ipa":"/hɔːl/","pos":"n.","cn":"殿，堂","note":"大雄宝殿 the Mahavira Hall 或 the main hall。讲中式建筑时 hall 比 room 准确得多。","eg":"please walk round the outside of a hall"},
-    {"w":"threshold","ipa":"/ˈθreʃhəʊld/","pos":"n.","cn":"门槛","note":"跨门槛 step over the threshold。这是带团进寺庙必说的一句提醒，也是礼仪规范的得分点。","eg":"Step over the raised threshold, not on it."}
-  ]
+    {
+      "w": "metro",
+      "ipa": "/ˈmetrəʊ/",
+      "pos": "n.",
+      "cn": "地铁",
+      "note": "上海地铁官方英文就是 Metro。英式 underground、美式 subway，跟客人说 the Metro 最不会误会。",
+      "eg": "with a metro station directly underneath it"
+    },
+    {
+      "w": "monastery",
+      "ipa": "/ˈmɒnəstri/",
+      "pos": "n.",
+      "cn": "寺院，修道院",
+      "note": "指僧团居住的寺院整体，比 temple 更强调建制。龙华寺、玉佛寺讲解都能用。",
+      "eg": "The monastery traces itself back to the year 247."
+    },
+    {
+      "w": "incense",
+      "ipa": "/ˈɪnsens/",
+      "pos": "n.",
+      "cn": "香",
+      "note": "上香 offer incense，香炉 incense burner。注意名词重音在前，动词激怒重音在后。",
+      "eg": "The incense burner in the courtyard is where most people stop."
+    },
+    {
+      "w": "hall",
+      "ipa": "/hɔːl/",
+      "pos": "n.",
+      "cn": "殿，堂",
+      "note": "大雄宝殿 the Mahavira Hall 或 the main hall。讲中式建筑时 hall 比 room 准确得多。",
+      "eg": "please walk round the outside of a hall"
+    },
+    {
+      "w": "threshold",
+      "ipa": "/ˈθreʃhəʊld/",
+      "pos": "n.",
+      "cn": "门槛",
+      "note": "跨门槛 step over the threshold。这是带团进寺庙必说的一句提醒，也是礼仪规范的得分点。",
+      "eg": "Step over the raised threshold, not on it."
+    }
+  ],
+  "area": "",
+  "scope": "课外",
+  "scopeNote": "英语类现场考试不考这一处（中文类考区的范围更宽，含这一类）。留着当背景知识和练口语的材料，别占正经复习时间。"
 }

@@ -1,6 +1,16 @@
 {
-  "slug": "yida", "en": "The Site of the First National Congress of the CPC", "cn": "中共一大会址", "order": 7, "minutes": 3,
-  "skeleton": ["一幢普通的石库门", "1921 年七月", "为什么选这里", "转移到嘉兴南湖", "参观须知"],
+  "slug": "yida",
+  "en": "The Site of the First National Congress of the CPC",
+  "cn": "中共一大会址",
+  "order": 7,
+  "minutes": 3,
+  "skeleton": [
+    "一幢普通的石库门",
+    "1921 年七月",
+    "为什么选这里",
+    "转移到嘉兴南湖",
+    "参观须知"
+  ],
   "tip": "这一处史实必须准，年份、人数、地址一个都不能含糊。语气平实，把事情讲清楚就好，不需要抬高声调。",
   "paragraphs": [
     {
@@ -25,10 +35,47 @@
     }
   ],
   "words": [
-    {"w":"residence","ipa":"/ˈrezɪdəns/","pos":"n.","cn":"住宅，宅邸","note":"比 house 正式，讲名人故居用 former residence，这个搭配现场考试很常用。","eg":"The house was built in 1920 as an ordinary residence."},
-    {"w":"delegate","ipa":"/ˈdelɪɡət/","pos":"n.","cn":"代表","note":"注意名词读 /ˈdelɪɡət/，动词委派读 /ˈdelɪɡeɪt/，重音位置不变但尾音不同。","eg":"In July 1921, thirteen delegates met in the ground floor room."},
-    {"w":"founding","ipa":"/ˈfaʊndɪŋ/","pos":"adj./n.","cn":"创立的；创建","note":"the founding meeting 成立大会，founder 创始人。讲各类机构的起源都用得上。","eg":"the whole founding meeting took place in a small room"},
-    {"w":"restore","ipa":"/rɪˈstɔː/","pos":"v.","cn":"修复，复原","note":"讲文物建筑必备。名词 restoration，按原样修复 restore to its original appearance。","eg":"The house itself was carefully restored to its 1921 appearance."},
-    {"w":"exhibition","ipa":"/ˌeksɪˈbɪʃn/","pos":"n.","cn":"展览","note":"展厅 exhibition hall，展品 exhibit，常设展 permanent exhibition。博物馆讲解高频词。","eg":"A much larger exhibition hall opened next door in 2021."}
-  ]
+    {
+      "w": "residence",
+      "ipa": "/ˈrezɪdəns/",
+      "pos": "n.",
+      "cn": "住宅，宅邸",
+      "note": "比 house 正式，讲名人故居用 former residence，这个搭配现场考试很常用。",
+      "eg": "The house was built in 1920 as an ordinary residence."
+    },
+    {
+      "w": "delegate",
+      "ipa": "/ˈdelɪɡət/",
+      "pos": "n.",
+      "cn": "代表",
+      "note": "注意名词读 /ˈdelɪɡət/，动词委派读 /ˈdelɪɡeɪt/，重音位置不变但尾音不同。",
+      "eg": "In July 1921, thirteen delegates met in the ground floor room."
+    },
+    {
+      "w": "founding",
+      "ipa": "/ˈfaʊndɪŋ/",
+      "pos": "adj./n.",
+      "cn": "创立的；创建",
+      "note": "the founding meeting 成立大会，founder 创始人。讲各类机构的起源都用得上。",
+      "eg": "the whole founding meeting took place in a small room"
+    },
+    {
+      "w": "restore",
+      "ipa": "/rɪˈstɔː/",
+      "pos": "v.",
+      "cn": "修复，复原",
+      "note": "讲文物建筑必备。名词 restoration，按原样修复 restore to its original appearance。",
+      "eg": "The house itself was carefully restored to its 1921 appearance."
+    },
+    {
+      "w": "exhibition",
+      "ipa": "/ˌeksɪˈbɪʃn/",
+      "pos": "n.",
+      "cn": "展览",
+      "note": "展厅 exhibition hall，展品 exhibit，常设展 permanent exhibition。博物馆讲解高频词。",
+      "eg": "A much larger exhibition hall opened next door in 2021."
+    }
+  ],
+  "area": "人民广场景区",
+  "scope": "景点讲解"
 }

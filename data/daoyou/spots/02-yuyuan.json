@@ -1,6 +1,16 @@
 {
-  "slug": "yuyuan", "en": "Yu Garden", "cn": "豫园", "order": 2, "minutes": 3,
-  "skeleton": ["一个儿子造给父亲", "名字的意思", "假山与龙墙", "玉玲珑", "点春堂与收尾"],
+  "slug": "yuyuan",
+  "en": "Yu Garden",
+  "cn": "豫园",
+  "order": 2,
+  "minutes": 3,
+  "skeleton": [
+    "一个儿子造给父亲",
+    "名字的意思",
+    "假山与龙墙",
+    "玉玲珑",
+    "点春堂与收尾"
+  ],
   "tip": "这篇的主线是一对父子，不是一串景点。先把潘允端和潘恩讲住，后面每一处都能挂回这条线上，游客也记得住。",
   "paragraphs": [
     {
@@ -25,11 +35,55 @@
     }
   ],
   "words": [
-    {"w":"private garden","ipa":"/ˈpraɪvət ˈɡɑːdn/","pos":"n.","cn":"私家园林","note":"跟 imperial garden 皇家园林、temple garden 寺观园林三分。开口第一句给出类别，游客立刻有框架。","eg":"This is a Ming dynasty private garden."},
-    {"w":"rockery","ipa":"/ˈrɒkəri/","pos":"n.","cn":"假山","note":"江南园林绕不开的词。堆假山叫 pile up a rockery，叠山名家可以说 rockery master。","eg":"The designer divided it with walls, water and rockeries."},
-    {"w":"dragon","ipa":"/ˈdræɡən/","pos":"n.","cn":"龙","note":"讲龙墙时用。可以补一句 the dragon here has three claws, not five，五爪是皇家专用，这是外国游客最爱听的细节。","eg":"You will see dragons running over the tiles."},
-    {"w":"tile","ipa":"/taɪl/","pos":"n.","cn":"瓦，瓦片","note":"讲屋顶和墙头都要用。glazed tile 琉璃瓦，讲故宫和寺庙时会再遇到。","eg":"You will see dragons running over the tiles."},
-    {"w":"porous","ipa":"/ˈpɔːrəs/","pos":"adj.","cn":"多孔的","note":"相石四字里的「漏」。另外三个可以说 wrinkled 皱、slender 瘦、translucent 透，四个词一起背。","eg":"wrinkled, porous, slender and translucent"},
-    {"w":"headquarters","ipa":"/ˌhedˈkwɔːtəz/","pos":"n.","cn":"总部，指挥部","note":"讲点春堂、四行仓库、一大会址都用得上。这个词单复数同形，别加成 headquarter。","eg":"It became the headquarters of the Small Swords Society."}
-  ]
+    {
+      "w": "private garden",
+      "ipa": "/ˈpraɪvət ˈɡɑːdn/",
+      "pos": "n.",
+      "cn": "私家园林",
+      "note": "跟 imperial garden 皇家园林、temple garden 寺观园林三分。开口第一句给出类别，游客立刻有框架。",
+      "eg": "This is a Ming dynasty private garden."
+    },
+    {
+      "w": "rockery",
+      "ipa": "/ˈrɒkəri/",
+      "pos": "n.",
+      "cn": "假山",
+      "note": "江南园林绕不开的词。堆假山叫 pile up a rockery，叠山名家可以说 rockery master。",
+      "eg": "The designer divided it with walls, water and rockeries."
+    },
+    {
+      "w": "dragon",
+      "ipa": "/ˈdræɡən/",
+      "pos": "n.",
+      "cn": "龙",
+      "note": "讲龙墙时用。可以补一句 the dragon here has three claws, not five，五爪是皇家专用，这是外国游客最爱听的细节。",
+      "eg": "You will see dragons running over the tiles."
+    },
+    {
+      "w": "tile",
+      "ipa": "/taɪl/",
+      "pos": "n.",
+      "cn": "瓦，瓦片",
+      "note": "讲屋顶和墙头都要用。glazed tile 琉璃瓦，讲故宫和寺庙时会再遇到。",
+      "eg": "You will see dragons running over the tiles."
+    },
+    {
+      "w": "porous",
+      "ipa": "/ˈpɔːrəs/",
+      "pos": "adj.",
+      "cn": "多孔的",
+      "note": "相石四字里的「漏」。另外三个可以说 wrinkled 皱、slender 瘦、translucent 透，四个词一起背。",
+      "eg": "wrinkled, porous, slender and translucent"
+    },
+    {
+      "w": "headquarters",
+      "ipa": "/ˌhedˈkwɔːtəz/",
+      "pos": "n.",
+      "cn": "总部，指挥部",
+      "note": "讲点春堂、四行仓库、一大会址都用得上。这个词单复数同形，别加成 headquarter。",
+      "eg": "It became the headquarters of the Small Swords Society."
+    }
+  ],
+  "area": "豫园景区",
+  "scope": "景点讲解"
 }

@@ -1,6 +1,16 @@
 {
-  "slug": "zhujiajiao", "en": "Zhujiajiao Water Town", "cn": "朱家角古镇", "order": 6, "minutes": 3,
-  "skeleton": ["水和桥的镇", "放生桥", "北大街", "课植园", "怎么逛与收尾"],
+  "slug": "zhujiajiao",
+  "en": "Zhujiajiao Water Town",
+  "cn": "朱家角古镇",
+  "order": 6,
+  "minutes": 3,
+  "skeleton": [
+    "水和桥的镇",
+    "放生桥",
+    "北大街",
+    "课植园",
+    "怎么逛与收尾"
+  ],
   "tip": "水乡最怕讲成流水账。抓一座桥、一条街、一座园子，三点连成一条水路走完，比报三十六座桥的数字有用。",
   "paragraphs": [
     {
@@ -25,10 +35,48 @@
     }
   ],
   "words": [
-    {"w":"canal","ipa":"/kəˈnæl/","pos":"n.","cn":"河道，运河","note":"水乡讲解的主词。讲京杭大运河用 the Grand Canal，讲镇里的小河用 canal 或 waterway。","eg":"The canals are the streets, and the lanes run beside them."},
-    {"w":"monk","ipa":"/mʌŋk/","pos":"n.","cn":"僧人，和尚","note":"讲寺庙、放生桥、龙华寺都要用。尼姑 nun，方丈 abbot，一起记。","eg":"built in 1571 by a monk named Xingchao"},
-    {"w":"arch","ipa":"/ɑːtʃ/","pos":"n.","cn":"拱，拱券","note":"五孔石拱桥说 five-arch stone bridge，拱桥 arch bridge。外滩讲罗马式拱券也是它。","eg":"the largest five-arch stone bridge in the Shanghai area"},
-    {"w":"lane","ipa":"/leɪn/","pos":"n.","cn":"巷，弄堂","note":"上海的弄堂就用 lane，石库门里弄 lane house。比 street 窄，比 alley 中性。","eg":"The lane running from the bridge is North Street."},
-    {"w":"moor","ipa":"/mʊə/","pos":"v.","cn":"停泊，系船","note":"讲游船码头时用。名词 mooring 泊位，码头 wharf 或 pier。","eg":"The boats moor just past the bridge."}
-  ]
+    {
+      "w": "canal",
+      "ipa": "/kəˈnæl/",
+      "pos": "n.",
+      "cn": "河道，运河",
+      "note": "水乡讲解的主词。讲京杭大运河用 the Grand Canal，讲镇里的小河用 canal 或 waterway。",
+      "eg": "The canals are the streets, and the lanes run beside them."
+    },
+    {
+      "w": "monk",
+      "ipa": "/mʌŋk/",
+      "pos": "n.",
+      "cn": "僧人，和尚",
+      "note": "讲寺庙、放生桥、龙华寺都要用。尼姑 nun，方丈 abbot，一起记。",
+      "eg": "built in 1571 by a monk named Xingchao"
+    },
+    {
+      "w": "arch",
+      "ipa": "/ɑːtʃ/",
+      "pos": "n.",
+      "cn": "拱，拱券",
+      "note": "五孔石拱桥说 five-arch stone bridge，拱桥 arch bridge。外滩讲罗马式拱券也是它。",
+      "eg": "the largest five-arch stone bridge in the Shanghai area"
+    },
+    {
+      "w": "lane",
+      "ipa": "/leɪn/",
+      "pos": "n.",
+      "cn": "巷，弄堂",
+      "note": "上海的弄堂就用 lane，石库门里弄 lane house。比 street 窄，比 alley 中性。",
+      "eg": "The lane running from the bridge is North Street."
+    },
+    {
+      "w": "moor",
+      "ipa": "/mʊə/",
+      "pos": "v.",
+      "cn": "停泊，系船",
+      "note": "讲游船码头时用。名词 mooring 泊位，码头 wharf 或 pier。",
+      "eg": "The boats moor just past the bridge."
+    }
+  ],
+  "area": "",
+  "scope": "综合知识",
+  "scopeNote": "英语类现场考试把它放在综合知识问答的范围里，不在景点讲解的五个景区内。问答只有 1 题 5 分，讲三五句说清楚就够，不用按三分钟讲解准备。"
 }

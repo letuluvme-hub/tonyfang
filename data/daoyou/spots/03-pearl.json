@@ -1,6 +1,16 @@
 {
-  "slug": "pearl", "en": "The Oriental Pearl Tower", "cn": "东方明珠", "order": 3, "minutes": 3,
-  "skeleton": ["名字从一句唐诗来", "十一个球的结构", "两个观光层", "脚下的城市史陈列馆", "对岸的外滩"],
+  "slug": "pearl",
+  "en": "The Oriental Pearl Tower",
+  "cn": "东方明珠",
+  "order": 3,
+  "minutes": 3,
+  "skeleton": [
+    "名字从一句唐诗来",
+    "十一个球的结构",
+    "两个观光层",
+    "脚下的城市史陈列馆",
+    "对岸的外滩"
+  ],
   "tip": "别一上来报高度。先讲那句唐诗，再讲球，最后才给数字。数字放在最后，游客反而记得住。",
   "paragraphs": [
     {
@@ -25,12 +35,63 @@
     }
   ],
   "words": [
-    {"w":"structure","ipa":"/ˈstrʌktʃə/","pos":"n.","cn":"建筑物，结构","note":"比 building 宽，塔、桥、纪念碑都能用。讲高度排名时说 the tallest structure 比 the tallest building 稳妥。","eg":"The architect turned that image into a structure."},
-    {"w":"sphere","ipa":"/sfɪə/","pos":"n.","cn":"球体","note":"东方明珠的讲解核心词。形容词 spherical。十一个球是这座塔最好记的抓点。","eg":"eleven spheres of different sizes, strung along three great columns"},
-    {"w":"typhoon","ipa":"/taɪˈfuːn/","pos":"n.","cn":"台风","note":"讲上海的高层建筑和夏季天气都用得上。词源就是中文的大风，可以顺口提一句。","eg":"It is built to sway a little in a typhoon."},
-    {"w":"glass-floored","ipa":"/ɡlɑːs flɔːd/","pos":"adj.","cn":"玻璃地板的","note":"讲两百五十九米那圈走道时用。名词说法是 glass-floored walkway 或 glass skywalk。","eg":"a glass-floored walkway running right around the sphere"},
-    {"w":"observation deck","ipa":"/ˌɒbzəˈveɪʃn dek/","pos":"n.","cn":"观光层，观景台","note":"上海中心、金茂、环球金融中心讲解通用。也可以说 observatory 或 viewing platform。","eg":"The higher observation deck is at three hundred and fifty-one metres."},
-    {"w":"skyline","ipa":"/ˈskaɪlaɪn/","pos":"n.","cn":"天际线","note":"讲陆家嘴一定会用。搭配 the city skyline、change the skyline，讲上海三十年变化时很顺。","eg":"It gives you the whole skyline in one turn."},
-    {"w":"warehouse","ipa":"/ˈweəhaʊs/","pos":"n.","cn":"仓库","note":"跟外滩那篇是同一个词，讲浦东前后对比全靠它，背一次两处都能用。","eg":"Thirty years ago the ground under your feet was farmland and warehouses."}
-  ]
+    {
+      "w": "structure",
+      "ipa": "/ˈstrʌktʃə/",
+      "pos": "n.",
+      "cn": "建筑物，结构",
+      "note": "比 building 宽，塔、桥、纪念碑都能用。讲高度排名时说 the tallest structure 比 the tallest building 稳妥。",
+      "eg": "The architect turned that image into a structure."
+    },
+    {
+      "w": "sphere",
+      "ipa": "/sfɪə/",
+      "pos": "n.",
+      "cn": "球体",
+      "note": "东方明珠的讲解核心词。形容词 spherical。十一个球是这座塔最好记的抓点。",
+      "eg": "eleven spheres of different sizes, strung along three great columns"
+    },
+    {
+      "w": "typhoon",
+      "ipa": "/taɪˈfuːn/",
+      "pos": "n.",
+      "cn": "台风",
+      "note": "讲上海的高层建筑和夏季天气都用得上。词源就是中文的大风，可以顺口提一句。",
+      "eg": "It is built to sway a little in a typhoon."
+    },
+    {
+      "w": "glass-floored",
+      "ipa": "/ɡlɑːs flɔːd/",
+      "pos": "adj.",
+      "cn": "玻璃地板的",
+      "note": "讲两百五十九米那圈走道时用。名词说法是 glass-floored walkway 或 glass skywalk。",
+      "eg": "a glass-floored walkway running right around the sphere"
+    },
+    {
+      "w": "observation deck",
+      "ipa": "/ˌɒbzəˈveɪʃn dek/",
+      "pos": "n.",
+      "cn": "观光层，观景台",
+      "note": "上海中心、金茂、环球金融中心讲解通用。也可以说 observatory 或 viewing platform。",
+      "eg": "The higher observation deck is at three hundred and fifty-one metres."
+    },
+    {
+      "w": "skyline",
+      "ipa": "/ˈskaɪlaɪn/",
+      "pos": "n.",
+      "cn": "天际线",
+      "note": "讲陆家嘴一定会用。搭配 the city skyline、change the skyline，讲上海三十年变化时很顺。",
+      "eg": "It gives you the whole skyline in one turn."
+    },
+    {
+      "w": "warehouse",
+      "ipa": "/ˈweəhaʊs/",
+      "pos": "n.",
+      "cn": "仓库",
+      "note": "跟外滩那篇是同一个词，讲浦东前后对比全靠它，背一次两处都能用。",
+      "eg": "Thirty years ago the ground under your feet was farmland and warehouses."
+    }
+  ],
+  "area": "陆家嘴景区",
+  "scope": "景点讲解"
 }
