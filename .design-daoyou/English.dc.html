@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+  <style>
+    body { margin: 0; background: #E5E2DA; }
+    a { color: #26251F; text-decoration: none; }
+    a:hover { color: #B5442E; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+
+  <div style="padding:12px 22px 0;">
+    <nav style="font-size:12.5px;color:#8B8578;line-height:1.9;">
+      <a href="/" style="color:#8B8578;">首页</a><span style="color:#CFCABD;margin:0 5px;">›</span><a href="/daoyou/" style="color:#8B8578;">导游证</a><span style="color:#CFCABD;margin:0 5px;">›</span><span style="color:{{accent}};">英语现场考试</span>
+    </nav>
+  </div>
+
+  <div style="padding:14px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;line-height:1.45;font-weight:900;">英语现场考试<br>要开口的那几分钟</h1>
+    <div style="font-size:14px;color:#6E6A62;line-height:1.8;">抽签、讲解、问答，全程英文。评分表上有六项，景点讲解词只占其中一项，剩下五项都是当场看你怎么应对。</div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="background:{{accentTint}};border:1px solid {{accentChip}};border-radius:12px;padding:16px;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;margin-bottom:4px;">抽签模拟</div>
+      <div style="font-size:12.5px;color:{{accentDeep}};line-height:1.7;margin-bottom:12px;">按下去随机抽一个景点，掐三分钟，别看稿。</div>
+
+      <sc-if value="{{hasDraw}}" hint-placeholder-val="{{ true }}">
+        <div style="background:#FFFFFF;border:1px solid {{accentBorder}};border-radius:10px;padding:14px 16px;margin-bottom:10px;">
+          <div style="font-size:19px;font-weight:700;line-height:1.4;letter-spacing:0.2px;">{{drawn.en}}</div>
+          <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;color:#6E6A62;margin-top:2px;">{{drawn.cn}}</div>
+          <div style="font-size:12.5px;color:#8B8578;line-height:1.7;margin-top:10px;border-top:1px solid #ECE8DF;padding-top:10px;">{{drawn.hint}}</div>
+        </div>
+      </sc-if>
+
+      <button onClick="{{draw}}" style="display:block;width:100%;font-family:inherit;text-align:center;padding:12px;border:0;border-radius:8px;background:{{accent}};color:#FAF9F6;font-size:14.5px;font-weight:700;letter-spacing:1px;cursor:pointer;">{{drawLabel}}</button>
+    </div>
+  </div>
+
+  <div style="padding:22px 22px 0;">
+    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin:0 0 4px;">评分表上的六项</h2>
+    <div style="font-size:12.5px;color:#8B8578;line-height:1.7;margin-bottom:12px;">各项占比以当年《导游服务能力》评分标准为准，这里只排了先后。</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <sc-for list="{{criteria}}" as="c" hint-placeholder-count="6">
+        <div style="display:flex;gap:12px;align-items:flex-start;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:12px 14px;">
+          <span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;background:{{accentTint}};color:{{accent}};font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;">{{c.n}}</span>
+          <div style="flex:1;">
+            <div style="font-size:14.5px;font-weight:700;line-height:1.5;">{{c.cn}}</div>
+            <div style="font-size:12px;color:#A9A296;line-height:1.5;margin-top:1px;">{{c.en}}</div>
+            <div style="font-size:12.5px;color:#6E6A62;line-height:1.7;margin-top:5px;">{{c.note}}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding:24px 22px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;">
+      <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin:0;">上海景点讲解词</h2>
+      <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">{{countLabel}}</span>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap;">
+      <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+        <button onClick="{{f.pick}}" style="font-family:inherit;font-size:12.5px;line-height:1;padding:7px 12px;border-radius:999px;cursor:pointer;border:1px solid {{f.bd}};background:{{f.bg}};color:{{f.fg}};font-weight:{{f.fw}};">{{f.label}}</button>
+      </sc-for>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <sc-for list="{{spots}}" as="s" hint-placeholder-count="6">
+        <a href="{{s.href}}" style="display:flex;align-items:center;gap:12px;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;padding:12px 14px;">
+          <span style="flex-shrink:0;width:3px;height:34px;border-radius:2px;background:{{s.mark}};"></span>
+          <span style="flex:1;min-width:0;">
+            <span style="display:block;font-size:14.5px;font-weight:700;line-height:1.45;">{{s.en}}</span>
+            <span style="display:block;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13px;color:#8B8578;line-height:1.5;">{{s.cn}}</span>
+          </span>
+          <span style="flex-shrink:0;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:{{s.chipBg}};color:{{s.chipFg}};">{{s.state}}</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#CFCABD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </a>
+      </sc-for>
+    </div>
+
+    <div style="font-size:11.5px;color:#A9A296;line-height:1.7;margin-top:12px;">这份清单照往年常考景点排的，报名后要拿当年上海考区的正式篇目对一遍再背。</div>
+  </div>
+
+  <div style="padding:22px 22px 0;">
+    <a href="/daoyou/oral/" style="display:block;background:#26251F;border-radius:12px;padding:18px;color:#FAF9F6;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:8px;">讲完之后还有问答</div>
+      <div style="font-size:13px;color:#CFCABD;line-height:1.8;margin-bottom:14px;">考官会顺着你讲的往下问，也会问跟景点没关系的。60 张闪卡按应变、服务规范、综合知识分好了，随机抽。</div>
+      <span style="display:block;text-align:center;padding:11px;border-radius:8px;background:#B5442E;color:#FAF9F6;font-size:14px;font-weight:700;">去抽问答闪卡</span>
+    </a>
+  </div>
+
+  <footer style="padding:22px 22px 30px;margin-top:20px;background:#F3F1EA;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:10px;">
+      <a href="/daoyou/" style="color:#6E6A62;">学习路线</a>
+      <a href="/daoyou/shuati/" style="color:#6E6A62;">刷题</a>
+      <a href="/daoyou/cuoti/" style="color:#6E6A62;">错题本</a>
+      <a href="/" style="color:#6E6A62;">首页</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#2B6D7C","options":["#2B6D7C","#A8763E","#3D5A80","#4A7A6B"],"section":"配色"},"$preview":{"width":390,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#2B6D7C';
+    const tint = '#E5EFF1', chip = '#D0E2E6', border = '#BCD2D8', deep = '#5C7A81';
+
+    const ALL = [
+      { en: 'The Bund',    cn: '外滩',     slug: 'bund',      state: '已背', hint: '从堤岸这个名字起头，再进万国建筑，最后转身讲对岸。' },
+      { en: 'Yu Garden',   cn: '豫园',     slug: 'yuyuan',    state: '在练', hint: '明代私家园林，讲潘允端和他父亲那条线最好记。' },
+      { en: 'Oriental Pearl Tower', cn: '东方明珠', slug: 'pearl', state: '在练', hint: '球体和高度是抓手，别一上来就报数字。' },
+      { en: 'Shanghai Museum', cn: '上海博物馆', slug: 'museum', state: '没动', hint: '青铜、陶瓷、书画三个馆挑一个讲深，别平铺。' },
+      { en: 'Nanjing Road Pedestrian Street', cn: '南京路步行街', slug: 'nanjing-road', state: '没动', hint: '老字号和霓虹是两个抓手，容易讲得有画面。' },
+      { en: 'Zhujiajiao Water Town', cn: '朱家角古镇', slug: 'zhujiajiao', state: '没动', hint: '放生桥、课植园、北大街，一条水路串起来。' },
+      { en: 'Site of the First CPC National Congress', cn: '中共一大会址', slug: 'yida', state: '没动', hint: '史实要准，年份和人名不能含糊。' },
+      { en: 'Xintiandi and the Shikumen Houses', cn: '新天地与石库门', slug: 'xintiandi', state: '没动', hint: '石库门的门头是讲解的支点，中西合璧那句别说空。' },
+      { en: 'Jing an Temple', cn: '静安寺', slug: 'jingan', state: '没动', hint: '闹市里的寺庙，反差就是最好的开场。' },
+      { en: 'Shanghai Tower', cn: '上海中心大厦', slug: 'tower', state: '没动', hint: '双层幕墙和螺旋外形，讲工程比讲高度有意思。' },
+      { en: 'City God Temple', cn: '上海城隍庙', slug: 'chenghuang', state: '没动', hint: '庙、园、市三层关系讲清楚，游客最容易混。' },
+      { en: 'Sheshan National Forest Park', cn: '佘山', slug: 'sheshan', state: '没动', hint: '天文台和大教堂，一座山两条故事线。' }
+    ];
+
+    const filter = this.state.filter ?? '全部';
+    const FILTERS = ['全部', '已背', '在练', '没动'];
+    const on  = { bd: border, bg: tint, fg: accent, fw: '700' };
+    const off = { bd: '#E6E2D8', bg: '#FFFFFF', fg: '#6E6A62', fw: '400' };
+
+    const filters = FILTERS.map((label) => ({
+      label, ...(filter === label ? on : off),
+      pick: () => this.setState({ filter: label })
+    }));
+
+    const paint = {
+      '已背': { mark: '#2E7D5B', chipBg: '#E4EFE9', chipFg: '#2E7D5B' },
+      '在练': { mark: accent,    chipBg: tint,      chipFg: accent },
+      '没动': { mark: '#E0DCD1', chipBg: '#F3F1EA', chipFg: '#A9A296' }
+    };
+    const shown = ALL.filter((s) => filter === '全部' || s.state === filter);
+    const spots = shown.map((s) => ({
+      ...s, ...paint[s.state], href: '/daoyou/english/' + s.slug + '/'
+    }));
+
+    const criteria = [
+      { n: '1', cn: '礼仪规范', en: 'Appearance and manners', note: '进门、问好、站姿，考官第一眼就在打分。' },
+      { n: '2', cn: '语言表达', en: 'Language competence', note: '发音、连贯、用词准不准，比句子花不花哨重要。' },
+      { n: '3', cn: '景点讲解', en: 'Site commentary', note: '抽签定题，英文讲，讲到点上还要收得住。' },
+      { n: '4', cn: '导游服务规范', en: 'Service procedure', note: '接团、行程、送站的标准动作，用英文说出来。' },
+      { n: '5', cn: '应变能力', en: 'Problem handling', note: '游客走丢、证件丢了、行程临时改，当场给处置顺序。' },
+      { n: '6', cn: '综合知识', en: 'General knowledge', note: '上海和中国的常识，问到什么答什么，不知道也别硬编。' }
+    ];
+
+    const drawn = this.state.drawn ?? null;
+    return {
+      accent, accentTint: tint, accentChip: chip, accentBorder: border, accentDeep: deep,
+      criteria, spots, filters,
+      countLabel: shown.length + ' / ' + ALL.length + ' 篇',
+      hasDraw: !!drawn,
+      drawn: drawn ?? { en: '', cn: '', hint: '' },
+      drawLabel: drawn ? '再抽一个' : '抽一个景点',
+      draw: () => {
+        let next = ALL[Math.floor(Math.random() * ALL.length)];
+        if (drawn) {
+          const rest = ALL.filter((s) => s.slug !== drawn.slug);
+          next = rest[Math.floor(Math.random() * rest.length)];
+        }
+        this.setState({ drawn: next });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+  <style>
+    body { margin: 0; background: #E5E2DA; }
+    a { color: #26251F; text-decoration: none; }
+    a:hover { color: #B5442E; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/daoyou/shanghai/" style="display:flex;align-items:center;gap:6px;font-size:13.5px;color:#6E6A62;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8B8578" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>科目四
+    </a>
+    <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#26251F;font-weight:700;">{{counter}}</span>
+    <a href="/daoyou/cuoti/" style="font-size:13px;color:#6E6A62;">错题 <span style="color:#B5442E;font-weight:700;">{{wrongCount}}</span></a>
+  </div>
+
+  <div style="padding:2px 22px 0;">
+    <div style="height:4px;background:#ECE8DF;border-radius:99px;overflow:hidden;"><span style="display:block;height:100%;background:#2B6D7C;width:{{progress}};"></span></div>
+  </div>
+
+  <div style="padding:22px 22px 0;">
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#2B6D7C;background:#E5EFF1;border-radius:4px;padding:3px 9px;">{{q.tag}}</span>
+      <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#8B8578;background:#F3F1EA;border-radius:4px;padding:3px 9px;">单选</span>
+    </div>
+    <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:700;line-height:1.65;">{{q.stem}}</div>
+  </div>
+
+  <div style="padding:18px 22px 0;">
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <sc-for list="{{options}}" as="o" hint-placeholder-count="4">
+        <button onClick="{{o.pick}}" style="display:flex;width:100%;align-items:flex-start;gap:11px;text-align:left;font-family:inherit;font-size:15px;line-height:1.65;padding:13px 15px;border-radius:10px;cursor:{{o.cursor}};border:1px solid {{o.bd}};background:{{o.bg}};color:{{o.fg}};">
+          <span style="flex-shrink:0;width:22px;height:22px;border-radius:50%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:2px;background:{{o.keyBg}};color:{{o.keyFg}};">{{o.key}}</span>
+          <span style="flex:1;">{{o.text}}</span>
+          <span style="flex-shrink:0;font-size:14px;font-weight:700;color:{{o.markFg}};margin-top:1px;">{{o.mark}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </div>
+
+  <sc-if value="{{judged}}" hint-placeholder-val="{{ true }}">
+    <div style="padding:16px 22px 0;">
+      <div style="border:1px solid {{verdictBorder}};background:{{verdictBg}};border-radius:12px;padding:15px 16px;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;">
+          <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;color:{{verdictFg}};">{{verdictText}}</span>
+          <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#8B8578;">正确答案 {{q.answer}}</span>
+        </div>
+        <div style="font-size:13.5px;color:#3F3D36;line-height:1.85;">{{q.why}}</div>
+        <div style="font-size:12.5px;color:#8B8578;line-height:1.75;margin-top:10px;border-top:1px solid {{verdictRule}};padding-top:10px;">{{q.link}}</div>
+      </div>
+    </div>
+
+    <div style="padding:14px 22px 0;">
+      <button onClick="{{next}}" style="display:block;width:100%;font-family:inherit;text-align:center;padding:14px;border:0;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;cursor:pointer;">{{nextLabel}}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{unjudged}}" hint-placeholder-val="{{ true }}">
+    <div style="padding:16px 22px 0;">
+      <div style="font-size:12.5px;color:#A9A296;line-height:1.75;text-align:center;">选一个才判对错，判完才展开解析。</div>
+    </div>
+  </sc-if>
+
+  <div style="padding:24px 22px 0;">
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+        <span style="font-size:13px;color:#6E6A62;">这一组做完还剩</span>
+        <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#26251F;font-weight:700;">{{remain}} 题</span>
+      </div>
+      <div style="font-size:12px;color:#A9A296;line-height:1.7;margin-top:6px;">做错的自动进错题本，隔两天会再推给你一次。</div>
+    </div>
+  </div>
+
+  <footer style="padding:22px 22px 30px;margin-top:20px;background:#F3F1EA;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:10px;">
+      <a href="/daoyou/" style="color:#6E6A62;">学习路线</a>
+      <a href="/daoyou/shanghai/" style="color:#6E6A62;">科目四</a>
+      <a href="/daoyou/cuoti/" style="color:#6E6A62;">错题本</a>
+      <a href="/" style="color:#6E6A62;">首页</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"$preview":{"width":390,"height":1280}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const BANK = [
+      {
+        tag: '建置沿革', answer: 'B',
+        stem: '上海正式设县是在哪一年？',
+        options: [{ key: 'A', text: '南宋咸淳三年，1267 年' }, { key: 'B', text: '元至元二十八年，1291 年' }, { key: 'C', text: '明洪武元年，1368 年' }, { key: 'D', text: '明嘉靖三十二年，1553 年' }],
+        why: '元至元二十八年，也就是 1291 年，上海从华亭县析出设县，这是上海建城的起点。1553 年是筑城墙抵御倭寇的年份，两个数字挨得近，考试专挑这一对来混。',
+        link: '相关知识点：建置沿革与别称'
+      },
+      {
+        tag: '老城厢与豫园', answer: 'C',
+        stem: '豫园的「豫」取的是什么意思？',
+        options: [{ key: 'A', text: '预先、事先' }, { key: 'B', text: '富足安乐' }, { key: 'C', text: '豫悦老亲' }, { key: 'D', text: '河南的简称' }],
+        why: '潘允端造这座园子是给父亲潘恩养老的，「豫」取「豫悦老亲」，让老人开心的意思。写成愉快的「愉」是最常见的错，答题时要留意字形。',
+        link: '相关知识点：老城厢与豫园'
+      },
+      {
+        tag: '郊区古镇', answer: 'C',
+        stem: '关于朱家角放生桥，下列说法正确的是？',
+        options: [{ key: 'A', text: '位于七宝古镇' }, { key: 'B', text: '建于清乾隆年间' }, { key: 'C', text: '是上海地区最大的五孔石拱桥' }, { key: 'D', text: '是一座石砌平桥' }],
+        why: '放生桥在朱家角，明隆庆五年建，五孔石拱，是上海地区现存最大的石拱桥。选项里把镇名、朝代、桥型各错一处，四个错法都考过。',
+        link: '相关知识点：郊区古镇'
+      },
+      {
+        tag: '建置沿革', answer: 'B',
+        stem: '上海简称「沪」，这个字的来历是？',
+        options: [{ key: 'A', text: '战国春申君黄歇的封地' }, { key: 'B', text: '古代一种竹编捕鱼工具「扈」' }, { key: 'C', text: '东晋袁崧所筑的沪渎垒' }, { key: 'D', text: '吴淞江的旧称' }],
+        why: '「扈」是古代插在水中拦鱼的竹栅，这一带江面因此叫沪渎，简称「沪」由此而来。黄歇对应的是别称「申」，沪渎垒是后来依着地名筑的城堡，先后顺序别倒过来。',
+        link: '相关知识点：建置沿革与别称'
+      }
+    ];
+
+    const idx = this.state.idx ?? 0;
+    const picked = this.state.picked ?? null;
+    const wrongCount = this.state.wrongCount ?? 3;
+    const q = BANK[idx];
+    const judged = picked !== null;
+    const right = judged && picked === q.answer;
+
+    const options = q.options.map((o) => {
+      const isAnswer = o.key === q.answer;
+      const isPicked = picked === o.key;
+      let bd = '#ECE8DF', bg = '#FFFFFF', fg = '#26251F', keyBg = '#F3F1EA', keyFg = '#6E6A62', mark = '', markFg = '#26251F';
+      if (judged && isAnswer) {
+        bd = '#9CC7B0'; bg = '#EDF5F0'; keyBg = '#2E7D5B'; keyFg = '#FAF9F6'; mark = '✓'; markFg = '#2E7D5B';
+      } else if (judged && isPicked) {
+        bd = '#E0B4A9'; bg = '#F7EDEA'; keyBg = '#B5442E'; keyFg = '#FAF9F6'; mark = '✕'; markFg = '#B5442E';
+      } else if (judged) {
+        fg = '#8B8578'; keyFg = '#A9A296';
+      }
+      return {
+        ...o, bd, bg, fg, keyBg, keyFg, mark, markFg,
+        cursor: judged ? 'default' : 'pointer',
+        pick: () => {
+          if (this.state.picked) { return; }
+          this.setState({ picked: o.key, wrongCount: o.key === q.answer ? wrongCount : wrongCount + 1 });
+        }
+      };
+    });
+
+    return {
+      q, options, judged, unjudged: !judged, wrongCount,
+      counter: (idx + 1) + ' / ' + BANK.length,
+      progress: Math.round(((idx + (judged ? 1 : 0)) / BANK.length) * 100) + '%',
+      remain: BANK.length - idx - (judged ? 1 : 0),
+      verdictText: right ? '答对了' : '答错了',
+      verdictFg: right ? '#2E7D5B' : '#B5442E',
+      verdictBg: right ? '#EDF5F0' : '#F7EDEA',
+      verdictBorder: right ? '#C6DED2' : '#EBD3CC',
+      verdictRule: right ? '#D9EAE1' : '#F2E1DC',
+      nextLabel: idx + 1 < BANK.length ? '下一题 →' : '这一组做完了，看小结 →',
+      next: () => this.setState({ idx: (idx + 1) % BANK.length, picked: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

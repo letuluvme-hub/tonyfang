@@ -1,0 +1,27 @@
+{
+  "artboards": [
+    { "file": "Main.dc.html",     "x": 0,    "y": 0,    "w": 390, "h": 1640, "title": "首页 · 学习路线 /daoyou/" },
+    { "file": "English.dc.html",  "x": 490,  "y": 0,    "w": 390, "h": 1900, "title": "英语现场总览 /daoyou/english/" },
+    { "file": "Speaking.dc.html", "x": 980,  "y": 0,    "w": 390, "h": 2560, "title": "景点讲解词 /english/bund/" },
+    { "file": "Subject.dc.html",  "x": 0,    "y": 2700, "w": 390, "h": 1720, "title": "科目四 /daoyou/shanghai/" },
+    { "file": "Quiz.dc.html",     "x": 490,  "y": 2700, "w": 390, "h": 1280, "title": "刷题 /daoyou/shuati/" },
+    { "file": "Oral.dc.html",     "x": 980,  "y": 2700, "w": 390, "h": 1560, "title": "问答闪卡 /daoyou/oral/" }
+  ],
+  "annotations": [
+    {
+      "id": "dongxian",
+      "x": 0,
+      "y": -300,
+      "w": 470,
+      "text": "六块屏是一条动线：首页选今天练什么 → 笔试走科目页和刷题 → 现场考试走总览、讲解词、闪卡。\n\n每块屏自己是活的（切换、判题、翻卡都能点），屏与屏之间不连跳，链接只是标出真实路径。"
+    },
+    {
+      "id": "daohe",
+      "x": 980,
+      "y": -300,
+      "w": 470,
+      "text": "报名和考期的月份都套在方括号里，等当年公告出来再填。\n\n景点清单按往年常考排的，正式篇目以上海考区当年考纲为准。\n\n题量、篇数、进度这些数字是设计占位，真做的时候按实际内容改。"
+    }
+  ],
+  "launch": { "view": "canvas" }
+}

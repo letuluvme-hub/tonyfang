@@ -1,0 +1,195 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+  <style>
+    body { margin: 0; background: #E5E2DA; }
+    a { color: #26251F; text-decoration: none; }
+    a:hover { color: #B5442E; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+
+  <div style="padding:12px 22px 0;">
+    <nav style="font-size:12.5px;color:#8B8578;line-height:1.9;">
+      <a href="/" style="color:#8B8578;">首页</a><span style="color:#CFCABD;margin:0 5px;">›</span><a href="/daoyou/" style="color:#8B8578;">导游证</a><span style="color:#CFCABD;margin:0 5px;">›</span><span style="color:#2B6D7C;">科目四</span>
+    </nav>
+  </div>
+
+  <div style="padding:14px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;line-height:1.45;font-weight:900;">上海地方导游基础知识</h1>
+    <div style="font-size:14px;color:#6E6A62;line-height:1.8;">笔试里最该拿满的一科。考的都是上海本地的死知识，年份、人名、别称、第一，记住就是分。10 个知识点，每个先给速记卡，再去刷题。</div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;gap:10px;">
+        <span style="font-size:13px;color:#6E6A62;">本科进度</span>
+        <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#26251F;font-weight:700;">10 / 70 题</span>
+      </div>
+      <div style="height:5px;background:#ECE8DF;border-radius:99px;overflow:hidden;"><span style="display:block;height:100%;width:14%;background:#2B6D7C;"></span></div>
+      <div style="font-size:12px;color:#A9A296;line-height:1.7;margin-top:9px;">错题本里这一科还有 4 道。</div>
+    </div>
+  </div>
+
+  <div style="padding:18px 22px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;gap:10px;">
+      <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin:0;">知识点</h2>
+      <button onClick="{{toggleAll}}" style="flex-shrink:0;font-family:inherit;font-size:12.5px;line-height:1;padding:6px 11px;border-radius:999px;border:1px solid #E6E2D8;background:#FFFFFF;color:#6E6A62;cursor:pointer;">{{allLabel}}</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <sc-for list="{{points}}" as="p" hint-placeholder-count="5">
+        <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;overflow:hidden;">
+          <button onClick="{{p.toggle}}" style="display:flex;width:100%;align-items:center;gap:11px;text-align:left;font-family:inherit;background:transparent;border:0;padding:13px 15px;cursor:pointer;">
+            <span style="flex-shrink:0;width:24px;height:24px;border-radius:50%;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;background:{{p.numBg}};color:{{p.numFg}};">{{p.n}}</span>
+            <span style="flex:1;min-width:0;">
+              <span style="display:block;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:700;line-height:1.5;">{{p.name}}</span>
+              <span style="display:block;font-size:12px;color:#A9A296;line-height:1.5;">{{p.meta}}</span>
+            </span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#B0A99B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;transform:{{p.caret}};"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <sc-if value="{{p.open}}" hint-placeholder-val="{{ true }}">
+            <div style="padding:0 15px 14px;border-top:1px solid #F3F1EA;">
+              <div style="font-size:12px;color:#8B8578;margin:11px 0 8px;">速记卡</div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                <sc-for list="{{p.facts}}" as="f" hint-placeholder-count="3">
+                  <div style="display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.75;color:#3F3D36;">
+                    <span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:#BCD2D8;margin-top:9px;"></span>
+                    <span style="flex:1;">{{f}}</span>
+                  </div>
+                </sc-for>
+              </div>
+              <a href="{{p.href}}" style="display:block;text-align:center;margin-top:13px;padding:10px;border-radius:8px;background:#E5EFF1;color:#2B6D7C;font-size:13.5px;font-weight:700;">{{p.cta}}</a>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding:22px 22px 0;">
+    <div style="background:#26251F;border-radius:12px;padding:18px;color:#FAF9F6;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:8px;">这一科的分最不该丢</div>
+      <div style="font-size:13px;color:#CFCABD;line-height:1.8;margin-bottom:14px;">科目三考全国，范围大得没边。科目四只考上海，题目就在这十个知识点里打转。先把这一科刷到 90% 以上，笔试的底就稳了。</div>
+      <a href="/daoyou/shuati/?subject=shanghai" style="display:block;text-align:center;padding:11px;border-radius:8px;background:#B5442E;color:#FAF9F6;font-size:14px;font-weight:700;">连着刷 20 题</a>
+    </div>
+  </div>
+
+  <footer style="padding:22px 22px 30px;margin-top:20px;background:#F3F1EA;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:10px;">
+      <a href="/daoyou/" style="color:#6E6A62;">学习路线</a>
+      <a href="/daoyou/english/" style="color:#6E6A62;">英语现场</a>
+      <a href="/daoyou/cuoti/" style="color:#6E6A62;">错题本</a>
+      <a href="/" style="color:#6E6A62;">首页</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"startOpen":{"editor":"boolean","default":false,"section":"阅读"},"$preview":{"width":390,"height":1720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const RAW = [
+      { slug: 'yange', name: '建置沿革与别称', done: 6, total: 8, facts: [
+        '简称沪，来自古代一种插在水里的竹编捕鱼工具扈，江段叫沪渎。',
+        '别称申，来自战国春申君黄歇，黄浦江旧称春申江也是这条线。',
+        '元至元二十八年，也就是 1291 年，上海正式设县，这个年份年年考。',
+        '1927 年设上海特别市，1930 年改称上海市。'
+      ] },
+      { slug: 'shuixi', name: '水系与桥梁', done: 4, total: 7, facts: [
+        '黄浦江与苏州河是两条主线，苏州河的正名是吴淞江。',
+        '外白渡桥 1907 年建成，中国第一座全钢结构铆接桥。',
+        '南浦大桥 1991、杨浦大桥 1993、卢浦大桥 2003，按年份记不容易乱。'
+      ] },
+      { slug: 'yuyuan', name: '老城厢与豫园', done: 0, total: 8, facts: [
+        '豫园始建于明嘉靖三十八年，1559 年，潘允端为父亲潘恩所建。',
+        '豫取豫悦老亲之意，考过好几次，别答成愉快的愉。',
+        '玉玲珑是江南三大名石之一，另两块在苏州和杭州。',
+        '点春堂是小刀会起义的指挥部。'
+      ] },
+      { slug: 'shikumen', name: '石库门与里弄', done: 0, total: 7, facts: [
+        '石库门是江南民居和西式联排的合体，门头的石箍门框是名字来处。',
+        '分老式石库门与新式里弄，新式的进深浅、有卫生间。',
+        '中共一大会址原在望志路 106 号，今兴业路 76 号，是典型石库门。'
+      ] },
+      { slug: 'bowuguan', name: '上海博物馆与馆藏', done: 0, total: 7, facts: [
+        '人民广场老馆的造型取天圆地方，方基圆顶。',
+        '青铜、陶瓷、书画、玺印是四大强项。',
+        '大克鼎是镇馆之宝，西周中期，潘家捐赠。'
+      ] },
+      { slug: 'zongjiao', name: '宗教场所', done: 0, total: 7, facts: [
+        '龙华寺相传建于三国吴赤乌年间，是上海最古老的寺院。',
+        '静安寺在闹市中心，玉佛禅寺以两尊缅甸玉佛得名。',
+        '徐家汇天主堂与佘山进教之佑圣母大殿，讲天主教这条线绕不开。'
+      ] },
+      { slug: 'yinshi', name: '本帮菜与小吃', done: 0, total: 6, facts: [
+        '本帮菜的路子是浓油赤酱，红烧肉、油爆虾、草头圈子是标配。',
+        '腌笃鲜的笃是小火慢炖的意思，考过这个字。',
+        '南翔小笼、生煎、蟹壳黄，问小吃出处的题最爱考南翔。'
+      ] },
+      { slug: 'guzhen', name: '郊区古镇', done: 0, total: 7, facts: [
+        '朱家角的放生桥建于明隆庆五年，是上海地区最大的五孔石拱桥。',
+        '七宝、枫泾、新场、召稼楼，四个镇各有一个抓手，别混。',
+        '枫泾出丁蹄和金山农民画。'
+      ] },
+      { slug: 'feiyi', name: '非遗与传统工艺', done: 0, total: 6, facts: [
+        '黄道婆把海南的棉纺技术带回乌泥泾，乌泥泾手工棉纺织技艺是国家级非遗。',
+        '顾绣出自明代顾家露香园，是唯一以家族命名的绣种。',
+        '嘉定竹刻、金山农民画各答一个特点就够。'
+      ] },
+      { slug: 'jindai', name: '近现代史地标', done: 0, total: 7, facts: [
+        '江南制造总局是洋务运动在上海的落点。',
+        '四行仓库在苏州河北岸，西墙的弹孔是原物保留。',
+        '外滩、一大会址、龙华烈士陵园，三处的定性表述要背准。'
+      ] }
+    ];
+
+    const startOpen = this.props.startOpen ?? false;
+    const openSet = this.state.openSet ?? (startOpen ? RAW.map((p) => p.slug) : ['yuyuan']);
+    const allOpen = openSet.length === RAW.length;
+
+    const points = RAW.map((p, i) => {
+      const open = openSet.indexOf(p.slug) !== -1;
+      const finished = p.done >= p.total;
+      return {
+        ...p,
+        n: String(i + 1),
+        open,
+        meta: p.done + '/' + p.total + ' 题' + (finished ? ' · 已过' : ''),
+        caret: open ? 'rotate(180deg)' : 'rotate(0deg)',
+        numBg: finished ? '#2B6D7C' : '#E5EFF1',
+        numFg: finished ? '#FAF9F6' : '#2B6D7C',
+        href: '/daoyou/shuati/?point=' + p.slug,
+        cta: '刷这个知识点的 ' + p.total + ' 题 →',
+        toggle: () => this.setState({
+          openSet: open ? openSet.filter((s) => s !== p.slug) : openSet.concat([p.slug])
+        })
+      };
+    });
+
+    return {
+      points,
+      allLabel: allOpen ? '全部收起' : '全部展开',
+      toggleAll: () => this.setState({ openSet: allOpen ? [] : RAW.map((p) => p.slug) })
+    };
+  }
+}
+</script>
+</body>
+</html>

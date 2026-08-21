@@ -1,0 +1,179 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+  <style>
+    body { margin: 0; background: #E5E2DA; }
+    a { color: #26251F; text-decoration: none; }
+    a:hover { color: #B5442E; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+
+  <div style="padding:10px 22px 2px;">
+    <nav aria-label="站内导航" style="display:flex;gap:5px;overflow-x:auto;">
+      <span aria-current="page" style="font-size:13px;line-height:1;padding:7px 10px;border:1px solid {{accentBorder}};border-radius:999px;background:{{accentTint}};color:{{accent}};font-weight:700;white-space:nowrap;flex-shrink:0;">学习路线</span>
+      <a href="/daoyou/english/" style="font-size:13px;line-height:1;padding:7px 10px;border:1px solid #E6E2D8;border-radius:999px;background:#FFFFFF;color:#6E6A62;white-space:nowrap;flex-shrink:0;">英语现场</a>
+      <a href="/daoyou/shuati/" style="font-size:13px;line-height:1;padding:7px 10px;border:1px solid #E6E2D8;border-radius:999px;background:#FFFFFF;color:#6E6A62;white-space:nowrap;flex-shrink:0;">刷题</a>
+      <a href="/daoyou/cuoti/" style="font-size:13px;line-height:1;padding:7px 10px;border:1px solid #E6E2D8;border-radius:999px;background:#FFFFFF;color:#6E6A62;white-space:nowrap;flex-shrink:0;">错题本</a>
+    </nav>
+  </div>
+
+  <div style="padding:26px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">上海英语导游证<br>从报名到开口的完整路线</h1>
+    <div style="font-size:14px;color:#6E6A62;line-height:1.8;margin-bottom:16px;">笔试四科加英语现场考试，按考纲拆成 39 个知识点、280 道题、12 篇上海景点英文讲解词。<b style="color:#3F3D36;">免费，不用注册，网页打开就能练。</b></div>
+
+    <a href="/daoyou/shuati/?set=mo" style="display:block;text-align:center;padding:14px;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">先做 20 题摸底 →</a>
+    <div style="display:flex;gap:10px;">
+      <a href="/daoyou/cuoti/" style="flex:1;text-align:center;padding:11px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;">错题本 <span style="color:#B5442E;font-weight:700;">12</span></a>
+      <a href="/daoyou/shanghai/" style="flex:1;text-align:center;padding:11px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;">继续上次</a>
+    </div>
+  </div>
+
+  <div style="padding:14px 22px 0;">
+    <div style="border:1px solid #ECE8DF;background:#FFFFFF;border-radius:12px;padding:14px 16px;">
+      <div style="font-size:12px;color:#8B8578;margin-bottom:10px;">考期节点</div>
+      <div style="display:flex;align-items:flex-start;gap:0;">
+        <sc-for list="{{milestones}}" as="ms" hint-placeholder-count="4">
+          <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;">
+            <div style="width:9px;height:9px;border-radius:50%;background:{{ms.dot}};"></div>
+            <div style="font-size:12.5px;font-weight:700;color:#3F3D36;line-height:1.4;">{{ms.name}}</div>
+            <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#A9A296;line-height:1.4;">{{ms.when}}</div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="font-size:11.5px;color:#A9A296;line-height:1.7;margin-top:12px;border-top:1px solid #ECE8DF;padding-top:10px;">方括号里的月份要换成当年的准信。以文化和旅游部与上海市文旅局公告为准。</div>
+    </div>
+  </div>
+
+  <div style="padding:14px 22px 0;">
+    <div style="background:{{accentTint}};border:1px solid {{accentChip}};border-radius:10px;padding:13px 15px;font-size:13px;color:{{accentDeep}};line-height:1.8;">你已经做了 <b style="color:#26251F;">64</b> 道，通过 <b style="color:#26251F;">51</b> 道，错题本里还有 <b style="color:#26251F;">12</b> 道等着重做。</div>
+  </div>
+
+  <div style="padding:20px 22px 0;">
+    <div style="display:flex;gap:6px;margin-bottom:14px;">
+      <button onClick="{{goSubjects}}" style="flex:1;font-family:inherit;font-size:13.5px;line-height:1;padding:10px 0;border-radius:8px;cursor:pointer;border:1px solid {{tabA.bd}};background:{{tabA.bg}};color:{{tabA.fg}};font-weight:{{tabA.fw}};">按科目</button>
+      <button onClick="{{goPlan}}" style="flex:1;font-family:inherit;font-size:13.5px;line-height:1;padding:10px 0;border-radius:8px;cursor:pointer;border:1px solid {{tabB.bd}};background:{{tabB.bg}};color:{{tabB.fg}};font-weight:{{tabB.fw}};">按 12 周计划</button>
+    </div>
+
+    <sc-if value="{{isSubjects}}" hint-placeholder-val="{{ true }}">
+      <div>
+        <sc-for list="{{modules}}" as="m" hint-placeholder-count="5">
+          <a href="{{m.href}}" style="display:block;background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 16px;margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+              <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16.5px;font-weight:700;">{{m.name}}</span>
+              <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">{{m.meta}}</span>
+            </div>
+            <div style="font-size:12.5px;color:#8B8578;margin-top:4px;line-height:1.6;">{{m.desc}}</div>
+            <div style="height:4px;background:#ECE8DF;border-radius:99px;margin-top:10px;overflow:hidden;"><span style="display:block;height:100%;background:{{m.bar}};width:{{m.pct}};"></span></div>
+          </a>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{isPlan}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <sc-for list="{{weeks}}" as="w" hint-placeholder-count="4">
+          <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 16px;">
+            <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px;">
+              <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:{{accent}};background:{{accentTint}};border-radius:4px;padding:2px 8px;flex-shrink:0;">{{w.span}}</span>
+              <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:700;">{{w.name}}</span>
+            </div>
+            <div style="font-size:13px;color:#6E6A62;line-height:1.8;">{{w.what}}</div>
+            <div style="font-size:12px;color:#A9A296;line-height:1.7;margin-top:6px;">每天 {{w.daily}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <div style="padding:22px 22px 0;">
+    <div style="background:#26251F;border-radius:12px;padding:18px;color:#FAF9F6;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:8px;">练到卡住了，来问我</div>
+      <div style="font-size:13px;color:#CFCABD;line-height:1.8;margin-bottom:14px;">讲解词背得出，跟站着对人讲得出，是两回事。自己对着手机念，跟被人中途打断着问，也是两回事。练不动的地方拍给我，我帮你看。</div>
+      <a href="#wechat" style="display:block;text-align:center;padding:11px;border-radius:8px;background:#B5442E;color:#FAF9F6;font-size:14px;font-weight:700;">加微信问一句</a>
+    </div>
+  </div>
+
+  <footer style="padding:22px 22px 30px;margin-top:20px;background:#F3F1EA;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:10px;">
+      <a href="/" style="color:#6E6A62;">首页</a>
+      <a href="/lianxi/" style="color:#6E6A62;">全部练习</a>
+      <a href="/blog/" style="color:#6E6A62;">实操笔记</a>
+      <a href="/tutoring" style="color:#6E6A62;">辅导介绍</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"accent":{"editor":"color","default":"#2B6D7C","options":["#2B6D7C","#A8763E","#3D5A80","#4A7A6B"],"section":"配色"},"$preview":{"width":390,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const accent = this.props.accent ?? '#2B6D7C';
+    const tint   = '#E5EFF1';
+    const chip   = '#D0E2E6';
+    const border = '#BCD2D8';
+    const deep   = '#5C7A81';
+    const tab = this.state.tab ?? 'subjects';
+
+    const on  = { bd: border, bg: tint, fg: accent, fw: '700' };
+    const off = { bd: '#ECE8DF', bg: '#FFFFFF', fg: '#6E6A62', fw: '400' };
+
+    const raw = [
+      { name: '科目一 · 政策与法律法规', href: '/daoyou/zhengce/',  desc: '旅游法、导游人员管理条例、合同与安全责任', done: 22, total: 60 },
+      { name: '科目二 · 导游业务',       href: '/daoyou/yewu/',     desc: '带团流程、计调对接、投诉与事故处理', done: 14, total: 60 },
+      { name: '科目三 · 全国导游基础',   href: '/daoyou/jichu/',    desc: '朝代与年号、民族与宗教、古建与园林、风物特产', done: 18, total: 90 },
+      { name: '科目四 · 上海地方导游基础', href: '/daoyou/shanghai/', desc: '上海沿革、老城厢与石库门、馆藏与郊区古镇', done: 10, total: 70 },
+      { name: '英语现场考试',            href: '/daoyou/english/',  desc: '12 篇景点英文讲解词、60 张问答闪卡、应变题', done: 3,  total: 72 }
+    ];
+    const modules = raw.map((m) => ({
+      ...m,
+      meta: m.done + '/' + m.total + ' 题',
+      pct: Math.round((m.done / m.total) * 100) + '%',
+      bar: m.done >= m.total ? '#2E7D5B' : accent
+    }));
+
+    const weeks = [
+      { span: '第 1–3 周', name: '打底',  what: '笔试四科照考纲过一遍，先把判断题和单选题的手感做出来。多选题留到第二轮。', daily: '20 题 + 半小时读大纲' },
+      { span: '第 4–7 周', name: '背词',  what: '外滩、豫园、东方明珠一周三篇，出声念，念到不看稿能起头。', daily: '一篇讲解词读三遍' },
+      { span: '第 8–10 周', name: '串讲', what: '三分钟不看稿讲完一个景点，录下来自己听一遍，听哪里卡住。', daily: '录一段 + 回听' },
+      { span: '第 11–12 周', name: '冲刺', what: '错题本清零，问答闪卡随机抽，把答不上来的那几张单独拎出来。', daily: '错题 15 道 + 闪卡 20 张' }
+    ];
+
+    const milestones = [
+      { name: '报名',     when: '[8–9 月]',   dot: accent },
+      { name: '笔试',     when: '[11 月]',    dot: accent },
+      { name: '现场考试', when: '[11–12 月]', dot: '#DDD8CC' },
+      { name: '发证',     when: '[次年初]',   dot: '#DDD8CC' }
+    ];
+
+    return {
+      accent, accentTint: tint, accentChip: chip, accentBorder: border, accentDeep: deep,
+      modules, weeks, milestones,
+      isSubjects: tab === 'subjects',
+      isPlan: tab === 'plan',
+      tabA: tab === 'subjects' ? on : off,
+      tabB: tab === 'plan' ? on : off,
+      goSubjects: () => this.setState({ tab: 'subjects' }),
+      goPlan: () => this.setState({ tab: 'plan' })
+    };
+  }
+}
+</script>
+</body>
+</html>

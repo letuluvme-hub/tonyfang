@@ -1,0 +1,209 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+  <style>
+    body { margin: 0; background: #E5E2DA; }
+    a { color: #26251F; text-decoration: none; }
+    a:hover { color: #B5442E; }
+    * { box-sizing: border-box; }
+  </style>
+</helmet>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+
+  <div style="padding:12px 22px 0;">
+    <nav style="font-size:12.5px;color:#8B8578;line-height:1.9;">
+      <a href="/" style="color:#8B8578;">首页</a><span style="color:#CFCABD;margin:0 5px;">›</span><a href="/daoyou/english/" style="color:#8B8578;">英语现场</a><span style="color:#CFCABD;margin:0 5px;">›</span><span style="color:#2B6D7C;">问答闪卡</span>
+    </nav>
+  </div>
+
+  <div style="padding:14px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;line-height:1.45;font-weight:900;">问答闪卡</h1>
+    <div style="font-size:14px;color:#6E6A62;line-height:1.8;">先自己出声答一遍，再翻开看参考。答不上来的按「还不熟」，隔一天会再抽到你。</div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <sc-for list="{{cats}}" as="c" hint-placeholder-count="4">
+        <button onClick="{{c.pick}}" style="font-family:inherit;font-size:12.5px;line-height:1;padding:7px 12px;border-radius:999px;cursor:pointer;border:1px solid {{c.bd}};background:{{c.bg}};color:{{c.fg}};font-weight:{{c.fw}};">{{c.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:14px;padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+        <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#2B6D7C;background:#E5EFF1;border-radius:4px;padding:3px 9px;">{{card.cat}}</span>
+        <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#B0A99B;">{{counter}}</span>
+      </div>
+
+      <div style="font-size:18px;line-height:1.6;font-weight:700;letter-spacing:0.1px;">{{card.q}}</div>
+
+      <sc-if value="{{showHint}}" hint-placeholder-val="{{ true }}">
+        <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13.5px;color:#8B8578;line-height:1.8;margin-top:10px;">{{card.hint}}</div>
+      </sc-if>
+
+      <sc-if value="{{flipped}}" hint-placeholder-val="{{ true }}">
+        <div style="margin-top:16px;border-top:1px solid #F3F1EA;padding-top:14px;">
+          <div style="font-size:12px;color:#8B8578;margin-bottom:9px;">参考答案</div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <sc-for list="{{card.steps}}" as="s" hint-placeholder-count="4">
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <span style="flex-shrink:0;width:19px;height:19px;border-radius:50%;background:#E5EFF1;color:#2B6D7C;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:4px;">{{s.n}}</span>
+                <span style="flex:1;font-size:14.5px;line-height:1.75;color:#3F3D36;">{{s.text}}</span>
+              </div>
+            </sc-for>
+          </div>
+          <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13px;color:#5C7A81;line-height:1.85;margin-top:13px;background:#E5EFF1;border-radius:8px;padding:11px 13px;">{{card.note}}</div>
+        </div>
+      </sc-if>
+
+      <button onClick="{{flip}}" style="display:block;width:100%;font-family:inherit;text-align:center;margin-top:16px;padding:12px;border-radius:9px;cursor:pointer;border:1px solid {{flipBtn.bd}};background:{{flipBtn.bg}};color:{{flipBtn.fg}};font-size:14px;font-weight:700;">{{flipBtn.label}}</button>
+    </div>
+  </div>
+
+  <div style="padding:12px 22px 0;">
+    <div style="display:flex;gap:10px;">
+      <button onClick="{{mark}}" style="flex:1;font-family:inherit;text-align:center;padding:12px;border-radius:9px;cursor:pointer;border:1px solid {{markBtn.bd}};background:{{markBtn.bg}};color:{{markBtn.fg}};font-size:13.5px;font-weight:{{markBtn.fw}};">{{markBtn.label}}</button>
+      <button onClick="{{next}}" style="flex:1;font-family:inherit;text-align:center;padding:12px;border:0;border-radius:9px;background:#B5442E;color:#FAF9F6;font-size:13.5px;font-weight:700;cursor:pointer;">下一张 →</button>
+    </div>
+  </div>
+
+  <div style="padding:20px 22px 0;">
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 16px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;">
+        <span style="font-size:13px;color:#6E6A62;">标了还不熟的</span>
+        <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#26251F;font-weight:700;">{{unsureCount}} 张</span>
+      </div>
+      <div style="font-size:12px;color:#A9A296;line-height:1.7;margin-top:6px;">应变题的分不在英语好不好，在处置顺序对不对。顺序背熟了，词卡壳也能救回来。</div>
+    </div>
+  </div>
+
+  <footer style="padding:22px 22px 30px;margin-top:20px;background:#F3F1EA;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:10px;">
+      <a href="/daoyou/" style="color:#6E6A62;">学习路线</a>
+      <a href="/daoyou/english/" style="color:#6E6A62;">英语现场</a>
+      <a href="/daoyou/english/bund/" style="color:#6E6A62;">外滩讲解词</a>
+      <a href="/" style="color:#6E6A62;">首页</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"showCnHint":{"editor":"boolean","default":true,"section":"阅读"},"$preview":{"width":390,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const DECK = [
+      {
+        cat: '应变能力',
+        q: 'A guest in your group loses their passport at the hotel. What do you do?',
+        hint: '安抚，确认丢失时间地点，报警开证明，陪同去领事馆补办，同时报告旅行社并调整行程。四步的先后不能乱。',
+        steps: [
+          { n: '1', text: 'First I would calm the guest down and confirm when and where the passport was last used.' },
+          { n: '2', text: 'Then I would ask the hotel to search the room and the public areas, and report the loss at the local police station to obtain a written certificate.' },
+          { n: '3', text: 'With that certificate and the guest photographs, I would take the guest to their consulate in Shanghai to apply for a travel document.' },
+          { n: '4', text: 'At the same time I would report the case to my travel agency and adjust the itinerary so that the rest of the group is not held up.' }
+        ],
+        note: '考官听的是顺序，不是词汇量。四句说完再停，别在第一句上铺陈。'
+      },
+      {
+        cat: '应变能力',
+        q: 'A guest suddenly feels chest pain while you are on the Bund. What is your first move?',
+        hint: '停止行程，就地安置，打 120，不擅自给药，安排人照看团队，陪同就医并报告旅行社。',
+        steps: [
+          { n: '1', text: 'I would stop the tour at once, help the guest sit down in a quiet, shaded place, and loosen any tight clothing.' },
+          { n: '2', text: 'I would call 120 for an ambulance immediately. I would not offer any medicine of my own.' },
+          { n: '3', text: 'I would ask the team leader or a colleague to look after the rest of the group while I stay with the guest.' },
+          { n: '4', text: 'I would bring the guest documents and insurance details to the hospital, and report to the agency as soon as the guest is with a doctor.' }
+        ],
+        note: '不擅自给药这一条一定要说出口，是评分点。'
+      },
+      {
+        cat: '服务规范',
+        q: 'Give the welcome speech you would use when you meet the group at Pudong Airport.',
+        hint: '致意、自我介绍连司机和车号、表示欢迎、行程概述、良好祝愿。五段缺一不可。',
+        steps: [
+          { n: '1', text: 'Good afternoon everyone. On behalf of Shanghai Fangtuo International Travel Service, I am very glad to meet you here.' },
+          { n: '2', text: 'My name is Li Ming, your local guide for the next three days. This is Mr Wang, our driver, and our coach number is Hu A 12345.' },
+          { n: '3', text: 'Welcome to Shanghai. We will drive to your hotel first, and after a short rest we will start the tour of the Bund this evening.' },
+          { n: '4', text: 'If there is anything you need during the trip, please tell me at any time. I wish you all a pleasant stay in Shanghai.' }
+        ],
+        note: '车号和司机姓氏是规范里的硬项，漏掉直接扣分。旅行社名和车号考场上编一个就行。'
+      },
+      {
+        cat: '综合知识',
+        q: 'Why is Shanghai nicknamed the Magic City?',
+        hint: '出处是 1924 年日本作家村松梢风的小说《魔都》。今天多用来讲这座城市天际线变得快。',
+        steps: [
+          { n: '1', text: 'The nickname comes from a Japanese novel called Mato, the Magic City, published in 1924 by Muramatsu Shofu after he lived here.' },
+          { n: '2', text: 'In his book the word described a city where the foreign settlements and the Chinese town sat side by side, brilliant and confusing at the same time.' },
+          { n: '3', text: 'People use it much more lightly today, mostly for the speed at which Shanghai rebuilds its own skyline.' }
+        ],
+        note: '出处说得出来就比别人多一层。年份和作者名要记准。'
+      },
+      {
+        cat: '综合知识',
+        q: 'What is the difference between a shikumen house and a Beijing siheyuan?',
+        hint: '都围着院子，但四合院是平铺的独立四面房，石库门是弄堂里的两三层联排，天井很小，门头中西合璧。',
+        steps: [
+          { n: '1', text: 'Both are built around a courtyard, but they solve different problems.' },
+          { n: '2', text: 'A siheyuan spreads out on one level, with four separate buildings around a large open yard, and it needs a lot of land.' },
+          { n: '3', text: 'A shikumen is a two or three storey terraced house packed into a lane, and its courtyard, the tianjing, is only a few steps across.' },
+          { n: '4', text: 'The stone door frame that gives the shikumen its name carries Western decoration on a Chinese plan, which is why people call it a meeting of two building traditions.' }
+        ],
+        note: '把用地和层数这两处差别讲出来，比只说中西合璧扎实。'
+      }
+    ];
+
+    const CATS = ['全部', '应变能力', '服务规范', '综合知识'];
+    const cat = this.state.cat ?? '全部';
+    const on  = { bd: '#BCD2D8', bg: '#E5EFF1', fg: '#2B6D7C', fw: '700' };
+    const off = { bd: '#E6E2D8', bg: '#FFFFFF', fg: '#6E6A62', fw: '400' };
+    const cats = CATS.map((label) => ({
+      label, ...(cat === label ? on : off),
+      pick: () => this.setState({ cat: label, idx: 0, flipped: false })
+    }));
+
+    const deck = DECK.filter((c) => cat === '全部' || c.cat === cat);
+    const idx = Math.min(this.state.idx ?? 0, deck.length - 1);
+    const card = deck[idx];
+    const flipped = this.state.flipped ?? false;
+    const unsure = this.state.unsure ?? [];
+    const isUnsure = unsure.indexOf(card.q) !== -1;
+
+    return {
+      cats, card, flipped,
+      showHint: (this.props.showCnHint ?? true) && !flipped,
+      counter: (idx + 1) + ' / ' + deck.length,
+      unsureCount: unsure.length,
+      flipBtn: flipped
+        ? { label: '收起答案', bd: '#ECE8DF', bg: '#FFFFFF', fg: '#6E6A62' }
+        : { label: '答完了，看参考', bd: '#BCD2D8', bg: '#E5EFF1', fg: '#2B6D7C' },
+      markBtn: isUnsure
+        ? { label: '已标还不熟', bd: '#E0B4A9', bg: '#F7EDEA', fg: '#B5442E', fw: '700' }
+        : { label: '还不熟', bd: '#ECE8DF', bg: '#FFFFFF', fg: '#6E6A62', fw: '400' },
+      flip: () => this.setState({ flipped: !flipped }),
+      mark: () => this.setState({
+        unsure: isUnsure ? unsure.filter((k) => k !== card.q) : unsure.concat([card.q])
+      }),
+      next: () => this.setState({ idx: (idx + 1) % deck.length, flipped: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

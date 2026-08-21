@@ -5,10 +5,11 @@ __pycache__/
 # 顶部的 SOURCE 下载到这里，再跑 python3 scripts/gen_fonts.py
 assets/fonts/src/
 
-# /design 画布的生成产物（2 MB 编辑器载荷）。源稿是 .design-chan/*.dc.html 与
+# /design 画布的生成产物（2 MB 编辑器载荷）。源稿是 .design-*/*.dc.html 与
 # canvas.json，改完重新 seed 一份就有，不必进仓库。
 .design-chan/*.html
 !.design-chan/*.dc.html
-
 .design-home-app/*.html
 !.design-home-app/*.dc.html
+.design-daoyou/*.html
+!.design-daoyou/*.dc.html

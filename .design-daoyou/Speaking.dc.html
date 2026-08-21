@@ -1,0 +1,179 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700;900&display=swap">
+  <style>
+    body { margin: 0; background: #E5E2DA; }
+    a { color: #26251F; text-decoration: none; }
+    a:hover { color: #B5442E; }
+    * { box-sizing: border-box; }
+    .kw { border-bottom: 1.5px solid #BCD2D8; }
+    .kn { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9.5px; color: #2B6D7C; vertical-align: super; line-height: 0; margin-left: 1px; }
+  </style>
+</helmet>
+<div style="width:100%;max-width:375px;margin:0 auto;background:#FAF9F6;color:#26251F;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;font-size:16px;line-height:1.7;">
+
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 22px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;">
+    <a href="/" style="display:flex;align-items:center;gap:8px;">
+      <div style="width:26px;height:26px;background:#B5442E;color:#FAF9F6;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
+      <span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:700;letter-spacing:2px;">方拓</span>
+    </a>
+    <a href="#wechat" style="font-size:13px;background:#26251F;color:#FAF9F6;padding:7px 14px;border-radius:999px;">免费咨询</a>
+  </div>
+
+  <div style="padding:12px 22px 0;">
+    <nav style="font-size:12.5px;color:#8B8578;line-height:1.9;">
+      <a href="/" style="color:#8B8578;">首页</a><span style="color:#CFCABD;margin:0 5px;">›</span><a href="/daoyou/english/" style="color:#8B8578;">英语现场</a><span style="color:#CFCABD;margin:0 5px;">›</span><span style="color:#2B6D7C;">外滩</span>
+    </nav>
+  </div>
+
+  <div style="padding:14px 22px 6px;">
+    <h1 style="margin:0 0 2px;font-size:27px;line-height:1.35;font-weight:700;letter-spacing:0.2px;">The Bund</h1>
+    <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:18px;font-weight:700;color:#6E6A62;margin-bottom:12px;">外滩</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#2B6D7C;">
+      <span style="background:#E5EFF1;border-radius:4px;padding:3px 9px;">建议 3 分钟</span>
+      <span style="background:#E5EFF1;border-radius:4px;padding:3px 9px;">412 words</span>
+      <span style="background:#E5EFF1;border-radius:4px;padding:3px 9px;">10 个词条</span>
+    </div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:14px 16px;">
+      <div style="font-size:12px;color:#8B8578;margin-bottom:9px;">讲解骨架，忘词的时候顺着往下走</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <sc-for list="{{skeleton}}" as="k" hint-placeholder-count="5">
+          <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:#F3F1EA;color:#4A473F;">{{k}}</span>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="display:flex;gap:6px;">
+      <sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+        <button onClick="{{m.pick}}" style="flex:1;font-family:inherit;font-size:13px;line-height:1;padding:10px 0;border-radius:8px;cursor:pointer;border:1px solid {{m.bd}};background:{{m.bg}};color:{{m.fg}};font-weight:{{m.fw}};">{{m.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#B0A99B;margin-bottom:8px;">01 · 开场与名字由来</div>
+      <p style="margin:0;font-size:15.5px;line-height:1.85;color:#26251F;display:{{enShow}};">Good morning, everyone, and welcome to the Bund. The word <span class="kw">bund</span><span class="kn">1</span> is not a Chinese word at all. It came from Hindi, where it means an <span class="kw">embankment</span><span class="kn">2</span>, and British merchants carried it here from <span class="kw">colonial</span><span class="kn">3</span> India in the 1840s. That is exactly what you are standing on now, a raised bank along the west side of the Huangpu River, running about one and a half kilometres from Waibaidu Bridge in the north down to Jinling Road in the south.</p>
+      <p style="margin:10px 0 0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14px;line-height:1.9;color:#6E6A62;display:{{cnShow}};">早上好，欢迎来到外滩。Bund 这个词根本不是中文，它来自印地语，意思是堤岸，十九世纪四十年代英国商人从殖民地印度把这个词一路带了过来。你们脚下站的正是这样一道堤岸，沿黄浦江西岸铺开，北起外白渡桥，南到金陵东路，大约一公里半。</p>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#B0A99B;margin-bottom:8px;">02 · 万国建筑群</div>
+      <p style="margin:0;font-size:15.5px;line-height:1.85;color:#26251F;display:{{enShow}};">Now look behind me. Fifty-two buildings stand shoulder to shoulder along this stretch, and almost no two of them share a style. Within a few hundred metres you can find Gothic <span class="kw">spires</span><span class="kn">4</span>, Baroque scrolls, Romanesque arches and the stepped lines of <span class="kw">Art Deco</span><span class="kn">5</span>. Shanghai people call this row the Exhibition of International Architecture. The green pyramid roof belongs to Sassoon House, finished in 1929. The <span class="kw">clock tower</span><span class="kn">6</span> beside it is the Custom House, which rang its bell for the first time in 1927 and still marks the hour today.</p>
+      <p style="margin:10px 0 0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14px;line-height:1.9;color:#6E6A62;display:{{cnShow}};">现在请往我身后看。这一段站着五十二幢房子，肩挨着肩，几乎找不出两幢是同一种风格。几百米之内你能看到哥特式的尖顶、巴洛克的涡卷、罗马式的拱券，还有装饰艺术那种一级一级收上去的线条。上海人管这一排叫万国建筑博览群。绿色金字塔顶的那幢是沙逊大厦，1929 年落成。旁边的钟楼是江海关大楼，1927 年第一次敲响，到今天还在报时。</p>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#B0A99B;margin-bottom:8px;">03 · 汇丰大楼与陈毅广场</div>
+      <p style="margin:0;font-size:15.5px;line-height:1.85;color:#26251F;display:{{enShow}};">The building with the <span class="kw">dome</span><span class="kn">7</span> on my left went up in 1923 for the Hongkong and Shanghai Banking Corporation. When it opened, the bank called it the finest building between the Bering Strait and the Suez Canal. Two <span class="kw">bronze</span><span class="kn">8</span> lions once sat at the door, and the originals are now kept in the Shanghai History Museum. The statue at the north end of the square is Chen Yi, the first mayor of Shanghai after 1949, and the square carries his name.</p>
+      <p style="margin:10px 0 0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14px;line-height:1.9;color:#6E6A62;display:{{cnShow}};">我左手边带圆顶的那幢，1923 年为汇丰银行盖起来。开业的时候，银行自称它是从白令海峡到苏伊士运河之间最讲究的一幢房子。门口原先蹲着两只铜狮子，真品现在收在上海市历史博物馆。广场北头那尊塑像是陈毅，1949 年之后上海的第一任市长，广场也就随了他的名字。</p>
+    </div>
+
+    <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px;margin-bottom:12px;">
+      <div style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#B0A99B;margin-bottom:8px;">04 · 转身讲对岸，收尾</div>
+      <p style="margin:0;font-size:15.5px;line-height:1.85;color:#26251F;display:{{enShow}};">Now please turn around. Thirty years ago the far bank was farmland and <span class="kw">warehouses</span><span class="kn">9</span>. Today Lujiazui answers the Bund across four hundred metres of water. The Oriental Pearl Tower rose in 1994, the Jin Mao Tower in 1999, and the Shanghai Tower, twisting as it climbs to six hundred and thirty-two metres, was finished in 2015. One bank shows you the century that made this city, the other shows you the one it is living in. We have thirty minutes here, so please take your photographs, and let us meet again at the Chen Yi statue at ten past ten. Thank you for your <span class="kw">attention</span><span class="kn">10</span>.</p>
+      <p style="margin:10px 0 0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:14px;line-height:1.9;color:#6E6A62;display:{{cnShow}};">现在请转过身。三十年前，对岸还是农田和仓库。今天陆家嘴隔着四百米的江面跟外滩对望。东方明珠 1994 年立起来，金茂大厦 1999 年，上海中心一路拧着身子爬到六百三十二米，2015 年建成。一边给你看造出这座城市的那个世纪，另一边给你看它正在过的这个。我们在这里停三十分钟，请随意拍照，十点十分在陈毅像下集合。谢谢各位。</p>
+    </div>
+
+  </div>
+
+  <div style="padding:12px 22px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:10px;">
+      <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin:0;">词条</h2>
+      <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#B0A99B;flex-shrink:0;">点开看例句</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <sc-for list="{{words}}" as="w" hint-placeholder-count="4">
+        <div style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:10px;overflow:hidden;">
+          <button onClick="{{w.toggle}}" style="display:flex;width:100%;align-items:baseline;gap:10px;text-align:left;font-family:inherit;background:transparent;border:0;padding:12px 14px;cursor:pointer;">
+            <span style="flex-shrink:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#2B6D7C;background:#E5EFF1;border-radius:4px;padding:2px 7px;">{{w.n}}</span>
+            <span style="flex:1;min-width:0;">
+              <span style="display:block;font-size:15px;font-weight:700;color:#26251F;line-height:1.5;">{{w.en}}</span>
+              <span style="display:block;font-size:12px;color:#A9A296;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;line-height:1.5;">{{w.ipa}} {{w.pos}}</span>
+            </span>
+            <span style="flex-shrink:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13.5px;color:#6E6A62;">{{w.cn}}</span>
+          </button>
+          <sc-if value="{{w.open}}" hint-placeholder-val="{{ true }}">
+            <div style="padding:0 14px 13px;border-top:1px solid #F3F1EA;">
+              <div style="font-size:13px;color:#6E6A62;line-height:1.8;margin-top:10px;">{{w.note}}</div>
+              <div style="font-size:13.5px;color:#3F3D36;line-height:1.75;margin-top:8px;padding-left:10px;border-left:2px solid #BCD2D8;">{{w.eg}}</div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="padding:22px 22px 0;">
+    <div style="background:#E5EFF1;border:1px solid #D0E2E6;border-radius:12px;padding:16px;">
+      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;margin-bottom:6px;">背到第三遍再看这条</div>
+      <div style="font-size:13px;color:#5C7A81;line-height:1.8;">别从第一句开始背。先把上面那五个骨架词记住，再往每个词底下挂两三句。考场上真忘了词，骨架还在，你就还能往下走。</div>
+    </div>
+  </div>
+
+  <footer style="padding:22px 22px 30px;margin-top:20px;background:#F3F1EA;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:10px;">
+      <a href="/daoyou/" style="color:#6E6A62;">学习路线</a>
+      <a href="/daoyou/english/" style="color:#6E6A62;">英语现场</a>
+      <a href="/daoyou/oral/" style="color:#6E6A62;">问答闪卡</a>
+      <a href="/" style="color:#6E6A62;">首页</a>
+    </div>
+    <div style="font-size:12px;color:#A9A296;">© 2026 方拓个人工作室</div>
+  </footer>
+</div>
+</x-dc>
+<script data-dc-script data-props='{"defaultMode":{"editor":"enum","options":["中英对照","只看英文","只看中文"],"default":"中英对照","section":"阅读"},"$preview":{"width":390,"height":2560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const mode = this.state.mode ?? this.props.defaultMode ?? '中英对照';
+    const MODES = ['中英对照', '只看英文', '只看中文'];
+    const on  = { bd: '#BCD2D8', bg: '#E5EFF1', fg: '#2B6D7C', fw: '700' };
+    const off = { bd: '#ECE8DF', bg: '#FFFFFF', fg: '#6E6A62', fw: '400' };
+    const modes = MODES.map((label) => ({
+      label, ...(mode === label ? on : off),
+      pick: () => this.setState({ mode: label })
+    }));
+
+    const RAW = [
+      { n: '1',  en: 'bund',        ipa: '/bʌnd/',            pos: 'n.',   cn: '堤岸',     note: '外滩英文名的来源，本身就是考点。词从印地语来，指沿江或沿河筑起的堤。开场讲这个词的来历，比直接报名字抓人。', eg: 'The word bund came from Hindi, where it means an embankment.' },
+      { n: '2',  en: 'embankment',  ipa: '/ɪmˈbæŋkmənt/',     pos: 'n.',   cn: '堤，路堤', note: '解释 bund 的时候要用到它。讲苏州河、黄浦江、防汛墙都用得上。', eg: 'You are standing on a raised embankment along the west side of the river.' },
+      { n: '3',  en: 'colonial',    ipa: '/kəˈləʊniəl/',      pos: 'adj.', cn: '殖民地的', note: '讲外滩历史绕不开的词。名词 colony 殖民地，讲租界背景时跟 concession 一起出现。', eg: 'British merchants carried the word here from colonial India.' },
+      { n: '4',  en: 'spire',       ipa: '/ˈspaɪə/',          pos: 'n.',   cn: '尖顶，尖塔', note: '哥特式建筑的标志。讲徐家汇天主堂、佘山大教堂也是这个词。', eg: 'Within a few hundred metres you can find Gothic spires and Baroque scrolls.' },
+      { n: '5',  en: 'Art Deco',    ipa: '/ɑːt ˈdekəʊ/',      pos: 'n.',   cn: '装饰艺术风格', note: '上海存量全球数一数二，和平饭店、国际饭店、百乐门都是。发音别读成 deco 的中文腔。', eg: 'the stepped lines of Art Deco' },
+      { n: '6',  en: 'clock tower', ipa: '/klɒk ˈtaʊə/',      pos: 'n.',   cn: '钟楼',     note: '江海关大楼的标志。补一句 the bell still marks the hour，游客会抬头。', eg: 'The clock tower beside it is the Custom House.' },
+      { n: '7',  en: 'dome',        ipa: '/dəʊm/',            pos: 'n.',   cn: '圆顶，穹顶', note: '汇丰大楼的顶。形容词 domed，the domed building 也常用。', eg: 'The building with the dome on my left went up in 1923.' },
+      { n: '8',  en: 'bronze',      ipa: '/brɒnz/',           pos: 'n.',   cn: '青铜',     note: '铜狮子用它。科目三讲青铜器、上博青铜馆同一个词，一次背两处用。', eg: 'Two bronze lions once sat at the door.' },
+      { n: '9',  en: 'warehouse',   ipa: '/ˈweəhaʊs/',        pos: 'n.',   cn: '仓库',     note: '讲陆家嘴、杨浦滨江、老码头改造都用得上，前后对比全靠它。', eg: 'Thirty years ago the far bank was farmland and warehouses.' },
+      { n: '10', en: 'attention',   ipa: '/əˈtenʃn/',         pos: 'n.',   cn: '注意，关注', note: 'Thank you for your attention 是收尾的固定说法。开场的 May I have your attention please 同一个词。', eg: 'Thank you for your attention.' }
+    ];
+    const openId = this.state.openId ?? '1';
+    const words = RAW.map((w) => ({
+      ...w,
+      open: openId === w.n,
+      toggle: () => this.setState({ openId: openId === w.n ? null : w.n })
+    }));
+
+    return {
+      modes, words,
+      skeleton: ['名字从哪来', '你站在哪', '身后五十二幢', '汇丰与陈毅', '转身看对岸'],
+      enShow: mode === '只看中文' ? 'none' : 'block',
+      cnShow: mode === '只看英文' ? 'none' : 'block'
+    };
+  }
+}
+</script>
+</body>
+</html>
