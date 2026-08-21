@@ -29,6 +29,9 @@ PAGES = [
     ("thesis.html", "/thesis", "monthly", "0.9"),
     ("website.html", "/website", "monthly", "0.9"),
     ("research.html", "/research", "monthly", "0.9"),
+    # 关于页。2026-08-21 从首页搬下来的个人介绍（学历、中考成绩、证书、合作方式），
+    # 首页只留一张「我是谁」入口卡，这里是它的落点。
+    ("about.html", "/about", "monthly", "0.6"),
     ("blog/index.html", "/blog/", "weekly", "0.8"),
     # 44 份练习材料的落地页。2026-08-20 从网站首页搬过来，
     # 「上海中考练习材料」这个搜索意图现在落在这里，权重仅次于首页。

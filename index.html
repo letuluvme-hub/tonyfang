@@ -383,7 +383,8 @@ table,
     <a href="/blog/" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">全部文章</a>
     <a href="/thesis" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">论文指导</a>
     <a href="/website" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">网站开发</a>
-    <a href="/research" style="padding:11px 2px;">数据调研</a>
+    <a href="/research" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">数据调研</a>
+    <a href="/about" style="padding:11px 2px;">关于我</a>
     </nav>
   </header>
 
@@ -555,35 +556,16 @@ table,
     <div style="font-size:13px;color:var(--color-muted-2);margin-top:6px;">材料照着练不花钱。练到卡住的地方，再找我。</div>
   </div>
 
-  <div style="display:flex;justify-content:space-between;padding:20px 30px 0;margin:0;">
-    <div style="text-align:center;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;font-weight:900;" data-nums>100+</div><div style="font-size:11px;color:var(--color-muted-3);">带过的学生和客户</div></div>
-    <div style="width:1px;background:var(--color-border);"></div>
-    <div style="text-align:center;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;font-weight:900;" data-nums>30+</div><div style="font-size:11px;color:var(--color-muted-3);">项目交付</div></div>
-    <div style="width:1px;background:var(--color-border);"></div>
-    <div style="text-align:center;"><div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:27px;font-weight:900;color:var(--color-brand);" data-nums>0</div><div style="font-size:11px;color:var(--color-muted-3);">中途换人</div></div>
-  </div>
-
-  <div style="padding:18px 22px 2px;">
-    <h2 style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:19px;font-weight:700;letter-spacing:2px;margin:0 0 10px;">为什么找我</h2>
-    <div style="background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;">
-      <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13px;font-weight:900;color:var(--color-tutoring);flex-shrink:0;">省心</span><span style="font-size:14px;color:var(--color-ink-3);">一个人全程对接，不用换人、不用再从头说一遍</span></div>
-      <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13px;font-weight:900;color:var(--color-thesis);flex-shrink:0;">透明</span><span style="font-size:14px;color:var(--color-ink-3);">先免费聊清楚，不合适不接单，价格提前说明</span></div>
-      <div style="display:flex;gap:14px;align-items:baseline;"><span style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:13px;font-weight:900;color:var(--color-website);flex-shrink:0;">负责</span><span style="font-size:14px;color:var(--color-ink-3);">交付之后有问题随时找我，不用另外收费</span></div>
-      <div style="border-top:1px dashed var(--color-rule);margin-top:3px;padding-top:12px;">
-        <div style="font-family:monospace;font-size:10.5px;color:var(--color-muted-3);letter-spacing:1px;margin-bottom:8px;">我的学习经历</div>
-        <div style="font-size:12.5px;color:var(--color-muted);line-height:1.8;margin-bottom:10px;">中考数理化满分、英语扣 0.5 分，这四门都是全市第一（语文扣了 13 分）。之后读南通中学，本科东华大学（211），现在在复旦大学读 MBA（985），其间到加州大学伯克利分校进修结业。<a href="/tutoring" style="color:var(--color-tutoring);font-weight:600;">成绩单和竞赛证书在辅导页</a>。</div>
-        <div style="display:flex;gap:8px;">
-          <figure style="flex:1;margin:0;">
-            <img src="assets/certs/fudan-mba-admission-2024.jpg" alt="复旦大学工商管理硕士（MBA）研究生录取通知书（2024级）" loading="lazy" decoding="async" style="display:block;width:100%;border-radius:8px;border:1px solid var(--color-rule);background:var(--color-paper-2);" onerror="this.style.display='none';">
-            <figcaption style="font-size:10.5px;color:var(--color-muted-3);margin-top:4px;line-height:1.5;">复旦大学 MBA 录取通知书 · 2024 级</figcaption>
-          </figure>
-          <figure style="flex:1;margin:0;">
-            <img src="assets/certs/berkeley-execed-2026.jpg" alt="UC Berkeley Executive Education 结业证书：Fudan MBA Global Immersion Program - Technological Innovation and Entrepreneurship（2026年1月）" loading="lazy" decoding="async" style="display:block;width:100%;border-radius:8px;border:1px solid var(--color-rule);background:var(--color-paper-2);" onerror="this.style.display='none';">
-            <figcaption style="font-size:10.5px;color:var(--color-muted-3);margin-top:4px;line-height:1.5;">美国加州大学伯克利分校 进修结业证书 · 2026</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
+  <!-- 我是谁：首页只留这一张入口卡。学历、中考成绩、证书、合作方式原来都摊在这里，
+       2026-08-21 整体搬去 /about。首页先把练习材料给出去，想知道背后是谁的人点进去看。 -->
+  <div style="padding:22px 22px 0;">
+    <a href="/about" data-cta="about" style="display:flex;gap:12px;align-items:center;background:var(--color-white);border:1px solid var(--color-rule);border-radius:12px;padding:14px 16px;">
+      <span style="flex:1;min-width:0;">
+        <span style="display:block;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:15.5px;font-weight:900;margin-bottom:3px;">我是谁</span>
+        <span style="display:block;font-size:12.5px;color:var(--color-muted-2);line-height:1.6;">这些材料是我一个人写的。想看我自己怎么考过来的、平时接哪几类活，点进来。</span>
+      </span>
+      <span style="flex-shrink:0;line-height:1.5;color:var(--color-muted-5);font-size:13px;">→</span>
+    </a>
   </div>
 
   <div style="padding:8px 22px 30px;">
@@ -641,6 +623,7 @@ table,
       <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
       <a href="/website" style="color:var(--color-muted);">网站开发</a>
       <a href="/research" style="color:var(--color-muted);">数据调研</a>
+      <a href="/about" style="color:var(--color-muted);">关于我</a>
     </div>
     <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
     <!-- 业务之外写的几页科普。跟业务无关，所以放在版权行下面、比导航再轻一档：
