@@ -150,25 +150,27 @@
    "wechat_view": 3
   },
   "2026-08-22": {
-   "pv": 5,
-   "scroll_50": 1,
-   "scroll_90": 1
+   "article_read": 1,
+   "pv": 11,
+   "scroll_50": 3,
+   "scroll_90": 2,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 58,
+  "d": 64,
   "m": 76
  },
- "lastPoll": 1787351879,
+ "lastPoll": 1787381265,
  "pages": {
-  "/": 193,
+  "/": 194,
   "/about": 1,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
   "/blog/math-careless-mistakes": 1,
-  "/blog/math-practice-similarity": 1,
+  "/blog/math-practice-similarity": 2,
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 1,
   "/blog/shanghai-sixiao-overview": 4,
@@ -179,13 +181,13 @@
   "/blog/thesis-proposal-rejections": 2,
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 6,
+  "/blog/zhongkao-2026-chemistry-questions": 7,
   "/blog/zhongkao-2026-chinese-review": 1,
-  "/blog/zhongkao-2026-crosssubject-questions": 8,
+  "/blog/zhongkao-2026-crosssubject-questions": 9,
   "/blog/zhongkao-2026-english-review": 1,
   "/blog/zhongkao-2026-math-questions": 4,
   "/blog/zhongkao-2026-math-review": 5,
-  "/blog/zhongkao-2026-physics-questions": 4,
+  "/blog/zhongkao-2026-physics-questions": 5,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
   "/lianxi/": 3,
@@ -213,47 +215,49 @@
   "/math/statistics/": 1,
   "/research": 2,
   "/thesis": 13,
-  "/tutoring": 16,
+  "/tutoring": 17,
   "/website": 5,
   "/zhongkao": 5
  },
  "referrers": {
   "bing.com": 4,
-  "cn.bing.com": 8,
+  "cn.bing.com": 10,
   "fangtuo.top": 139,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "FRfNRCrbHHnl"
+  "AFZTkRlAN4zp",
+  "FYHCAEQz2Y0z",
+  "vvNJXjfxkZvq"
  ],
  "sources": {
-  "direct": 198,
+  "direct": 202,
   "internal": 139,
-  "search:Bing": 13,
+  "search:Bing": 15,
   "search:Google": 1,
   "social:微信": 7
  },
  "totals": {
   "answer_reveal": 7,
-  "article_read": 23,
+  "article_read": 24,
   "blog_click": 43,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 358,
-  "scroll_50": 80,
-  "scroll_90": 39,
+  "pv": 364,
+  "scroll_50": 82,
+  "scroll_90": 40,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 78,
+  "wechat_view": 79,
   "word_tap": 1
  },
- "updatedAt": "2026-08-22 09:52",
+ "updatedAt": "2026-08-22 21:03",
  "visits": {
-  "new": 68,
+  "new": 74,
   "ret": 66,
-  "total": 134
+  "total": 140
  }
 }
