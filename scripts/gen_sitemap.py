@@ -88,6 +88,8 @@ def daoyou_pages():
     out = [("daoyou/index.html", "/daoyou/", "weekly", "0.9"),
            ("daoyou/english/index.html", "/daoyou/english/", "weekly", "0.9"),
            ("daoyou/moni/index.html", "/daoyou/moni/", "monthly", "0.8"),
+           ("daoyou/english/gaikuang/index.html", "/daoyou/english/gaikuang/", "monthly", "0.8"),
+           ("daoyou/english/kouyi/index.html", "/daoyou/english/kouyi/", "monthly", "0.8"),
            ("daoyou/oral/index.html", "/daoyou/oral/", "monthly", "0.8")]
     for path in sorted(glob.glob(os.path.join(ddir, "subjects/*.json"))):
         d = json.loads(io.open(path, encoding="utf-8").read())
@@ -97,6 +99,10 @@ def daoyou_pages():
         d = json.loads(io.open(path, encoding="utf-8").read())
         out.append(("daoyou/english/%s/index.html" % d["slug"],
                     "/daoyou/english/%s/" % d["slug"], "monthly", "0.7"))
+    for path in sorted(glob.glob(os.path.join(ddir, "overview/*.json"))):
+        d = json.loads(io.open(path, encoding="utf-8").read())
+        out.append(("daoyou/english/gaikuang/%s/index.html" % d["slug"],
+                    "/daoyou/english/gaikuang/%s/" % d["slug"], "monthly", "0.7"))
     return out
 
 

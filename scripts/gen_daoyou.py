@@ -140,6 +140,7 @@ NAV = [
     ("english", "英语现场", "/daoyou/english/"),
     ("oral", "问答闪卡", "/daoyou/oral/"),
     ("cuoti", "错题本", "/daoyou/cuoti/"),
+    ("tongji", "我的统计", "/daoyou/tongji/"),
 ]
 
 _NAV_ITEM = ("font-size:13px;line-height:1;padding:7px 10px;border:1px solid %s;"
@@ -161,7 +162,7 @@ def shell_open():
       <div style="width:26px;height:26px;background:{brand};color:{paper};font-family:{serif};font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;">拓</div>
       <span style="font-family:{serif};font-size:17px;font-weight:700;letter-spacing:2px;">导游证</span>
     </a>
-    <a href="/daoyou/cuoti/" style="font-size:13px;line-height:1;padding:7px 13px;border-radius:999px;border:1px solid {border};background:{white};color:{muted};">错题本<span class="dy-wrong-n" style="color:{brand};font-weight:700;"></span></a>
+    <a href="/daoyou/tongji/" style="font-size:13px;line-height:1;padding:7px 13px;border-radius:999px;border:1px solid {border};background:{white};color:{muted};">我的<span class="dy-wrong-n" style="color:{brand};font-weight:700;"></span></a>
   </div>
 """).format(paper=PAPER, ink=INK, brand=BRAND, serif=SERIF, border=BORDER,
             white=WHITE, muted=MUTED)
@@ -286,7 +287,7 @@ def build_subject(subj, subjects):
     slug, code, name = subj["slug"], subj["code"], subj["name"]
     n_q = sum(len(p["questions"]) for p in subj["points"])
     title = "%s %s · 全国导游资格考试笔试｜方拓" % (code, name)
-    desc = ("%s%s：%d 个知识点，每个先给速记卡再做题，%d 道题带解析，做错自动进错题本。"
+    desc = ("%s%s共 %d 个知识点，每个先给速记卡再做题，%d 道题带解析，做错自动进错题本。"
             "免费，不用注册。" % (code, name, len(subj["points"]), n_q))
     canon = "%s/daoyou/%s/" % (BASE, slug)
 
@@ -395,7 +396,7 @@ def build_index(subjects, spots, oral):
     n_q = sum(len(p["questions"]) for s in subjects for p in s["points"])
     n_pt = sum(len(s["points"]) for s in subjects)
     title = "上海英语导游证学习站 — 笔试四科加英语现场，免费系统练｜方拓"
-    desc = ("按考纲拆开的导游资格考试复习站：笔试四科 %d 个知识点 %d 道题，%d 篇上海景点"
+    desc = ("按考纲拆开的导游资格考试复习站，笔试四科 %d 个知识点 %d 道题，%d 篇上海景点"
             "英文讲解词，%d 张英文问答闪卡。免费，不用注册，做错自动进错题本。"
             % (n_pt, n_q, len(spots), len(oral["cards"])))
     canon = BASE + "/daoyou/"
@@ -534,7 +535,7 @@ AREAS = ["外滩景区", "人民广场景区", "陆家嘴景区", "豫园景区"
 
 def build_english(spots, oral):
     title = "英语导游现场考试 — 机考流程、分值构成与景点讲解词｜方拓"
-    desc = ("2026 年上海现场考试外语类怎么考：机考流程、九项分值构成逐条拆开，"
+    desc = ("2026 年上海现场考试外语类怎么考，机考流程和九项分值构成逐条拆开，"
             "%d 篇上海景点英文讲解词中英对照带词条，%d 张英文问答闪卡。免费，不用注册。"
             % (len(spots), len(oral["cards"])))
     canon = BASE + "/daoyou/english/"
@@ -668,6 +669,14 @@ def build_english(spots, oral):
   </div>
 
   <div style="padding:20px 22px 0;">
+    <a href="/daoyou/english/gaikuang/" style="display:block;background:{tint2};border:1px solid {chip2};border-radius:12px;padding:16px;margin-bottom:10px;">
+      <div style="font-family:{serif};font-size:16px;font-weight:900;margin-bottom:6px;">概况讲解，两题 20 分</div>
+      <div style="font-size:13px;color:{deep2};line-height:1.8;">城市概况 1 题 10 分，文化旅游概况 1 题 10 分，红色、海派、江南三选一。四篇中英对照都在这儿。</div>
+    </a>
+    <a href="/daoyou/english/kouyi/" style="display:block;background:{tint2};border:1px solid {chip2};border-radius:12px;padding:16px;margin-bottom:10px;">
+      <div style="font-family:{serif};font-size:16px;font-weight:900;margin-bottom:6px;">口译，两题 20 分</div>
+      <div style="font-size:13px;color:{deep2};line-height:1.8;">中译外、外译中各 1 题，外译中要先朗读后口译。占五分之一，最容易被漏掉。</div>
+    </a>
     <a href="/daoyou/oral/" style="display:block;background:{ink};border-radius:12px;padding:18px;color:{paper};">
       <div style="font-family:{serif};font-size:17px;font-weight:900;margin-bottom:8px;">服务规范加应变，一共 15 分</div>
       <div style="font-size:13px;color:{border6};line-height:1.8;margin-bottom:14px;">导游服务规范 1 题 10 分，特殊问题处理与应变能力 1 题 5 分。{n} 张闪卡按类分好了，先自己答再翻参考。</div>
@@ -675,7 +684,8 @@ def build_english(spots, oral):
     </a>
   </div>
 """.format(chip=AC_CHIP, muted2=MUTED2, ink=INK, paper=PAPER, serif=SERIF,
-           border6=BORDER6, brand=BRAND, n=len(oral["cards"])))
+           border6=BORDER6, brand=BRAND, n=len(oral["cards"]),
+           tint2=AC_TINT, chip2=AC_CHIP, deep2=AC_DEEP))
 
     out.append(shell_close(2))
     return "".join(out)
@@ -700,17 +710,18 @@ def word_count(spot):
                for p in spot["paragraphs"])
 
 
-def build_spot(spot, prev_s, next_s):
-    title = "%s %s 英文导游词 — 中英对照带词条｜方拓" % (spot["cn"], spot["en"])
-    desc = ("外语类导游资格现场考试用的%s英文讲解词：%d 段中英对照，%d 个词条带音标和例句，"
-            "另附三分钟讲解骨架。免费，不用注册。"
+def build_spot(spot, prev_s, next_s, base="/daoyou/english/", depth=3,
+               crumbs=None, kindWord="讲解词"):
+    title = "%s %s 英文%s — 中英对照带词条｜方拓" % (spot["cn"], spot["en"], kindWord)
+    desc = ("外语类导游资格现场考试用的%s英文讲解词，%d 段中英对照，%d 个词条带音标和例句，"
+            "另附讲解骨架。免费，不用注册。"
             % (spot["cn"], len(spot["paragraphs"]), len(spot["words"])))
-    canon = "%s/daoyou/english/%s/" % (BASE, spot["slug"])
+    canon = "%s%s%s/" % (BASE, base, spot["slug"])
     wc = word_count(spot)
 
-    out = [head(title, desc, canon, 3), shell_open(),
-           crumb([("学习路线", "/daoyou/"), ("英语现场", "/daoyou/english/"),
-                  (spot["cn"], None)])]
+    out = [head(title, desc, canon, depth), shell_open(),
+           crumb(crumbs or [("学习路线", "/daoyou/"), ("英语现场", "/daoyou/english/"),
+                            (spot["cn"], None)])]
 
     out.append("""
   <div style="padding:14px 22px 6px;">
@@ -811,13 +822,13 @@ def build_spot(spot, prev_s, next_s):
 
     nav = []
     if prev_s:
-        nav.append('<a href="/daoyou/english/%s/" style="flex:1;text-align:center;padding:12px;'
+        nav.append('<a href="%s%s/" style="flex:1;text-align:center;padding:12px;'
                    'border-radius:10px;border:1px solid %s;background:%s;font-size:13.5px;'
-                   'color:%s;">← %s</a>' % (prev_s["slug"], RULE, WHITE, MUTED, esc(prev_s["cn"])))
+                   'color:%s;">← %s</a>' % (base, prev_s["slug"], RULE, WHITE, MUTED, esc(prev_s["cn"])))
     if next_s:
-        nav.append('<a href="/daoyou/english/%s/" style="flex:1;text-align:center;padding:12px;'
+        nav.append('<a href="%s%s/" style="flex:1;text-align:center;padding:12px;'
                    'border-radius:10px;border:1px solid %s;background:%s;font-size:13.5px;'
-                   'color:%s;">%s →</a>' % (next_s["slug"], RULE, WHITE, MUTED, esc(next_s["cn"])))
+                   'color:%s;">%s →</a>' % (base, next_s["slug"], RULE, WHITE, MUTED, esc(next_s["cn"])))
     out.append("""
   <div style="padding:20px 22px 0;">
     <button type="button" class="dy-spot-done dy-fold" data-spot="{slug}" style="width:100%;text-align:center;padding:13px;border-radius:10px;border:1px solid {bd};background:{tint};color:{ac};font-size:14px;font-weight:700;cursor:pointer;margin-bottom:10px;">标记这篇已背</button>
@@ -825,6 +836,156 @@ def build_spot(spot, prev_s, next_s):
   </div>
 """.format(slug=esc(spot["slug"]), bd=AC_BD, tint=AC_TINT, ac=AC, nav="".join(nav)))
 
+    out.append(shell_close(depth))
+    return "".join(out)
+
+
+# ——————————————————————— 概况讲解 ———————————————————————
+
+def build_overview(items):
+    title = "上海概况讲解 — 城市概况与红色、海派、江南三条文化线｜方拓"
+    desc = ("外语类导游资格现场考试的两道概况讲解题共 20 分，上海城市概况 1 题 10 分，"
+            "上海文化旅游概况 1 题 10 分，红色、海派、江南三选一。四篇中英对照讲解词带词条。")
+    canon = BASE + "/daoyou/english/gaikuang/"
+
+    out = [head(title, desc, canon, 3), shell_open(),
+           crumb([("学习路线", "/daoyou/"), ("英语现场", "/daoyou/english/"), ("概况讲解", None)])]
+    out.append("""
+  <div style="padding:14px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:{serif};font-size:25px;line-height:1.45;font-weight:900;">概况讲解<br>两题 20 分，最容易被漏掉</h1>
+    <div style="font-size:14px;color:{muted};line-height:1.8;">大纲把概况讲解排在景点讲解前面。上海城市概况 1 题 10 分，上海文化旅游概况 1 题 10 分。加起来跟景点讲解一样多，很多人只顾着背景点，这 20 分就白丢了。</div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="background:{tint};border:1px solid {chip};border-radius:12px;padding:16px;">
+      <div style="font-family:{serif};font-size:16px;font-weight:900;margin-bottom:9px;">城市概况要盖到的八项</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:{white};color:{ink3};">城市定位</span>
+        <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:{white};color:{ink3};">地理环境</span>
+        <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:{white};color:{ink3};">历史沿革</span>
+        <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:{white};color:{ink3};">面积人口</span>
+        <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:{white};color:{ink3};">行政区划</span>
+        <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:{white};color:{ink3};">市标市花</span>
+        <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:{white};color:{ink3};">旅游资源</span>
+        <span style="font-size:12px;line-height:1;padding:6px 10px;border-radius:6px;background:{white};color:{ink3};">城市精神</span>
+      </div>
+      <div style="font-size:12.5px;color:{deep};line-height:1.8;margin-top:11px;">这八项是大纲原文列的，讲的时候一项都别落。文化旅游概况那一题从红色、海派、江南里抽一条，讲总体概况就行，不用把某个知识点讲深。</div>
+    </div>
+  </div>
+
+  <div style="padding:22px 22px 0;">
+    <div style="display:flex;flex-direction:column;gap:8px;">
+""".format(serif=SERIF, muted=MUTED, tint=AC_TINT, chip=AC_CHIP, white=WHITE,
+           ink3=INK3, deep=AC_DEEP))
+    for it in items:
+        out.append("""
+      <a href="/daoyou/english/gaikuang/{slug}/" class="dy-spot" data-spot="ov-{slug}" style="display:flex;align-items:center;gap:12px;background:{white};border:1px solid {rule};border-radius:10px;padding:13px 15px;">
+        <span class="dy-spot-mark" style="flex-shrink:0;width:3px;height:38px;border-radius:2px;background:#E0DCD1;"></span>
+        <span style="flex:1;min-width:0;">
+          <span style="display:block;font-family:{serif};font-size:15.5px;font-weight:700;line-height:1.45;">{cn}</span>
+          <span style="display:block;font-size:12.5px;color:{muted2};line-height:1.5;">{en}</span>
+          <span style="display:block;font-family:{mono};font-size:10.5px;color:{ac};line-height:1.5;margin-top:3px;">{score}</span>
+        </span>
+        <span class="dy-spot-state" style="flex-shrink:0;font-size:11px;line-height:1;padding:4px 9px;border-radius:999px;background:{paper2};color:{muted3};">没动</span>
+      </a>""".format(slug=esc(it["slug"]), white=WHITE, rule=RULE, serif=SERIF,
+                     cn=esc(it["cn"]), en=esc(it["en"]), muted2=MUTED2, mono=MONO, ac=AC,
+                     score=esc(it.get("score", "")), paper2=PAPER2, muted3=MUTED3))
+    out.append("""
+    </div>
+  </div>
+
+  <div style="padding:20px 22px 0;">
+    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">文化旅游概况三条线只会抽一条，但抽哪条不由你定，三条都要能开口。三篇的骨架都放在各自页面顶上，背不动整篇就先背骨架。</div>
+  </div>
+
+  <div style="padding:20px 22px 0;">
+    <div style="display:flex;gap:10px;">
+      <a href="/daoyou/english/" style="flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">回英语现场</a>
+      <a href="/daoyou/english/kouyi/" style="flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">口译练习</a>
+    </div>
+  </div>
+""".format(chip=AC_CHIP, muted2=MUTED2, rule=RULE, white=WHITE, muted=MUTED))
+    out.append(shell_close(3))
+    return "".join(out)
+
+
+# ——————————————————————— 口译 ———————————————————————
+
+def build_interp(data):
+    n = len(data["cn2en"]) + len(data["en2cn"])
+    title = "英语导游口译练习 — 中译外、外译中各 10 分｜方拓"
+    desc = ("外语类导游资格现场考试的口译占 20 分，中译外、外译中各 1 题，外译中须先朗读后口译。"
+            "%d 段练习材料，先自己口译再对参考译文。免费，不用注册。" % n)
+    canon = BASE + "/daoyou/english/kouyi/"
+
+    out = [head(title, desc, canon, 3), shell_open(),
+           crumb([("学习路线", "/daoyou/"), ("英语现场", "/daoyou/english/"), ("口译", None)])]
+    out.append("""
+  <div style="padding:14px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:{serif};font-size:25px;line-height:1.45;font-weight:900;">口译<br>两题 20 分，占五分之一</h1>
+    <div style="font-size:14px;color:{muted};line-height:1.8;">中译外、外译中各 1 题，每题 10 分。大纲的要求是全面、准确、顺畅地转述原文内容。<b style="color:{ink2};">外译中那一题要先朗读原文，再口译。</b></div>
+  </div>
+
+  <div style="padding:16px 22px 0;">
+    <div style="background:{tint};border:1px solid {chip};border-radius:12px;padding:16px;">
+      <div style="font-family:{serif};font-size:16px;font-weight:900;margin-bottom:9px;">怎么练</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.8;color:{deep};"><span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:{ac};margin-top:10px;"></span><span style="flex:1;">先把原文读一遍，读的时候就在心里定住数字、人名和年份。</span></div>
+        <div style="display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.8;color:{deep};"><span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:{ac};margin-top:10px;"></span><span style="flex:1;">出声译一遍，别在心里默译。考场上是要开口的。</span></div>
+        <div style="display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.8;color:{deep};"><span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:{ac};margin-top:10px;"></span><span style="flex:1;">译完再翻参考。参考是给你搭句子用的，不是标准答案，意思到了就算过。</span></div>
+        <div style="display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.8;color:{deep};"><span style="flex-shrink:0;width:5px;height:5px;border-radius:50%;background:{ac};margin-top:10px;"></span><span style="flex:1;">卡住的地方标出来，隔天只看标过的那几段。</span></div>
+      </div>
+    </div>
+  </div>
+""".format(serif=SERIF, muted=MUTED, ink2=INK2, tint=AC_TINT, chip=AC_CHIP,
+           deep=AC_DEEP, ac=AC))
+
+    for key, title2, note, srcLabel, refLabel in [
+        ("cn2en", "中译外", "看中文原文，口译成英文。", "中文原文", "英文参考"),
+        ("en2cn", "外译中", "先把英文原文朗读一遍，再口译成中文。朗读这一步是大纲写明的，别省。", "英文原文", "中文参考")]:
+        out.append("""
+  <div style="padding:24px 22px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px;">
+      <h2 style="font-family:{serif};font-size:18px;font-weight:900;margin:0;">{t}</h2>
+      <span style="flex-shrink:0;font-family:{mono};font-size:11px;color:{ac};">1 题 10 分</span>
+    </div>
+    <div style="font-size:12.5px;color:{muted2};line-height:1.7;margin-bottom:12px;">{note}</div>
+    <div class="dy-card-list" style="display:flex;flex-direction:column;gap:10px;">
+""".format(serif=SERIF, mono=MONO, ac=AC, muted2=MUTED2, t=title2, note=esc(note)))
+        for it in data[key]:
+            out.append("""
+      <div class="dy-card" id="k-{cid}" data-card="{cid}" data-cat="{t}" style="scroll-margin-top:64px;background:{white};border:1px solid {rule};border-radius:14px;padding:17px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px;">
+          <span style="font-family:{mono};font-size:10.5px;color:{ac};background:{tint};border-radius:4px;padding:3px 9px;">{topic}</span>
+          <button type="button" class="dy-card-mark dy-fold" style="flex-shrink:0;font-size:11.5px;line-height:1;padding:5px 10px;border-radius:999px;border:1px solid {rule};background:{white};color:{muted};cursor:pointer;">还不熟</button>
+        </div>
+        <div style="font-size:12px;color:{muted2};margin-bottom:6px;">{srcLabel}</div>
+        <div style="font-size:15px;line-height:1.85;color:{ink};">{src}</div>
+        <div class="dy-card-hint" style="font-size:13px;color:{muted2};line-height:1.8;margin-top:11px;">{note2}</div>
+        <button type="button" class="dy-card-flip dy-fold" style="width:100%;text-align:center;margin-top:14px;padding:11px;border-radius:9px;border:1px solid {bd};background:{tint};color:{ac};font-size:13.5px;font-weight:700;cursor:pointer;">译完了，看参考</button>
+        <div class="dy-foldable" style="margin-top:14px;border-top:1px solid {paper2};padding-top:13px;">
+          <div style="font-size:12px;color:{muted2};margin-bottom:7px;">{refLabel}</div>
+          <div style="font-size:14.5px;line-height:1.85;color:{ink2};">{ref}</div>
+        </div>
+      </div>
+""".format(cid=esc(it["id"]), t=title2, white=WHITE, rule=RULE, mono=MONO, ac=AC,
+           tint=AC_TINT, muted=MUTED, muted2=MUTED2, ink=INK, ink2=INK2, bd=AC_BD,
+           paper2=PAPER2, topic=esc(it["topic"]), src=esc(it["src"]), ref=esc(it["ref"]),
+           note2=esc(it["note"]), srcLabel=srcLabel, refLabel=refLabel))
+        out.append("    </div>\n  </div>\n")
+
+    out.append("""
+  <div style="padding:22px 22px 0;">
+    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">这些材料照考纲的范围选的，涵盖景点、城市概况、导游服务和游客提问几类。真题的原文不会跟这里一样，练的是把意思稳稳转过去的手感。</div>
+  </div>
+
+  <div style="padding:20px 22px 0;">
+    <div style="display:flex;gap:10px;">
+      <a href="/daoyou/english/gaikuang/" style="flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">概况讲解</a>
+      <a href="/daoyou/english/" style="flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">回英语现场</a>
+    </div>
+  </div>
+""".format(chip=AC_CHIP, muted2=MUTED2, rule=RULE, white=WHITE, muted=MUTED))
     out.append(shell_close(3))
     return "".join(out)
 
@@ -838,7 +999,7 @@ def build_oral(oral):
         if c["cat"] not in cats:
             cats.append(c["cat"])
     title = "英语导游口试问答 — %d 张中英对照闪卡｜方拓" % len(cards)
-    desc = ("外语类导游现场考试的英文问答：应变能力、导游服务规范、综合知识共 %d 张闪卡，"
+    desc = ("外语类导游现场考试的英文问答，应变能力、导游服务规范、综合知识共 %d 张闪卡，"
             "每张给中文思路和分步英文参考答案。免费，不用注册。" % len(cards))
     canon = BASE + "/daoyou/oral/"
 
@@ -925,7 +1086,7 @@ def build_mock(subjects):
   </noscript>
 
   <div style="padding:20px 22px 0;">
-    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">分值照 2026 年笔试大纲：判断题 40 题各 0.5 分，单项选择题 90 题各 0.5 分，多项选择题 35 题各 1 分，满分 100，60 分及格。多选题全对才给分。短卷按同一比例缩，及格线还是 60%。</div>
+    <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;">分值照 2026 年笔试大纲，判断题 40 题各 0.5 分，单项选择题 90 题各 0.5 分，多项选择题 35 题各 1 分，满分 100，60 分及格。多选题全对才给分。短卷按同一比例缩，及格线还是 60%。</div>
   </div>
 
   <div style="padding:20px 22px 0;">
@@ -936,6 +1097,40 @@ def build_mock(subjects):
   </div>
 """.format(serif=SERIF, muted=MUTED, muted2=MUTED2, nq=n_q, white=WHITE,
            rule=RULE, chip=AC_CHIP))
+    out.append(shell_close(2))
+    return "".join(out)
+
+
+# ——————————————————————— 我的统计 ———————————————————————
+
+def build_tongji():
+    title = "我的进度与正确率 — 导游证复习统计｜方拓"
+    desc = "四科的做题量与正确率、每一节的薄弱程度、三种题型的表现、模拟卷历次成绩。数据只存在你自己的浏览器里。"
+    canon = BASE + "/daoyou/tongji/"
+    out = [head(title, desc, canon, 2,
+                extra='<meta name="robots" content="noindex,follow">\n'),
+           shell_open(), sitenav("tongji")]
+    out.append("""
+  <div style="padding:20px 22px 6px;">
+    <h1 style="margin:0 0 10px;font-family:{serif};font-size:25px;line-height:1.45;font-weight:900;">我的统计</h1>
+    <div style="font-size:14px;color:{muted};line-height:1.8;">做了多少、对了多少、哪一节最弱、模拟卷考到几分，都在这儿。数据只存在你这台设备的浏览器里，不上传。</div>
+  </div>
+
+  <div class="dy-tongji" style="padding:16px 22px 0;"></div>
+
+  <noscript>
+    <div style="padding:16px 22px 0;">
+      <div style="background:{white};border:1px solid {rule};border-radius:12px;padding:15px 16px;font-size:13.5px;color:{muted};line-height:1.85;">统计要读浏览器的本地存储，得开着 JavaScript 才能算。</div>
+    </div>
+  </noscript>
+
+  <div style="padding:20px 22px 0;">
+    <div style="display:flex;gap:10px;">
+      <a href="/daoyou/" style="flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">回学习路线</a>
+      <a href="/daoyou/cuoti/" style="flex:1;text-align:center;padding:12px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">错题本</a>
+    </div>
+  </div>
+""".format(serif=SERIF, muted=MUTED, white=WHITE, rule=RULE))
     out.append(shell_close(2))
     return "".join(out)
 
@@ -1054,12 +1249,14 @@ def audit(subjects, spots, oral):
 def main():
     subjects = load("subjects/*.json")
     spots = load("spots/*.json")
+    overview = load("overview/*.json")
+    interp = json.load(io.open(os.path.join(DDIR, "interp.json"), encoding="utf-8"))
     oral = json.load(io.open(os.path.join(DDIR, "oral.json"), encoding="utf-8"))
     if not subjects or not spots:
         print("data/daoyou/ 下没有内容")
         return 1
 
-    problems = audit(subjects, spots, oral)
+    problems = audit(subjects, spots + overview, oral)
 
     write(os.path.join(OUTDIR, "index.html"), build_index(subjects, spots, oral))
     for s in subjects:
@@ -1069,8 +1266,19 @@ def main():
         write(os.path.join(OUTDIR, "english", sp["slug"], "index.html"),
               build_spot(sp, spots[i - 1] if i else None,
                          spots[i + 1] if i + 1 < len(spots) else None))
+    write(os.path.join(OUTDIR, "english", "gaikuang", "index.html"), build_overview(overview))
+    for i, it in enumerate(overview):
+        write(os.path.join(OUTDIR, "english", "gaikuang", it["slug"], "index.html"),
+              build_spot(it, overview[i - 1] if i else None,
+                         overview[i + 1] if i + 1 < len(overview) else None,
+                         base="/daoyou/english/gaikuang/", depth=4,
+                         crumbs=[("学习路线", "/daoyou/"), ("英语现场", "/daoyou/english/"),
+                                 ("概况讲解", "/daoyou/english/gaikuang/"), (it["cn"], None)],
+                         kindWord="概况讲解词"))
+    write(os.path.join(OUTDIR, "english", "kouyi", "index.html"), build_interp(interp))
     write(os.path.join(OUTDIR, "oral", "index.html"), build_oral(oral))
     write(os.path.join(OUTDIR, "moni", "index.html"), build_mock(subjects))
+    write(os.path.join(OUTDIR, "tongji", "index.html"), build_tongji())
     write(os.path.join(OUTDIR, "cuoti", "index.html"), build_cuoti())
     write(os.path.join(ROOT, "assets", "daoyou-bank.js"), build_bank(subjects, spots))
 
@@ -1078,7 +1286,7 @@ def main():
     n_pt = sum(len(s["points"]) for s in subjects)
     print("已生成 /daoyou/：%d 科 %d 个知识点 %d 题，%d 篇讲解词，%d 张闪卡，共 %d 页"
           % (len(subjects), n_pt, n_q, len(spots), len(oral["cards"]),
-             1 + len(subjects) + 1 + len(spots) + 3))
+             1 + len(subjects) + 1 + len(spots) + 6 + len(overview)))
 
     if problems:
         print("\n自查没过：")

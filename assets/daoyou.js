@@ -701,10 +701,17 @@
       });
       save(K.prog, prog); save(K.wrong, wrong);
       var full = round1(maxScore(run.ids));
-      save(MKL, { score: round1(score), full: full, line: round1(full * 0.6), total: run.ids.length,
+      var rec = { score: round1(score), full: full, line: round1(full * 0.6), total: run.ids.length,
                   ms: ms, bySub: bySub, byPoint: byPoint, byType: byType,
                   paper: run.paper, paperName: (PAPERS[run.paper] || {}).name || '',
-                  ids: run.ids, ans: run.ans, at: Date.now() });
+                  ids: run.ids, ans: run.ans, at: Date.now() };
+      save(MKL, rec);
+      /* 历史只留最近 20 次，够画趋势又不撑爆 localStorage */
+      var hist = [];
+      try { hist = JSON.parse(localStorage.getItem('ft_dy_mock_hist') || '[]') || []; } catch (e) { hist = []; }
+      hist.push({ at: rec.at, paper: rec.paper, paperName: rec.paperName,
+                  score: rec.score, full: rec.full, line: rec.line, total: rec.total, ms: ms });
+      save('ft_dy_mock_hist', hist.slice(-20));
       save(MK, {});
       renderResult();
     }
@@ -789,6 +796,170 @@
     }
 
     renderSetup();
+  }
+
+
+  /* ── 我的统计 ─────────────────────────────────────────
+     全部从 localStorage 和 __dyBank 现算，不存任何汇总值。 */
+  var tj = $('.dy-tongji');
+  if (tj && window.__dyBank) {
+    var B = window.__dyBank;
+    var TN = { judge: '判断', single: '单选', multi: '多选' };
+    var CARD2 = 'background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:15px 16px;';
+
+    /* 题库侧的分母 */
+    var totBySub = {}, totByPoint = {}, totByType = {}, pointMeta = {};
+    Object.keys(B).forEach(function (id) {
+      var q = B[id];
+      totBySub[q.su] = (totBySub[q.su] || 0) + 1;
+      totByPoint[q.pu] = (totByPoint[q.pu] || 0) + 1;
+      totByType[q.t] = (totByType[q.t] || 0) + 1;
+      pointMeta[q.pu] = { name: q.p, sub: q.s, su: q.su };
+    });
+
+    /* 做题侧的分子 */
+    var didBySub = {}, okBySub = {}, didByPoint = {}, okByPoint = {}, didByType = {}, okByType = {};
+    var totalDone = 0, totalOk = 0;
+    Object.keys(prog).forEach(function (pu) {
+      var t = prog[pu] || {};
+      Object.keys(t.done || {}).forEach(function (id) {
+        var q = B[id]; if (!q) { return; }
+        totalDone++;
+        didBySub[q.su] = (didBySub[q.su] || 0) + 1;
+        didByPoint[pu] = (didByPoint[pu] || 0) + 1;
+        didByType[q.t] = (didByType[q.t] || 0) + 1;
+        if (t.correct && t.correct[id]) {
+          totalOk++;
+          okBySub[q.su] = (okBySub[q.su] || 0) + 1;
+          okByPoint[pu] = (okByPoint[pu] || 0) + 1;
+          okByType[q.t] = (okByType[q.t] || 0) + 1;
+        }
+      });
+    });
+
+    var totalQ = Object.keys(B).length;
+    var wrongN = count(wrong);
+    var spotN = count(spots), cardN = count(cards);
+    var hist = [];
+    try { hist = JSON.parse(localStorage.getItem('ft_dy_mock_hist') || '[]') || []; } catch (e) { hist = []; }
+
+    function bar(pct, good) {
+      return '<div style="height:5px;background:#ECE8DF;border-radius:99px;overflow:hidden;">' +
+        '<span style="display:block;height:100%;width:' + pct + '%;background:' +
+        (good ? '#2E7D5B' : pct >= 60 ? '#2B6D7C' : '#B5442E') + ';"></span></div>';
+    }
+    function row(label, done, tot, ok, href) {
+      var pctDone = tot ? Math.round(done / tot * 100) : 0;
+      var acc = done ? Math.round(ok / done * 100) : 0;
+      var inner = '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px;">' +
+        '<span style="font-size:13.5px;color:#3F3D36;">' + esc(label) + '</span>' +
+        '<span style="flex-shrink:0;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:' +
+        (done ? (acc >= 60 ? '#26251F' : '#B5442E') : '#B0A99B') + ';">' +
+        (done ? done + '/' + tot + ' 题　对 ' + acc + '%' : '还没做') + '</span></div>' +
+        bar(pctDone, done && acc >= 85 && done >= tot);
+      return href ? '<a href="' + href + '" style="display:block;margin-bottom:12px;">' + inner + '</a>'
+                  : '<div style="margin-bottom:12px;">' + inner + '</div>';
+    }
+
+    var h = '';
+    if (!totalDone) {
+      h += '<div style="' + CARD2 + 'font-size:14px;color:#6E6A62;line-height:1.9;">还没做过题。' +
+        '<br>先去<a href="/daoyou/zhengce/" style="color:#2B6D7C;border-bottom:1px solid #BCD2D8;">科目一</a>' +
+        '做几道，或者直接来一张<a href="/daoyou/moni/" style="color:#2B6D7C;border-bottom:1px solid #BCD2D8;">模拟卷</a>，这一页就有东西看了。</div>';
+      tj.innerHTML = h;
+    } else {
+      var acc = Math.round(totalOk / totalDone * 100);
+      h += '<div style="' + CARD2 + 'margin-bottom:12px;">' +
+        '<div style="display:flex;gap:14px;">' +
+        '<div style="flex:1;"><div style="font-family:ui-monospace,Menlo,monospace;font-size:28px;font-weight:700;line-height:1;">' +
+        totalDone + '</div><div style="font-size:12px;color:#8B8578;margin-top:5px;">做过的题，共 ' + totalQ + ' 道</div></div>' +
+        '<div style="flex:1;"><div style="font-family:ui-monospace,Menlo,monospace;font-size:28px;font-weight:700;line-height:1;color:' +
+        (acc >= 60 ? '#2E7D5B' : '#B5442E') + ';">' + acc + '%</div>' +
+        '<div style="font-size:12px;color:#8B8578;margin-top:5px;">正确率，做对 ' + totalOk + ' 道</div></div>' +
+        '</div>' +
+        '<div style="margin-top:12px;">' + bar(Math.round(totalDone / totalQ * 100)) + '</div>' +
+        (wrongN ? '<div style="font-size:12.5px;color:#8B8578;line-height:1.7;margin-top:9px;">错题本里还有 <a href="/daoyou/cuoti/" style="color:#B5442E;font-weight:700;">' + wrongN + '</a> 道等着重做。</div>' : '') +
+        '</div>';
+
+      /* 四科 */
+      h += '<div style="' + CARD2 + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:11px;">四科</div>';
+      ['zhengce', 'yewu', 'jichu', 'shanghai'].forEach(function (su) {
+        if (!totBySub[su]) { return; }
+        var name = '';
+        for (var id in B) { if (B[id].su === su) { name = B[id].s; break; } }
+        h += row(name, didBySub[su] || 0, totBySub[su], okBySub[su] || 0, '/daoyou/' + su + '/');
+      });
+      h += '</div>';
+
+      /* 题型 */
+      h += '<div style="' + CARD2 + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:11px;">三种题型</div>';
+      ['judge', 'single', 'multi'].forEach(function (t) {
+        if (!totByType[t]) { return; }
+        h += row(TN[t] + '题', didByType[t] || 0, totByType[t], okByType[t] || 0, null);
+      });
+      h += '<div style="font-size:11.5px;color:#A9A296;line-height:1.7;">多选题每题 1 分，判断和单选各 0.5 分。多选正确率低最伤分。</div></div>';
+
+      /* 最弱的几节：做过 3 题以上、按正确率从低到高 */
+      var weak = Object.keys(didByPoint).filter(function (pu) { return didByPoint[pu] >= 3; })
+        .sort(function (a, b) {
+          return (okByPoint[a] || 0) / didByPoint[a] - (okByPoint[b] || 0) / didByPoint[b];
+        }).slice(0, 8);
+      if (weak.length) {
+        h += '<div style="' + CARD2 + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:4px;">最弱的几节</div>' +
+          '<div style="font-size:11.5px;color:#A9A296;line-height:1.6;margin-bottom:11px;">做过 3 题以上的才排，按正确率从低到高。</div>';
+        weak.forEach(function (pu) {
+          var m = pointMeta[pu];
+          h += row(m.name, didByPoint[pu], totByPoint[pu], okByPoint[pu] || 0,
+                   '/daoyou/' + m.su + '/#' + pu);
+        });
+        h += '</div>';
+      }
+
+      /* 还没碰过的几节 */
+      var untouched = Object.keys(totByPoint).filter(function (pu) { return !didByPoint[pu]; });
+      if (untouched.length) {
+        h += '<div style="' + CARD2 + 'margin-bottom:12px;">' +
+          '<div style="font-size:12px;color:#8B8578;margin-bottom:9px;">还没碰过的 ' + untouched.length + ' 节</div>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+          untouched.slice(0, 24).map(function (pu) {
+            var m = pointMeta[pu];
+            return '<a href="/daoyou/' + m.su + '/#' + pu + '" style="font-size:12px;line-height:1;padding:6px 10px;' +
+              'border-radius:999px;border:1px solid #E6E2D8;background:#FFFFFF;color:#6E6A62;">' + esc(m.name) + '</a>';
+          }).join('') +
+          (untouched.length > 24 ? '<span style="font-size:12px;color:#A9A296;padding:6px 4px;">还有 ' + (untouched.length - 24) + ' 节</span>' : '') +
+          '</div></div>';
+      }
+
+      /* 模拟卷历史 */
+      if (hist.length) {
+        h += '<div style="' + CARD2 + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:11px;">模拟卷，最近 ' +
+          hist.length + ' 次</div>';
+        hist.slice().reverse().forEach(function (r) {
+          var d = new Date(r.at);
+          var pass = r.score >= r.line;
+          h += '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:8px 0;border-top:1px solid #ECE8DF;">' +
+            '<span style="font-size:13px;color:#3F3D36;">' + esc(r.paperName || '') + '　' +
+            '<span style="font-family:ui-monospace,Menlo,monospace;font-size:11px;color:#A9A296;">' +
+            (d.getMonth() + 1) + '月' + d.getDate() + '日</span></span>' +
+            '<span style="flex-shrink:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;color:' +
+            (pass ? '#2E7D5B' : '#B5442E') + ';">' + r.score + ' / ' + r.full + '</span></div>';
+        });
+        h += '</div>';
+      }
+
+      /* 英语线 */
+      h += '<div style="' + CARD2 + '"><div style="font-size:12px;color:#8B8578;margin-bottom:11px;">英语现场</div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;">' +
+        '<span style="font-size:13.5px;">标记背过的讲解词</span>' +
+        '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;">' + spotN + ' 篇</span></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-top:1px solid #ECE8DF;">' +
+        '<span style="font-size:13.5px;">标了还不熟的卡片</span>' +
+        '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12.5px;font-weight:700;color:' +
+        (cardN ? '#B5442E' : '#26251F') + ';">' + cardN + ' 张</span></div>' +
+        '<div style="font-size:11.5px;color:#A9A296;line-height:1.7;margin-top:9px;">口译和概况讲解没法自动判分，练过几遍自己心里有数就行。</div></div>';
+
+      tj.innerHTML = h;
+    }
   }
 
 })();

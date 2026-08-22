@@ -1,0 +1,34 @@
+{
+  "slug": "red", "en": "Shanghai and the Revolution", "cn": "上海红色文化概况", "order": 2, "minutes": 3,
+  "score": "文旅概况三选一，1 题 10 分",
+  "skeleton": ["党的诞生地", "三个纪念馆", "四行仓库与龙华", "为什么是上海", "一条可以走的线路"],
+  "tip": "考纲要的是总体概况，精神内涵、时代价值、资源分布、核心地标、旅游线路，不用把某一处讲深。史实必须准，年份人名一个都不能含糊。",
+  "paragraphs": [
+    {
+      "label": "党的诞生地",
+      "en": "Shanghai calls itself the birthplace of the Communist Party of China, and that is a matter of record rather than a slogan. The First National Congress of the Party opened in July 1921 in a shikumen house on what was then Wangzhi Road, now number 76 Xingye Road. Thirteen [1|delegates] attended, representing about fifty members. When the meeting was discovered, they moved to a boat on South Lake in Jiaxing and finished there.",
+      "cn": "上海自称党的诞生地，这是有据可查的事实，不是口号。1921 年七月，中国共产党第一次全国代表大会在当时望志路的一幢石库门里开幕，今天的兴业路 76 号。十三位代表出席，代表约五十名党员。会议暴露后，他们转移到嘉兴南湖的一条船上把会开完。"
+    },
+    {
+      "label": "三个纪念馆",
+      "en": "The city keeps three congress sites as museums, and together they tell one story. The First Congress site is where the Party was founded. The Second Congress, in 1922, produced the Party's first constitution, and its site is in Jing'an. The Fourth Congress, in 1925, is [2|commemorated] by a museum in Hongkou. Very few cities anywhere hold three founding-era sites of a governing party within a half-hour drive of each other.",
+      "cn": "这座城市把三处党代会会址辟为纪念馆，合起来讲的是同一个故事。一大会址是建党的地方。二大 1922 年召开，产生了党的第一部党章，会址在静安。四大 1925 年召开，在虹口有纪念馆。全世界很少有城市能在半小时车程内放下一个执政党三处建党初期的会址。"
+    },
+    {
+      "label": "战争年代的两处",
+      "en": "Two more sites belong to the war years. The Sihang Warehouse stands on the north bank of Suzhou Creek. In 1937, during the battle for Shanghai, a small [3|garrison] held it while the main force withdrew, and they did it in full view of the foreign settlements across the water, which is why the world heard about it. Longhua Martyrs Cemetery, in the south of the city, occupies the site of a former garrison headquarters where many were imprisoned and executed before 1949.",
+      "cn": "还有两处属于战争年代。四行仓库在苏州河北岸。1937 年淞沪会战期间，一支小部队据守在这里掩护主力撤退，而这一切就发生在对岸租界众目睽睽之下，所以全世界都听说了。龙华烈士陵园在城南，原址是一处警备司令部，1949 年之前很多人在这里被囚禁和杀害。"
+    },
+    {
+      "label": "为什么是上海，收尾",
+      "en": "You may ask why here. The answer is the same one that explains the banks and the department stores. Shanghai in the 1920s had printing presses, a modern working class, foreign settlements where the Chinese police could not easily reach, and a railway to everywhere. A movement that needed to publish, organise and hide could do all three in this city and nowhere else in China. A red [4|itinerary] usually runs from the First Congress site through Xintiandi to the Second Congress site, and takes about half a day. If your interest is history rather than shopping, it is the most concentrated half day Shanghai offers.",
+      "cn": "你可能会问为什么是这里。答案跟解释银行和百货公司的那个答案是同一个。二十年代的上海有印刷厂，有现代产业工人，有中国警察不易进入的租界，还有通往各处的铁路。一场需要印刷、需要组织、也需要隐蔽的运动，在这座城市能同时做到这三件事，在中国别处不行。一条红色线路通常从一大会址经新天地到二大会址，走半天。如果你感兴趣的是历史而不是购物，这是上海能给的密度最高的半天。"
+    }
+  ],
+  "words": [
+    {"w":"delegate","ipa":"/ˈdelɪɡət/","pos":"n.","cn":"代表","note":"名词读 /ˈdelɪɡət/。一大十三位代表 thirteen delegates，讲一大会址那篇是同一个词。","eg":"Thirteen delegates attended, representing about fifty members."},
+    {"w":"commemorate","ipa":"/kəˈmeməreɪt/","pos":"v.","cn":"纪念","note":"名词 commemoration。纪念馆可以说 memorial hall 或 a museum commemorating…，比直译顺。","eg":"The Fourth Congress is commemorated by a museum in Hongkou."},
+    {"w":"garrison","ipa":"/ˈɡærɪsn/","pos":"n.","cn":"守军，卫戍部队","note":"讲四行仓库和龙华都用得上。守住某处 hold a position，掩护撤退 cover the withdrawal。","eg":"a small garrison held it while the main force withdrew"},
+    {"w":"itinerary","ipa":"/aɪˈtɪnərəri/","pos":"n.","cn":"行程，线路","note":"带团天天要说的词。红色线路 a red itinerary，今天的行程 today's itinerary。","eg":"A red itinerary usually runs from the First Congress site through Xintiandi."}
+  ]
+}

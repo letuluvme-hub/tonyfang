@@ -1,0 +1,118 @@
+{
+  "cn2en": [
+    {
+      "id": "c2e-1",
+      "topic": "外滩",
+      "src": "外滩全长约一公里半，北起外白渡桥，南到金陵东路。沿江一侧排着五十二幢建筑，风格各不相同，上海人称它万国建筑博览群。其中汇丰银行大楼建于 1923 年，江海关大楼的钟 1927 年第一次敲响，到今天还在报时。",
+      "ref": "The Bund runs about one and a half kilometres, from Waibaidu Bridge in the north to Jinling Road in the south. Fifty-two buildings stand along the river, almost no two of them in the same style, and Shanghai people call the row the Exhibition of International Architecture. Among them, the former HSBC building went up in 1923, and the clock on the Custom House first rang in 1927 and still marks the hour today.",
+      "note": "数字和年份先在脑子里定住再开口。万国建筑博览群不用逐字直译，说 the Exhibition of International Architecture 就行。"
+    },
+    {
+      "id": "c2e-2",
+      "topic": "豫园",
+      "src": "豫园始建于明代嘉靖三十八年，也就是 1559 年，是潘允端为父亲潘恩修建的私家园林。豫字取豫悦老亲的意思。全园面积约两公顷，用墙、水和假山分成六个景区，让人一眼看不到全貌。",
+      "ref": "Yu Garden was begun in 1559, in the Ming dynasty, as a private garden built by Pan Yunduan for his father Pan En. The name Yu means to please and comfort one's aged parents. It covers about two hectares, divided by walls, water and rockeries into six scenic areas, so that you never see the whole garden at once.",
+      "note": "人名照拼音说，说完停半拍。豫悦老亲这类意思要译出来，不能只说 the name means Yu。"
+    },
+    {
+      "id": "c2e-3",
+      "topic": "城市定位",
+      "src": "上海正在建设国际经济、金融、贸易、航运和科技创新五个中心。全市面积约六千三百平方公里，常住人口约两千四百万，下辖十六个区。上海港的集装箱吞吐量连续多年位居世界第一。",
+      "ref": "Shanghai is being built as five centres at once: an international centre for economy, finance, trade, shipping and technological innovation. The city covers about six thousand three hundred square kilometres, has a resident population of around twenty-four million, and is divided into sixteen districts. The Port of Shanghai has been the world's busiest container port for years running.",
+      "note": "五个中心一口气说完，中间别停。数字用 about 或 around 打头，比报死数字稳。"
+    },
+    {
+      "id": "c2e-4",
+      "topic": "石库门",
+      "src": "石库门是上海特有的民居，名字来自用石料箍住的门框。房子按中式的院落格局布置，从前往后是天井、客堂间和楼梯，可门头上常带着巴洛克或者希腊式的西洋装饰。灶披间上面、晒台下面那间朝北的小屋叫亭子间。",
+      "ref": "The shikumen is a housing type peculiar to Shanghai, and the name comes from the stone frame that hoops the doorway. The plan behind the door is Chinese: a small courtyard called the tianjing, then the main room, then the stairs. But the door frame often carries Western ornament, Baroque or Greek. The small north-facing room above the kitchen and below the roof terrace is called the tingzijian.",
+      "note": "天井、亭子间这类专名先给拼音再解释。别硬翻成 sky well，反而没人懂。"
+    },
+    {
+      "id": "c2e-5",
+      "topic": "欢迎词",
+      "src": "各位好，我代表旅行社欢迎大家来到上海。我叫李明，是各位这三天的地陪导游。这位是王师傅，我们的司机，车号是沪 A12345。我们先去酒店办入住，稍作休息后傍晚去外滩。旅途中有任何需要，随时告诉我。祝大家在上海过得愉快。",
+      "ref": "Good afternoon everyone. On behalf of our travel service, welcome to Shanghai. My name is Li Ming, and I will be your local guide for the next three days. This is Mr Wang, our driver, and our coach number is Hu A 12345. We will check in at the hotel first, and after a short rest we will visit the Bund this evening. If you need anything during the trip, please let me know at any time. I wish you all a pleasant stay in Shanghai.",
+      "note": "车号一个字母一个数字念清楚。这段跟导游服务规范那一题的欢迎词是同一套，练一遍两处都能用。"
+    },
+    {
+      "id": "c2e-6",
+      "topic": "应变处理",
+      "src": "如果有游客走失，请留在原地不要移动，先给我打电话。我会请景区广播帮忙，同时沿我们走过的路线回头找。请大家现在把我的手机号存进通讯录，也记一下车号。集合时间是下午三点半，就在我们进来的那个大门口。",
+      "ref": "If anyone gets separated from the group, please stay where you are and do not move. Call me first. I will ask the scenic area office to make an announcement, and at the same time I will go back over the route we walked. Please save my mobile number now, and make a note of the coach number as well. We meet at half past three, at the main gate where we came in.",
+      "note": "祈使句连着说，语气要稳。时间和地点重复一遍，考官听得出你懂规范。"
+    },
+    {
+      "id": "c2e-7",
+      "topic": "南翔小笼",
+      "src": "小笼馒头出自嘉定南翔，清代同治年间由黄明贤所创。它皮薄馅大，里面有汤，汤是用肉皮冻化开的。吃的时候先咬一个小口放汽，把汤喝掉，再蘸姜丝香醋吃完。心急会烫到嘴。",
+      "ref": "The soup dumpling comes from Nanxiang in Jiading district, created by Huang Mingxian during the Tongzhi reign of the Qing dynasty. It has a thin skin, a generous filling and soup inside, and the soup goes in as jelly made from stock, which melts when the dumpling is steamed. To eat one, bite a small hole first to let the steam out, drink the soup, then finish it with a little shredded ginger and black vinegar. If you rush, you will burn your mouth.",
+      "note": "吃法那几步按顺序译，别打乱。最后一句轻松一点，客人会笑。"
+    },
+    {
+      "id": "c2e-8",
+      "topic": "朱家角",
+      "src": "朱家角在青浦区，是上海保存最完整的古镇。镇上有三十六座老石桥，其中放生桥建于明隆庆五年，是上海地区最大的五孔石拱桥。北大街只有四米宽，两边屋檐几乎在头顶相接，本地人叫它一线街。",
+      "ref": "Zhujiajiao lies in Qingpu district and is the best preserved of Shanghai's old water towns. There are thirty-six old stone bridges in the town, and the largest, Fangsheng Bridge, was built in 1571 and is the biggest five-arch stone bridge in the Shanghai area. North Street is only four metres wide, and the eaves on the two sides almost meet overhead, which is why local people call it the street of a single line of sky.",
+      "note": "一线街这种说法要意译。明隆庆五年直接给公元年份，外国客人听年号没概念。"
+    }
+  ],
+  "en2cn": [
+    {
+      "id": "e2c-1",
+      "topic": "游客提问",
+      "src": "Excuse me, could you tell me something about those buildings across the road? They look European, but this is China. Were they built by foreigners, and are they still used for anything, or are they just kept as monuments?",
+      "ref": "打扰一下，能给我讲讲马路对面那些房子吗？看着像欧洲的建筑，可这里是中国。它们是外国人盖的吗，现在还在用，还是只作为古迹保留着？",
+      "note": "外译中要先朗读后口译，朗读时语速放慢，把句子读完整。译的时候三个问题都要落到，别合并。"
+    },
+    {
+      "id": "e2c-2",
+      "topic": "酒店入住",
+      "src": "Here is your room key. Breakfast is served on the second floor from half past six to half past nine. There is a hotel card at the front desk; please take one before you go out, so you can show it to a taxi driver. The wake-up call will be at seven, and we meet in this lobby at eight tomorrow morning.",
+      "ref": "这是您的房卡。早餐在二楼，供应时间是六点半到九点半。前台有酒店名片，出门前请拿一张，打车时给司机看。明天早上七点叫早，八点在这个大堂集合。",
+      "note": "时间点多，边听边记数字。集合时间那一句要说清楚，这是规范里的硬项。"
+    },
+    {
+      "id": "e2c-3",
+      "topic": "安全提示",
+      "src": "Before we start walking, a few words about safety. The stone paths get slippery after rain, so please take your time on the bridges and hold the handrail. Keep your bag in front of you in the crowd. If you feel unwell at any point, tell me straight away rather than waiting until the end of the tour.",
+      "ref": "开始走之前先说几句安全上的事。石板路下过雨会滑，过桥的时候慢一点，扶好扶手。人多的地方请把包背在身前。中途任何时候觉得不舒服，请立刻告诉我，别等到行程结束再说。",
+      "note": "这段是导游自己会说的话，译过来要像中文导游的口气，别译成书面语。"
+    },
+    {
+      "id": "e2c-4",
+      "topic": "上海港",
+      "src": "Shanghai owes much of its wealth to its position. The city stands where the Yangtze meets the sea, which gives it both an ocean port and a river route running deep inland. Its container port has handled more cargo than any other in the world for several years, and much of what leaves China by sea leaves from here.",
+      "ref": "上海的富庶很大程度上得益于它的位置。这座城市坐落在长江入海的地方，既有出海港口，又有一条深入内陆的水路。它的集装箱港口连续几年吞吐量位居世界第一，中国从海上运出去的货物，很大一部分是从这里出去的。",
+      "note": "owes much of its wealth to 这类表达别逐字译，说得益于就顺了。"
+    },
+    {
+      "id": "e2c-5",
+      "topic": "参观须知",
+      "src": "A few rules before we go into the museum. Photography without flash is allowed in most galleries, but not in the room with the bronze vessels. Please keep your voice low and stay behind the line on the floor. Large bags need to go into the lockers by the entrance, and the lockers are free.",
+      "ref": "进博物馆之前说几条规矩。大部分展厅可以拍照，但不能开闪光灯，青铜器那个厅完全不许拍。请压低声音，站在地上那条线后面。大包要存到入口边上的储物柜，储物柜是免费的。",
+      "note": "三条规矩分三句译，别串成一句。免费那一点要说出来，客人会关心。"
+    },
+    {
+      "id": "e2c-6",
+      "topic": "行程变更",
+      "src": "I am afraid I have some news about this afternoon. The garden we planned to visit has closed early because of the weather warning. I would like to suggest the Shanghai Museum instead, which is indoors and about the same distance away. It is free, so there will be no extra cost. Is everyone happy with that?",
+      "ref": "下午的安排我得说明一下。我们原定去的那个园子因为天气预警提前关闭了。我建议改去上海博物馆，在室内，路程差不多远。博物馆免费，不会有额外费用。大家看这样行吗？",
+      "note": "最后一句是征求同意，语气要问出来。行程变更必须经旅游者同意，这一点译得到位是加分项。"
+    },
+    {
+      "id": "e2c-7",
+      "topic": "游客要求",
+      "src": "Two people in our group cannot eat pork, and one is allergic to shellfish. Could you let the restaurant know before we sit down? Also, one of them would prefer not to be seated near the kitchen door if that can be arranged.",
+      "ref": "我们团里有两位不吃猪肉，还有一位对贝类过敏。能在我们入座之前先跟餐厅说一声吗？另外，如果方便的话，其中一位不太想坐在靠厨房门的位置。",
+      "note": "过敏这一条最要紧，译的时候要突出来。if that can be arranged 这种客气说法译成如果方便的话就够了。"
+    },
+    {
+      "id": "e2c-8",
+      "topic": "综合提问",
+      "src": "I have read that Shanghai is called the Magic City. Where does that name come from, and does it have anything to do with the way the skyline keeps changing? I have been here twice before and it looks different every time.",
+      "ref": "我看到有人管上海叫魔都。这个名字是从哪儿来的，跟这里天际线老在变有没有关系？我以前来过两次，每次看到的都不一样。",
+      "note": "这题接的是综合知识问答那一块，译完之后正好可以接着用英文回答。魔都的出处记准，1924 年村松梢风的小说。"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "slug": "city", "en": "An Introduction to Shanghai", "cn": "上海城市概况", "order": 1, "minutes": 3,
+  "score": "1 题 10 分",
+  "skeleton": ["在哪儿，为什么在这儿", "多大，多少人", "十六个区与五个中心", "市花与城市精神", "旅游资源一句话收"],
+  "tip": "考纲给的八项要点一个都别漏，城市定位、地理环境、历史沿革、面积人口、行政区划、市标市花、旅游资源、城市精神。按下面四段讲，八项正好都盖到。",
+  "paragraphs": [
+    {
+      "label": "位置与由来",
+      "en": "Let me start with where Shanghai sits, because the position explains the city. It lies on the southern side of the Yangtze [1|estuary], with the East China Sea to the east, the Yangtze to the north, Hangzhou Bay to the south, and the provinces of Jiangsu and Zhejiang inland. That gives it two things at once, an ocean port and a river route running two thousand kilometres into the country. Shanghai became a county in 1291, was opened as a treaty port in 1843, and grew from a cotton and fishing town into the largest city in China within a century.",
+      "cn": "先说上海在哪儿，因为位置解释了这座城市。它位于长江入海口南岸，东临东海，北界长江，南濒杭州湾，西边接江苏和浙江。这个位置一下给了它两样东西，一个出海口，一条深入内陆两千公里的水路。上海 1291 年设县，1843 年开埠，一百年间从一个种棉打鱼的小城长成了中国最大的城市。"
+    },
+    {
+      "label": "面积、人口与区划",
+      "en": "In numbers, the city covers about six thousand three hundred square kilometres and has a resident [2|population] of around twenty-four million. It is divided into sixteen districts. Huangpu, Jing'an and Xuhui make up the old core west of the river; Pudong New Area, on the east bank, is on its own larger than many Chinese cities and holds the financial district, both airports and the Disney resort.",
+      "cn": "数字上，全市面积约六千三百平方公里，常住人口约两千四百万，下辖十六个区。黄浦、静安、徐汇构成江西岸的老城核心；浦东新区在东岸，单是它自己就比中国很多城市都大，金融区、两个机场和迪士尼度假区都在那里。"
+    },
+    {
+      "label": "城市定位",
+      "en": "Officially Shanghai is being built as five centres at once: an international centre for economy, finance, trade, shipping and [3|technological] innovation. Those five words are worth remembering, because everything the city does is explained by reference to them. The port has been the busiest container port in the world for years running, and the Lujiazui skyline you saw on the way in is the financial half of that sentence made visible.",
+      "cn": "官方的定位是同时建设五个中心，国际经济、金融、贸易、航运和科技创新中心。这五个词值得记住，因为这座城市做的每件事都要拿它们来解释。港口的集装箱吞吐量连续多年世界第一，你们进城路上看到的陆家嘴天际线，就是这句话里金融那一半的样子。"
+    },
+    {
+      "label": "市花、城市精神与旅游资源",
+      "en": "Two symbols to finish with. The city flower is the white [4|magnolia], the yulan, which opens in early spring before its leaves come out, and it appears in the city emblem together with a traditional sailing junk and a ship's propeller, one for the past and one for the present. And Shanghai has a four-part city [5|motto]: embrace all rivers, pursue excellence, be open and wise, be generous and modest. Whether you come for the Bund, for Yu Garden, for the water towns or simply to eat, that first phrase is the one you will feel. This city was built by people who came from somewhere else.",
+      "cn": "最后说两个象征。市花是白玉兰，早春先花后叶，它和一艘沙船、一支螺旋桨一起构成市标，一个代表过去，一个代表现在。上海还有十六个字的城市精神，海纳百川，追求卓越，开明睿智，大气谦和。不管你是为外滩、为豫园、为水乡古镇还是单纯为了吃而来，你最能感觉到的是头四个字。这座城市是外来的人建起来的。"
+    }
+  ],
+  "words": [
+    {"w":"estuary","ipa":"/ˈestʃuəri/","pos":"n.","cn":"河口，入海口","note":"长江入海口 the Yangtze estuary。讲上海位置的第一个词，用它比 river mouth 正式。","eg":"It lies on the southern side of the Yangtze estuary."},
+    {"w":"population","ipa":"/ˌpɒpjuˈleɪʃn/","pos":"n.","cn":"人口","note":"常住人口 resident population，流动人口 floating population。报数字时说 around 或 about，别说死。","eg":"a resident population of around twenty-four million"},
+    {"w":"technological","ipa":"/ˌteknəˈlɒdʒɪkl/","pos":"adj.","cn":"科技的","note":"五个中心里的科技创新中心 a centre for technological innovation。这五个中心是考纲的城市定位要点。","eg":"an international centre for economy, finance, trade, shipping and technological innovation"},
+    {"w":"magnolia","ipa":"/mæɡˈnəʊliə/","pos":"n.","cn":"玉兰","note":"市花白玉兰 the white magnolia，也可以直接说 the yulan。市标由市花、沙船和螺旋桨构成，一起记。","eg":"The city flower is the white magnolia."},
+    {"w":"motto","ipa":"/ˈmɒtəʊ/","pos":"n.","cn":"箴言，精神表述","note":"城市精神可以说 the city motto 或 the spirit of the city。十六个字给出英译，考官爱听。","eg":"Shanghai has a four-part city motto."}
+  ]
+}
