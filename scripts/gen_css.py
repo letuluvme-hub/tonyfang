@@ -129,7 +129,7 @@ def main():
         # 就有一个 class="tabbar"（结构不一样，没有内层），按 .tabbar 判会把
         # 这份样式发过去，把它那条静态的 tab 条变成 position:fixed 且穿透点击。
         # 内层是本站这套标签栏独有的标记，原型没有。
-        with_tabbar = 'class="tabbar-inner"' in text
+        with_tabbar = re.search(r'class="[^"]*\btabbar-inner\b', text) is not None
         with_fonts = rel.as_posix() not in SELF_CONTAINED
         block = build_block(tokens, fonts, base, shell, practice, tabbar,
                             with_shell, with_practice, with_fonts, with_tabbar)
