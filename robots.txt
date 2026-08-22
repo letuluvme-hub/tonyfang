@@ -27,6 +27,7 @@ Disallow: /.design-daoyou/
 Disallow: /.claude/
 Disallow: /.github/
 Disallow: /scripts/
+Disallow: /docs/
 Disallow: /README.md
 Disallow: /CLAUDE.md
 Disallow: /design.md

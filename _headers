@@ -27,6 +27,11 @@
 /skills-lock.json
   X-Robots-Tag: noindex, nofollow
 
+# docs/ 是设计稿、推广方案、考纲抄件这类内部文档，站内不链、不进 sitemap，
+# 但 Pages 照样把它们当静态文件发出去。跟 README、scripts 一样挡掉。
+/docs/*
+  X-Robots-Tag: noindex, nofollow
+
 /scripts/*
   X-Robots-Tag: noindex, nofollow
 
