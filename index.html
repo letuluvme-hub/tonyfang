@@ -423,17 +423,18 @@ table,
 <body>
 <div class="shell shell-tabbed">
 
-  <!-- 应用栏。跟改版前那条 header 的区别是标题从「方拓」换成产品名「边读边练」，
-       右边多一颗进度药丸（静态写「免费 · 不注册」，读者有记录了 JS 才换成
-       「练完 N / 44」，所以静态 HTML 里没有会过期的数字）。汉堡菜单留着，
-       标签栏管的是首页内部四块，全站那八个去处仍然只在菜单里。 -->
+  <!-- 应用栏。标题这一行就是页面的 h1 ——「边读边练」写在栏里、
+       「上海中考边读边练」再写一遍 h1，两行说同一件事，占掉首屏 102px。
+       合成一处，字号从 26px 降到 17px，SEO 要的那句原样留在 h1 里，
+       搜索引擎认的是标签和文字，不是字号。
+       右边原来那颗「练完 N / 44」药丸也撤了：同一个数字在下面的深色卡上
+       写着「已练 N / 44」，首屏没必要出现两次。 -->
   <header style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 22px 10px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--color-rule);">
     <div style="display:flex;align-items:center;gap:9px;min-width:0;">
       <div style="flex-shrink:0;width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:7px;">拓</div>
-      <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;letter-spacing:0.5px;white-space:nowrap;">边读边练</div>
+      <h1 style="margin:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;letter-spacing:0.5px;white-space:nowrap;">上海中考边读边练</h1>
     </div>
-    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
-      <span id="home-progress-pill" style="font-family:var(--font-mono);font-size:11px;color:var(--color-tutoring);background:var(--color-tutoring-tint);border:1px solid var(--color-tutoring-chip);border-radius:999px;padding:4px 10px;white-space:nowrap;">免费 · 不注册</span>
+    <div style="display:flex;align-items:center;flex-shrink:0;">
       <button type="button" id="menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="menu-panel" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;cursor:pointer;padding:8px 0 8px 4px;background:none;border:0;">
         <div style="width:20px;height:1.5px;background:var(--color-ink);"></div>
         <div style="width:13px;height:1.5px;background:var(--color-ink);"></div>
@@ -456,8 +457,7 @@ table,
 
   <section id="tab-lianxi" class="tabpanel" aria-labelledby="tabbtn-lianxi">
   <div id="lianxi" style="scroll-margin-top:64px;padding:16px 22px 12px;">
-    <h1 style="margin:0 0 6px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.35;font-weight:900;">上海中考边读边练</h1>
-    <p style="margin:0 0 14px;font-size:13.5px;color:var(--color-muted);line-height:1.75;">语数英物化五科的练习材料放在这里，点开就能做，不用注册也不收费。</p>
+    <p style="margin:0 0 12px;font-size:13px;color:var(--color-muted);line-height:1.7;">语数英物化五科，点开就能做，不用注册也不收费。</p>
   <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->
     <div style="background:var(--color-ink);border-radius:14px;padding:18px 20px;color:var(--color-paper);position:relative;overflow:hidden;margin-bottom:14px;">
       <div aria-hidden="true" style="position:absolute;right:-18px;bottom:-38px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:120px;font-weight:900;color:rgba(250,249,246,0.05);line-height:1;pointer-events:none;">练</div>
@@ -1209,14 +1209,6 @@ table,
     });
   }
 
-  /* 应用栏那颗药丸。静态是「免费 · 不注册」，练过之后才换成进度。 */
-  var pill = document.getElementById('home-progress-pill');
-  if (pill && order && order.length && done.length) {
-    var n = done.filter(function (s) {
-      return order.some(function (o) { return o.s === s; });
-    }).length;
-    if (n) { pill.textContent = '练完 ' + n + ' / ' + order.length; }
-  }
 })();
 </script>
 <script>
