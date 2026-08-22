@@ -23,9 +23,16 @@
   <div style="flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px 10px; background: #FAF9F6; border-bottom: 1px solid #ECE8DF;">
     <div style="display: flex; align-items: center; gap: 9px;">
       <div style="width: 26px; height: 26px; background: #B5442E; color: #FAF9F6; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-weight: 900; font-size: 16px; display: flex; align-items: center; justify-content: center; border-radius: 7px;">拓</div>
-      <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 17px; font-weight: 900; color: #26251F; letter-spacing: 0.5px;">边读边练</div>
+      <!-- 这一行就是页面的 h1。原来栏里写「边读边练」、正文再写一遍
+           「上海中考边读边练」，两行说同一件事，占掉首屏 102px -->
+      <div style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 17px; font-weight: 900; color: #26251F; letter-spacing: 0.5px; white-space: nowrap;">上海中考边读边练</div>
     </div>
-    <div style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #A8763E; background: #F5EDE2; border: 1px solid #E6DCC8; border-radius: 999px; padding: 4px 10px;">练完 9 / 44</div>
+    <!-- 右边原来那颗「练完 9 / 44」撤了：同一个数字在下面的深色卡上写着
+         「已练 9 / 44」，首屏没必要出现两次 -->
+    <div style="display: flex; flex-direction: column; gap: 5px; align-items: flex-end; padding: 8px 0 8px 4px;">
+      <div style="width: 20px; height: 1.5px; background: #26251F;"></div>
+      <div style="width: 13px; height: 1.5px; background: #26251F;"></div>
+    </div>
   </div>
 
   <!-- 内容区（可滚动） -->
@@ -35,6 +42,7 @@
     <sc-if value="{{ showLianxi }}" hint-placeholder-val="{{ true }}">
     <div>
       <div style="padding: 14px 18px 0;">
+        <div style="font-size: 13px; color: #6E6A62; line-height: 1.7; margin-bottom: 12px;">语数英物化五科，点开就能做，不用注册也不收费。</div>
         <!-- 继续练 -->
         <div style="background: #26251F; border-radius: 14px; padding: 16px 18px 17px; color: #FAF9F6; position: relative; overflow: hidden;">
           <div aria-hidden="true" style="position: absolute; right: -14px; bottom: -34px; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 108px; font-weight: 900; color: rgba(250,249,246,0.05); line-height: 1; pointer-events: none;">练</div>
@@ -79,9 +87,18 @@
               <span style="display: block; font-size: 13.5px; line-height: 1.5; color: #3F3D36;">{{ row.title }}</span>
               <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">{{ row.meta }}</span>
             </span>
+            <sc-if value="{{ row.now }}" hint-placeholder-val="{{ false }}">
+              <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #B5442E; border: 1px solid #B5442E; border-radius: 999px; padding: 1px 7px; line-height: 1.5; margin-top: 1px;">在练</span>
+            </sc-if>
             <span style="{{ row.markStyle }}">{{ row.mark }}</span>
           </a>
         </sc-for>
+        <!-- 通往 /lianxi/ 的唯一出口。原来它在清单表头，跟「换一份」「全部 44」
+             三个措辞挤在首屏、指同一个地方；挪到末尾，翻完了才问要不要换个翻法 -->
+        <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; padding: 12px 14px; background: #F3F1EA; border: 1px solid #E6E2D8; border-radius: 12px; font-size: 13px; color: #3F3D36;">
+          <span>按科分节看全部 44 份</span>
+          <span style="flex: none; color: #B0A99B;">→</span>
+        </a>
       </div>
     </div>
     </sc-if>
@@ -97,28 +114,26 @@
 
       <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px;">
         <span style="font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 16px; font-weight: 900; color: #26251F;">按模块分</span>
-        <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #A9A296;">108 题 · 12 个知识点</span>
+        <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A9A296;">108 题 · 12 个知识点</span>
       </div>
+      <!-- 原来五个模块行全指 /math/，五行看着是五个去处，点哪行都落到同一页。
+           改成模块作表头（不可点），底下十二个知识点各指自己的 /math/<topic>/ -->
       <sc-for list="{{ modules }}" as="mod" hint-placeholder-count="5">
-        <a href="#" class="rowlink">
-          <span style="flex: 1; min-width: 0;">
-            <span style="display: block; font-size: 13.5px; line-height: 1.5; color: #3F3D36;">{{ mod.name }}</span>
-            <span style="display: block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.6; color: #A9A296;">{{ mod.topics }}</span>
-          </span>
-          <span style="flex: none; display: flex; align-items: center; gap: 8px; padding-top: 1px;">
-            <span style="width: 44px; height: 4px; border-radius: 2px; background: #ECE8DF; overflow: hidden; display: block;"><span style="{{ mod.barStyle }}"></span></span>
-            <span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #8B8578; width: 30px; text-align: right; display: block;">{{ mod.n }}</span>
-          </span>
-        </a>
+        <div>
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 14px 0 4px; border-top: 1px solid #E0DCD1;">
+            <span style="font-size: 13px; color: #6E6A62;">{{ mod.name }}</span>
+            <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A9A296;">{{ mod.n }}</span>
+          </div>
+          <sc-for list="{{ mod.topics }}" as="t" hint-placeholder-count="2">
+            <a href="#" style="display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #ECE8DF;">
+              <span style="flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.5; color: #3F3D36;">{{ t.name }}</span>
+              <span style="flex: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; color: #A9A296; padding-top: 2px;">{{ t.n }}</span>
+              <span style="flex: none; line-height: 1.5; color: #B0A99B; font-size: 13px;">→</span>
+            </a>
+          </sc-for>
+        </div>
       </sc-for>
-
-      <a href="#" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; background: #FFFFFF; border: 1px solid #E6E2D8; border-radius: 12px; padding: 13px 15px;">
-        <span style="min-width: 0;">
-          <span style="display: block; font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif; font-size: 15px; font-weight: 900; color: #26251F; margin-bottom: 2px;">错题本</span>
-          <span style="display: block; font-size: 12px; color: #8B8578; line-height: 1.6;">做错的题自动收进来，隔几天再推给你重做</span>
-        </span>
-        <span style="flex: none; color: #B0A99B; font-size: 13px;">→</span>
-      </a>
+      <!-- 错题本原本这里和看板各挂一次，指同一个 /math/review/，只留看板那处 -->
     </div>
     </sc-if>
 
@@ -328,8 +343,11 @@ class Component extends DCLogic {
     }
 
     const picked = sub === 'all' ? woven : byGroup[sub];
-    const rows = picked.slice(0, 12).map((r) => ({
+    const rows = picked.slice(0, 12).map((r, i) => ({
       sub: r[1], title: r[2], meta: r[3],
+      // 深色卡指的那一份，在清单里也有一行。两处一模一样时读者会问「这行是不是
+      // 刚才那个按钮」，标一枚「在练」把关系说清。
+      now: sub === 'all' && i === 0,
       tagStyle: 'flex: none; width: 32px; font-family: \'Noto Serif SC\', \'Songti SC\', \'SimSun\', serif; font-size: 13px; font-weight: 900; color: #A8763E; padding-top: 1px;',
       mark: r[4] ? '已练' : '→',
       markStyle: r[4]
@@ -339,15 +357,15 @@ class Component extends DCLogic {
 
     // 模块、知识点、题数取自 data/questions/，跟线上一致（108 题 / 12 个知识点）
     const MODULES = [
-      ['数与运算', '二次根式 · 平方根、立方根与实数', 16, 6],
-      ['方程与代数', '代数与方程 · 方程组与列方程解应用题 · 整式、因式分解与分式', 24, 8],
-      ['函数与分析', '函数 · 二次函数', 24, 5],
-      ['图形与几何', '几何 · 相似三角形与平面向量 · 图形运动 · 勾股定理与锐角三角比', 32, 5],
-      ['数据整理与概率统计', '统计与概率', 12, 0]
+      ['数与运算', 16, [['二次根式', 8], ['平方根、立方根与实数', 8]]],
+      ['方程与代数', 24, [['代数与方程', 8], ['方程组与列方程解应用题', 8], ['整式、因式分解与分式', 8]]],
+      ['函数与分析', 24, [['函数', 12], ['二次函数', 12]]],
+      ['图形与几何', 32, [['几何', 8], ['相似三角形与平面向量', 8], ['图形运动（平移 · 旋转 · 翻折）', 8], ['勾股定理与锐角三角比', 8]]],
+      ['数据整理与概率统计', 12, [['统计与概率', 12]]]
     ];
     const modules = MODULES.map((m) => ({
-      name: m[0], topics: m[1], n: m[3] + '/' + m[2],
-      barStyle: 'display: block; height: 4px; border-radius: 2px; background: #A8763E; width: ' + Math.round((m[3] / m[2]) * 44) + 'px;'
+      name: m[0], n: m[1] + ' 题',
+      topics: m[2].map((t) => ({ name: t[0], n: t[1] + ' 题' }))
     }));
 
     const SUBJ = [['英语', 6, 15], ['语文', 1, 8], ['数学', 2, 8], ['物理', 0, 7], ['化学', 0, 6]];
