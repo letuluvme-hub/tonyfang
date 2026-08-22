@@ -1,0 +1,39 @@
+{
+  "slug": "park-hotel",
+  "en": "The Park Hotel",
+  "cn": "国际饭店",
+  "order": 25,
+  "minutes": 3,
+  "area": "人民广场景区",
+  "scope": "景点讲解",
+  "skeleton": ["半个世纪的中国第一高", "邬达克这个人", "为什么它看着比实际高", "大堂地上那个原点", "门口排队买的蝴蝶酥"],
+  "tip": "国际饭店的三个记忆点分别是高度纪录、邬达克和大地原点。原点这一条最少人知道，讲出来客人会记住。蝴蝶酥那条留到最后收尾，气氛松下来。",
+  "paragraphs": [
+    {
+      "label": "高度纪录",
+      "en": "The dark brick tower on the north side of the square is the Park Hotel, finished in 1934. Twenty-two floors above ground and eighty-three metres to the top, which made it the tallest building in Asia when it opened. It held the record for the tallest building in China for forty-nine years, until 1983. Shanghai people had a saying about it. To see the top you had to tilt your head back until your hat fell off.",
+      "cn": "广场北侧那幢深色砖塔是国际饭店，1934 年建成。地上二十二层，到顶八十三米，落成时是亚洲第一高楼。中国第一高楼的纪录它保持了四十九年，到 1983 年才被超过。上海人有句老话说它，要看到顶，头得仰到帽子掉下来。"
+    },
+    {
+      "label": "邬达克",
+      "en": "The architect was Laszlo Hudec, a Hungarian who arrived in Shanghai in a way nobody would choose. He was captured on the Russian front in the First World War, sent to a prison camp in Siberia, and escaped from the train taking him further east. He crossed the border in 1918 and stayed. Over the next twenty years he designed more than sixty buildings in this city, including the Grand Theatre a hundred metres from here and the Wukang Building in the former French Concession.",
+      "cn": "建筑师是邬达克，一个匈牙利人，他到上海的经过没人愿意复制。一战时他在俄国前线被俘，押去西伯利亚战俘营，从继续东运的火车上跳车逃了出来。1918 年他越境进来，就此留下。此后二十年他在这座城市设计了六十多幢房子，包括离这里一百米的大光明电影院，和法租界那幢武康大楼。"
+    },
+    {
+      "label": "为什么显得更高",
+      "en": "Look at how the [2|mass] is handled. The lower floors are faced in dark brown glazed brick and the tower steps back three times as it rises, each [1|setback] a little narrower than the one below. That is the New York skyscraper language of the late twenties, and Hudec used it to make eighty-three metres read as more. Vertical strips of window run the full height without a horizontal break, which pulls the eye up. Stand at the base and the building looks considerably taller than it measures.",
+      "cn": "请注意体量的处理。下面几层贴深褐色琉璃面砖，塔身往上收了三次，每一层退台都比下面窄一点。这是二十年代末纽约摩天楼的语言，邬达克用它让八十三米看上去不止八十三米。竖向的窗带从下贯到上，中间不设横向断口，把视线一路往上带。站在楼底下看，它比实际尺寸高出不少。"
+    },
+    {
+      "label": "原点与蝴蝶酥",
+      "en": "One thing almost nobody notices. Set into the floor of the lobby there is a small bronze [3|marker]. That point is the origin of Shanghai's urban coordinate system, the zero from which the city's surveying grid is measured. Every address in Shanghai is, in a technical sense, measured from a spot under this roof. And on the way out, the queue on the pavement is for the hotel bakery. They sell butterfly pastries, [4|palmiers], and the line has been forming there for decades. Buy a bag and eat them warm.",
+      "cn": "有一样东西几乎没人留意。大堂地面上嵌着一块小铜标。那个点是上海城市平面坐标系的原点，全市测量网格的零点。从技术角度说，上海每一个地址都是从这个屋顶底下的一点量起来的。往外走的时候，人行道上排的那条队是饭店的西饼屋。他们卖蝴蝶酥，这条队排了几十年了。买一袋，趁热吃。"
+    }
+  ],
+  "words": [
+    {"w": "setback", "ipa": "/ˈsetbæk/", "pos": "n.", "cn": "（建筑的）退台", "note": "摩天楼向上分级内收的做法。the tower steps back three times、each setback，讲二三十年代高层必用。", "eg": "each setback a little narrower than the one below"},
+    {"w": "mass", "ipa": "/mæs/", "pos": "n.", "cn": "（建筑的）体量", "note": "建筑语境里指整体块体，how the mass is handled 是行话。别译成「质量」。", "eg": "Look at how the mass is handled."},
+    {"w": "marker", "ipa": "/ˈmɑːrkər/", "pos": "n.", "cn": "标志物，界标", "note": "地上那块铜牌。a bronze marker set into the floor，比 a small metal plate 准确。", "eg": "there is a small bronze marker"},
+    {"w": "palmier", "ipa": "/ˈpælmieɪ/", "pos": "n.", "cn": "蝴蝶酥", "note": "蝴蝶酥的正式英文名，法语借词。先说 butterfly pastries 再补 palmiers，客人两头都懂。", "eg": "They sell butterfly pastries, palmiers"}
+  ]
+}

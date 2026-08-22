@@ -1,0 +1,39 @@
+{
+  "slug": "hsbc",
+  "en": "The HSBC Building",
+  "cn": "汇丰银行大楼",
+  "order": 21,
+  "minutes": 3,
+  "area": "外滩景区",
+  "scope": "景点讲解",
+  "skeleton": ["门口两头狮子", "1923 年那句评价", "八角门厅的天顶马赛克", "抹掉又找回来", "三个主人"],
+  "tip": "汇丰是外滩讲解词里最经得起讲的一幢。狮子、穹顶、马赛克三样各能撑一段。狮子是复制品，原件在上海市历史博物馆，这一点客人常问，先备好。",
+  "paragraphs": [
+    {
+      "label": "两头狮子",
+      "en": "Before we talk about the building, look at the two bronze lions at the door. They were cast in England in 1923 and given names by the bank staff, Stephen after the Shanghai manager and Stitt after the Hong Kong one. One roars and one sits quiet. Generations of Shanghai people rubbed their [1|paws] for luck, and you can see where the bronze has worn bright. The pair here are copies. The originals survived the war buried in a warehouse and are now in the Shanghai History Museum.",
+      "cn": "先不说楼，请各位看门口这两头铜狮。1923 年在英国铸的，行员给它们起了名字，一头叫史蒂芬，用上海分行经理的名字，一头叫施迪，用香港经理的名字。一头张口，一头闭口。几代上海人摸它们的爪子讨彩头，铜色磨亮的地方现在还看得出来。这里这一对是复制品，原件躲过战乱存在仓库里，现在在上海市历史博物馆。"
+    },
+    {
+      "label": "1923 年的大楼",
+      "en": "The building opened in 1923, designed by Palmer and Turner, and it cost more than any other structure on this waterfront. A domed [2|neoclassical] block, granite outside, marble in. When it was finished the bank's own publicity called it the finest building from the Bering Strait to the Suez Canal, and the phrase has followed it ever since. Whether or not that was fair, the ambition is easy to read. It is built like a temple that happens to hold money.",
+      "cn": "大楼 1923 年落成，公和洋行设计，造价超过这排江岸上任何一幢。带穹顶的新古典主义体量，外面花岗岩，里面大理石。落成时汇丰自己的宣传文字称它是从白令海峡到苏伊士运河之间最讲究的建筑，这句话就此跟了它一百年。这个说法公不公道另说，那份野心一眼能看出来。它盖得像一座神庙，只不过里面放的是钱。"
+    },
+    {
+      "label": "天顶马赛克",
+      "en": "Step into the octagonal entrance hall and look straight up. The dome carries a mosaic of eight panels, one for each city where the bank had a major office. Shanghai, Hong Kong, London, Paris, New York, Tokyo, Bangkok and Calcutta. Each panel has a female figure and a landmark from that city, and above them run the twelve signs of the [4|zodiac]. The Shanghai panel shows the goddess of the Huangpu with a junk behind her.",
+      "cn": "走进八角形门厅，直接抬头。穹顶上是八幅马赛克，一幅对应一座汇丰设过主要分行的城市，上海、香港、伦敦、巴黎、纽约、东京、曼谷、加尔各答。每幅里有一个女性形象和那座城市的地标，上方一圈是黄道十二宫。上海那一幅画的是黄浦江女神，身后是一艘沙船。"
+    },
+    {
+      "label": "抹掉又找回来",
+      "en": "The mosaic was not visible for forty years. In 1956 the building became the seat of the Shanghai Municipal Government, and the ceiling was covered over with plaster and paint. Whoever did the work chose to hide it rather than strip it, which is why it survived. In 1997 a survey found the [3|tesserae] intact under the coating, and restorers spent months bringing it back. The bank moved out long ago. Today the building belongs to the Shanghai Pudong Development Bank, and the hall is open during business hours. Photography of the ceiling is not allowed, so let your guests look rather than aim.",
+      "cn": "这幅马赛克有四十年没人见过。1956 年大楼成为上海市人民政府所在地，天顶被石膏和涂料盖住。当时动手的人选的是遮，不是铲，它才留了下来。1997 年一次勘查发现涂层下面的马赛克小块完好，修复用了几个月才让它重见天日。汇丰早就搬走了。这幢楼现在属于上海浦东发展银行，营业时间里门厅可以进。天顶不许拍照，带团时让客人抬头看就好，别举相机。"
+    }
+  ],
+  "words": [
+    {"w": "paw", "ipa": "/pɔː/", "pos": "n.", "cn": "（动物的）爪子", "note": "摸狮子爪子讨彩头这个动作，rub their paws for luck 是最顺的说法。", "eg": "rubbed their paws for luck"},
+    {"w": "neoclassical", "ipa": "/ˌniːoʊˈklæsɪkl/", "pos": "adj.", "cn": "新古典主义的", "note": "外滩一半的楼都归这一类。a domed neoclassical block，说风格时一个词到位。", "eg": "A domed neoclassical block, granite outside"},
+    {"w": "tessera", "ipa": "/ˈtesərə/", "pos": "n.", "cn": "马赛克小块", "note": "复数 tesserae。讲马赛克修复时用得上，比 small pieces of glass 准确。", "eg": "a survey found the tesserae intact under the coating"},
+    {"w": "zodiac", "ipa": "/ˈzoʊdiæk/", "pos": "n.", "cn": "黄道十二宫", "note": "注意和中国十二生肖区分，生肖是 the Chinese zodiac，天顶上那圈是西方黄道十二宫。", "eg": "above them run the twelve signs of the zodiac"}
+  ]
+}

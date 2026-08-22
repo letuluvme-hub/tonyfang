@@ -1,0 +1,39 @@
+{
+  "slug": "shanghai-club",
+  "en": "The Shanghai Club",
+  "cn": "上海总会大楼",
+  "order": 22,
+  "minutes": 3,
+  "area": "外滩景区",
+  "scope": "景点讲解",
+  "skeleton": ["外滩二号，这排的起点", "1910 年这一幢", "那条长吧台", "座次与规矩", "东风饭店到华尔道夫"],
+  "tip": "长吧台是这幢楼唯一的记忆点，讲解词的重量要压在它上面。「按身份排座次」这个细节比长度数字更有画面，客人记得住。",
+  "paragraphs": [
+    {
+      "label": "开场与位置",
+      "en": "We have reached number two on the Bund, the southern end of the row. This is the former Shanghai Club, put up in 1910 for the British businessmen of the settlement. Six storeys, a pair of baroque [1|cupolas] on the roof, and six Ionic columns holding up the middle of the facade. It was designed by Tarrant and Morrison, and it went up on the site of an earlier clubhouse from 1864.",
+      "cn": "我们走到了外滩二号，这一排的南端。这里是上海总会旧址，1910 年为租界里的英国商人所建。六层，屋顶两个巴洛克小穹顶，立面正中六根爱奥尼柱。设计者是塔兰特和马礼逊，地基下面还压着一座 1864 年的老会所。"
+    },
+    {
+      "label": "长吧台",
+      "en": "The thing this building is famous for is on the ground floor. A single [2|mahogany] bar counter running just over thirty metres down the length of the room, said at the time to be the longest bar in the East. It is still there, restored, and you can walk in and see it. The room was rebuilt to the 1910 drawings when the hotel opened in 2010, and the counter was pieced back together from what survived.",
+      "cn": "这幢楼出名靠的是底层的一样东西。一条整根桃花心木的吧台，顺着房间长边铺出三十多米，当年号称远东最长的酒吧。它还在，修复过了，走进去就能看到。2010 年这里改成酒店时，这个厅照 1910 年的图纸复原，吧台是把留下来的部分一段段拼回去的。"
+    },
+    {
+      "label": "座次的规矩",
+      "en": "The bar had an [4|unwritten] seating order. The end nearest the window, with the view of the river, belonged to the [3|taipans], the heads of the big trading houses. Junior clerks drank at the far end near the door. Where a man stood at this counter told you exactly where he stood in the settlement, and nobody had to say a word about it. Chinese residents were not members at all until well after the Second World War.",
+      "cn": "吧台上有一套不成文的座次。靠窗那头看得见江，归大班，也就是各大洋行的头脑。小职员在靠门那头喝。一个人站在这条台面的哪一段，就说明了他在租界里的位置，谁都不必开口点破。华人在二战结束很久以后才成为会员。"
+    },
+    {
+      "label": "后来的名字",
+      "en": "The club closed after 1949. From the fifties the building housed a seamen's club, and from 1971 it was the Dongfeng Hotel. For a stretch in the nineties the ground floor held the first Kentucky Fried Chicken in Shanghai, which local people still bring up. In 2010 it reopened as the Waldorf Astoria after a long restoration, and the lobby, the staircase and the bar are open to anyone who walks in. Of the whole Bund row this is the easiest interior to show a group without booking anything.",
+      "cn": "总会 1949 年以后停办。五十年代起这里做过海员俱乐部，1971 年改成东风饭店。九十年代有一段时间底层开着上海第一家肯德基，本地人现在还会提起。2010 年长时间修复后重开为华尔道夫酒店，大堂、楼梯和酒吧对所有走进去的人开放。外滩整排楼里，这一幢的内部是最容易带团进去看的，不用预约。"
+    }
+  ],
+  "words": [
+    {"w": "cupola", "ipa": "/ˈkjuːpələ/", "pos": "n.", "cn": "小穹顶，圆顶塔", "note": "屋顶上那种小圆顶，比整幢楼的 dome 小一号。a pair of baroque cupolas。", "eg": "a pair of baroque cupolas on the roof"},
+    {"w": "mahogany", "ipa": "/məˈhɑːɡəni/", "pos": "n.", "cn": "桃花心木", "note": "老建筑的高级木装修常用这种木料。a mahogany bar counter、mahogany panelling。", "eg": "A single mahogany bar counter running just over thirty metres"},
+    {"w": "taipan", "ipa": "/ˈtaɪpæn/", "pos": "n.", "cn": "大班（洋行主管）", "note": "从粤语「大班」进英语的词，讲近代商埠史时很地道，英美客人也听得懂。", "eg": "belonged to the taipans, the heads of the big trading houses"},
+    {"w": "unwritten", "ipa": "/ˌʌnˈrɪtn/", "pos": "adj.", "cn": "不成文的", "note": "an unwritten rule、an unwritten seating order，讲潜规则和习惯做法时很好用。", "eg": "The bar had an unwritten seating order."}
+  ]
+}
