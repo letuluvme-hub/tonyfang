@@ -123,6 +123,15 @@ def lastmod(path):
     return datetime.date.fromtimestamp(ts).isoformat()
 
 
+def say(msg):
+    """打印，管道断了就算了。生成工作已经做完，不该因为 head 截断而中断。"""
+    try:
+        print(msg)
+        sys.stdout.flush()
+    except (BrokenPipeError, ValueError, OSError):
+        pass
+
+
 def main():
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -142,9 +151,9 @@ def main():
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
-    print("已写入 sitemap.xml，共 %d 条" % (len(lines) - 3))
+    say("已写入 sitemap.xml，共 %d 条" % (len(lines) - 3))
     if missing:
-        print("警告：以下文件不存在，已跳过：%s" % ", ".join(missing))
+        say("警告：以下文件不存在，已跳过：%s" % ", ".join(missing))
     return 0
 
 

@@ -1247,6 +1247,15 @@ def audit(subjects, spots, oral):
     return problems
 
 
+def say(msg):
+    """打印，管道断了就算了。生成工作已经做完，不该因为 head 截断而中断。"""
+    try:
+        print(msg)
+        sys.stdout.flush()
+    except (BrokenPipeError, ValueError, OSError):
+        pass
+
+
 def main():
     subjects = load("subjects/*.json")
     spots = load("spots/*.json")
@@ -1254,7 +1263,7 @@ def main():
     interp = json.load(io.open(os.path.join(DDIR, "interp.json"), encoding="utf-8"))
     oral = json.load(io.open(os.path.join(DDIR, "oral.json"), encoding="utf-8"))
     if not subjects or not spots:
-        print("data/daoyou/ 下没有内容")
+        say("data/daoyou/ 下没有内容")
         return 1
 
     problems = audit(subjects, spots + overview, oral)
@@ -1283,22 +1292,25 @@ def main():
     write(os.path.join(OUTDIR, "cuoti", "index.html"), build_cuoti())
     write(os.path.join(ROOT, "assets", "daoyou-bank.js"), build_bank(subjects, spots))
 
-    n_q = sum(len(p["questions"]) for s in subjects for p in s["points"])
-    n_pt = sum(len(s["points"]) for s in subjects)
-    print("已生成 /daoyou/：%d 科 %d 个知识点 %d 题，%d 篇讲解词，%d 张闪卡，共 %d 页"
-          % (len(subjects), n_pt, n_q, len(spots), len(oral["cards"]),
-             1 + len(subjects) + 1 + len(spots) + 6 + len(overview)))
-
     if problems:
-        print("\n自查没过：")
+        say("自查没过：")
         for p in problems:
-            print("  - " + p)
+            say("  - " + p)
         return 1
 
+    # 派生脚本要先跑完再打汇总。汇总排在前面的话，命令行上一个 `| head -2`
+    # 就会在这里把进程 SIGPIPE 掉，gen_css.py 根本轮不到跑，页面少掉整段内联
+    # 样式（连 @font-face 一起），推上去还看不出来。2026-08-22 栽过一次。
     for name in ("gen_css.py", "gen_sitemap.py"):
         script = os.path.join(ROOT, "scripts", name)
         if os.path.exists(script):
             subprocess.run([sys.executable, script], cwd=ROOT, check=False)
+
+    n_q = sum(len(p["questions"]) for s in subjects for p in s["points"])
+    n_pt = sum(len(s["points"]) for s in subjects)
+    say("已生成 /daoyou/：%d 科 %d 个知识点 %d 题，%d 篇讲解词，%d 张闪卡，共 %d 页"
+          % (len(subjects), n_pt, n_q, len(spots), len(oral["cards"]),
+             1 + len(subjects) + 1 + len(spots) + 6 + len(overview)))
     return 0
 
 

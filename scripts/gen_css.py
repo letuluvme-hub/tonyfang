@@ -80,6 +80,15 @@ def build_block(tokens, fonts, base, shell, practice, tabbar, with_shell, with_p
     return "\n".join(parts)
 
 
+def say(msg):
+    """打印，管道断了就算了。生成工作已经做完，不该因为 head 截断而中断。"""
+    try:
+        print(msg)
+        sys.stdout.flush()
+    except (BrokenPipeError, ValueError, OSError):
+        pass
+
+
 def main():
     tokens = strip_header((ROOT / "assets" / "tokens.css").read_text(encoding="utf-8"))
     base = strip_header((ROOT / "assets" / "base.css").read_text(encoding="utf-8"))
@@ -96,6 +105,7 @@ def main():
                 ".design-home-app", ".design-daoyou"} & set(p.parts)
     )
 
+    report = []
     written = skipped = 0
     problems = []
     for path in files:
@@ -155,11 +165,15 @@ def main():
                 tag += " +tabbar"
             if with_practice:
                 tag += " +practice"
-            print(f"  {str(rel):50} {tag}")
+            report.append(f"  {str(rel):50} {tag}")
         else:
             skipped += 1
 
-    print(f"\n写入 {written} 个页面，{skipped} 个无变化")
+    # 攒着最后一起打。边写盘边打的话，命令行上一个 `| head` 会在循环中间把进程
+    # SIGPIPE 掉，剩下的页面就没注入样式，退出码看着还像正常。2026-08-22 栽过一次。
+    for line in report:
+        say(line)
+    say(f"\n写入 {written} 个页面，{skipped} 个无变化")
 
     # 自查
     stale = [
@@ -185,9 +199,9 @@ def main():
             )
 
     if problems:
-        print("\n有问题：")
+        say("\n有问题：")
         for p in problems:
-            print("  ·", p)
+            say("  · " + p)
         return 1
     return 0
 
