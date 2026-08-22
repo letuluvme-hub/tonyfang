@@ -202,7 +202,8 @@ def build_page(stu):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns=%%27http://www.w3.org/2000/svg%%27 viewBox=%%270 0 100 100%%27%%3E%%3Crect width=%%27100%%27 height=%%27100%%27 fill=%%27%%23B5442E%%27/%%3E%%3Ctext x=%%2750%%27 y=%%2774%%27 font-size=%%2764%%27 text-anchor=%%27middle%%27 fill=%%27%%23FAF9F6%%27 font-family=%%27serif%%27 font-weight=%%27900%%27%%3E拓%%3C/text%%3E%%3C/svg%%3E">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <title>%(nick)s的错题本 — 方拓 · 错题管家</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
