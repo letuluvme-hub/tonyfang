@@ -139,6 +139,14 @@ body {
 /* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
 header, nav, main, section, article, aside, footer { display: block; }
 
+/* hidden 属性压不过内联 display。UA 样式表里的 [hidden]{display:none} 只是一条
+   普通规则，元素上写死的 style="display:flex" 优先级更高，写了 hidden 也照样显示。
+   全站的排版几乎都在内联样式里，所以这条得有。首页那 44 条材料清单靠 r.hidden
+   收起和筛选，少了它，点科目药丸只有标题上的数字在变，清单一行不少。
+   practice.css 里给 .solution / .pbtn / .pcheck 各写过一条同样的，那是练习页专有的
+   补丁，补一个漏一个；这条管全站，后来的元素不用再各补一次。 */
+[hidden] { display: none !important; }
+
 a { color: var(--color-ink); text-decoration: none; }
 a:hover { color: var(--color-brand); }
 
@@ -1270,19 +1278,25 @@ table,
 </script>
 <script>
 /* 「练习」标签里的科目药丸和清单。清单 44 条全在 DOM 里（药丸要筛就得都在），
-   默认只露前 12 条，其余由这段收起来。
+   默认只露前 8 条，其余由这段收起来。
 
    收起没交给 practice.js 的 [data-toggle]：那套只管开合，这里的开合还要跟筛
    选联动（筛某一科时必须全摊开，否则筛出来的行有一半藏在按钮后面）。两处各
-   改一半状态一定会打架，索性都放在这儿。 */
+   改一半状态一定会打架，索性都放在这儿。
+
+   收起靠的是行上的 hidden 属性，而每一行都写着内联的 display:flex —— 内联样式
+   压过 [hidden] 的 UA 规则，所以这段还依赖 assets/base.css 里那条
+   [hidden]{display:none!important}。少了它，点药丸只有标题上的数字在动。 */
 (function () {
   var list = document.getElementById('lianxi-home-list');
   var chips = document.querySelector('.sub-chips');
   if (!list || !chips) { return; }
-  var OPEN = 12;
+  var OPEN = 8;
   var rows = list.querySelectorAll('.seq-row');
   var title = document.getElementById('lianxi-list-title');
-  if (rows.length <= OPEN) { return; }
+  /* 只在一条都没有时退出。原来是「不足 OPEN 条就退出」，那样材料少于 8 份的时候
+     药丸整行还挂着 hidden 出不来，筛选也没接上，等于把这排开关废掉。 */
+  if (!rows.length) { return; }
 
   var more = document.createElement('button');
   more.type = 'button';
@@ -1295,23 +1309,39 @@ table,
   var sub = 'all';
   var open = false;
 
+  /* 练过的那几行不能收进折叠里。深色卡上写着「已练 5 / 44」，清单上却一个勾都
+     看不见，读者会以为记录丢了。practice.js 的 openGroupsWithDone 在 /lianxi/
+     解决的是同一件事，它靠 [data-toggle] 按钮，首页没有那个控件，所以这里自己
+     读一次记录。读的是同一个 key，practice.js 之后画勾画在同样这几行上。 */
+  function donePractice() {
+    var l = [];
+    try { l = JSON.parse(localStorage.getItem('ft_practice_done') || '[]'); } catch (e) {}
+    return Object.prototype.toString.call(l) === '[object Array]' ? l : [];
+  }
+
   function paint() {
-    var shown = 0;
+    var done = donePractice();
+    var total = 0;
+    var hid = 0;
     Array.prototype.forEach.call(rows, function (r) {
       var mine = sub === 'all' || r.getAttribute('data-group') === sub;
-      /* 筛某一科时那一科全部露出；「全部」这一档才按前 12 条收 */
-      var vis = mine && (sub !== 'all' || open || shown < OPEN);
-      if (mine && vis) { shown++; }
+      if (!mine) { r.hidden = true; return; }
+      var at = total++;
+      /* 练过的、和深色卡正指着的那一份（.seq-now），排在多后面都露着 */
+      var keep = done.indexOf(r.getAttribute('data-slug')) !== -1 || !!r.querySelector('.seq-now');
+      /* 筛某一科时那一科全部露出；「全部」这一档才按前 8 条收 */
+      var vis = sub !== 'all' || open || keep || at < OPEN;
+      if (!vis) { hid++; }
       r.hidden = !vis;
     });
-    var total = 0;
-    Array.prototype.forEach.call(rows, function (r) {
-      if (sub === 'all' || r.getAttribute('data-group') === sub) { total++; }
-    });
-    if (sub === 'all' && total > OPEN) {
+    if (hid) {
       more.hidden = false;
-      more.textContent = open ? '收起这 ' + (total - OPEN) + ' 份' : '还有 ' + (total - OPEN) + ' 份 ▾';
-      more.setAttribute('aria-expanded', open ? 'true' : 'false');
+      more.textContent = '还有 ' + hid + ' 份 ▾';
+      more.setAttribute('aria-expanded', 'false');
+    } else if (open && sub === 'all' && total > OPEN) {
+      more.hidden = false;
+      more.textContent = '收起 ▴';
+      more.setAttribute('aria-expanded', 'true');
     } else {
       more.hidden = true;
     }
@@ -1349,6 +1379,10 @@ table,
     });
   });
   paint();
+
+  /* 下面「换一份」那段把「在练」标记挪到别的行之后要再刷一遍，那一份可能正收在
+     折叠里。留一个入口给它，别让那边自己去动 r.hidden —— 两处各改一半必打架。 */
+  list.repaintRows = paint;
 })();
 </script>
 <script>
@@ -1359,6 +1393,7 @@ table,
   var swap = document.getElementById('lianxi-next-swap');
   var link = document.getElementById('lianxi-next-link');
   var el = document.getElementById('lianxi-order');
+  var list = document.getElementById('lianxi-home-list');
   if (!swap || !link || !el) { return; }
   var order;
   try { order = JSON.parse(el.textContent || '[]'); } catch (e) { return; }
@@ -1389,6 +1424,8 @@ table,
       + 'color:var(--color-brand);border:1px solid var(--color-brand);border-radius:999px;'
       + 'padding:1px 7px;line-height:1.5;margin-top:1px;';
     row.insertBefore(tag, row.querySelector('.seq-mark'));
+    /* 这一行可能收在折叠里。上面那段留了入口，让它把这行放出来。 */
+    if (list && list.repaintRows) { list.repaintRows(); }
   }
   markCurrent(pool[at].s);
 

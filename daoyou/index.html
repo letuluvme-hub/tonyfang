@@ -136,6 +136,14 @@ body {
 /* 语义标签在老 Safari 里不一定是块级，显式声明一次 */
 header, nav, main, section, article, aside, footer { display: block; }
 
+/* hidden 属性压不过内联 display。UA 样式表里的 [hidden]{display:none} 只是一条
+   普通规则，元素上写死的 style="display:flex" 优先级更高，写了 hidden 也照样显示。
+   全站的排版几乎都在内联样式里，所以这条得有。首页那 44 条材料清单靠 r.hidden
+   收起和筛选，少了它，点科目药丸只有标题上的数字在变，清单一行不少。
+   practice.css 里给 .solution / .pbtn / .pcheck 各写过一条同样的，那是练习页专有的
+   补丁，补一个漏一个；这条管全站，后来的元素不用再各补一次。 */
+[hidden] { display: none !important; }
+
 a { color: var(--color-ink); text-decoration: none; }
 a:hover { color: var(--color-brand); }
 
