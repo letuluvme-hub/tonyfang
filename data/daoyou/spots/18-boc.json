@@ -16,8 +16,8 @@
     },
     {
       "label": "立面上的中国元素",
-      "en": "Look at the roof first. It is a four-sided pyramid covered in blue-green [1|glazed tile], the kind you would expect on a hall in Beijing rather than on a bank on the Huangpu. Then come down the facade. The window [2|grilles] are cut in a lattice pattern taken from Chinese furniture, the stone panels between floors carry ancient coin motifs, and above the main door there is a [3|relief] of Confucius teaching his students. The frame underneath is a steel and concrete frame like any other office block. The skin is where the argument is made.",
-      "cn": "先看屋顶。那是一个四方攒尖顶，铺着青绿色琉璃瓦，这种做法你会以为出现在北京的殿堂上，不会想到黄浦江边一家银行。再往下看立面。窗格是中式家具上取来的棂条纹样，层间石板上刻着古钱纹，正门上方是一幅孔子讲学的浮雕。底下的骨架跟别的写字楼一样，是钢筋混凝土框架。这幢楼要说的话全写在外皮上。"
+      "en": "Look at the roof first. It is a four-sided pyramid covered in blue-green [1|glazed tile], the kind you would expect on a hall in Beijing rather than on a bank on the Huangpu. Then come down the facade. The window [2|grilles] are cut in a lattice pattern taken from Chinese furniture, the stone panels between floors carry ancient coin motifs, and above the main door there is a [3|relief] of Confucius travelling among the states. The frame underneath is a steel and concrete frame like any other office block. The skin is where the argument is made.",
+      "cn": "先看屋顶。那是一个四方攒尖顶，铺着青绿色琉璃瓦，这种做法你会以为出现在北京的殿堂上，不会想到黄浦江边一家银行。再往下看立面。窗格是中式家具上取来的棂条纹样，层间石板上刻着古钱纹，正门上方是一幅孔子周游列国的浮雕。底下的骨架跟别的写字楼一样，是钢筋混凝土框架。这幢楼要说的话全写在外皮上。"
     },
     {
       "label": "高度的那段公案",
@@ -33,7 +33,7 @@
   "words": [
     {"w": "glazed tile", "ipa": "/ɡleɪzd taɪl/", "pos": "n.", "cn": "琉璃瓦", "note": "讲中式屋顶的标配词。blue-green glazed tile、yellow glazed tile，颜色在前。", "eg": "a four-sided pyramid covered in blue-green glazed tile"},
     {"w": "grille", "ipa": "/ɡrɪl/", "pos": "n.", "cn": "格栅，窗棂", "note": "讲窗格、门格的金属或木条格子。window grilles 是固定说法，注意和 grill（烤架）拼写不同。", "eg": "The window grilles are cut in a lattice pattern"},
-    {"w": "relief", "ipa": "/rɪˈliːf/", "pos": "n.", "cn": "浮雕", "note": "a relief of Confucius、in low relief（浅浮雕）。豫园、龙华、外滩都能用上。", "eg": "there is a relief of Confucius teaching his students"},
+    {"w": "relief", "ipa": "/rɪˈliːf/", "pos": "n.", "cn": "浮雕", "note": "a relief of Confucius、in low relief（浅浮雕）。豫园、龙华、外滩都能用上。", "eg": "there is a relief of Confucius travelling among the states"},
     {"w": "commission", "ipa": "/kəˈmɪʃn/", "pos": "n.", "cn": "（委托的）设计项目", "note": "讲建筑师接活的正式说法。take on a commission、the biggest commissions in the country。", "eg": "come home and taken on the biggest commissions in the country"}
   ]
 }

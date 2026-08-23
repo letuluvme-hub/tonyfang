@@ -577,7 +577,7 @@ def build_english(spots, oral):
     out.append("""
   <div style="padding:24px 22px 0;">
     <h2 style="font-family:{serif};font-size:18px;font-weight:900;margin:0 0 4px;">100 分是怎么分的</h2>
-    <div style="font-size:12.5px;color:{muted2};line-height:1.7;margin-bottom:12px;">照 2026 年上海现场考试大纲英语类的分值抄的。口译 20 分，两块概况讲解合起来 20 分，这三项加起来比景点讲解还多。</div>
+    <div style="font-size:12.5px;color:{muted2};line-height:1.7;margin-bottom:12px;">照 2026 年上海现场考试大纲英语类的分值抄的。口译 20 分，两块概况讲解合起来 20 分，这三项加起来比景点讲解还多。下面九项直接加起来是 110，因为语言表达那 25 分里有 10 分已经算进讲解题，只有 15 分另计，减掉重复的 10 分正好 100。</div>
     <div style="display:flex;flex-direction:column;gap:8px;">{rows}
     </div>
   </div>
