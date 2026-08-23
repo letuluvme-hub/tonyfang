@@ -259,7 +259,8 @@ button:disabled{cursor:default;opacity:.85;}
   <div style="padding:26px 22px 8px;">
     <a href="/math/" style="font-size:12.5px;color:#8B8578;">← 数学练习</a>
     <h1 style="margin:14px 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;font-weight:900;">15 题诊断卷</h1>
-    <div style="font-size:13.5px;color:#6E6A62;line-height:1.8;">跨五大考纲模块各抽几题，大约 20 分钟。<b>做完会给你一份薄弱点报告</b>：哪个模块在丢分、下一步先补哪里。</div>
+    <div style="font-size:13.5px;color:#6E6A62;line-height:1.8;">跨五大考纲模块各抽几题，大约 20 分钟。<b>做完会给你一份薄弱点报告</b>，看哪个模块在丢分、下一步先补哪儿。</div>
+    <div id="ft-diag-state" style="display:none;margin-top:12px;background:#F5EDE2;border:1px solid #E4D8C4;border-radius:10px;padding:12px 14px;font-size:13px;color:#6E6A62;line-height:1.8;"></div>
   </div>
 
   <div class="ft-questions" style="padding:8px 22px 8px;">
@@ -435,13 +436,33 @@ button:disabled{cursor:default;opacity:.85;}
 
 <script>
 var FT_DIAG_MODULE = {"rad-001": "数与运算", "rad-003": "数与运算", "rad-006": "数与运算", "eqap-001": "方程与代数", "eqap-003": "方程与代数", "eqap-006": "方程与代数", "quad-003": "函数与分析", "func-001": "函数与分析", "quad-008": "函数与分析", "tri-001": "图形与几何", "tri-003": "图形与几何", "tri-006": "图形与几何", "stat-001": "数据整理与概率统计", "stat-003": "数据整理与概率统计", "stat-011": "数据整理与概率统计"};
+var FT_DIAG_IDS = ["rad-001", "rad-003", "rad-006", "eqap-001", "eqap-003", "eqap-006", "quad-003", "func-001", "quad-008", "tri-001", "tri-003", "tri-006", "stat-001", "stat-003", "stat-011"];
 (function () {
   var order = ["数与运算", "方程与代数", "函数与分析", "图形与几何", "数据整理与概率统计"];
-  var ids = Object.keys(FT_DIAG_MODULE);
-  // 只统计「本页这一轮」的作答：练习器每判定一题就派发 ft:answer。
-  // 不读 localStorage 的全局进度，否则学生先在知识点页做过同题，一进来就会弹出旧报告。
-  var answered = {};
+  var ids = FT_DIAG_IDS;
+
+  // 诊断卷的题就是题库里的题。学生在知识点页做过的那几道，成绩直接算进报告，
+  // 不再让他为了看报告把同一道题再做一遍。作答记录全站只有一份，power.js 的
+  // ft_math_log 就是它，这里读的和知识点页写的是同一条。
+  var answered = {};   // id -> 对错
+  var fresh = 0;         // 本页这一轮新做的题数
   var started = false;
+
+  function stored() {
+    var out = {};
+    var lg = window.__ftPower ? window.__ftPower.log() : null;
+    var prog = null;
+    try { prog = JSON.parse(localStorage.getItem('ft_progress') || '{}'); } catch (e) { prog = {}; }
+    ids.forEach(function (id) {
+      var r = lg && lg[id];
+      if (r && r.n) { out[id] = !!r.ok; return; }
+      Object.keys(prog).forEach(function (topic) {   // 老用户只有 ft_progress
+        var t = prog[topic] || {};
+        if (t.done && t.done[id]) { out[id] = !!(t.correct && t.correct[id]); }
+      });
+    });
+    return out;
+  }
 
   document.addEventListener('ft:answer', function (e) {
     var d = e.detail || {};
@@ -450,9 +471,38 @@ var FT_DIAG_MODULE = {"rad-001": "数与运算", "rad-003": "数与运算", "rad
       started = true;
       if (window.__ftTrack) { window.__ftTrack('diag_start'); }
     }
+    if (!(d.id in answered)) { fresh++; }
     answered[d.id] = !!d.correct;
+    state();
     check();
   });
+
+  // 存档里做过的先算进来。defer 的 power.js 已经跑完，读得到 __ftPower。
+  document.addEventListener('DOMContentLoaded', function () {
+    var s = stored();
+    Object.keys(s).forEach(function (id) { answered[id] = s[id]; });
+    state();
+    check();
+  });
+
+  function count() {
+    var n = 0;
+    ids.forEach(function (id) { if (id in answered) { n++; } });
+    return n;
+  }
+
+  // 题卡上方那条：告诉学生哪几道不用再做了
+  function state() {
+    var box = document.getElementById('ft-diag-state');
+    if (!box) { return; }
+    var done = count(), left = ids.length - done;
+    if (!done) { box.style.display = 'none'; return; }
+    box.style.display = '';
+    box.innerHTML = left
+      ? '这 ' + ids.length + ' 题都是题库里的原题。你已经做过 <b>' + done +
+        '</b> 道，成绩直接算进来，再做 <b>' + left + '</b> 道就出报告。做过的题想重测就点它自己的「重做」。'
+      : '这 ' + ids.length + ' 道你在题库里都做过了，下面就是报告。想重测就点报告里的整卷重做。';
+  }
 
   function check() {
     var done = 0, byMod = {};
@@ -467,26 +517,40 @@ var FT_DIAG_MODULE = {"rad-001": "数与运算", "rad-003": "数与运算", "rad
     render(byMod);
   }
 
-  // 交卷时把这一轮的结果写进 ft_diag，看板的「诊断记录」读的就是它。
+  // 报告出来时把这一轮写进 ft_diag，看板的「诊断记录」读的就是它。
   // 存成数组保留最近 10 次，一次一条，模块用 {right, total} 对象，
-  // 跟 gen_kanban.py 的读取口径对齐。
+  // 跟 gen_kanban.py 的读取口径对齐。本页一道题没新做、而且之前已经存过一条的，
+  // 不再重复写，否则每刷新一次页面看板就多一条假记录。
   function persist(byMod) {
+    var hist;
+    try { hist = JSON.parse(localStorage.getItem('ft_diag') || '[]'); } catch (e) { hist = []; }
+    if (!(hist instanceof Array)) { hist = hist && hist.ts ? [hist] : []; }  // 兼容早先的单条对象
+    if (!fresh && hist.length) { return; }
     var out = {};
     Object.keys(byMod).forEach(function (m) {
       out[m] = { right: byMod[m][1], total: byMod[m][0] };
     });
-    var hist;
-    try { hist = JSON.parse(localStorage.getItem('ft_diag') || '[]'); } catch (e) { hist = []; }
-    if (!(hist instanceof Array)) { hist = hist && hist.ts ? [hist] : []; }  // 兼容早先的单条对象
     hist.push({ ts: Date.now(), byModule: out, ids: ids.slice() });
     if (hist.length > 10) { hist = hist.slice(hist.length - 10); }
     try { localStorage.setItem('ft_diag', JSON.stringify(hist)); } catch (e) {}
   }
 
+  function reset() {
+    var box = document.getElementById('ft-diag-report');
+    if (window.__ftPractice && window.__ftPractice.redoAll) { window.__ftPractice.redoAll(); }
+    answered = {}; fresh = 0; started = false;
+    box.style.display = 'none';
+    box.removeAttribute('data-done');
+    box.innerHTML = '';
+    state();
+    var first = document.querySelector('.ft-q');
+    if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+
   function render(byMod) {
     var box = document.getElementById('ft-diag-report');
-    if (box.dataset.done) { return; }
-    box.dataset.done = '1';
+    if (box.getAttribute('data-done')) { return; }
+    box.setAttribute('data-done', '1');
     box.style.display = '';
     persist(byMod);
     if (window.__ftTrack) { window.__ftTrack('diag_done'); }
@@ -506,15 +570,22 @@ var FT_DIAG_MODULE = {"rad-001": "数与运算", "rad-003": "数与运算", "rad
       ? '最弱的是 <b>' + weak.slice(0, 2).map(function (x) { return x[0]; }).join('、') +
         '</b>。建议先把这两块的知识点练一遍，再回来重做这张卷。'
       : '五大模块都在 70% 以上，基础稳。下一步可以直接上压轴题。';
+    var source = fresh === ids.length
+      ? ''
+      : '<div style="margin-top:10px;font-size:12px;color:#8B8578;line-height:1.7;">这份报告算上了你在知识点页做过的 ' +
+        (ids.length - fresh) + ' 道。</div>';
     box.innerHTML =
       '<div style="background:#F5EDE2;border:1px solid #E4D8C4;border-radius:12px;padding:18px;">' +
       '<div style="font-family:\'Noto Serif SC\',serif;font-size:18px;font-weight:900;margin-bottom:14px;">你的薄弱点报告</div>' +
-      rows + '<div style="margin-top:12px;font-size:13.5px;line-height:1.85;">' + advice + '</div>' +
+      rows + '<div style="margin-top:12px;font-size:13.5px;line-height:1.85;">' + advice + '</div>' + source +
       '<div style="margin-top:16px;display:grid;gap:8px;">' +
       '<a href="#wechat" data-cta="report-tutoring" style="display:block;text-align:center;padding:12px;border-radius:8px;background:#B5442E;color:#FAF9F6;font-size:14.5px;font-weight:700;">带这份报告找方老师：免费 30 分钟学情诊断</a>' +
       '<a href="#wechat" data-cta="report-guanjia" style="display:block;text-align:center;padding:12px;border-radius:8px;border:1px solid #DCC9AE;background:#FFFFFF;font-size:14px;">让方老师每周帮孩子管错题</a>' +
+      '<button type="button" id="ft-diag-redo" style="font:inherit;cursor:pointer;display:block;width:100%;text-align:center;padding:12px;border-radius:8px;border:1px solid #ECE8DF;background:#FFFFFF;color:#26251F;font-size:14px;">整卷重做一遍</button>' +
       '</div><div style="margin-top:12px;font-size:12px;color:#8B8578;line-height:1.7;">截图保存这份报告，发给家长或同学都行。</div></div>';
-    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var again = document.getElementById('ft-diag-redo');
+    if (again) { again.onclick = reset; }
+    if (fresh) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
 })();
 </script>

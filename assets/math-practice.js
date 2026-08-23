@@ -15,6 +15,11 @@
  * 错题要重做通过两次才销号，跟错题管家私有页的 state_of() 一个规矩：
  * 做对一次只说明这次会了，隔几天再对一次才算真过。
  *
+ * 一道题只做一次。诊断卷、知识点页、错题本用的是同一批题，作答记录也只有一份
+ * （ft_math_log，老用户退回 ft_progress）。进页面先 recall()，做过的题摆出上次的
+ * 结果、要重做才点一下，不再给一张空卡让人重填。诊断卷据此把知识点页做过的题
+ * 直接算进报告，学生不用为了看报告把同一道题再做一遍。
+ *
  * 埋点走 analytics.js 暴露的 window.__ftTrack，事件名见 collect_stats.py 的 KNOWN 集合。
  */
 (function () {
@@ -109,6 +114,75 @@
     refreshProgress();
   }
 
+  // —— 这道题以前做过吗 ——
+  // 战力日志是全站唯一一份作答记录，诊断卷、知识点页、错题本写的是同一条，
+  // 所以读它就知道这道题在别的页面做过没有。老用户可能只有 ft_progress，退回去读。
+  // recallMap() 把两份存储各读一次，返回一个查一道题的函数。进度条、页尾小结、
+  // 题卡三处都用它，页面上「已做 8/9」和卡片上「这道你做对过」不会各说各的。
+  function recallMap() {
+    var lg = window.__ftPower ? window.__ftPower.log() : null;
+    var prog = read('ft_progress');
+    return function (q) {
+      var r = lg && lg[q.id];
+      if (r && r.n) { return { ok: !!r.ok, ts: r.ts || 0 }; }
+      var t = prog[q.topic];
+      if (t && t.done && t.done[q.id]) {
+        return { ok: !!(t.correct && t.correct[q.id]), ts: 0 };
+      }
+      return null;
+    };
+  }
+
+  function recall(q) { return recallMap()(q); }
+
+  function shortDate(ts) {
+    if (!ts) { return ''; }
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+  }
+
+  function paint(node, correct) {
+    node.style.borderColor = correct ? C.ok : C.bad;
+    node.style.boxShadow = 'inset 3px 0 0 ' + (correct ? C.ok : C.bad);
+  }
+
+  // —— 做过的题：摆出上次的结果，要重做点一下 ——
+  function buildRecall(q, r) {
+    var wrap = el('div', 'margin-top:12px;display:flex;align-items:center;gap:10px;' +
+      'flex-wrap:wrap;padding:9px 12px;border-radius:8px;background:' +
+      (r.ok ? '#EAF3EE' : '#F9ECE8') + ';');
+    var when = shortDate(r.ts);
+    wrap.appendChild(el('div',
+      'flex:1;min-width:140px;font-size:13px;font-weight:700;color:' + (r.ok ? C.ok : C.bad) + ';',
+      (r.ok ? '这道你做对过 ✓' : '这道你做错过') +
+      (when ? '<span style="font-weight:400;color:' + C.sub + ';"> · ' + when + '</span>' : '')));
+    var again = btn('重做', 'font-size:12.5px;padding:6px 12px;flex:none;');
+    again.onclick = function () { redo(q); };
+    wrap.appendChild(again);
+    return wrap;
+  }
+
+  function builderFor(q) {
+    return q.type === 'fill' ? buildFill : (q.type === 'choice' ? buildChoice : buildSolve);
+  }
+
+  function redo(q) {
+    if (!q || !q.recalled) { return; }
+    q.recalled = false;
+    q.redoing = true;   // 重做期间这道按「还没做」算，进度条和小结先不计它
+    q.answered = false;
+    q.node.style.borderColor = C.line;
+    q.node.style.boxShadow = 'none';
+    while (q.ctrl.firstChild) { q.ctrl.removeChild(q.ctrl.firstChild); }
+    q.ctrl.appendChild(builderFor(q)(q));
+  }
+
+  function redoAll() {
+    questions.forEach(redo);
+    refreshProgress();
+    renderReport();
+  }
+
   // —— 战力：判完之后就地报一个变化，跨段位再多说一句 ——
   function powerNow() {
     if (!window.__ftPower) { return null; }
@@ -190,7 +264,9 @@
       checkTip: node.getAttribute('data-check-tip') || '',
       stemText: stemNode ? (stemNode.textContent || '').trim().slice(0, 120) : '',
       details: node.querySelector('details'),
-      answered: false
+      answered: false,
+      recalled: false,
+      redoing: false
     };
   }
 
@@ -198,8 +274,8 @@
   function settle(q, correct, msg) {
     if (q.answered) { return; }
     q.answered = true;
-    q.node.style.borderColor = correct ? C.ok : C.bad;
-    q.node.style.boxShadow = 'inset 3px 0 0 ' + (correct ? C.ok : C.bad);
+    q.redoing = false;
+    paint(q.node, correct);
 
     var tip = el('div', 'margin-top:10px;font-size:13.5px;font-weight:700;color:' +
       (correct ? C.ok : C.bad) + ';', msg);
@@ -219,8 +295,7 @@
       window.__ftPower.snapshot(after.score);
     }
     renderReport();
-    // 诊断卷页靠这个事件统计「本页这一轮」的作答，不去读全局进度
-    // （否则学生先在知识点页做过同一道题，一进诊断卷就会直接弹出旧报告）
+    // 诊断卷页靠这个事件收本页新做的题；它进页面时已经把存档里做过的那些算进去了
     try {
       document.dispatchEvent(new CustomEvent('ft:answer', {
         detail: { id: q.id, topic: q.topic, correct: correct, diff: q.diff }
@@ -356,7 +431,7 @@
     return wrap;
   }
 
-  function enhance(node) {
+  function enhance(node, seen) {
     var q = parseQ(node);
     if (!q.id || !q.type) { return; }
     var slot = node.querySelector('.ft-worth');
@@ -365,8 +440,14 @@
       if (w) { slot.textContent = ' · 做对 +' + w + ' 战力'; }
     }
     q.ctrl = el('div', '');
-    var builder = q.type === 'fill' ? buildFill : (q.type === 'choice' ? buildChoice : buildSolve);
-    q.ctrl.appendChild(builder(q));
+    var was = seen(q);
+    if (was) {
+      q.recalled = true;
+      paint(node, was.ok);
+      q.ctrl.appendChild(buildRecall(q, was));
+    } else {
+      q.ctrl.appendChild(builderFor(q)(q));
+    }
     // 作答区插在题干之后、解析之前
     if (q.details) { node.insertBefore(q.ctrl, q.details); } else { node.appendChild(q.ctrl); }
     questions.push(q);
@@ -376,10 +457,10 @@
   var bar, barText;
   function refreshProgress() {
     if (!bar) { return; }
-    var done = 0, ok = 0;
+    var done = 0, ok = 0, seen = recallMap();
     questions.forEach(function (q) {
-      var t = read('ft_progress')[q.topic];
-      if (t && t.done[q.id]) { done++; if (t.correct[q.id]) { ok++; } }
+      var r = q.redoing ? null : seen(q);
+      if (r) { done++; if (r.ok) { ok++; } }
     });
     var pct = questions.length ? Math.round(done / questions.length * 100) : 0;
     bar.style.width = pct + '%';
@@ -406,14 +487,15 @@
   var reportBox;
   function renderReport() {
     if (!reportBox) { return; }
-    var prog = read('ft_progress')[questions[0].topic] || { done: {}, correct: {} };
+    var seen = recallMap();
     var byDiff = { 1: [0, 0], 2: [0, 0], 3: [0, 0] };
     var weak = {};
     questions.forEach(function (q) {
-      if (!prog.done[q.id]) { return; }
+      var r = q.redoing ? null : seen(q);
+      if (!r) { return; }
       var d = byDiff[q.diff] || (byDiff[q.diff] = [0, 0]);
       d[0]++;
-      if (prog.correct[q.id]) { d[1]++; }
+      if (r.ok) { d[1]++; }
       else { q.tags.forEach(function (t) { weak[t] = (weak[t] || 0) + 1; }); }
     });
     var done = byDiff[1][0] + byDiff[2][0] + byDiff[3][0];
@@ -461,7 +543,8 @@
   function init() {
     var nodes = document.querySelectorAll('.ft-q');
     if (!nodes.length) { return; }
-    Array.prototype.forEach.call(nodes, enhance);
+    var seen = recallMap();
+    Array.prototype.forEach.call(nodes, function (n) { enhance(n, seen); });
     if (!questions.length) { return; }
     buildProgress(nodes[0]);
     var host = document.querySelector('.ft-questions') || nodes[0].parentNode;
@@ -477,5 +560,8 @@
   }
 
   // 供 /math/、/math/review/、诊断卷复用
-  window.__ftPractice = { read: read, write: write, norm: norm, matches: matches, track: track };
+  window.__ftPractice = {
+    read: read, write: write, norm: norm, matches: matches, track: track,
+    recall: recall, redoAll: redoAll
+  };
 })();

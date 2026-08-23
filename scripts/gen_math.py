@@ -6,7 +6,8 @@
   math/index.html              App 首页：考纲知识图谱 + 进度 + 诊断卷入口
   math/<topic>/index.html      11 个知识点练习页（题干静态渲染保 SEO，交互由 practice.js 增强）
   math/review/index.html       错题本（读 localStorage）
-  math/diagnostic/index.html   诊断卷（固定卷）+ 薄弱点报告
+  math/diagnostic/index.html   诊断卷（固定卷）+ 薄弱点报告。题目取自同一批题库，
+                               知识点页做过的直接算进报告，不用再做第二遍
 
 跑完会自查：id 全局唯一、fill 必有 accept、choice 必有 options、每知识点难度分布，
 有问题列出来并以非 0 退出。
@@ -354,7 +355,8 @@ def build_topic_page(t, prev_t, next_t):
 
 # ——————————————————————— App 首页 ———————————————————————
 
-def build_index(topics, diag_n):
+def build_index(topics, diag_ids):
+    diag_n = len(diag_ids)
     total = sum(len(t["questions"]) for t in topics)
     title = "上海中考数学练习 — 按考纲逐个知识点练透｜方拓工作室"
     desc = ("按上海中考考纲组织的数学练习："
@@ -408,7 +410,7 @@ def build_index(topics, diag_n):
     <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">上海中考数学<br>按考纲一个个练透</h1>
     <div style="font-size:14px;color:#6E6A62;line-height:1.8;margin-bottom:16px;">@@TOTAL@@ 道例题，每题附分步解析。做错的自动进错题本。<br><b>免费，不用注册，网页打开就能做。</b></div>
 
-    <a href="/math/diagnostic/" data-cta="diag" style="display:block;text-align:center;padding:14px;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">先做 @@DIAGN@@ 题诊断卷 →</a>
+    <a href="/math/diagnostic/" class="ft-diag-cta" data-cta="diag" style="display:block;text-align:center;padding:14px;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">先做 @@DIAGN@@ 题诊断卷 →</a>
     <div style="display:flex;gap:10px;">
       <a href="/math/review/" style="flex:1;text-align:center;padding:11px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;">错题本<span class="ft-wrong-count" style="color:#B5442E;font-weight:700;"></span></a>
       <a href="#继续" class="ft-resume" style="flex:1;text-align:center;padding:11px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;display:none;">继续上次</a>
@@ -459,9 +461,20 @@ def build_index(topics, diag_n):
       '</b> 道' + (wc ? '，错题本里还有 <b>' + wc + '</b> 道等着重做。' : '。');
   }
 })();
-// 战力那一行等 power.js（defer）加载完再填，所以单独挂一次
+// 诊断卷的题就是下面这些知识点里的题，做过的直接算数，所以入口按钮说的是
+// 「还差几题」，不是「先做 20 题」。学生不用为了看报告把做过的题再做一遍。
+var FT_DIAG_IDS = @@DIAGIDS@@;
+// 这一条和战力那一行都要等 power.js（defer）加载完再填，所以单独挂一次
 document.addEventListener('DOMContentLoaded', function () {
   if (!window.__ftPower) { return; }
+  var lg = window.__ftPower.log(), diagDone = 0;
+  FT_DIAG_IDS.forEach(function (id) { if (lg[id] && lg[id].n) { diagDone++; } });
+  var cta = document.querySelector('.ft-diag-cta');
+  if (cta && diagDone) {
+    cta.textContent = diagDone >= FT_DIAG_IDS.length
+      ? '看你的诊断报告 →'
+      : '诊断卷还差 ' + (FT_DIAG_IDS.length - diagDone) + ' 题 →';
+  }
   var p = window.__ftPower.compute();
   if (!p || !p.tested) { return; }
   var line = document.querySelector('.ft-power-line');
@@ -478,7 +491,8 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 """.replace("@@TOTAL@@", str(total)).replace("@@GROUPS@@", "".join(groups)) \
-        .replace("@@DIAGN@@", str(diag_n))
+        .replace("@@DIAGN@@", str(diag_n)) \
+        .replace("@@DIAGIDS@@", json.dumps(diag_ids, ensure_ascii=False))
     html += tail(1, "不知道先补哪块？",
                  "带上最近的卷子，30 分钟给你一份补漏顺序")
     return html
@@ -560,7 +574,11 @@ def build_review():
 # ——————————————————————— 诊断卷 ———————————————————————
 
 def pick_diagnostic(topics):
-    """从各模块按难度挑固定题目组成诊断卷（固定卷，保证报告可比）。"""
+    """从各模块按难度挑固定题目组成诊断卷（固定卷，保证报告可比）。
+
+    挑的是题库原题，不是另出一批。诊断卷和知识点页共用一份作答记录，
+    在哪边做的都算数，学生不会为了看报告把同一道题做两遍。
+    """
     picked = []
     for mod in MODULES:
         pool = [q for t in topics if t["module"] == mod
@@ -597,7 +615,8 @@ def build_diagnostic(topics):
   <div style="padding:26px 22px 8px;">
     <a href="/math/" style="font-size:12.5px;color:#8B8578;">← 数学练习</a>
     <h1 style="margin:14px 0 8px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:25px;font-weight:900;">{n} 题诊断卷</h1>
-    <div style="font-size:13.5px;color:#6E6A62;line-height:1.8;">跨五大考纲模块各抽几题，大约 20 分钟。<b>做完会给你一份薄弱点报告</b>：哪个模块在丢分、下一步先补哪里。</div>
+    <div style="font-size:13.5px;color:#6E6A62;line-height:1.8;">跨五大考纲模块各抽几题，大约 20 分钟。<b>做完会给你一份薄弱点报告</b>，看哪个模块在丢分、下一步先补哪儿。</div>
+    <div id="ft-diag-state" style="display:none;margin-top:12px;background:#F5EDE2;border:1px solid #E4D8C4;border-radius:10px;padding:12px 14px;font-size:13px;color:#6E6A62;line-height:1.8;"></div>
   </div>
 
   <div class="ft-questions" style="padding:8px 22px 8px;">
@@ -608,13 +627,33 @@ def build_diagnostic(topics):
 
 <script>
 var FT_DIAG_MODULE = {modmap};
+var FT_DIAG_IDS = {idlist};
 (function () {{
   var order = {order};
-  var ids = Object.keys(FT_DIAG_MODULE);
-  // 只统计「本页这一轮」的作答：练习器每判定一题就派发 ft:answer。
-  // 不读 localStorage 的全局进度，否则学生先在知识点页做过同题，一进来就会弹出旧报告。
-  var answered = {{}};
+  var ids = FT_DIAG_IDS;
+
+  // 诊断卷的题就是题库里的题。学生在知识点页做过的那几道，成绩直接算进报告，
+  // 不再让他为了看报告把同一道题再做一遍。作答记录全站只有一份，power.js 的
+  // ft_math_log 就是它，这里读的和知识点页写的是同一条。
+  var answered = {{}};   // id -> 对错
+  var fresh = 0;         // 本页这一轮新做的题数
   var started = false;
+
+  function stored() {{
+    var out = {{}};
+    var lg = window.__ftPower ? window.__ftPower.log() : null;
+    var prog = null;
+    try {{ prog = JSON.parse(localStorage.getItem('ft_progress') || '{{}}'); }} catch (e) {{ prog = {{}}; }}
+    ids.forEach(function (id) {{
+      var r = lg && lg[id];
+      if (r && r.n) {{ out[id] = !!r.ok; return; }}
+      Object.keys(prog).forEach(function (topic) {{   // 老用户只有 ft_progress
+        var t = prog[topic] || {{}};
+        if (t.done && t.done[id]) {{ out[id] = !!(t.correct && t.correct[id]); }}
+      }});
+    }});
+    return out;
+  }}
 
   document.addEventListener('ft:answer', function (e) {{
     var d = e.detail || {{}};
@@ -623,9 +662,38 @@ var FT_DIAG_MODULE = {modmap};
       started = true;
       if (window.__ftTrack) {{ window.__ftTrack('diag_start'); }}
     }}
+    if (!(d.id in answered)) {{ fresh++; }}
     answered[d.id] = !!d.correct;
+    state();
     check();
   }});
+
+  // 存档里做过的先算进来。defer 的 power.js 已经跑完，读得到 __ftPower。
+  document.addEventListener('DOMContentLoaded', function () {{
+    var s = stored();
+    Object.keys(s).forEach(function (id) {{ answered[id] = s[id]; }});
+    state();
+    check();
+  }});
+
+  function count() {{
+    var n = 0;
+    ids.forEach(function (id) {{ if (id in answered) {{ n++; }} }});
+    return n;
+  }}
+
+  // 题卡上方那条：告诉学生哪几道不用再做了
+  function state() {{
+    var box = document.getElementById('ft-diag-state');
+    if (!box) {{ return; }}
+    var done = count(), left = ids.length - done;
+    if (!done) {{ box.style.display = 'none'; return; }}
+    box.style.display = '';
+    box.innerHTML = left
+      ? '这 ' + ids.length + ' 题都是题库里的原题。你已经做过 <b>' + done +
+        '</b> 道，成绩直接算进来，再做 <b>' + left + '</b> 道就出报告。做过的题想重测就点它自己的「重做」。'
+      : '这 ' + ids.length + ' 道你在题库里都做过了，下面就是报告。想重测就点报告里的整卷重做。';
+  }}
 
   function check() {{
     var done = 0, byMod = {{}};
@@ -640,26 +708,40 @@ var FT_DIAG_MODULE = {modmap};
     render(byMod);
   }}
 
-  // 交卷时把这一轮的结果写进 ft_diag，看板的「诊断记录」读的就是它。
+  // 报告出来时把这一轮写进 ft_diag，看板的「诊断记录」读的就是它。
   // 存成数组保留最近 10 次，一次一条，模块用 {{right, total}} 对象，
-  // 跟 gen_kanban.py 的读取口径对齐。
+  // 跟 gen_kanban.py 的读取口径对齐。本页一道题没新做、而且之前已经存过一条的，
+  // 不再重复写，否则每刷新一次页面看板就多一条假记录。
   function persist(byMod) {{
+    var hist;
+    try {{ hist = JSON.parse(localStorage.getItem('ft_diag') || '[]'); }} catch (e) {{ hist = []; }}
+    if (!(hist instanceof Array)) {{ hist = hist && hist.ts ? [hist] : []; }}  // 兼容早先的单条对象
+    if (!fresh && hist.length) {{ return; }}
     var out = {{}};
     Object.keys(byMod).forEach(function (m) {{
       out[m] = {{ right: byMod[m][1], total: byMod[m][0] }};
     }});
-    var hist;
-    try {{ hist = JSON.parse(localStorage.getItem('ft_diag') || '[]'); }} catch (e) {{ hist = []; }}
-    if (!(hist instanceof Array)) {{ hist = hist && hist.ts ? [hist] : []; }}  // 兼容早先的单条对象
     hist.push({{ ts: Date.now(), byModule: out, ids: ids.slice() }});
     if (hist.length > 10) {{ hist = hist.slice(hist.length - 10); }}
     try {{ localStorage.setItem('ft_diag', JSON.stringify(hist)); }} catch (e) {{}}
   }}
 
+  function reset() {{
+    var box = document.getElementById('ft-diag-report');
+    if (window.__ftPractice && window.__ftPractice.redoAll) {{ window.__ftPractice.redoAll(); }}
+    answered = {{}}; fresh = 0; started = false;
+    box.style.display = 'none';
+    box.removeAttribute('data-done');
+    box.innerHTML = '';
+    state();
+    var first = document.querySelector('.ft-q');
+    if (first) {{ first.scrollIntoView({{ behavior: 'smooth', block: 'start' }}); }}
+  }}
+
   function render(byMod) {{
     var box = document.getElementById('ft-diag-report');
-    if (box.dataset.done) {{ return; }}
-    box.dataset.done = '1';
+    if (box.getAttribute('data-done')) {{ return; }}
+    box.setAttribute('data-done', '1');
     box.style.display = '';
     persist(byMod);
     if (window.__ftTrack) {{ window.__ftTrack('diag_done'); }}
@@ -679,20 +761,28 @@ var FT_DIAG_MODULE = {modmap};
       ? '最弱的是 <b>' + weak.slice(0, 2).map(function (x) {{ return x[0]; }}).join('、') +
         '</b>。建议先把这两块的知识点练一遍，再回来重做这张卷。'
       : '五大模块都在 70% 以上，基础稳。下一步可以直接上压轴题。';
+    var source = fresh === ids.length
+      ? ''
+      : '<div style="margin-top:10px;font-size:12px;color:#8B8578;line-height:1.7;">这份报告算上了你在知识点页做过的 ' +
+        (ids.length - fresh) + ' 道。</div>';
     box.innerHTML =
       '<div style="background:#F5EDE2;border:1px solid #E4D8C4;border-radius:12px;padding:18px;">' +
       '<div style="font-family:\\'Noto Serif SC\\',serif;font-size:18px;font-weight:900;margin-bottom:14px;">你的薄弱点报告</div>' +
-      rows + '<div style="margin-top:12px;font-size:13.5px;line-height:1.85;">' + advice + '</div>' +
+      rows + '<div style="margin-top:12px;font-size:13.5px;line-height:1.85;">' + advice + '</div>' + source +
       '<div style="margin-top:16px;display:grid;gap:8px;">' +
       '<a href="#wechat" data-cta="report-tutoring" style="display:block;text-align:center;padding:12px;border-radius:8px;background:#B5442E;color:#FAF9F6;font-size:14.5px;font-weight:700;">带这份报告找方老师：免费 30 分钟学情诊断</a>' +
       '<a href="#wechat" data-cta="report-guanjia" style="display:block;text-align:center;padding:12px;border-radius:8px;border:1px solid #DCC9AE;background:#FFFFFF;font-size:14px;">让方老师每周帮孩子管错题</a>' +
+      '<button type="button" id="ft-diag-redo" style="font:inherit;cursor:pointer;display:block;width:100%;text-align:center;padding:12px;border-radius:8px;border:1px solid #ECE8DF;background:#FFFFFF;color:#26251F;font-size:14px;">整卷重做一遍</button>' +
       '</div><div style="margin-top:12px;font-size:12px;color:#8B8578;line-height:1.7;">截图保存这份报告，发给家长或同学都行。</div></div>';
-    box.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    var again = document.getElementById('ft-diag-redo');
+    if (again) {{ again.onclick = reset; }}
+    if (fresh) {{ box.scrollIntoView({{ behavior: 'smooth', block: 'start' }}); }}
   }}
 }})();
 </script>
 """.format(n=len(qs), cards="".join(cards),
            modmap=json.dumps({q["id"]: module_of[q["id"]] for q in qs}, ensure_ascii=False),
+           idlist=json.dumps([q["id"] for q in qs], ensure_ascii=False),
            order=json.dumps(MODULES, ensure_ascii=False))
     html += tail(2, "报告看完不知道怎么转化？",
                  "把报告截图发我，免费给一份补漏顺序")
@@ -810,7 +900,7 @@ def main():
               build_topic_page(t, prev_t, next_t))
 
     write(os.path.join(OUTDIR, "index.html"),
-          build_index(topics, len(pick_diagnostic(topics))))
+          build_index(topics, [q["id"] for q in pick_diagnostic(topics)]))
     write(os.path.join(OUTDIR, "review", "index.html"), build_review())
     write(os.path.join(OUTDIR, "diagnostic", "index.html"), build_diagnostic(topics))
 

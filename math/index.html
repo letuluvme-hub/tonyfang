@@ -261,7 +261,7 @@ button:disabled{cursor:default;opacity:.85;}
     <h1 style="margin:0 0 10px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:26px;line-height:1.45;font-weight:900;">上海中考数学<br>按考纲一个个练透</h1>
     <div style="font-size:14px;color:#6E6A62;line-height:1.8;margin-bottom:16px;">108 道例题，每题附分步解析。做错的自动进错题本。<br><b>免费，不用注册，网页打开就能做。</b></div>
 
-    <a href="/math/diagnostic/" data-cta="diag" style="display:block;text-align:center;padding:14px;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">先做 15 题诊断卷 →</a>
+    <a href="/math/diagnostic/" class="ft-diag-cta" data-cta="diag" style="display:block;text-align:center;padding:14px;border-radius:10px;background:#B5442E;color:#FAF9F6;font-size:15px;font-weight:700;letter-spacing:1px;margin-bottom:10px;">先做 15 题诊断卷 →</a>
     <div style="display:flex;gap:10px;">
       <a href="/math/review/" style="flex:1;text-align:center;padding:11px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;">错题本<span class="ft-wrong-count" style="color:#B5442E;font-weight:700;"></span></a>
       <a href="#继续" class="ft-resume" style="flex:1;text-align:center;padding:11px;border-radius:10px;border:1px solid #ECE8DF;background:#FFFFFF;font-size:13.5px;display:none;">继续上次</a>
@@ -418,9 +418,20 @@ button:disabled{cursor:default;opacity:.85;}
       '</b> 道' + (wc ? '，错题本里还有 <b>' + wc + '</b> 道等着重做。' : '。');
   }
 })();
-// 战力那一行等 power.js（defer）加载完再填，所以单独挂一次
+// 诊断卷的题就是下面这些知识点里的题，做过的直接算数，所以入口按钮说的是
+// 「还差几题」，不是「先做 20 题」。学生不用为了看报告把做过的题再做一遍。
+var FT_DIAG_IDS = ["rad-001", "rad-003", "rad-006", "eqap-001", "eqap-003", "eqap-006", "quad-003", "func-001", "quad-008", "tri-001", "tri-003", "tri-006", "stat-001", "stat-003", "stat-011"];
+// 这一条和战力那一行都要等 power.js（defer）加载完再填，所以单独挂一次
 document.addEventListener('DOMContentLoaded', function () {
   if (!window.__ftPower) { return; }
+  var lg = window.__ftPower.log(), diagDone = 0;
+  FT_DIAG_IDS.forEach(function (id) { if (lg[id] && lg[id].n) { diagDone++; } });
+  var cta = document.querySelector('.ft-diag-cta');
+  if (cta && diagDone) {
+    cta.textContent = diagDone >= FT_DIAG_IDS.length
+      ? '看你的诊断报告 →'
+      : '诊断卷还差 ' + (FT_DIAG_IDS.length - diagDone) + ' 题 →';
+  }
   var p = window.__ftPower.compute();
   if (!p || !p.tested) { return; }
   var line = document.querySelector('.ft-power-line');
