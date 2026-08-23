@@ -342,7 +342,7 @@ def build():
   <div style="padding:8px 22px 0;">
     <div id="ft-portrait" style="border:1px solid var(--color-border-2);background:var(--color-white);border-radius:12px;padding:16px 18px;">
       <div id="ft-portrait-title" style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;margin-bottom:5px;">先做一份诊断卷</div>
-      <div id="ft-portrait-body" style="font-size:13px;color:var(--color-ink-3);line-height:1.8;">这一页会随着你做题长出来。20 题的诊断卷大约 25 分钟，做完就能看出五个模块里哪一块最该补。</div>
+      <div id="ft-portrait-body" style="font-size:13px;color:var(--color-ink-3);line-height:1.8;">这一页会随着你做题长出来。诊断卷 @@DIAGN@@ 题、大约 25 分钟，做完就能看出五个模块里哪一块最该补。题库里做过的题直接算进报告，不用再做一遍。</div>
       <a id="ft-portrait-cta" href="/math/diagnostic/" style="display:inline-block;margin-top:12px;background:var(--color-brand);color:var(--color-paper);padding:9px 18px;border-radius:999px;font-size:13.5px;font-weight:700;">去做诊断卷 →</a>
     </div>
   </div>
@@ -609,6 +609,8 @@ def build():
     html += POWER_JS
     html += gen_math.tail(1, "看板上红着的那几块",
                           "带上最近的卷子，30 分钟给你一份补漏顺序")
+    # 诊断卷题数由 gen_math.pick_diagnostic() 决定，加题会变，别在这写死
+    html = html.replace("@@DIAGN@@", str(len(gen_math.pick_diagnostic(topics))))
     return html
 
 
