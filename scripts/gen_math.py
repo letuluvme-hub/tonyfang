@@ -225,6 +225,9 @@ def question_card(q, seq):
     """题干与解析静态渲染（无 JS 也完整可读），交互属性交给 practice.js。"""
     attrs = [
         'class="ft-q"',
+        # 错题本那边的链接是 <原题页>#<qid>，题卡得有这个 id 才跳得过去。
+        # 跳过去之后 math-practice.js 会把这道直接切回作答态，不用再点一次「重做」。
+        'id="%s"' % esc(q["id"]),
         'data-qid="%s"' % esc(q["id"]),
         'data-type="%s"' % esc(q["type"]),
         'data-topic="%s"' % esc(q["_topic"]),
@@ -250,7 +253,7 @@ def question_card(q, seq):
                             else ("选择" if q["type"] == "choice" else "解答"))
 
     return """
-<div {attrs} style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px;margin:0 0 16px;">
+<div {attrs} style="background:#FFFFFF;border:1px solid #ECE8DF;border-radius:12px;padding:16px;margin:0 0 16px;scroll-margin-top:108px;">
   <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px;">
     <span style="font-family:monospace;font-size:11px;color:#A8763E;letter-spacing:2px;">第 {seq} 题</span>
     <span style="font-size:10.5px;color:#B0A99B;letter-spacing:1px;">{badge}<span class="ft-worth"></span></span>

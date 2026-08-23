@@ -551,6 +551,19 @@
     buildReport(host);
     refreshProgress();
     renderReport();
+    jumped();
+  }
+
+  // 错题本的链接是 <原题页>#<qid>。带着题号进来的人就是来重做这一道的，
+  // 直接给他作答区，别再让他先点一次卡片上的「重做」。
+  function jumped() {
+    var id = (location.hash || '').slice(1);
+    if (!id) { return; }
+    var q = null;
+    questions.forEach(function (x) { if (x.id === id) { q = x; } });
+    if (!q) { return; }
+    if (q.recalled) { redo(q); refreshProgress(); renderReport(); }
+    if (q.node.scrollIntoView) { q.node.scrollIntoView({ block: 'start' }); }
   }
 
   if (document.readyState === 'loading') {
