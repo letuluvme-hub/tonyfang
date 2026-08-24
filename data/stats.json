@@ -163,17 +163,18 @@
    "wechat_view": 2
   },
   "2026-08-24": {
-   "pv": 11,
-   "scroll_50": 1,
-   "scroll_90": 1,
-   "wechat_view": 2
+   "article_read": 1,
+   "pv": 12,
+   "scroll_50": 2,
+   "scroll_90": 2,
+   "wechat_view": 4
   }
  },
  "devices": {
-  "d": 75,
+  "d": 76,
   "m": 80
  },
- "lastPoll": 1787535720,
+ "lastPoll": 1787548980,
  "pages": {
   "/": 197,
   "/about": 1,
@@ -234,7 +235,7 @@
   "/research": 3,
   "/thesis": 15,
   "/tutoring": 19,
-  "/website": 6,
+  "/website": 7,
   "/zhongkao": 5
  },
  "referrers": {
@@ -246,10 +247,13 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "xGUXR8bzXI90"
+  "3To6bv2zvzrk",
+  "4l2Di4FuL9Dw",
+  "CnTph2EdYkXV",
+  "UB6kFpETmLNM"
  ],
  "sources": {
-  "direct": 215,
+  "direct": 216,
   "internal": 145,
   "search:Bing": 17,
   "search:Google": 1,
@@ -257,23 +261,23 @@
  },
  "totals": {
   "answer_reveal": 7,
-  "article_read": 24,
+  "article_read": 25,
   "blog_click": 43,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 385,
-  "scroll_50": 84,
-  "scroll_90": 42,
+  "pv": 386,
+  "scroll_50": 85,
+  "scroll_90": 43,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 83,
+  "wechat_view": 85,
   "word_tap": 1
  },
- "updatedAt": "2026-08-24 09:59",
+ "updatedAt": "2026-08-24 15:31",
  "visits": {
-  "new": 86,
+  "new": 87,
   "ret": 69,
-  "total": 155
+  "total": 156
  }
 }
