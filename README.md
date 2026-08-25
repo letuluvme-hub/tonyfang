@@ -280,7 +280,7 @@ data/practice.json ────┘                                     └→ va
 | 变量 | 填什么 |
 |---|---|
 | `ARK_API_KEY` | 火山方舟的 API Key，在方舟控制台开通后拿 |
-| `ARK_MODEL` | 推理接入点 ID（`ep-` 开头）或模型 ID。**必填**，见下面那段 |
+| `ARK_MODEL` | 模型 ID（要带版本后缀，如 `doubao-seed-1-6-251015`）或推理接入点 ID（`ep-` 开头）。**必填**，填法和排错见 [`docs/ark-setup.md`](docs/ark-setup.md) |
 | `ARK_BASE` | 可选，换区域或本地联调才填，默认北京 |
 
 **两个变量少一个，接口就回 `configured:false`，`assets/plan.js` 据此不渲染按钮**，
@@ -288,8 +288,12 @@ data/practice.json ────┘                                     └→ va
 
 `ARK_MODEL` 故意不给默认值。第一次配 key 时只填了 `ARK_API_KEY`，代码拿一个猜来的模型名
 `doubao-seed-2-0-lite` 去调，方舟回 404，页面上就是一个点了报错的按钮。**猜模型名比按钮
-不出现糟得多**，所以现在两个都没配齐就当没开通。填什么去方舟控制台的「在线推理」建一个
-推理接入点，把 `ep-` 开头的那串抄过来。
+不出现糟得多**，所以现在两个都没配齐就当没开通。
+
+**模型 ID 要带版本后缀**（`doubao-seed-1-6-251015` 这种），光写 `doubao-seed-2-0-lite`
+就是上面那个 404。不建推理接入点也能调，前提是这个模型在控制台「开通管理」里已经开通；
+要建接入点就填 `ep-` 开头的那串。控制台路径、可用模型怎么列、各个 `reason` 分别去哪修，
+都在 [`docs/ark-setup.md`](docs/ark-setup.md)。
 
 另外两条第一次上线时踩的：
 
@@ -298,7 +302,7 @@ data/practice.json ────┘                                     └→ va
   只报在不在、不报值，就是用来分辨这两种情况的
 - **失败不要返回 502。** Worker 返回 502 时 Cloudflare 用自己的纯文本错误页把响应换掉，
   接口那句 JSON 一个字都到不了前端。失败一律 503，并带一个粗粒度的 `reason`
-  （`auth` / `model` / `quota` / `network` / `bad_output` / `upstream_NNN`），
+  （`auth` / `model_not_found` / `model_not_open` / `quota` / `network` / `bad_output` / `upstream_NNN`），
   不含 key 也不含模型返回的原文
 
 几条落地时定的规矩：
