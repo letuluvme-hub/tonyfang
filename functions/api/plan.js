@@ -83,7 +83,14 @@ export async function onRequestPost(context) {
   }
 }
 
-// 探活：前端进页面时问一句「这功能开了吗」，没开就不显示按钮
+// 探活：前端进页面时问一句「这功能开了吗」，没开就不显示按钮。
+// 顺带报一下两个变量各自在不在，只报在不在、不报值。Cloudflare Pages 的环境变量
+// 只对「之后的部署」生效，在面板里存完不重新部署，跑着的这版仍然读不到，
+// 这两个布尔值就是用来分辨「没配」和「配了但没重新部署」的。
 export async function onRequestGet(context) {
-  return json({ configured: !!context.env.ARK_API_KEY });
+  const env = context.env;
+  return json({
+    configured: !!env.ARK_API_KEY,
+    has: { key: !!env.ARK_API_KEY, model: !!env.ARK_MODEL },
+  });
 }
