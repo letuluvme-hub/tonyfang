@@ -30,14 +30,33 @@
 方舟回 404。第一次上线就是栽在这儿，代码里给了个猜来的默认值，所以现在
 `ARK_MODEL` 改成必填、不给默认值。
 
-想知道自己账号能调哪些，拿 key 在**自己电脑上**跑（key 不要发给别人）：
+想知道自己账号能调哪些，最省事的是**看控制台**，方舟 → 开通管理，那一页列的就是
+这个账号能调的模型，名字连版本后缀一起写着，照抄即可。
+
+要用命令行的话，拿 key 在**自己电脑上**跑（key 不要发给别人）。这个路由确认存在
+（不带 key 时回 401）：
 
 ```bash
+# macOS / Linux
 curl -sS https://ark.cn-beijing.volces.com/api/v3/models \
   -H "Authorization: Bearer $ARK_API_KEY"
 ```
 
-这个路由确认存在（不带 key 时回 401），返回的清单里挑一个填进 `ARK_MODEL`。
+**Windows 的 PowerShell 里不能照抄上面那条。** `curl` 在 PowerShell 里是
+`Invoke-WebRequest` 的别名，不认 `-sS`，反斜杠也不是续行符，会报
+「找不到与参数名称 sS 匹配的参数」。两种写法任选：
+
+```powershell
+# 一、绕开别名，直接调 Windows 自带的真 curl（注意是 curl.exe），写成一行
+curl.exe -sS https://ark.cn-beijing.volces.com/api/v3/models -H "Authorization: Bearer 你的key"
+
+# 二、用 PowerShell 原生的写法
+$k = "你的key"
+Invoke-RestMethod https://ark.cn-beijing.volces.com/api/v3/models -Headers @{ Authorization = "Bearer $k" } | ConvertTo-Json -Depth 5
+```
+
+返回的清单里挑一个填进 `ARK_MODEL`。响应大概率是 OpenAI 那套 `{"data":[{"id":...}]}`
+的形状，真拿到之后照实际字段读，别照这句猜。
 
 ## 环境变量在哪填
 
@@ -60,6 +79,9 @@ curl -sS https://fangtuo.top/api/plan
 # {"configured":true,"has":{"key":true,"model":true}}  ← 齐了
 ```
 
+PowerShell 里换成 `curl.exe -sS https://fangtuo.top/api/plan`，或者干脆浏览器打开
+https://fangtuo.top/api/plan 。
+
 `has` 只报变量在不在，不报值。
 
 ## 报错怎么查
@@ -69,6 +91,12 @@ curl -sS https://fangtuo.top/api/plan
 ```bash
 curl -sS -X POST https://fangtuo.top/api/plan \
   -H 'Content-Type: application/json' -d '{"byModule":{}}'
+```
+
+PowerShell 版本（单引号里的 JSON 在 PowerShell 里会被吃掉引号，所以用这个写法）：
+
+```powershell
+Invoke-RestMethod https://fangtuo.top/api/plan -Method Post -ContentType 'application/json' -Body '{"byModule":{}}' -SkipHttpErrorCheck
 ```
 
 | `reason` | 意思 | 去哪修 |
