@@ -4,7 +4,8 @@
 
 生成（都是派生内容，不要手改，改内容请改 data/daoyou/）：
   daoyou/index.html                 学习路线：按科目 / 按 12 周计划
-  daoyou/<subject>/index.html       四门笔试科目，每科一长页（速记卡 + 题）
+  daoyou/<subject>/index.html       四门笔试科目的目录页：知识点清单 + 各节进度
+  daoyou/<subject>/<point>/index.html  一个知识点一页（速记卡 + 题 + 上一节下一节）
   daoyou/english/index.html         英语现场考试总览：评分六项、抽签、景点清单
   daoyou/english/<spot>/index.html  景点英文讲解词（中英对照 + 词条）
   daoyou/oral/index.html            英文问答闪卡
@@ -285,11 +286,16 @@ def facts_card(facts):
 # ——————————————————————— 科目页 ———————————————————————
 
 def build_subject(subj, subjects):
+    """科目目录页。知识点一节一卡，点进去才是速记卡和题。
+
+    以前整科堆在一页上，科目四 18 节 274 题一页 700KB，翻不到头也记不住
+    看到哪。现在这页只当目录：每节一张卡，做过的节由 daoyou.js 画进度。
+    旧链接 /daoyou/<科目>/#<节> 还能用，卡片上留着同名 id。"""
     slug, code, name = subj["slug"], subj["code"], subj["name"]
     n_q = sum(len(p["questions"]) for p in subj["points"])
     title = "%s %s · 全国导游资格考试笔试｜方拓" % (code, name)
-    desc = ("%s%s共 %d 个知识点，每个先给速记卡再做题，%d 道题带解析，做错自动进错题本。"
-            "免费，不用注册。" % (code, name, len(subj["points"]), n_q))
+    desc = ("%s%s共 %d 个知识点，一节一页，每节先给速记卡再做题，%d 道题带解析，"
+            "做错自动进错题本。免费，不用注册。" % (code, name, len(subj["points"]), n_q))
     canon = "%s/daoyou/%s/" % (BASE, slug)
 
     ld = ('<script type="application/ld+json">%s</script>\n' % json.dumps({
@@ -321,21 +327,6 @@ def build_subject(subj, subjects):
   </div>
 """.format(slug=esc(slug), nq=n_q, white=WHITE, rule=RULE))
 
-    jump = []
-    for i, p in enumerate(subj["points"], 1):
-        jump.append('<a href="#%s" style="font-size:12.5px;line-height:1;padding:7px 11px;'
-                    'border-radius:999px;border:1px solid %s;background:%s;color:%s;'
-                    'white-space:nowrap;">%d %s</a>'
-                    % (esc(p["slug"]), BORDER, WHITE, MUTED, i, esc(p["name"])))
-    out.append("""
-  <div style="padding:18px 22px 0;">
-    <div style="font-size:12px;color:{muted2};margin-bottom:9px;">跳到知识点</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-      {jump}
-    </div>
-  </div>
-""".format(muted2=MUTED2, jump="\n      ".join(jump)))
-
     if subj.get("caveat"):
         out.append("""
   <div style="padding:16px 22px 0;">
@@ -343,40 +334,130 @@ def build_subject(subj, subjects):
   </div>
 """.format(chip=AC_CHIP, muted2=MUTED2, c=esc(subj["caveat"])))
 
-    seq = 0
+    out.append("""
+  <div style="padding:20px 22px 0;">
+    <div style="font-size:12px;color:{muted2};margin-bottom:10px;">一节一页，从上往下按顺序过。做过的节会显示进度。</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+""".format(muted2=MUTED2))
     for i, p in enumerate(subj["points"], 1):
+        nq = len(p["questions"])
+        meta = "没有题，只看速记卡" if p.get("noQuiz") else "%d 题" % nq
         out.append("""
-  <div style="padding:26px 22px 0;">
-    <h2 id="{ps}" style="scroll-margin-top:64px;font-family:{serif};font-size:19px;font-weight:900;margin:0 0 3px;">{i}. {pn}</h2>
-    <div style="font-family:{mono};font-size:11px;color:{muted3};margin-bottom:12px;">{meta}</div>
-{facts}""".format(ps=esc(p["slug"]), serif=SERIF, mono=MONO, i=i, pn=esc(p["name"]),
-                  meta=("没有题" if p.get("noQuiz") else "%d 题" % len(p["questions"])),
-                  muted3=MUTED3, facts=facts_card(p["facts"])))
-        if p.get("noQuiz"):
-            out.append("""
-      <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;margin-bottom:4px;">{why}</div>
-""".format(chip=AC_CHIP, muted2=MUTED2, why=esc(p.get("noQuizWhy", "这一节不出题。"))))
-        for q in p["questions"]:
-            seq += 1
-            out.append(question_card(q, seq, slug, p["slug"]))
-        out.append("  </div>\n")
+      <a href="/daoyou/{slug}/{ps}/" id="{ps}" class="dy-pt" data-point="{ps}" data-total="{nq}" style="scroll-margin-top:64px;display:flex;align-items:center;gap:12px;background:{white};border:1px solid {rule};border-radius:12px;padding:13px 15px;">
+        <span style="flex-shrink:0;width:26px;font-family:{mono};font-size:12px;color:{muted3};text-align:center;">{i:02d}</span>
+        <span style="flex:1;min-width:0;">
+          <span style="display:block;font-family:{serif};font-size:15px;font-weight:700;line-height:1.5;">{pn}</span>
+          <span class="dy-pt-meta" style="display:block;font-family:{mono};font-size:11px;color:{muted3};line-height:1.6;margin-top:2px;">{meta}</span>
+          <span style="display:block;height:4px;background:{rule};border-radius:99px;margin-top:8px;overflow:hidden;"><span class="dy-pt-bar" style="display:block;height:100%;width:0;background:{ac};"></span></span>
+        </span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{border6}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+      </a>""".format(slug=esc(slug), ps=esc(p["slug"]), nq=nq, white=WHITE, rule=RULE,
+                     mono=MONO, serif=SERIF, muted3=MUTED3, ac=AC, border6=BORDER6,
+                     i=i, pn=esc(p["name"]), meta=meta))
+    out.append("""
+    </div>
+  </div>
+""")
 
     idx = [s["slug"] for s in subjects].index(slug)
     nxt = subjects[idx + 1] if idx + 1 < len(subjects) else None
-    links = []
     if nxt:
-        links.append(('接着看 %s %s →' % (nxt["code"], nxt["name"]), "/daoyou/%s/" % nxt["slug"]))
+        nxt_label, nxt_href = ('接着看 %s %s →' % (nxt["code"], nxt["name"]),
+                               "/daoyou/%s/" % nxt["slug"])
     else:
-        links.append(("笔试四科看完了，去练英语现场 →", "/daoyou/english/"))
+        nxt_label, nxt_href = "笔试四科看完了，去练英语现场 →", "/daoyou/english/"
     out.append("""
   <div style="padding:26px 22px 0;">
-    <a href="{href}" style="display:block;text-align:center;padding:14px;border-radius:10px;background:{ac};color:{paper};font-size:15px;font-weight:700;letter-spacing:1px;">{label}</a>
+    <a href="{first}" style="display:block;text-align:center;padding:14px;border-radius:10px;background:{ac};color:{paper};font-size:15px;font-weight:700;letter-spacing:1px;">从第 1 节开始 →</a>
+    <a href="{href}" style="display:block;text-align:center;padding:11px;margin-top:10px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">{label}</a>
     <a href="/daoyou/" style="display:block;text-align:center;padding:11px;margin-top:10px;border-radius:10px;border:1px solid {rule};background:{white};font-size:13.5px;color:{muted};">回学习路线</a>
   </div>
-""".format(href=links[0][1], label=esc(links[0][0]), ac=AC, paper=PAPER,
+""".format(first="/daoyou/%s/%s/" % (slug, subj["points"][0]["slug"]),
+           href=nxt_href, label=esc(nxt_label), ac=AC, paper=PAPER,
            rule=RULE, white=WHITE, muted=MUTED))
 
     out.append(shell_close(2))
+    return "".join(out)
+
+
+def build_point(subj, i, p, subjects):
+    """一个知识点一页：速记卡 + 题 + 上一节下一节。i 从 1 数。"""
+    slug, code, name = subj["slug"], subj["code"], subj["name"]
+    points = subj["points"]
+    nq = len(p["questions"])
+    title = "%s · %s %s 第 %d 节｜方拓" % (p["name"], code, name, i)
+    if p.get("noQuiz"):
+        desc = ("%s%s第 %d 节%s，速记卡带考点，不出题。免费，不用注册。"
+                % (code, name, i, p["name"]))
+    else:
+        desc = ("%s%s第 %d 节%s，先看速记卡再做 %d 道题，都带解析，做错自动进错题本。"
+                "免费，不用注册。" % (code, name, i, p["name"], nq))
+    canon = "%s/daoyou/%s/%s/" % (BASE, slug, p["slug"])
+
+    out = [head(title, desc, canon, 3), shell_open(),
+           crumb([("学习路线", "/daoyou/"), (code, "/daoyou/%s/" % slug),
+                  (p["name"], None)])]
+
+    out.append("""
+  <div style="padding:14px 22px 6px;">
+    <div style="font-family:{mono};font-size:11px;color:{muted3};margin-bottom:6px;">{code} · 第 {i} 节 / 共 {np} 节</div>
+    <h1 style="margin:0 0 4px;font-family:{serif};font-size:23px;line-height:1.45;font-weight:900;">{pn}</h1>
+    <div style="font-family:{mono};font-size:12px;color:{muted3};">{meta}</div>
+  </div>
+""".format(serif=SERIF, mono=MONO, code=esc(code), i=i, np=len(points),
+           pn=esc(p["name"]), muted3=MUTED3,
+           meta=("没有题" if p.get("noQuiz") else "%d 题" % nq)))
+
+    # 本节进度。没做过题时不出现。
+    if not p.get("noQuiz"):
+        out.append("""
+  <div style="padding:12px 22px 0;">
+    <div class="dy-point-prog" data-point="{ps}" data-total="{nq}" style="display:none;background:{white};border:1px solid {rule};border-radius:12px;padding:14px 16px;"></div>
+  </div>
+""".format(ps=esc(p["slug"]), nq=nq, white=WHITE, rule=RULE))
+
+    out.append('\n  <div style="padding:16px 22px 0;">\n')
+    out.append(facts_card(p["facts"]))
+    if p.get("noQuiz"):
+        out.append("""
+      <div style="border-left:3px solid {chip};padding:2px 0 2px 12px;font-size:12.5px;color:{muted2};line-height:1.8;margin-bottom:4px;">{why}</div>
+""".format(chip=AC_CHIP, muted2=MUTED2, why=esc(p.get("noQuizWhy", "这一节不出题。"))))
+    for seq, q in enumerate(p["questions"], 1):
+        out.append(question_card(q, seq, slug, p["slug"]))
+    out.append("  </div>\n")
+
+    # 上一节 / 下一节。最后一节接下一科，第一节的「上一节」回目录。
+    prv = points[i - 2] if i > 1 else None
+    nxt = points[i] if i < len(points) else None
+    if nxt:
+        big_label, big_href = ("下一节 %s →" % nxt["name"],
+                               "/daoyou/%s/%s/" % (slug, nxt["slug"]))
+    else:
+        idx = [s["slug"] for s in subjects].index(slug)
+        nxt_s = subjects[idx + 1] if idx + 1 < len(subjects) else None
+        if nxt_s:
+            big_label, big_href = ("%s 完，接着看 %s →" % (code, nxt_s["code"]),
+                                   "/daoyou/%s/" % nxt_s["slug"])
+        else:
+            big_label, big_href = "笔试四科看完了，去练英语现场 →", "/daoyou/english/"
+    small = []
+    if prv:
+        small.append('<a href="/daoyou/%s/%s/" style="flex:1;text-align:center;padding:11px;'
+                     'border-radius:10px;border:1px solid %s;background:%s;font-size:13.5px;'
+                     'color:%s;">← %s</a>' % (esc(slug), esc(prv["slug"]), RULE, WHITE,
+                                              MUTED, esc(prv["name"])))
+    small.append('<a href="/daoyou/%s/" style="flex:1;text-align:center;padding:11px;'
+                 'border-radius:10px;border:1px solid %s;background:%s;font-size:13.5px;'
+                 'color:%s;">回%s目录</a>' % (esc(slug), RULE, WHITE, MUTED, esc(code)))
+    out.append("""
+  <div style="padding:26px 22px 0;">
+    <a href="{href}" style="display:block;text-align:center;padding:14px;border-radius:10px;background:{ac};color:{paper};font-size:15px;font-weight:700;letter-spacing:1px;">{label}</a>
+    <div style="display:flex;gap:10px;margin-top:10px;">{small}</div>
+  </div>
+""".format(href=big_href, label=esc(big_label), ac=AC, paper=PAPER,
+           small="".join(small)))
+
+    out.append(shell_close(3))
     return "".join(out)
 
 
@@ -508,7 +589,7 @@ def build_index(subjects, spots, oral):
   <div id="jixu" style="padding:22px 22px 0;scroll-margin-top:64px;">
     <div style="background:{ink};border-radius:12px;padding:18px;color:{paper};">
       <div style="font-family:{serif};font-size:17px;font-weight:900;margin-bottom:8px;">这个站怎么用</div>
-      <div style="font-size:13px;color:{border6};line-height:1.9;">笔试四科每科一长页，一个知识点一张速记卡，看完就在下面做题。做错的自动进错题本，隔天回来重做。<br><br>英语现场那条线不一样。讲解词不能只用眼睛看，得出声念，念到不看稿能起头。问答闪卡先自己答一遍再翻参考，答不上来的标出来。<br><br>进度存在你这台设备的浏览器里，不上传，也不用注册。想分享给朋友，把网址发过去就行，各自的进度互不打架。</div>
+      <div style="font-size:13px;color:{border6};line-height:1.9;">笔试四科一节一页，每节先看速记卡，看完就在下面做题，做完点下一节接着走。做错的自动进错题本，隔天回来重做。<br><br>英语现场那条线不一样。讲解词不能只用眼睛看，得出声念，念到不看稿能起头。问答闪卡先自己答一遍再翻参考，答不上来的标出来。<br><br>进度存在你这台设备的浏览器里，不上传，也不用注册。想分享给朋友，把网址发过去就行，各自的进度互不打架。</div>
     </div>
   </div>
 """.format(ink=INK, paper=PAPER, serif=SERIF, border6=BORDER6))
@@ -1271,6 +1352,9 @@ def main():
     write(os.path.join(OUTDIR, "index.html"), build_index(subjects, spots, oral))
     for s in subjects:
         write(os.path.join(OUTDIR, s["slug"], "index.html"), build_subject(s, subjects))
+        for i, p in enumerate(s["points"], 1):
+            write(os.path.join(OUTDIR, s["slug"], p["slug"], "index.html"),
+                  build_point(s, i, p, subjects))
     write(os.path.join(OUTDIR, "english", "index.html"), build_english(spots, oral))
     for i, sp in enumerate(spots):
         write(os.path.join(OUTDIR, "english", sp["slug"], "index.html"),
@@ -1310,7 +1394,7 @@ def main():
     n_pt = sum(len(s["points"]) for s in subjects)
     say("已生成 /daoyou/：%d 科 %d 个知识点 %d 题，%d 篇讲解词，%d 张闪卡，共 %d 页"
           % (len(subjects), n_pt, n_q, len(spots), len(oral["cards"]),
-             1 + len(subjects) + 1 + len(spots) + 6 + len(overview)))
+             1 + len(subjects) + n_pt + 1 + len(spots) + 6 + len(overview)))
     return 0
 
 
