@@ -40,7 +40,10 @@ function reasonOf(e) {
   if (e.code === 'BadOutput') { return 'bad_output'; }
   if (!e.status) { return 'network'; }        // fetch 直接抛，多半是出不去
   if (e.status === 401 || e.status === 403) { return 'auth'; }
-  if (e.status === 404) { return 'model'; }   // 接入点 ID 或模型名不对
+  // 方舟这两种都回 404，但要做的事不一样：一个是名字写错，一个是名字对但没开通
+  if (e.status === 404) {
+    return /NotOpen/i.test(e.code || '') ? 'model_not_open' : 'model_not_found';
+  }
   if (e.status === 429) { return 'quota'; }
   return 'upstream_' + e.status;
 }
