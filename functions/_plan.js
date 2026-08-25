@@ -164,10 +164,15 @@ export async function makePlan(input, opts) {
 
   const text = await res.text();
   if (!res.ok) {
-    let why = '';
-    try { why = (JSON.parse(text).error || {}).message || ''; } catch (e) { why = ''; }
+    let why = '', code = '';
+    try {
+      const e = JSON.parse(text).error || {};
+      why = e.message || '';
+      code = e.code || '';
+    } catch (e) { /* 方舟偶尔回非 JSON，下面用状态码兜底 */ }
     const err = new Error(why || `方舟返回 ${res.status}`);
     err.status = res.status;
+    err.code = code;
     throw err;
   }
 
@@ -176,6 +181,10 @@ export async function makePlan(input, opts) {
   const content = body && body.choices && body.choices[0]
     && body.choices[0].message && body.choices[0].message.content;
   const plan = validate(extractJson(content), catalog);
-  if (!plan) { throw new Error('模型给的顺序里没有一条落在站上的知识点上'); }
+  if (!plan) {
+    const err = new Error('模型给的顺序里没有一条落在站上的知识点上');
+    err.code = 'BadOutput';
+    throw err;
+  }
   return plan;
 }

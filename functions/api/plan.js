@@ -33,6 +33,17 @@ function limited(ip) {
   return false;
 }
 
+// 出事时给站长一个能查的线索，学生看到的仍然只有那句友好话
+function reasonOf(e) {
+  if (!e) { return 'unknown'; }
+  if (e.code === 'BadOutput') { return 'bad_output'; }
+  if (!e.status) { return 'network'; }        // fetch 直接抛，多半是出不去
+  if (e.status === 401 || e.status === 403) { return 'auth'; }
+  if (e.status === 404) { return 'model'; }   // 接入点 ID 或模型名不对
+  if (e.status === 429) { return 'quota'; }
+  return 'upstream_' + e.status;
+}
+
 function json(data, status) {
   return new Response(JSON.stringify(data), {
     status: status || 200,
@@ -77,9 +88,13 @@ export async function onRequestPost(context) {
     });
     return json({ plan: plan });
   } catch (e) {
-    // 上游的错不要原样吐给学生，日志里留着就行
-    console.log('plan failed:', e && e.message);
-    return json({ error: '这会儿排不出来，过一会儿再试，或者直接把报告截图发给方老师' }, 502);
+    // 上游的错不原样吐给学生，但要留一个粗粒度的 reason，不然线上出事只能靠猜。
+    // reason 只有这几个固定值，不含 key、不含模型返回的原文。
+    console.log('plan failed:', e && e.status, e && e.code, e && e.message);
+    return json({
+      error: '这会儿排不出来，过一会儿再试，或者直接把报告截图发给方老师',
+      reason: reasonOf(e),
+    }, 503);   // 注意别用 502：Cloudflare 会拿自己的纯文本错误页顶掉，JSON 到不了前端
   }
 }
 
