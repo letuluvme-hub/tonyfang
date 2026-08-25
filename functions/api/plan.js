@@ -1,0 +1,89 @@
+/* POST /api/plan —— 诊断报告底下那个「排一份两周补漏顺序」。
+ *
+ * Cloudflare Pages Function。这是全站第一个后端，加它的理由写在 _plan.js 顶上。
+ * 站点其余部分仍然是纯静态、无账号、无数据库，这个接口也不写任何存储。
+ *
+ * 环境变量在 Cloudflare Pages 控制台配，不进仓库：
+ *   ARK_API_KEY   火山方舟的 API Key
+ *   ARK_MODEL     推理接入点 ID（ep-xxxx）或模型 ID
+ *   ARK_BASE      可选，换区域或本地联调时才填，默认北京
+ *
+ * 没配 ARK_API_KEY 时返回 503 和一句人话，前端据此把按钮藏起来，
+ * 线上不会出现一个点了没反应的按钮。
+ */
+import { CATALOG } from '../_catalog.js';
+import { makePlan } from '../_plan.js';
+
+const MAX_BODY = 16 * 1024;      // 一份诊断快照撑死几 KB，超了就是有人在灌
+const WINDOW_MS = 60 * 1000;
+const PER_WINDOW = 3;            // 同一个 IP 一分钟最多三次
+
+// 一个进程内的粗糙限流。Workers 会起多个实例，所以它拦不住铁了心的人，
+// 挡的是手滑连点和顺手写的脚本。真被盯上要靠 Cloudflare 那边的速率规则。
+const hits = new Map();
+
+function limited(ip) {
+  const now = Date.now();
+  const rec = hits.get(ip) || [];
+  const live = rec.filter((t) => now - t < WINDOW_MS);
+  if (live.length >= PER_WINDOW) { return true; }
+  live.push(now);
+  hits.set(ip, live);
+  if (hits.size > 5000) { hits.clear(); }
+  return false;
+}
+
+function json(data, status) {
+  return new Response(JSON.stringify(data), {
+    status: status || 200,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+    },
+  });
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+
+  if (!env.ARK_API_KEY) {
+    return json({ error: '这个功能还没开通', configured: false }, 503);
+  }
+
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (limited(ip)) {
+    return json({ error: '歇一分钟再点，一分钟最多排三次' }, 429);
+  }
+
+  const raw = await request.text();
+  if (raw.length > MAX_BODY) {
+    return json({ error: '数据太大了' }, 413);
+  }
+
+  let input;
+  try { input = JSON.parse(raw); } catch (e) {
+    return json({ error: '数据格式不对' }, 400);
+  }
+  if (!input || typeof input !== 'object') {
+    return json({ error: '数据格式不对' }, 400);
+  }
+
+  try {
+    const plan = await makePlan(input, {
+      apiKey: env.ARK_API_KEY,
+      model: env.ARK_MODEL || 'doubao-seed-2-0-lite',
+      base: env.ARK_BASE || undefined,
+      catalog: CATALOG,
+    });
+    return json({ plan: plan });
+  } catch (e) {
+    // 上游的错不要原样吐给学生，日志里留着就行
+    console.log('plan failed:', e && e.message);
+    return json({ error: '这会儿排不出来，过一会儿再试，或者直接把报告截图发给方老师' }, 502);
+  }
+}
+
+// 探活：前端进页面时问一句「这功能开了吗」，没开就不显示按钮
+export async function onRequestGet(context) {
+  return json({ configured: !!context.env.ARK_API_KEY });
+}

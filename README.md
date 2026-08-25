@@ -250,6 +250,62 @@ python3 scripts/gen_css.py      # token 内联
 - **数学线四个埋点不在 `KNOWN` 里**（`q_answer` / `topic_done` / `diag_start` / `diag_done`），
   聚合时被整条丢掉，服务端一条数学数据都没留下。现在补进去了，`topic_done` 也加了一次性保护
 
+## 两周补漏顺序：站点出可选项，模型出顺序
+
+全站第一个后端，`functions/api/plan.js`，Cloudflare Pages Function。除它之外仍然是纯静态、
+无账号、无数据库。
+
+加它的理由是分工。讲题、批改、按遗忘曲线排错题，豆包爱学这类产品比静态页面强得多，
+那些不该重做。模型做不了的是「方拓站上有哪些章节、每节几道题、哪一节有人讲」，
+这份知识只在 `data/questions/` 和 `data/practice.json` 里。所以两边各出一半：
+
+| 谁 | 出什么 |
+|---|---|
+| 站点 | 候选知识点清单（`functions/_catalog.js`，由 `gen_math.py` 实算），以及每一步的落点 |
+| 模型 | 先补哪一节、后补哪一节、为什么这么排 |
+| 方老师 | 顺序对不对。页面上写明「模型排的，方老师没有过目」，末尾 CTA 是把顺序发给他 |
+
+**模型编出来的一律丢掉。** `_plan.js` 的 `validate()` 拿返回的每一步对着清单核一遍，
+topic 不在清单里就删掉，没有讲页的知识点 `learn` 强制改成 false。有效步数不足两条就整个
+不返回，宁可少一步也不给死链。
+
+```
+data/questions/*.json ─┐
+                       ├→ gen_math.py → functions/_catalog.js ─→ 提示词的候选清单
+data/practice.json ────┘                                     └→ validate() 的白名单
+```
+
+环境变量在 Cloudflare Pages 控制台配，**不进仓库**（`.dev.vars` 已列入 `.gitignore`）：
+
+| 变量 | 填什么 |
+|---|---|
+| `ARK_API_KEY` | 火山方舟的 API Key，在方舟控制台开通后拿 |
+| `ARK_MODEL` | 推理接入点 ID（`ep-` 开头）或模型 ID，不填默认 `doubao-seed-2-0-lite` |
+| `ARK_BASE` | 可选，换区域或本地联调才填，默认北京 |
+
+**没配 `ARK_API_KEY` 时接口回 `configured:false`，`assets/plan.js` 据此不渲染按钮**，
+线上不会出现一个点了没反应的按钮。诊断报告其余部分照旧。
+
+几条落地时定的规矩：
+
+- **不落库**。学生的作答记录一直在他自己浏览器里，按下按钮时才发一份匿名快照过去，
+  只有模块对错数和错题的知识点，没有姓名没有账号，接口不写任何存储
+- **限流**是进程内的粗糙版本，同一 IP 一分钟三次。Workers 会起多个实例，它挡的是手滑连点
+  和顺手写的脚本，真被盯上要去 Cloudflare 面板加速率规则
+- **上游的错不原样吐给学生**，日志里留着，页面上只说「这会儿排不出来，截图发给方老师」
+- 一次调用的提示词约 1700 字，请求体约 2 KB，按 `doubao-seed-2-0-lite` 的价钱算，
+  一次两三厘钱
+
+本地联调：
+
+```bash
+printf 'ARK_API_KEY=你的key\nARK_MODEL=ep-xxx\n' > .dev.vars   # 不会进仓库
+npx wrangler pages dev . --compatibility-date=2026-08-20
+```
+
+`functions/_plan.js` 只放纯逻辑、不碰 Request/Response，就是为了能在 node 里直接测，
+不用起 wrangler 也能验证提示词、JSON 抽取和白名单校验。
+
 ## 学在 /lianxi/，测在 /math/，用知识点缝起来
 
 同一个二次根式，`/lianxi/math-radicals` 是「3 条考点回顾 + 3 道例题带分步解答 + 易错 +

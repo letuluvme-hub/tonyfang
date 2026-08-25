@@ -15,3 +15,11 @@ assets/fonts/src/
 .design-home-app/shot-*.png
 .design-daoyou/*.html
 !.design-daoyou/*.dc.html
+
+# 本地联调 Cloudflare Pages Functions 时放环境变量的地方（含火山方舟 API Key）。
+# 线上的值在 Cloudflare Pages 控制台配，这个文件一律不进仓库。
+.dev.vars
+.dev.vars.*
+
+# wrangler pages dev 的本地缓存
+.wrangler/

@@ -585,10 +585,19 @@ var FT_DIAG_IDS = ["rad-001", "rad-003", "rad-006", "eqap-001", "eqap-003", "eqa
       '</div><div style="margin-top:12px;font-size:12px;color:#8B8578;line-height:1.7;">截图保存这份报告，发给家长或同学都行。</div></div>';
     var again = document.getElementById('ft-diag-redo');
     if (again) { again.onclick = reset; }
+    // 报告说哪块弱，补漏顺序说接下来两周先做哪一节。后端没开通就什么都不加。
+    if (window.__ftPlan) {
+      var host = {};
+      Object.keys(byMod).forEach(function (m) {
+        host[m] = { right: byMod[m][1], total: byMod[m][0] };
+      });
+      window.__ftPlan.mount(box.firstChild, host);
+    }
     if (fresh) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   }
 })();
 </script>
+<script src="../../assets/plan.js" defer></script>
 
   <div id="wechat" style="scroll-margin-top:64px;background:#26251F;padding:34px 22px;text-align:center;position:relative;overflow:hidden;margin-top:28px;">
     <div style="position:relative;">

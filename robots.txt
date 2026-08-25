@@ -33,5 +33,7 @@ Disallow: /CLAUDE.md
 Disallow: /design.md
 Disallow: /skills-lock.json
 Disallow: /.gitignore
+# 补漏顺序那个接口，只接 POST，没有可索引的内容
+Disallow: /api/
 
 Sitemap: https://fangtuo.top/sitemap.xml

@@ -74,6 +74,20 @@ python3 scripts/gen_fonts.py             # 然后再跑一次 gen_css.py
 python3 scripts/gen_sitemap.py
 ```
 
+### 站上有个后端了
+
+`functions/` 下是 Cloudflare Pages Functions，目前只有 `/api/plan`（诊断报告底下的两周补漏
+顺序，调火山方舟的豆包大模型）。**除它之外全站仍然是纯静态、无账号、无数据库。**
+
+- API Key 在 Cloudflare Pages 控制台的环境变量里，`ARK_API_KEY` / `ARK_MODEL`。
+  **任何情况下都不要把 key 写进仓库**，本地联调用 `.dev.vars`，它在 `.gitignore` 里
+- 没配 key 时接口回 `configured:false`，前端不渲染按钮，页面看起来跟以前一样
+- `functions/_catalog.js` 由 `gen_math.py` 生成，改题库或 `data/practice.json` 后要重跑，
+  否则模型拿到的候选知识点是旧的
+- 加了 `functions/` 之后 Pages 每次部署会多一步打包。**打包失败会让整次部署失败**，
+  静态页面也一起上不去，所以改完这个目录，第 4 步的 `curl` 除了看页面，
+  还要看 `curl -sS https://fangtuo.top/api/plan` 有没有回 JSON
+
 详细的内容格式、页面分工、SEO 等见 README.md。
 
 ## 改完就上线（站长长期授权，不用每次问）
@@ -159,6 +173,7 @@ git push origin <功能分支>:claude/tonyfang-top-deployment-j1ogbk
 | 参禅公案 `data/chan.json` | `python3 scripts/gen_chan.py`（连带 css；页面不进 sitemap） |
 | 只改固定页面 | `python3 scripts/gen_sitemap.py` |
 | 样式 `assets/*.css` | `python3 scripts/gen_css.py` |
+| 后端 `functions/` | `npx wrangler pages dev . --compatibility-date=2026-08-20` 起本地跑一遍，`node` 直接测 `functions/_plan.js` 的纯逻辑 |
 | 新增中文标题 | `python3 scripts/check_font_coverage.py`（见下面「标题字体缺字」） |
 | 面向读者的中文 | `python3 .claude/skills/human-writing/scripts/check_prose.py` |
 | 版式或交互 | 起本地服务用 Playwright 过一遍，320 / 375px 逐元素无横向溢出，关掉 JS 内容仍可读，控制台无报错 |

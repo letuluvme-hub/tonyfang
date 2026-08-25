@@ -840,6 +840,14 @@ var FT_DIAG_IDS = {idlist};
       '</div><div style="margin-top:12px;font-size:12px;color:#8B8578;line-height:1.7;">截图保存这份报告，发给家长或同学都行。</div></div>';
     var again = document.getElementById('ft-diag-redo');
     if (again) {{ again.onclick = reset; }}
+    // 报告说哪块弱，补漏顺序说接下来两周先做哪一节。后端没开通就什么都不加。
+    if (window.__ftPlan) {{
+      var host = {{}};
+      Object.keys(byMod).forEach(function (m) {{
+        host[m] = {{ right: byMod[m][1], total: byMod[m][0] }};
+      }});
+      window.__ftPlan.mount(box.firstChild, host);
+    }}
     if (fresh) {{ box.scrollIntoView({{ behavior: 'smooth', block: 'start' }}); }}
   }}
 }})();
@@ -848,9 +856,52 @@ var FT_DIAG_IDS = {idlist};
            modmap=json.dumps({q["id"]: module_of[q["id"]] for q in qs}, ensure_ascii=False),
            idlist=json.dumps([q["id"] for q in qs], ensure_ascii=False),
            order=json.dumps(MODULES, ensure_ascii=False))
+    # plan.js 只发诊断卷这一页，其余 /math/ 页面用不到
+    html += '<script src="../../assets/plan.js" defer></script>\n'
     html += tail(2, "报告看完不知道怎么转化？",
                  "把报告截图发我，免费给一份补漏顺序")
     return html
+
+
+# ——————————————————————— 给后端的知识点清单 ———————————————————————
+# functions/api/plan.js 要拿这份清单去约束模型：补漏顺序里出现的知识点必须是站上
+# 真有的，不许它编。清单从题库和 data/practice.json 实算，加题加材料自动跟着变，
+# 后端一行不用改。文件名下划线开头，Cloudflare Pages 不会把它当成路由。
+
+CATALOG = os.path.join(ROOT, "functions", "_catalog.js")
+
+
+def build_catalog(topics, learn):
+    out = []
+    for t in topics:
+        diffs = {}
+        for q in t["questions"]:
+            diffs[DIFF_NAME[q["difficulty"]]] = diffs.get(DIFF_NAME[q["difficulty"]], 0) + 1
+        mine = learn.get(t["topic"], [])
+        out.append({
+            "topic": t["topic"],
+            "title": t["title"],
+            "module": t["module"],
+            "desc": t["desc"],
+            "n": len(t["questions"]),
+            "diff": diffs,
+            "tags": sorted({tg for q in t["questions"] for tg in q.get("tags", [])}),
+            "learn": [{"slug": m["slug"], "point": m["point"] or m["navTitle"]} for m in mine],
+        })
+    return out
+
+
+def write_catalog(topics, learn):
+    data = {
+        "modules": MODULES,
+        "topics": build_catalog(topics, learn),
+        "diagIds": [q["id"] for q in pick_diagnostic(topics)],
+    }
+    write(CATALOG,
+          "// 由 scripts/gen_math.py 生成，勿手改。改题库或 data/practice.json 后重跑。\n"
+          "export const CATALOG = %s;\n"
+          % json.dumps(data, ensure_ascii=False, indent=2))
+    return len(data["topics"])
 
 
 # ——————————————————————— 自查 ———————————————————————
@@ -972,6 +1023,7 @@ def main():
           build_index(topics, [q["id"] for q in pick_diagnostic(topics)]))
     write(os.path.join(OUTDIR, "review", "index.html"), build_review(learn))
     write(os.path.join(OUTDIR, "diagnostic", "index.html"), build_diagnostic(topics))
+    n_cat = write_catalog(topics, learn)
 
     total = sum(len(t["questions"]) for t in topics)
     kinds = {}
@@ -980,6 +1032,7 @@ def main():
             kinds[q["type"]] = kinds.get(q["type"], 0) + 1
     tb = write_power_table(topics)
     print("生成 %d 个知识点页 + 首页/错题本/诊断卷" % len(topics))
+    print("functions/_catalog.js：%d 个知识点，诊断卷 %d 题" % (n_cat, len(pick_diagnostic(topics))))
     print("题库：%d 题 %s" % (total, kinds))
     print("战力满分权重 %.1f，一分 = %.4f 权重；段位门槛 %s"
           % (tb["max"], tb["max"] / 1000.0,
