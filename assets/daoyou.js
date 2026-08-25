@@ -155,6 +155,40 @@
       if (st.done) { num.textContent = st.done + '/' + total + ' 题'; bar.style.width = Math.round(st.done / total * 100) + '%'; }
       if (st.done >= total) { bar.style.background = '#2E7D5B'; }
     });
+
+    /* 科目目录页上每一节的卡片 */
+    $$('.dy-pt').forEach(function (card) {
+      var pt = card.getAttribute('data-point'), total = +card.getAttribute('data-total');
+      if (!total || !prog[pt]) { return; }
+      var done = count(prog[pt].done), ok = count(prog[pt].correct);
+      if (!done) { return; }
+      var bar = $('.dy-pt-bar', card), meta = $('.dy-pt-meta', card);
+      if (bar) {
+        bar.style.width = Math.round(done / total * 100) + '%';
+        if (done >= total && ok >= total) { bar.style.background = '#2E7D5B'; }
+      }
+      if (meta) { meta.textContent = done + '/' + total + ' 题 · 对 ' + ok; }
+    });
+
+    /* 知识点页顶上的本节进度 */
+    var pp = $('.dy-point-prog');
+    if (pp) {
+      var ppt = pp.getAttribute('data-point'), ptotal = +pp.getAttribute('data-total');
+      var pdone = prog[ppt] ? count(prog[ppt].done) : 0;
+      var pok = prog[ppt] ? count(prog[ppt].correct) : 0;
+      if (pdone) {
+        pp.style.display = '';
+        pp.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:baseline;' +
+          'margin-bottom:9px;gap:10px;"><span style="font-size:13px;color:#6E6A62;">本节进度</span>' +
+          '<span style="font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#26251F;' +
+          'font-weight:700;">' + pdone + ' / ' + ptotal + ' 题</span></div>' +
+          '<div style="height:5px;background:#ECE8DF;border-radius:99px;overflow:hidden;">' +
+          '<span style="display:block;height:100%;width:' + Math.round(pdone / ptotal * 100) +
+          '%;background:' + (pdone >= ptotal ? '#2E7D5B' : '#2B6D7C') + ';"></span></div>' +
+          '<div style="font-size:12px;color:#A9A296;line-height:1.7;margin-top:9px;">做对 ' +
+          pok + ' 道。' + (pdone - pok ? '错的都收在错题本里了。' : '') + '</div>';
+      }
+    }
   }
   paintProgress();
 
@@ -168,7 +202,7 @@
       }
     });
     if (last) {
-      resume.setAttribute('href', '/daoyou/' + last.su + '/#' + last.pu);
+      resume.setAttribute('href', '/daoyou/' + last.su + '/' + last.pu + '/');
       resume.style.display = '';
       resume.textContent = '继续 ' + last.p;
     }
@@ -757,7 +791,7 @@
         h += '<div style="' + CARD + 'margin-bottom:12px;"><div style="font-size:12px;color:#8B8578;margin-bottom:10px;">错得最多的几节</div>';
         weak.forEach(function (p2) {
           var b = r.byPoint[p2];
-          h += '<a href="/daoyou/' + b.su + '/#' + b.pu + '" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid #ECE8DF;">' +
+          h += '<a href="/daoyou/' + b.su + '/' + b.pu + '/" style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 0;border-top:1px solid #ECE8DF;">' +
             '<span style="font-size:13.5px;color:#3F3D36;">' + esc(p2) + '</span>' +
             '<span style="flex-shrink:0;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#B5442E;">错 ' + b.n + ' 题</span></a>';
         });
@@ -910,7 +944,7 @@
         weak.forEach(function (pu) {
           var m = pointMeta[pu];
           h += row(m.name, didByPoint[pu], totByPoint[pu], okByPoint[pu] || 0,
-                   '/daoyou/' + m.su + '/#' + pu);
+                   '/daoyou/' + m.su + '/' + pu + '/');
         });
         h += '</div>';
       }
@@ -923,7 +957,7 @@
           '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
           untouched.slice(0, 24).map(function (pu) {
             var m = pointMeta[pu];
-            return '<a href="/daoyou/' + m.su + '/#' + pu + '" style="font-size:12px;line-height:1;padding:6px 10px;' +
+            return '<a href="/daoyou/' + m.su + '/' + pu + '/" style="font-size:12px;line-height:1;padding:6px 10px;' +
               'border-radius:999px;border:1px solid #E6E2D8;background:#FFFFFF;color:#6E6A62;">' + esc(m.name) + '</a>';
           }).join('') +
           (untouched.length > 24 ? '<span style="font-size:12px;color:#A9A296;padding:6px 4px;">还有 ' + (untouched.length - 24) + ' 节</span>' : '') +

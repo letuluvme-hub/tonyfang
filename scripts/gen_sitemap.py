@@ -95,6 +95,9 @@ def daoyou_pages():
         d = json.loads(io.open(path, encoding="utf-8").read())
         out.append(("daoyou/%s/index.html" % d["slug"],
                     "/daoyou/%s/" % d["slug"], "monthly", "0.8"))
+        for p in d["points"]:
+            out.append(("daoyou/%s/%s/index.html" % (d["slug"], p["slug"]),
+                        "/daoyou/%s/%s/" % (d["slug"], p["slug"]), "monthly", "0.7"))
     for path in sorted(glob.glob(os.path.join(ddir, "spots/*.json"))):
         d = json.loads(io.open(path, encoding="utf-8").read())
         out.append(("daoyou/english/%s/index.html" % d["slug"],
