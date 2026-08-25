@@ -5,7 +5,8 @@
  *
  * 环境变量在 Cloudflare Pages 控制台配，不进仓库：
  *   ARK_API_KEY   火山方舟的 API Key
- *   ARK_MODEL     推理接入点 ID（ep-xxxx）或模型 ID
+ *   ARK_MODEL     推理接入点 ID（ep-xxxx）或模型 ID。**必填，没有默认值**，
+ *                 见下面 onRequestPost 里那段注释
  *   ARK_BASE      可选，换区域或本地联调时才填，默认北京
  *
  * 没配 ARK_API_KEY 时返回 503 和一句人话，前端据此把按钮藏起来，
@@ -57,7 +58,9 @@ function json(data, status) {
 export async function onRequestPost(context) {
   const { request, env } = context;
 
-  if (!env.ARK_API_KEY) {
+  // ARK_MODEL 不给默认值。第一次上线时它没配，代码拿一个猜的模型名去调，
+  // 方舟回 404，页面上是一个点了就报错的按钮。宁可按钮不出现，也不猜。
+  if (!env.ARK_API_KEY || !env.ARK_MODEL) {
     return json({ error: '这个功能还没开通', configured: false }, 503);
   }
 
@@ -82,7 +85,7 @@ export async function onRequestPost(context) {
   try {
     const plan = await makePlan(input, {
       apiKey: env.ARK_API_KEY,
-      model: env.ARK_MODEL || 'doubao-seed-2-0-lite',
+      model: env.ARK_MODEL,
       base: env.ARK_BASE || undefined,
       catalog: CATALOG,
     });
@@ -105,7 +108,7 @@ export async function onRequestPost(context) {
 export async function onRequestGet(context) {
   const env = context.env;
   return json({
-    configured: !!env.ARK_API_KEY,
+    configured: !!(env.ARK_API_KEY && env.ARK_MODEL),
     has: { key: !!env.ARK_API_KEY, model: !!env.ARK_MODEL },
   });
 }

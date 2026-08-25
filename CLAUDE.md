@@ -81,7 +81,8 @@ python3 scripts/gen_sitemap.py
 
 - API Key 在 Cloudflare Pages 控制台的环境变量里，`ARK_API_KEY` / `ARK_MODEL`。
   **任何情况下都不要把 key 写进仓库**，本地联调用 `.dev.vars`，它在 `.gitignore` 里
-- 没配 key 时接口回 `configured:false`，前端不渲染按钮，页面看起来跟以前一样
+- `ARK_API_KEY` 和 `ARK_MODEL` 少一个，接口就回 `configured:false`，前端不渲染按钮，
+  页面看起来跟以前一样。**`ARK_MODEL` 没有默认值**，理由见 README
 - `functions/_catalog.js` 由 `gen_math.py` 生成，改题库或 `data/practice.json` 后要重跑，
   否则模型拿到的候选知识点是旧的
 - 加了 `functions/` 之后 Pages 每次部署会多一步打包。**打包失败会让整次部署失败**，
