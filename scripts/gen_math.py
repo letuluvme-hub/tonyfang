@@ -219,6 +219,49 @@ def tail(depth, title, sub):
 """.format(up=up, wx=WX, title=title, sub=sub)
 
 
+# ——————————————————————— 讲在哪 ———————————————————————
+# 讲在 /lianxi/，题在这里。配对写在 data/practice.json 的 tiku 字段一处，
+# 正向（学完去测）由 gen_practice.py 渲染，反向（先看讲）读同一份注册表。
+# 一个知识点可能有不止一份讲（几何下面挂着全等三角形和圆与切线两份）。
+
+def learn_pages():
+    """知识点 slug -> [{slug, navTitle, point}]，按注册表顺序。"""
+    reg = os.path.join(ROOT, "data", "practice.json")
+    if not os.path.exists(reg):
+        return {}
+    items = json.loads(read(reg)).get("items", [])
+    out = {}
+    for it in items:
+        ref = it.get("tiku")
+        if not ref:
+            continue
+        out.setdefault(ref["topic"], []).append(
+            {"slug": it["slug"], "navTitle": it.get("navTitle") or it["title"],
+             "point": it.get("point", "")})
+    return out
+
+
+def learn_card(mine):
+    """知识点页顶上那张「先看讲」卡。没有对应材料的知识点不出这张卡。"""
+    if not mine:
+        return ""
+    rows = []
+    for k, m in enumerate(mine):
+        top = "border-top:1px solid #E4D8C4;" if k else ""
+        rows.append(
+            '<a href="/lianxi/%s.html" data-cta="tiku-lianxi" style="display:flex;gap:10px;'
+            'align-items:baseline;padding:9px 0;%s">'
+            '<span style="flex:1;min-width:0;font-size:14px;font-weight:700;color:#26251F;">%s</span>'
+            '<span style="flex-shrink:0;color:#B0A99B;font-size:13px;">→</span></a>'
+            % (esc(m["slug"]), top, esc(m["point"] or m["navTitle"])))
+    return """
+    <div style="background:#FFFFFF;border:1px solid #DCC9AE;border-radius:10px;padding:14px 16px;margin:0 0 14px;">
+      <div style="font-family:monospace;font-size:10.5px;letter-spacing:2px;color:#A8763E;margin-bottom:2px;">还没学过？先看这里</div>
+      <div style="font-size:12.5px;color:#6E6A62;line-height:1.7;margin-bottom:4px;">考点回顾、例题的分步解答和易错点都在讲的那页，看完再回来做题。</div>
+{rows}
+    </div>""".format(rows="\n".join("      " + r for r in rows))
+
+
 # ——————————————————————— 题目卡片 ———————————————————————
 
 def question_card(q, seq):
@@ -293,7 +336,7 @@ def topic_jsonld(t):
         data, ensure_ascii=False, separators=(",", ":"))
 
 
-def build_topic_page(t, prev_t, next_t):
+def build_topic_page(t, prev_t, next_t, learn=None):
     title = "上海中考数学练习：%s — 方拓工作室" % t["title"]
     desc = "%s。%d 道例题逐题练，每题附分步解析，可在线作答并自动收集错题。免费、无需注册。" % (
         t["desc"], len(t["questions"]))
@@ -342,6 +385,7 @@ def build_topic_page(t, prev_t, next_t):
   </div>
 
   <div class="ft-questions" style="padding:0 22px 8px;">
+{learn}
     <div style="background:#F5EDE2;border:1px solid #E4D8C4;border-radius:10px;padding:12px 14px;margin:0 0 18px;font-size:13px;color:#6E6A62;line-height:1.75;">
       先自己做，再对答案。做错的题会自动进<a href="/math/review/" style="color:#A8763E;font-weight:700;">错题本</a>，过几天回来重做一遍。
     </div>
@@ -350,7 +394,8 @@ def build_topic_page(t, prev_t, next_t):
 
   <div style="display:flex;justify-content:space-between;padding:10px 22px 4px;">{nav}</div>
 """.format(module=esc(t["module"]), title=esc(t["title"]), desc=esc(t["desc"]),
-           chips=chips, cards="".join(cards), nav="".join(nav))
+           chips=chips, cards="".join(cards), nav="".join(nav),
+           learn=learn_card((learn or {}).get(t["topic"], [])))
     html += tail(2, "%s这块还没摸透？" % t["title"],
                  "带上最近的卷子，免费帮你看一次丢分点")
     return html
@@ -503,7 +548,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 # ——————————————————————— 错题本 ———————————————————————
 
-def build_review():
+def build_review(learn=None):
     title = "我的错题本 — 上海中考数学练习"
     desc = "做错的题自动收在这里，随时重做。"
     html = head(title, desc, BASE + "/math/review/", 2,
@@ -527,6 +572,8 @@ def build_review():
   </div>
 
 <script>
+// 哪个知识点有人讲，由 data/practice.json 的 tiku 字段倒推，见 gen_math.learn_pages()
+var FT_LEARN = @@LEARN@@;
 (function () {
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }
   var wrong = read('ft_wrongbook');
@@ -553,6 +600,17 @@ def build_review():
     h.setAttribute('style', "font-family:'Noto Serif SC',serif;font-size:16px;font-weight:900;margin:22px 0 10px;");
     h.textContent = name + '（' + byTopic[name].length + '）';
     list.appendChild(h);
+    // 这一节有人讲就给条回路。同一道错了两三遍，多半不是手生，是这一节没学透。
+    var mine = FT_LEARN[byTopic[name][0][1].topic] || [];
+    if (mine.length) {
+      var back = document.createElement('div');
+      back.setAttribute('style', 'margin:-4px 0 10px;font-size:12.5px;color:#8B8578;line-height:1.7;');
+      back.innerHTML = '还错着就回去看一遍讲：' + mine.map(function (m) {
+        return '<a href="/lianxi/' + m.slug + '.html" data-cta="review-lianxi" ' +
+          'style="color:#A8763E;font-weight:700;">' + m.point + '</a>';
+      }).join('、');
+      list.appendChild(back);
+    }
     byTopic[name].forEach(function (pair) {
       var w = pair[1];
       var a = document.createElement('a');
@@ -569,6 +627,9 @@ def build_review():
 })();
 </script>
 """
+    html = html.replace("@@LEARN@@", json.dumps(
+        {k: [{"slug": m["slug"], "point": m["point"] or m["navTitle"]} for m in v]
+         for k, v in (learn or {}).items()}, ensure_ascii=False))
     html += tail(2, "错题总是重复犯？",
                  "带上错题本，免费帮你看一次")
     return html
@@ -895,16 +956,21 @@ def main():
         return 1
 
     problems = audit(topics)
+    learn = learn_pages()
+    unknown = [k for k in learn if k not in {t["topic"] for t in topics}]
+    if unknown:
+        problems.append("data/practice.json 的 tiku 指向不存在的知识点：%s"
+                        % "、".join(sorted(unknown)))
 
     for i, t in enumerate(topics):
         prev_t = topics[i - 1] if i else None
         next_t = topics[i + 1] if i + 1 < len(topics) else None
         write(os.path.join(OUTDIR, t["topic"], "index.html"),
-              build_topic_page(t, prev_t, next_t))
+              build_topic_page(t, prev_t, next_t, learn))
 
     write(os.path.join(OUTDIR, "index.html"),
           build_index(topics, [q["id"] for q in pick_diagnostic(topics)]))
-    write(os.path.join(OUTDIR, "review", "index.html"), build_review())
+    write(os.path.join(OUTDIR, "review", "index.html"), build_review(learn))
     write(os.path.join(OUTDIR, "diagnostic", "index.html"), build_diagnostic(topics))
 
     total = sum(len(t["questions"]) for t in topics)

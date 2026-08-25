@@ -725,6 +725,33 @@ def build_ld(it):
     return json.dumps(ld, ensure_ascii=False, separators=(",", ":"))
 
 
+# ── 学完一节，去测这一节 ──────────────────────────────────────────────
+# 讲在 /lianxi/，题在 /math/，同一个知识点两边各有一页，原来互不相认：
+# 学完二次根式的人不知道题库里还有 8 道，做题库做错的人不知道讲在哪。
+# 配对只写在 data/practice.json 的 tiku 字段一处，两个方向都从它倒推
+# （反向由 gen_math.py 读同一份注册表）。
+
+def build_tiku_card(it, topics):
+    """数学材料末尾那张「去测这一节」卡。没挂 tiku 的材料不出这张卡。"""
+    ref = it.get("tiku")
+    if not ref:
+        return ""
+    title, n = topics[ref["topic"]]
+    return """
+  <a href="/math/{topic}/" data-cta="lianxi-tiku" style="display:block;background:var(--color-white);border:1px solid var(--color-tutoring-border);border-radius:12px;padding:16px 18px;margin:26px 0 4px;">
+    <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:2px;color:var(--color-tutoring);margin-bottom:5px;">讲完了，测一测</div>
+    <div style="display:flex;align-items:baseline;gap:10px;">
+      <span style="flex:1;min-width:0;font-family:{display};font-size:17px;font-weight:900;color:var(--color-ink);">{title}</span>
+      <span style="flex-shrink:0;font-family:var(--font-mono);font-size:10.5px;color:var(--color-muted-3);">{n} 题</span>
+      <span style="flex-shrink:0;color:var(--color-muted-5);font-size:13px;">→</span>
+    </div>
+    <div style="font-size:12.5px;color:var(--color-muted);line-height:1.7;margin-top:6px;">{why}</div>
+    <div style="font-size:11.5px;color:var(--color-muted-3);line-height:1.7;margin-top:8px;">题库里填了答案当场判对错，做错的自动进错题本。在这边做过的题也算数，不用做两遍。</div>
+  </a>
+""".format(topic=esc(ref["topic"]), title=esc(title), n=n,
+           why=esc(ref["why"]), display=DISPLAY)
+
+
 def render(it, subjects, items):
     sub = next(s for s in subjects if s["slug"] == it["subject"])
     mine = [p for p in items if p["subject"] == it["subject"]]
@@ -755,6 +782,7 @@ def render(it, subjects, items):
         title=attr(it["title"]), desc=attr(it["summary"]), kw=attr(kw),
         base=BASE, slug=it["slug"], ld=build_ld(it), crumb=crumb(it, sub),
     )
+    body += build_tiku_card(it, bank_topics())
     nav = series_card(it, sub, mine) + "\n" + prev_next(it, mine) + "\n"
     # 朗读模块只发给英语页：兜底音源是英文词典接口，中文材料用不上
     extra_js = ('<script src="../assets/tts.js" defer></script>\n'
@@ -1136,6 +1164,33 @@ def load_bank():
     return [(m, sum(n for _, _, n in mods[m]), mods[m]) for m in order]
 
 
+def bank_topics():
+    """知识点 slug -> (标题, 题数)。学材料末尾那张「去测这一节」卡要报题数。"""
+    import glob
+
+    out = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "data", "questions", "*.json"))):
+        with open(f, encoding="utf-8") as fh:
+            d = json.load(fh)
+        topic = d.get("topic") or os.path.splitext(os.path.basename(f))[0]
+        out[topic] = (d.get("title", topic), len(d.get("questions", [])))
+    return out
+
+
+def diag_size():
+    """诊断卷题数和大致用时。题数由 gen_math.pick_diagnostic() 实挑，加题会变。
+
+    上面 TIKU_START 那段注释记着一次教训：首页的题库数字写死在脚本里，题库涨了
+    一轮首页没跟上，没有一处会报错。诊断卷这个 20 是同一个坑的第二次，
+    2026-08-25 一并改成实算。用时按每题一分半估，取整到五分钟。
+    """
+    sys.path.insert(0, os.path.join(ROOT, "scripts"))
+    import gen_math  # noqa: E402  只借它的挑题规则，不生成任何页面
+
+    n = len(gen_math.pick_diagnostic(gen_math.load_topics()))
+    return n, max(5, int(round(n * 1.3 / 5.0)) * 5)
+
+
 def build_tiku():
     """首页「题库」标签。诊断卷入口 + 按考纲模块的知识点表 + 错题本。
 
@@ -1154,7 +1209,7 @@ def build_tiku():
     out.append('      <div style="font-family:%s;font-size:20px;font-weight:900;line-height:1.35;'
                'margin-bottom:3px;">数学诊断卷</div>' % DISPLAY)
     out.append('      <div style="font-size:12.5px;color:var(--color-border-6);line-height:1.6;">'
-               '20 题约 25 分钟，交卷就知道哪几块薄弱</div>')
+               '%d 题约 %d 分钟，交卷就知道哪几块薄弱</div>' % diag_size())
     out.append("    </a>")
 
     out.append('    <div style="display:flex;align-items:baseline;justify-content:space-between;'
@@ -1508,8 +1563,18 @@ def main():
     full = read(LLMS_FULL)
     subj_slugs = {s["slug"] for s in subjects}
     post_slugs = {p["slug"] for p in json.loads(read(os.path.join(ROOT, "data/posts.json")))["posts"]}
+    topic_slugs = set(bank_topics())
     for s in missing_cards:
         warn.append("博客 %s 收不到「照着练」卡" % s)
+
+    # 首页「怎么用」第一步那句是手写的，不在任何生成标记里，改诊断卷题数时
+    # 很容易漏掉。这里比一次，对不上就报出来。
+    dn, dm = diag_size()
+    want = "%d 题约 %d 分钟" % (dn, dm)
+    home = read(HOME)
+    for bad in re.findall(r"\d+ 题约 \d+ 分钟", home):
+        if bad != want:
+            warn.append("index.html 里「%s」跟诊断卷对不上，现在是 %s" % (bad, want))
 
     for it in items:
         who = it["slug"]
@@ -1520,6 +1585,14 @@ def main():
             warn.append("%s 缺 method（该配哪篇方法文章）" % who)
         elif m["slug"] not in post_slugs:
             warn.append("%s 的 method 指向不存在的文章 /blog/%s" % (who, m["slug"]))
+        # tiku 是选填的，只有数学材料在题库里有对应知识点；填了就必须指得中。
+        t = it.get("tiku")
+        if t and t["topic"] not in topic_slugs:
+            warn.append("%s 的 tiku 指向不存在的知识点 /math/%s/" % (who, t["topic"]))
+        if t and not t.get("why"):
+            warn.append("%s 的 tiku 缺 why（卡片上那句说明）" % who)
+        if it["subject"] == "math" and not t:
+            warn.append("%s 是数学材料却没挂 tiku，学完这一节没有去处" % who)
         if not it.get("summary"):
             warn.append("%s 缺 summary（llms.txt 要用）" % who)
         if "/lianxi/%s" % it["slug"] not in full:

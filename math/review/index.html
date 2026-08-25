@@ -273,6 +273,8 @@ button:disabled{cursor:default;opacity:.85;}
   </div>
 
 <script>
+// 哪个知识点有人讲，由 data/practice.json 的 tiku 字段倒推，见 gen_math.learn_pages()
+var FT_LEARN = {"quadratic": [{"slug": "math-quadratic-max", "point": "二次函数"}], "similarity": [{"slug": "math-similar-triangles", "point": "相似三角形"}], "geometry": [{"slug": "math-circle-tangent", "point": "圆与切线"}, {"slug": "math-congruent-tri", "point": "全等三角形"}], "algebra": [{"slug": "math-quadratic-equation", "point": "一元二次方程"}], "trigonometry": [{"slug": "math-trig-ratio", "point": "锐角三角比"}], "statistics": [{"slug": "math-statistics", "point": "统计与概率"}], "radicals": [{"slug": "math-radicals", "point": "二次根式"}]};
 (function () {
   function read(k) { try { return JSON.parse(localStorage.getItem(k) || '{}'); } catch (e) { return {}; } }
   var wrong = read('ft_wrongbook');
@@ -299,6 +301,17 @@ button:disabled{cursor:default;opacity:.85;}
     h.setAttribute('style', "font-family:'Noto Serif SC',serif;font-size:16px;font-weight:900;margin:22px 0 10px;");
     h.textContent = name + '（' + byTopic[name].length + '）';
     list.appendChild(h);
+    // 这一节有人讲就给条回路。同一道错了两三遍，多半不是手生，是这一节没学透。
+    var mine = FT_LEARN[byTopic[name][0][1].topic] || [];
+    if (mine.length) {
+      var back = document.createElement('div');
+      back.setAttribute('style', 'margin:-4px 0 10px;font-size:12.5px;color:#8B8578;line-height:1.7;');
+      back.innerHTML = '还错着就回去看一遍讲：' + mine.map(function (m) {
+        return '<a href="/lianxi/' + m.slug + '.html" data-cta="review-lianxi" ' +
+          'style="color:#A8763E;font-weight:700;">' + m.point + '</a>';
+      }).join('、');
+      list.appendChild(back);
+    }
     byTopic[name].forEach(function (pair) {
       var w = pair[1];
       var a = document.createElement('a');
