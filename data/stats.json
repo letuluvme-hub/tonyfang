@@ -170,16 +170,21 @@
    "wechat_view": 4
   },
   "2026-08-25": {
+   "pv": 5,
+   "scroll_50": 3,
+   "scroll_90": 3
+  },
+  "2026-08-26": {
    "pv": 1
   }
  },
  "devices": {
-  "d": 79,
-  "m": 81
+  "d": 80,
+  "m": 82
  },
- "lastPoll": 1787641221,
+ "lastPoll": 1787675383,
  "pages": {
-  "/": 197,
+  "/": 198,
   "/about": 1,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
@@ -206,12 +211,12 @@
   "/blog/zhongkao-2026-physics-questions": 5,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
-  "/daoyou/": 3,
+  "/daoyou/": 4,
   "/daoyou/english/": 1,
-  "/daoyou/jichu/": 1,
+  "/daoyou/jichu/": 2,
   "/daoyou/oral/": 1,
   "/daoyou/shanghai/": 1,
-  "/daoyou/zhengce/": 1,
+  "/daoyou/zhengce/": 3,
   "/lianxi/": 3,
   "/lianxi/en-esports-captain": 4,
   "/lianxi/en-running-shoes": 1,
@@ -244,17 +249,17 @@
  "referrers": {
   "bing.com": 4,
   "cn.bing.com": 13,
-  "fangtuo.top": 145,
+  "fangtuo.top": 148,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "IBMmCVQp3MMi"
+  "gElUcSOwLBYA"
  ],
  "sources": {
-  "direct": 219,
-  "internal": 145,
+  "direct": 221,
+  "internal": 148,
   "search:Bing": 18,
   "search:Google": 1,
   "social:微信": 7
@@ -265,19 +270,19 @@
   "blog_click": 43,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 390,
-  "scroll_50": 85,
-  "scroll_90": 43,
+  "pv": 395,
+  "scroll_50": 88,
+  "scroll_90": 46,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
   "wechat_view": 85,
   "word_tap": 1
  },
- "updatedAt": "2026-08-25 21:13",
+ "updatedAt": "2026-08-26 03:00",
  "visits": {
   "new": 91,
-  "ret": 69,
-  "total": 160
+  "ret": 71,
+  "total": 162
  }
 }
