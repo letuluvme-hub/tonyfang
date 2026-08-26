@@ -175,16 +175,18 @@
    "scroll_90": 3
   },
   "2026-08-26": {
-   "pv": 1
+   "pv": 2,
+   "scroll_50": 1,
+   "scroll_90": 1
   }
  },
  "devices": {
-  "d": 80,
+  "d": 81,
   "m": 82
  },
- "lastPoll": 1787675383,
+ "lastPoll": 1787723561,
  "pages": {
-  "/": 198,
+  "/": 199,
   "/about": 1,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
@@ -255,10 +257,10 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "gElUcSOwLBYA"
+  "UzqwZ9gb5XZa"
  ],
  "sources": {
-  "direct": 221,
+  "direct": 222,
   "internal": 148,
   "search:Bing": 18,
   "search:Google": 1,
@@ -270,19 +272,19 @@
   "blog_click": 43,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 395,
-  "scroll_50": 88,
-  "scroll_90": 46,
+  "pv": 396,
+  "scroll_50": 89,
+  "scroll_90": 47,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
   "wechat_view": 85,
   "word_tap": 1
  },
- "updatedAt": "2026-08-26 10:00",
+ "updatedAt": "2026-08-26 15:10",
  "visits": {
   "new": 91,
-  "ret": 71,
-  "total": 162
+  "ret": 72,
+  "total": 163
  }
 }
