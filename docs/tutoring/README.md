@@ -10,8 +10,8 @@
 | 卡 | 文件 | 状态 |
 |---|---|---|
 | T1 | [`t1-shumian-zhenduan-baogao.md`](t1-shumian-zhenduan-baogao.md) | 交付。模板、示例样张、微信说明文案，可以直接开始用 |
-| T2 | [`t2-tutoring-gaiban-wenan.md`](t2-tutoring-gaiban-wenan.md) | **等站长确认。** 只有对照稿，没有改文件，没有上线 |
-| T3 | [`t3-zhuanjieshao.md`](t3-zhuanjieshao.md) | 交付。反馈模板和话术可以直接用；拼班条款那一节改的是对外承诺，同 T2 等确认 |
+| T2 | [`t2-tutoring-gaiban-wenan.md`](t2-tutoring-gaiban-wenan.md) | **已上线 2026-08-26。** 文档里留的是改版前后对照加一节上线记录 |
+| T3 | [`t3-zhuanjieshao.md`](t3-zhuanjieshao.md) | 交付。拼班条款已随 T2 上线；反馈模板和话术只在微信里用，随时可以开始 |
 | T4 | [`t4-gongzhonghao-shouyue.md`](t4-gongzhonghao-shouyue.md) | 交付。首月四篇排期、第一篇成稿全文、公众号简介 |
 | T5 | 未开始 | 一模复盘产品，任务书写的是十一月中启动 |
 | T6 | [`t6-sange-shu.md`](t6-sange-shu.md) + [`t6-zhenduan-jilubiao.csv`](t6-zhenduan-jilubiao.csv) | 交付。随 T1 启用 |
@@ -29,10 +29,10 @@
 
 ## 还没做的
 
+- 首页 `index.html` 的 hero CTA 还写着旧的约诊断口径。T2 已经上线，`assets/contact.js` 的
+  tutoring 档把首页也归进来了，所以从首页加微信的家长现在看到的备注词是「诊断」，页面文案
+  却还停在旧说法。这一处要单开一张卡收尾，缘由见 T2 的改动一之八和上线记录。
 - T5 一模复盘产品，十一月中开一张新卡。五月的志愿季可以照 T5 的样子再开一张。
-- 首页 `index.html` 的 hero CTA 还写着旧的约诊断口径，`assets/contact.js` 的备注词又把首页
-  归在 tutoring 这一档。T2 上线时首页会跟着变，需要单开一张卡把首页文案一起改。登记在
-  T2 的改动一之八。
 
 ## 交付前跑过的检查
 
