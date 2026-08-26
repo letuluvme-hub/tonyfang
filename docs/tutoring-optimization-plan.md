@@ -33,6 +33,18 @@
 模型路标、名词化改成动词（「进行了优化」写成「改顺了」）、结尾不升华到大词。
 写完跑 `python3 .claude/skills/human-writing/scripts/check_prose.py` 自查。
 
+**输入文件以生产分支为准（每个执行会话动手前必做）**：会话默认检出的是默认分支
+`claude/design-project-import-yqglix`，它和生产分支是两套不同的文件树，本方案引用的
+`tutoring.html`、博客正文、`data/posts.json` 在两边内容不一样。读任何输入文件之前先执行
+
+```bash
+git fetch origin claude/tonyfang-top-deployment-j1ogbk
+git show origin/claude/tonyfang-top-deployment-j1ogbk:<文件路径>
+```
+
+只做文案产出的任务（T1/T3/T4/T5/T6）用 `git show` 读生产分支版本即可；
+要改站点文件的任务（T2 的后续执行）必须整个从生产分支拉功能分支，流程见下。
+
 上线规矩（涉及改站点文件的任务才用）：生产分支是 `claude/tonyfang-top-deployment-j1ogbk`，
 功能分支必须从它拉出来，改完跑对应生成脚本，快进推回生产分支（推不动走 PR，base 写生产
 分支），最后 `curl` 线上确认，全流程见仓库 `CLAUDE.md`。改 CTA、价格、服务承诺、联系方式
@@ -130,6 +142,10 @@
 
 ## 给站长的调度建议
 
+- 发任务时把「全局背景」整段加对应任务卡一起复制给执行会话；本文档目前只在
+  `claude/business-model-customer-pain-44knsu` 分支（PR #42），新会话检出的默认分支上
+  没有这个文件，所以靠复制粘贴传卡最稳，或让执行会话先
+  `git fetch origin claude/business-model-customer-pain-44knsu` 再读本文档。
 - 第一周发 T1、T3 给两个会话并行做，互不依赖。
 - T1 回来后发 T2（要用 T1 的说明文案），产出对照稿后你确认口径，再单开一个会话按
   `CLAUDE.md` 的上线流程执行改版。
