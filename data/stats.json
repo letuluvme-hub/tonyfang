@@ -182,15 +182,18 @@
    "pv": 12,
    "scroll_50": 5,
    "scroll_90": 4
+  },
+  "2026-08-27": {
+   "pv": 5
   }
  },
  "devices": {
-  "d": 87,
-  "m": 84
+  "d": 89,
+  "m": 87
  },
- "lastPoll": 1787755773,
+ "lastPoll": 1787798896,
  "pages": {
-  "/": 205,
+  "/": 207,
   "/about": 1,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
@@ -201,7 +204,7 @@
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 1,
   "/blog/shanghai-sixiao-overview": 4,
-  "/blog/shanghai-zhongkao-2026-zhenti": 5,
+  "/blog/shanghai-zhongkao-2026-zhenti": 7,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 2,
   "/blog/thesis-blind-review-checklist": 1,
   "/blog/thesis-literature-review": 1,
@@ -224,6 +227,7 @@
   "/daoyou/shanghai/": 1,
   "/daoyou/zhengce/": 3,
   "/lianxi/": 3,
+  "/lianxi/chem-formula-calculation": 1,
   "/lianxi/en-esports-captain": 4,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 1,
@@ -262,17 +266,15 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "4peaMmEL5mPF",
-  "cdxe1OnjZ8GM",
-  "mJoxQsR8LeiE"
+  "jJ3W0DOIF9wG"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 231,
+  "direct": 235,
   "internal": 148,
   "search:Bing": 18,
   "search:Google": 1,
-  "social:微信": 7
+  "social:微信": 8
  },
  "totals": {
   "answer_reveal": 7,
@@ -280,7 +282,7 @@
   "blog_click": 43,
   "cta_click": 7,
   "problem_check": 1,
-  "pv": 406,
+  "pv": 411,
   "scroll_50": 93,
   "scroll_90": 50,
   "service_click": 13,
@@ -289,10 +291,10 @@
   "wechat_view": 85,
   "word_tap": 1
  },
- "updatedAt": "2026-08-27 04:05",
+ "updatedAt": "2026-08-27 17:55",
  "visits": {
-  "new": 98,
+  "new": 103,
   "ret": 73,
-  "total": 171
+  "total": 176
  }
 }
