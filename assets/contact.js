@@ -32,8 +32,10 @@
   var key = (path.match(/(tutoring|thesis|website|research|zhongkao)(\.html)?$/) || [])[1];
   // 中考干货合集页（海报扫码承接页）走辅导的备注词
   if (key === 'zhongkao') { key = 'tutoring'; }
-  // 首页主推中考辅导（hero CTA 承诺的是「免费约学情诊断」），备注词跟着 CTA 走；
-  // 论文等其他访客从分流条进各自服务页，那边的备注词各归各。
+  // 首页主推中考辅导（辅导入口卡承诺的是「卷子拍照发我，48 小时回一份免费书面诊断」），
+  // 备注词跟着这句走；论文等其他访客从分流条进各自服务页，那边的备注词各归各。
+  // 这条注释 2026-08-26 之前写的是「hero CTA 承诺的是免费约学情诊断」，首页上并没有这样
+  // 一个 hero CTA，照注释找会找错地方。改口径时以页面为准，别信这里的转述。
   if (!key && (path === '/' || /(^|\/)index\.html$/.test(path))) { key = 'tutoring'; }
   if (!key && path.indexOf('/blog/') !== -1) {
     if (/junior-high|zhongkao/.test(path)) { key = 'tutoring'; }
