@@ -185,13 +185,20 @@
   },
   "2026-08-27": {
    "pv": 9
+  },
+  "2026-08-28": {
+   "cta_click": 1,
+   "pv": 3,
+   "scroll_50": 1,
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 93,
-  "m": 87
+  "d": 95,
+  "m": 88
  },
- "lastPoll": 1787827494,
+ "lastPoll": 1787908718,
  "pages": {
   "/": 208,
   "/about": 1,
@@ -228,6 +235,8 @@
   "/daoyou/zhengce/": 3,
   "/lianxi/": 3,
   "/lianxi/chem-formula-calculation": 1,
+  "/lianxi/chem-mass-conservation": 1,
+  "/lianxi/chem-solution-concentration": 1,
   "/lianxi/en-esports-captain": 4,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 1,
@@ -252,7 +261,7 @@
   "/math/statistics/": 1,
   "/research": 3,
   "/thesis": 15,
-  "/tutoring": 19,
+  "/tutoring": 20,
   "/website": 7,
   "/zhongkao": 5
  },
@@ -266,11 +275,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "NWXfdhdxnq6R"
+  "r5JluSgSWfUL"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 239,
+  "direct": 242,
   "internal": 148,
   "search:Bing": 18,
   "search:Google": 1,
@@ -280,21 +289,21 @@
   "answer_reveal": 7,
   "article_read": 26,
   "blog_click": 43,
-  "cta_click": 7,
+  "cta_click": 8,
   "problem_check": 1,
-  "pv": 415,
-  "scroll_50": 93,
-  "scroll_90": 50,
+  "pv": 418,
+  "scroll_50": 94,
+  "scroll_90": 51,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
-  "wechat_view": 85,
+  "wechat_view": 86,
   "word_tap": 1
  },
- "updatedAt": "2026-08-28 06:18",
+ "updatedAt": "2026-08-28 19:28",
  "visits": {
-  "new": 107,
-  "ret": 73,
-  "total": 180
+  "new": 109,
+  "ret": 74,
+  "total": 183
  }
 }
