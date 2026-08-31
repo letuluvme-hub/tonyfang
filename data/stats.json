@@ -204,15 +204,18 @@
    "pv": 4,
    "scroll_50": 1,
    "scroll_90": 1
+  },
+  "2026-08-31": {
+   "pv": 2
   }
  },
  "devices": {
-  "d": 105,
-  "m": 89
+  "d": 106,
+  "m": 90
  },
- "lastPoll": 1788049129,
+ "lastPoll": 1788181808,
  "pages": {
-  "/": 212,
+  "/": 213,
   "/about": 1,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
@@ -260,7 +263,7 @@
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 1,
   "/lianxi/phy-dynamic-circuit": 1,
-  "/lianxi/phy-heat-capacity": 2,
+  "/lianxi/phy-heat-capacity": 3,
   "/lianxi/phy-sound-mirror": 1,
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
@@ -287,12 +290,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "wKYvpfuTMx67",
-  "xqo9cO5Zxb4e"
+  "WfAi4sgVPmhb"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 251,
+  "direct": 253,
   "internal": 148,
   "search:Bing": 20,
   "search:Google": 1,
@@ -304,7 +306,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 429,
+  "pv": 431,
   "scroll_50": 98,
   "scroll_90": 53,
   "service_click": 13,
@@ -313,10 +315,10 @@
   "wechat_view": 87,
   "word_tap": 1
  },
- "updatedAt": "2026-08-31 13:42",
+ "updatedAt": "2026-08-31 21:59",
  "visits": {
-  "new": 119,
+  "new": 121,
   "ret": 75,
-  "total": 194
+  "total": 196
  }
 }
