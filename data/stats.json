@@ -210,19 +210,21 @@
   },
   "2026-09-01": {
    "article_read": 1,
-   "pv": 4,
+   "pv": 10,
    "scroll_50": 3,
    "scroll_90": 2,
-   "wechat_view": 1
+   "tts_play": 2,
+   "wechat_view": 1,
+   "word_tap": 1
   }
  },
  "devices": {
-  "d": 108,
-  "m": 91
+  "d": 113,
+  "m": 92
  },
- "lastPoll": 1788261977,
+ "lastPoll": 1788273350,
  "pages": {
-  "/": 215,
+  "/": 216,
   "/about": 1,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
@@ -240,9 +242,9 @@
   "/blog/thesis-proposal-rejections": 2,
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 14,
+  "/blog/zhongkao-2026-chemistry-questions": 16,
   "/blog/zhongkao-2026-chinese-review": 1,
-  "/blog/zhongkao-2026-crosssubject-questions": 17,
+  "/blog/zhongkao-2026-crosssubject-questions": 19,
   "/blog/zhongkao-2026-english-review": 1,
   "/blog/zhongkao-2026-math-questions": 5,
   "/blog/zhongkao-2026-math-review": 5,
@@ -261,7 +263,7 @@
   "/lianxi/chem-solution-concentration": 1,
   "/lianxi/en-esports-captain": 4,
   "/lianxi/en-running-shoes": 1,
-  "/lianxi/en-short-video": 1,
+  "/lianxi/en-short-video": 2,
   "/lianxi/math-circle-tangent": 5,
   "/lianxi/math-congruent-tri": 5,
   "/lianxi/math-quadratic-max": 5,
@@ -297,11 +299,12 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "yVnoBp6oDuBs"
+  "R0l5gamcHWy1",
+  "sGM9zsaN30J6"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 255,
+  "direct": 261,
   "internal": 149,
   "search:Bing": 21,
   "search:Google": 1,
@@ -313,19 +316,20 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 435,
+  "pv": 441,
   "scroll_50": 101,
   "scroll_90": 55,
   "service_click": 13,
   "share_click": 1,
+  "tts_play": 2,
   "wechat_copy": 1,
   "wechat_view": 88,
-  "word_tap": 1
+  "word_tap": 2
  },
- "updatedAt": "2026-09-01 19:43",
+ "updatedAt": "2026-09-02 00:42",
  "visits": {
-  "new": 124,
-  "ret": 75,
-  "total": 199
+  "new": 129,
+  "ret": 76,
+  "total": 205
  }
 }
