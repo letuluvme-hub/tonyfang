@@ -210,19 +210,19 @@
   },
   "2026-09-01": {
    "article_read": 1,
-   "pv": 2,
-   "scroll_50": 1,
-   "scroll_90": 1,
+   "pv": 4,
+   "scroll_50": 3,
+   "scroll_90": 2,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 107,
+  "d": 108,
   "m": 91
  },
- "lastPoll": 1788228992,
+ "lastPoll": 1788261977,
  "pages": {
-  "/": 214,
+  "/": 215,
   "/about": 1,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
@@ -249,7 +249,7 @@
   "/blog/zhongkao-2026-physics-questions": 8,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
-  "/daoyou/": 4,
+  "/daoyou/": 5,
   "/daoyou/english/": 1,
   "/daoyou/jichu/": 2,
   "/daoyou/oral/": 1,
@@ -291,19 +291,18 @@
   "bing.com": 4,
   "chatgpt.com": 1,
   "cn.bing.com": 16,
-  "fangtuo.top": 148,
+  "fangtuo.top": 149,
   "weixin110.qq.com": 6,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "0wgfydsPhHIQ",
-  "bKrXMYrBzSfu"
+  "yVnoBp6oDuBs"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 254,
-  "internal": 148,
+  "direct": 255,
+  "internal": 149,
   "search:Bing": 21,
   "search:Google": 1,
   "social:微信": 8
@@ -314,19 +313,19 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 433,
-  "scroll_50": 99,
-  "scroll_90": 54,
+  "pv": 435,
+  "scroll_50": 101,
+  "scroll_90": 55,
   "service_click": 13,
   "share_click": 1,
   "wechat_copy": 1,
   "wechat_view": 88,
   "word_tap": 1
  },
- "updatedAt": "2026-09-01 13:15",
+ "updatedAt": "2026-09-01 19:43",
  "visits": {
-  "new": 123,
+  "new": 124,
   "ret": 75,
-  "total": 198
+  "total": 199
  }
 }
