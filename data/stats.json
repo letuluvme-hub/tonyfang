@@ -216,15 +216,18 @@
    "tts_play": 2,
    "wechat_view": 1,
    "word_tap": 1
+  },
+  "2026-09-02": {
+   "pv": 8
   }
  },
  "devices": {
-  "d": 113,
+  "d": 121,
   "m": 92
  },
- "lastPoll": 1788273350,
+ "lastPoll": 1788321059,
  "pages": {
-  "/": 216,
+  "/": 217,
   "/about": 1,
   "/blog/": 14,
   "/blog/english-vocab-forgetting": 1,
@@ -251,7 +254,7 @@
   "/blog/zhongkao-2026-physics-questions": 8,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
-  "/daoyou/": 5,
+  "/daoyou/": 6,
   "/daoyou/english/": 1,
   "/daoyou/jichu/": 2,
   "/daoyou/oral/": 1,
@@ -261,10 +264,11 @@
   "/lianxi/chem-formula-calculation": 1,
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 1,
+  "/lianxi/en-dream-forget": 1,
   "/lianxi/en-esports-captain": 4,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 2,
-  "/lianxi/math-circle-tangent": 5,
+  "/lianxi/math-circle-tangent": 6,
   "/lianxi/math-congruent-tri": 5,
   "/lianxi/math-quadratic-max": 5,
   "/lianxi/math-radicals": 1,
@@ -273,16 +277,18 @@
   "/lianxi/math-trig-ratio": 1,
   "/lianxi/phy-dynamic-circuit": 1,
   "/lianxi/phy-heat-capacity": 3,
-  "/lianxi/phy-sound-mirror": 1,
+  "/lianxi/phy-sound-mirror": 2,
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
-  "/lianxi/zuowen-dierci": 1,
+  "/lianxi/zuowen-dierci": 2,
   "/math/": 6,
   "/math/diagnostic/": 1,
+  "/math/functions/": 1,
   "/math/radicals/": 1,
   "/math/review/": 1,
   "/math/similarity/": 1,
   "/math/statistics/": 1,
+  "/math/trigonometry/": 1,
   "/research": 3,
   "/thesis": 16,
   "/tutoring": 20,
@@ -299,12 +305,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "R0l5gamcHWy1",
-  "sGM9zsaN30J6"
+  "XVUE9Gg51rR5"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 261,
+  "direct": 269,
   "internal": 149,
   "search:Bing": 21,
   "search:Google": 1,
@@ -316,7 +321,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 441,
+  "pv": 449,
   "scroll_50": 101,
   "scroll_90": 55,
   "service_click": 13,
@@ -326,10 +331,10 @@
   "wechat_view": 88,
   "word_tap": 2
  },
- "updatedAt": "2026-09-02 05:05",
+ "updatedAt": "2026-09-02 12:41",
  "visits": {
-  "new": 129,
-  "ret": 76,
-  "total": 205
+  "new": 136,
+  "ret": 77,
+  "total": 213
  }
 }
