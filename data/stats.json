@@ -221,13 +221,16 @@
    "article_read": 1,
    "pv": 11,
    "scroll_50": 1
+  },
+  "2026-09-03": {
+   "pv": 2
   }
  },
  "devices": {
-  "d": 122,
+  "d": 124,
   "m": 94
  },
- "lastPoll": 1788352508,
+ "lastPoll": 1788403078,
  "pages": {
   "/": 218,
   "/about": 1,
@@ -242,6 +245,7 @@
   "/blog/shanghai-sixiao-overview": 4,
   "/blog/shanghai-zhongkao-2026-zhenti": 8,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 2,
+  "/blog/shanghai-zhongkao-minge-fenpei": 2,
   "/blog/thesis-blind-review-checklist": 1,
   "/blog/thesis-literature-review": 1,
   "/blog/thesis-proposal-rejections": 2,
@@ -307,12 +311,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "Hrz504z61UE1",
-  "Q9zeHGnvVATC"
+  "pIP8N3FE7VBO"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 271,
+  "direct": 273,
   "internal": 149,
   "search:Bing": 22,
   "search:Google": 1,
@@ -324,7 +327,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 452,
+  "pv": 454,
   "scroll_50": 102,
   "scroll_90": 55,
   "service_click": 13,
@@ -334,10 +337,10 @@
   "wechat_view": 88,
   "word_tap": 2
  },
- "updatedAt": "2026-09-03 05:06",
+ "updatedAt": "2026-09-03 12:37",
  "visits": {
-  "new": 139,
+  "new": 141,
   "ret": 77,
-  "total": 216
+  "total": 218
  }
 }
