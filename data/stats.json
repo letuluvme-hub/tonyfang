@@ -223,18 +223,18 @@
    "scroll_50": 1
   },
   "2026-09-03": {
-   "pv": 3
+   "pv": 4
   }
  },
  "devices": {
-  "d": 125,
+  "d": 126,
   "m": 94
  },
- "lastPoll": 1788425062,
+ "lastPoll": 1788439249,
  "pages": {
   "/": 219,
   "/about": 1,
-  "/blog/": 14,
+  "/blog/": 15,
   "/blog/english-vocab-forgetting": 1,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
@@ -311,11 +311,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "tWzHcNVwrXDa"
+  "sFr0voyAxi7y"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 274,
+  "direct": 275,
   "internal": 149,
   "search:Bing": 22,
   "search:Google": 1,
@@ -327,7 +327,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 455,
+  "pv": 456,
   "scroll_50": 102,
   "scroll_90": 55,
   "service_click": 13,
@@ -337,10 +337,10 @@
   "wechat_view": 88,
   "word_tap": 2
  },
- "updatedAt": "2026-09-03 19:20",
+ "updatedAt": "2026-09-04 00:29",
  "visits": {
-  "new": 142,
+  "new": 143,
   "ret": 77,
-  "total": 219
+  "total": 220
  }
 }
