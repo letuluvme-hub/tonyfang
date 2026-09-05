@@ -234,13 +234,16 @@
    "scroll_50": 2,
    "scroll_90": 1,
    "wechat_view": 2
+  },
+  "2026-09-06": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 130,
+  "d": 131,
   "m": 96
  },
- "lastPoll": 1788592433,
+ "lastPoll": 1788631219,
  "pages": {
   "/": 221,
   "/about": 1,
@@ -270,6 +273,7 @@
   "/blog/zhongkao-2026-physics-questions": 8,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
+  "/blog/zhongkao-english-vocabulary": 1,
   "/daoyou/": 6,
   "/daoyou/english/": 1,
   "/daoyou/jichu/": 2,
@@ -321,11 +325,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "MaUh3P4chkvC"
+  "JQOlDkTJTsAw"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 280,
+  "direct": 281,
   "internal": 149,
   "search:Bing": 25,
   "search:Google": 1,
@@ -337,7 +341,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 464,
+  "pv": 465,
   "scroll_50": 104,
   "scroll_90": 56,
   "service_click": 13,
@@ -347,10 +351,10 @@
   "wechat_view": 90,
   "word_tap": 2
  },
- "updatedAt": "2026-09-05 23:18",
+ "updatedAt": "2026-09-06 04:26",
  "visits": {
-  "new": 149,
+  "new": 150,
   "ret": 77,
-  "total": 226
+  "total": 227
  }
 }
