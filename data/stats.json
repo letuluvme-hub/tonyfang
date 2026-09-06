@@ -237,35 +237,51 @@
   },
   "2026-09-06": {
    "article_read": 1,
-   "pv": 5,
+   "pv": 29,
    "scroll_50": 2,
    "scroll_90": 1
   }
  },
  "devices": {
-  "d": 134,
+  "d": 158,
   "m": 96
  },
- "lastPoll": 1788692471,
+ "lastPoll": 1788696749,
  "pages": {
   "/": 222,
   "/about": 1,
-  "/blog/": 15,
-  "/blog/english-vocab-forgetting": 1,
+  "/blog/": 16,
+  "/blog/english-vocab-forgetting": 2,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
-  "/blog/math-careless-mistakes": 1,
-  "/blog/math-practice-similarity": 3,
+  "/blog/math-careless-mistakes": 2,
+  "/blog/math-practice-algebra": 1,
+  "/blog/math-practice-equation-applications": 1,
+  "/blog/math-practice-functions": 1,
+  "/blog/math-practice-geometry": 1,
+  "/blog/math-practice-polynomials": 1,
+  "/blog/math-practice-radicals": 1,
+  "/blog/math-practice-real-numbers": 1,
+  "/blog/math-practice-similarity": 4,
+  "/blog/math-practice-statistics": 1,
+  "/blog/math-practice-transformations": 1,
+  "/blog/math-practice-trigonometry": 1,
+  "/blog/physics-practice-electricity": 1,
+  "/blog/physics-practice-mechanics": 1,
+  "/blog/physics-practice-sound-light-heat": 1,
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 1,
-  "/blog/shanghai-sixiao-overview": 4,
+  "/blog/shanghai-sixiao-overview": 5,
   "/blog/shanghai-zhongkao-2026-zhenti": 8,
-  "/blog/shanghai-zhongkao-fudan-fuzhong": 2,
-  "/blog/shanghai-zhongkao-minge-fenpei": 2,
+  "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
+  "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
   "/blog/thesis-literature-review": 1,
   "/blog/thesis-proposal-rejections": 2,
+  "/blog/thesis-proposal-summer-prep": 1,
   "/blog/thesis-topic-mistakes": 2,
+  "/blog/xiaohongshu-data-cleaning": 1,
+  "/blog/xiaohongshu-data-collection": 1,
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 17,
   "/blog/zhongkao-2026-chinese-review": 1,
@@ -276,6 +292,7 @@
   "/blog/zhongkao-2026-physics-questions": 8,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
+  "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 1,
   "/daoyou/": 6,
   "/daoyou/english/": 1,
@@ -328,12 +345,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "64iCZavyf3kw",
-  "UcddZudUGS1B"
+  "EgQYLJZnONkV"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 283,
+  "direct": 307,
   "internal": 149,
   "search:Bing": 27,
   "search:Google": 1,
@@ -345,7 +361,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 469,
+  "pv": 493,
   "scroll_50": 106,
   "scroll_90": 57,
   "service_click": 13,
@@ -355,10 +371,10 @@
   "wechat_view": 90,
   "word_tap": 2
  },
- "updatedAt": "2026-09-06 19:02",
+ "updatedAt": "2026-09-06 23:31",
  "visits": {
-  "new": 153,
+  "new": 177,
   "ret": 77,
-  "total": 230
+  "total": 254
  }
 }
