@@ -243,13 +243,19 @@
   },
   "2026-09-07": {
    "pv": 1
+  },
+  "2026-09-08": {
+   "pv": 4,
+   "scroll_50": 1,
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 159,
-  "m": 96
+  "d": 160,
+  "m": 99
  },
- "lastPoll": 1788722812,
+ "lastPoll": 1788804638,
  "pages": {
   "/": 222,
   "/about": 1,
@@ -284,7 +290,7 @@
   "/blog/thesis-proposal-summer-prep": 1,
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-data-cleaning": 1,
-  "/blog/xiaohongshu-data-collection": 1,
+  "/blog/xiaohongshu-data-collection": 2,
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 17,
   "/blog/zhongkao-2026-chinese-review": 1,
@@ -333,9 +339,9 @@
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
   "/research": 4,
-  "/thesis": 18,
-  "/tutoring": 20,
-  "/website": 7,
+  "/thesis": 19,
+  "/tutoring": 21,
+  "/website": 8,
   "/zhongkao": 5
  },
  "referrers": {
@@ -348,11 +354,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "XAkbIXawTm6x"
+  "eQLNDfkJ6ABP"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 308,
+  "direct": 312,
   "internal": 149,
   "search:Bing": 27,
   "search:Google": 1,
@@ -364,20 +370,20 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 494,
-  "scroll_50": 106,
-  "scroll_90": 57,
+  "pv": 498,
+  "scroll_50": 107,
+  "scroll_90": 58,
   "service_click": 13,
   "share_click": 1,
   "tts_play": 2,
   "wechat_copy": 1,
-  "wechat_view": 90,
+  "wechat_view": 91,
   "word_tap": 2
  },
- "updatedAt": "2026-09-07 20:41",
+ "updatedAt": "2026-09-08 05:33",
  "visits": {
-  "new": 178,
+  "new": 182,
   "ret": 77,
-  "total": 255
+  "total": 259
  }
 }
