@@ -245,17 +245,17 @@
    "pv": 1
   },
   "2026-09-08": {
-   "pv": 6,
-   "scroll_50": 1,
+   "pv": 7,
+   "scroll_50": 2,
    "scroll_90": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 161,
+  "d": 162,
   "m": 100
  },
- "lastPoll": 1788840322,
+ "lastPoll": 1788880194,
  "pages": {
   "/": 223,
   "/about": 1,
@@ -340,7 +340,7 @@
   "/math/trigonometry/": 1,
   "/research": 4,
   "/thesis": 19,
-  "/tutoring": 21,
+  "/tutoring": 22,
   "/website": 8,
   "/zhongkao": 5
  },
@@ -354,11 +354,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "Rwrcwv023z4K"
+  "wp2EORnCtOHy"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 314,
+  "direct": 315,
   "internal": 149,
   "search:Bing": 27,
   "search:Google": 1,
@@ -370,8 +370,8 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 500,
-  "scroll_50": 107,
+  "pv": 501,
+  "scroll_50": 108,
   "scroll_90": 58,
   "service_click": 13,
   "share_click": 1,
@@ -380,10 +380,10 @@
   "wechat_view": 91,
   "word_tap": 2
  },
- "updatedAt": "2026-09-08 19:24",
+ "updatedAt": "2026-09-09 00:41",
  "visits": {
-  "new": 184,
+  "new": 185,
   "ret": 77,
-  "total": 261
+  "total": 262
  }
 }
