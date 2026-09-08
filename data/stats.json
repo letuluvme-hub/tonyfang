@@ -245,19 +245,19 @@
    "pv": 1
   },
   "2026-09-08": {
-   "pv": 4,
+   "pv": 6,
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 160,
-  "m": 99
+  "d": 161,
+  "m": 100
  },
- "lastPoll": 1788804638,
+ "lastPoll": 1788840322,
  "pages": {
-  "/": 222,
+  "/": 223,
   "/about": 1,
   "/blog/": 16,
   "/blog/english-vocab-forgetting": 2,
@@ -318,7 +318,7 @@
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 2,
   "/lianxi/math-circle-tangent": 6,
-  "/lianxi/math-congruent-tri": 5,
+  "/lianxi/math-congruent-tri": 6,
   "/lianxi/math-quadratic-max": 5,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 6,
@@ -354,11 +354,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "eQLNDfkJ6ABP"
+  "Rwrcwv023z4K"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 312,
+  "direct": 314,
   "internal": 149,
   "search:Bing": 27,
   "search:Google": 1,
@@ -370,7 +370,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 498,
+  "pv": 500,
   "scroll_50": 107,
   "scroll_90": 58,
   "service_click": 13,
@@ -380,10 +380,10 @@
   "wechat_view": 91,
   "word_tap": 2
  },
- "updatedAt": "2026-09-08 05:33",
+ "updatedAt": "2026-09-08 12:44",
  "visits": {
-  "new": 182,
+  "new": 184,
   "ret": 77,
-  "total": 259
+  "total": 261
  }
 }
