@@ -257,20 +257,21 @@
    "wechat_view": 1
   },
   "2026-09-11": {
-   "pv": 11,
+   "pv": 14,
    "scroll_50": 3,
    "scroll_90": 3
   }
  },
  "devices": {
-  "d": 165,
-  "m": 109
+  "d": 167,
+  "m": 110
  },
- "lastPoll": 1789122837,
+ "lastPoll": 1789141716,
  "pages": {
   "/": 224,
   "/about": 1,
   "/blog/": 16,
+  "/blog/english-reading-practice-2": 1,
   "/blog/english-vocab-forgetting": 2,
   "/blog/grade9-chemistry-prep": 1,
   "/blog/junior-high-summer": 1,
@@ -351,8 +352,8 @@
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
   "/research": 5,
-  "/thesis": 19,
-  "/tutoring": 22,
+  "/thesis": 20,
+  "/tutoring": 23,
   "/website": 9,
   "/zhongkao": 5
  },
@@ -366,11 +367,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "kT4WGWWFOoMQ"
+  "vt1ccKGGMV1o"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 321,
+  "direct": 324,
   "internal": 151,
   "search:Bing": 27,
   "search:Google": 1,
@@ -382,7 +383,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 515,
+  "pv": 518,
   "scroll_50": 112,
   "scroll_90": 62,
   "service_click": 13,
@@ -392,10 +393,10 @@
   "wechat_view": 92,
   "word_tap": 2
  },
- "updatedAt": "2026-09-11 19:28",
+ "updatedAt": "2026-09-12 00:32",
  "visits": {
-  "new": 195,
+  "new": 198,
   "ret": 79,
-  "total": 274
+  "total": 277
  }
 }
