@@ -257,14 +257,16 @@
    "wechat_view": 1
   },
   "2026-09-11": {
-   "pv": 2
+   "pv": 11,
+   "scroll_50": 3,
+   "scroll_90": 3
   }
  },
  "devices": {
   "d": 165,
-  "m": 102
+  "m": 109
  },
- "lastPoll": 1789073680,
+ "lastPoll": 1789122837,
  "pages": {
   "/": 224,
   "/about": 1,
@@ -312,11 +314,12 @@
   "/blog/zhongkao-2026-science-review": 2,
   "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 1,
-  "/daoyou/": 6,
+  "/daoyou/": 14,
   "/daoyou/english/": 1,
   "/daoyou/jichu/": 2,
   "/daoyou/oral/": 1,
   "/daoyou/shanghai/": 1,
+  "/daoyou/tongji/": 1,
   "/daoyou/zhengce/": 3,
   "/lianxi/": 3,
   "/lianxi/chem-formula-calculation": 1,
@@ -357,21 +360,21 @@
   "bing.com": 4,
   "chatgpt.com": 1,
   "cn.bing.com": 22,
-  "fangtuo.top": 149,
-  "weixin110.qq.com": 6,
+  "fangtuo.top": 151,
+  "weixin110.qq.com": 7,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "stWgvNCaAEqD"
+  "kT4WGWWFOoMQ"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 320,
-  "internal": 149,
+  "direct": 321,
+  "internal": 151,
   "search:Bing": 27,
   "search:Google": 1,
-  "social:微信": 8
+  "social:微信": 14
  },
  "totals": {
   "answer_reveal": 7,
@@ -379,9 +382,9 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 506,
-  "scroll_50": 109,
-  "scroll_90": 59,
+  "pv": 515,
+  "scroll_50": 112,
+  "scroll_90": 62,
   "service_click": 13,
   "share_click": 1,
   "tts_play": 2,
@@ -389,10 +392,10 @@
   "wechat_view": 92,
   "word_tap": 2
  },
- "updatedAt": "2026-09-11 12:47",
+ "updatedAt": "2026-09-11 19:28",
  "visits": {
-  "new": 190,
-  "ret": 77,
-  "total": 267
+  "new": 195,
+  "ret": 79,
+  "total": 274
  }
 }
