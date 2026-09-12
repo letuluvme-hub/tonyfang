@@ -260,13 +260,16 @@
    "pv": 14,
    "scroll_50": 3,
    "scroll_90": 3
+  },
+  "2026-09-12": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 167,
+  "d": 168,
   "m": 110
  },
- "lastPoll": 1789141716,
+ "lastPoll": 1789204633,
  "pages": {
   "/": 224,
   "/about": 1,
@@ -298,7 +301,7 @@
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
   "/blog/thesis-literature-review": 1,
-  "/blog/thesis-proposal-rejections": 2,
+  "/blog/thesis-proposal-rejections": 3,
   "/blog/thesis-proposal-summer-prep": 1,
   "/blog/thesis-topic-mistakes": 2,
   "/blog/xiaohongshu-data-cleaning": 1,
@@ -360,20 +363,20 @@
  "referrers": {
   "bing.com": 4,
   "chatgpt.com": 1,
-  "cn.bing.com": 22,
+  "cn.bing.com": 23,
   "fangtuo.top": 151,
   "weixin110.qq.com": 7,
   "www.bing.com": 1,
   "www.google.com": 1
  },
  "seenIds": [
-  "vt1ccKGGMV1o"
+  "Xp4sXVtTfv8J"
  ],
  "sources": {
   "ai:ChatGPT": 1,
   "direct": 324,
   "internal": 151,
-  "search:Bing": 27,
+  "search:Bing": 28,
   "search:Google": 1,
   "social:微信": 14
  },
@@ -383,7 +386,7 @@
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 518,
+  "pv": 519,
   "scroll_50": 112,
   "scroll_90": 62,
   "service_click": 13,
@@ -393,10 +396,10 @@
   "wechat_view": 92,
   "word_tap": 2
  },
- "updatedAt": "2026-09-12 12:41",
+ "updatedAt": "2026-09-12 18:52",
  "visits": {
-  "new": 198,
+  "new": 199,
   "ret": 79,
-  "total": 277
+  "total": 278
  }
 }
