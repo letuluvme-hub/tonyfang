@@ -271,14 +271,18 @@
    "pv": 2
   },
   "2026-09-15": {
-   "pv": 16
+   "article_read": 1,
+   "pv": 20,
+   "scroll_50": 2,
+   "scroll_90": 2,
+   "wechat_view": 2
   }
  },
  "devices": {
-  "d": 179,
-  "m": 120
+  "d": 181,
+  "m": 122
  },
- "lastPoll": 1789430016,
+ "lastPoll": 1789466619,
  "pages": {
   "/": 225,
   "/about": 1,
@@ -318,7 +322,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 17,
   "/blog/zhongkao-2026-chinese-review": 2,
-  "/blog/zhongkao-2026-crosssubject-questions": 28,
+  "/blog/zhongkao-2026-crosssubject-questions": 30,
   "/blog/zhongkao-2026-english-review": 1,
   "/blog/zhongkao-2026-math-questions": 5,
   "/blog/zhongkao-2026-math-review": 6,
@@ -363,7 +367,7 @@
   "/math/similarity/": 1,
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
-  "/research": 9,
+  "/research": 11,
   "/thesis": 26,
   "/tutoring": 27,
   "/website": 13,
@@ -372,44 +376,47 @@
  "referrers": {
   "bing.com": 4,
   "chatgpt.com": 1,
-  "cn.bing.com": 23,
+  "cn.bing.com": 24,
   "fangtuo.top": 151,
   "weixin110.qq.com": 7,
-  "www.bing.com": 1,
+  "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "tvZ4d3tZFHKG"
+  "HgMYCGmhA5he",
+  "LN7ciTAlsjDY",
+  "Y9pTbQaqXUFH",
+  "uAqUQoUYKNgZ"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 341,
+  "direct": 343,
   "internal": 151,
-  "search:Bing": 28,
+  "search:Bing": 30,
   "search:Google": 1,
   "social:微信": 14,
   "social:抖音": 4
  },
  "totals": {
   "answer_reveal": 7,
-  "article_read": 32,
+  "article_read": 33,
   "blog_click": 43,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 540,
-  "scroll_50": 113,
-  "scroll_90": 63,
+  "pv": 544,
+  "scroll_50": 115,
+  "scroll_90": 65,
   "service_click": 13,
   "share_click": 1,
   "tts_play": 2,
   "wechat_copy": 1,
-  "wechat_view": 93,
+  "wechat_view": 95,
   "word_tap": 2
  },
- "updatedAt": "2026-09-15 12:59",
+ "updatedAt": "2026-09-15 19:50",
  "visits": {
-  "new": 219,
+  "new": 223,
   "ret": 80,
-  "total": 299
+  "total": 303
  }
 }
