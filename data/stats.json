@@ -279,17 +279,25 @@
   },
   "2026-09-16": {
    "pv": 1
+  },
+  "2026-09-17": {
+   "article_read": 1,
+   "blog_click": 1,
+   "pv": 12,
+   "scroll_50": 7,
+   "scroll_90": 4,
+   "wechat_view": 4
   }
  },
  "devices": {
-  "d": 182,
-  "m": 122
+  "d": 189,
+  "m": 124
  },
- "lastPoll": 1789491566,
+ "lastPoll": 1789645000,
  "pages": {
-  "/": 225,
-  "/about": 1,
-  "/blog/": 16,
+  "/": 227,
+  "/about": 2,
+  "/blog/": 17,
   "/blog/english-reading-practice-2": 1,
   "/blog/english-vocab-forgetting": 2,
   "/blog/grade9-chemistry-prep": 1,
@@ -311,7 +319,7 @@
   "/blog/physics-practice-sound-light-heat": 1,
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 1,
-  "/blog/shanghai-sixiao-overview": 5,
+  "/blog/shanghai-sixiao-overview": 6,
   "/blog/shanghai-zhongkao-2026-zhenti": 8,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
@@ -346,7 +354,7 @@
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 1,
   "/lianxi/en-dream-forget": 1,
-  "/lianxi/en-esports-captain": 4,
+  "/lianxi/en-esports-captain": 5,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 2,
   "/lianxi/math-circle-tangent": 6,
@@ -370,28 +378,28 @@
   "/math/similarity/": 1,
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
-  "/research": 11,
-  "/thesis": 26,
-  "/tutoring": 27,
-  "/website": 13,
-  "/zhongkao": 5
+  "/research": 12,
+  "/thesis": 27,
+  "/tutoring": 28,
+  "/website": 15,
+  "/zhongkao": 6
  },
  "referrers": {
   "bing.com": 4,
   "chatgpt.com": 1,
   "cn.bing.com": 24,
-  "fangtuo.top": 151,
+  "fangtuo.top": 157,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "uXaIU3RXbQiw"
+  "IjDECeDRrtjp"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 344,
-  "internal": 151,
+  "direct": 350,
+  "internal": 157,
   "search:Bing": 30,
   "search:Google": 1,
   "social:微信": 14,
@@ -399,24 +407,24 @@
  },
  "totals": {
   "answer_reveal": 7,
-  "article_read": 33,
-  "blog_click": 43,
+  "article_read": 34,
+  "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 545,
-  "scroll_50": 115,
-  "scroll_90": 65,
+  "pv": 557,
+  "scroll_50": 122,
+  "scroll_90": 69,
   "service_click": 13,
   "share_click": 1,
   "tts_play": 2,
   "wechat_copy": 1,
-  "wechat_view": 95,
+  "wechat_view": 99,
   "word_tap": 2
  },
- "updatedAt": "2026-09-17 12:58",
+ "updatedAt": "2026-09-17 19:48",
  "visits": {
-  "new": 224,
-  "ret": 80,
-  "total": 304
+  "new": 227,
+  "ret": 86,
+  "total": 313
  }
 }
