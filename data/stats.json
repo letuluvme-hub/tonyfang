@@ -287,15 +287,20 @@
    "scroll_50": 7,
    "scroll_90": 4,
    "wechat_view": 4
+  },
+  "2026-09-18": {
+   "pv": 19,
+   "scroll_50": 1,
+   "scroll_90": 1
   }
  },
  "devices": {
-  "d": 189,
-  "m": 124
+  "d": 199,
+  "m": 133
  },
- "lastPoll": 1789645000,
+ "lastPoll": 1789699914,
  "pages": {
-  "/": 227,
+  "/": 228,
   "/about": 2,
   "/blog/": 17,
   "/blog/english-reading-practice-2": 1,
@@ -378,10 +383,10 @@
   "/math/similarity/": 1,
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
-  "/research": 12,
-  "/thesis": 27,
-  "/tutoring": 28,
-  "/website": 15,
+  "/research": 16,
+  "/thesis": 31,
+  "/tutoring": 32,
+  "/website": 21,
   "/zhongkao": 6
  },
  "referrers": {
@@ -394,16 +399,17 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "IjDECeDRrtjp"
+  "84IaBEMn3Xq9",
+  "o6IsMitEz7mo"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 350,
+  "direct": 364,
   "internal": 157,
   "search:Bing": 30,
   "search:Google": 1,
-  "social:微信": 14,
-  "social:抖音": 4
+  "social:微信": 15,
+  "social:抖音": 8
  },
  "totals": {
   "answer_reveal": 7,
@@ -411,9 +417,9 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 557,
-  "scroll_50": 122,
-  "scroll_90": 69,
+  "pv": 576,
+  "scroll_50": 123,
+  "scroll_90": 70,
   "service_click": 13,
   "share_click": 1,
   "tts_play": 2,
@@ -421,10 +427,10 @@
   "wechat_view": 99,
   "word_tap": 2
  },
- "updatedAt": "2026-09-18 05:26",
+ "updatedAt": "2026-09-18 12:49",
  "visits": {
-  "new": 227,
+  "new": 246,
   "ret": 86,
-  "total": 313
+  "total": 332
  }
 }
