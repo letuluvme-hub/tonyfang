@@ -289,16 +289,16 @@
    "wechat_view": 4
   },
   "2026-09-18": {
-   "pv": 19,
+   "pv": 39,
    "scroll_50": 1,
    "scroll_90": 1
   }
  },
  "devices": {
-  "d": 199,
-  "m": 133
+  "d": 208,
+  "m": 144
  },
- "lastPoll": 1789699914,
+ "lastPoll": 1789726851,
  "pages": {
   "/": 228,
   "/about": 2,
@@ -383,10 +383,10 @@
   "/math/similarity/": 1,
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
-  "/research": 16,
-  "/thesis": 31,
-  "/tutoring": 32,
-  "/website": 21,
+  "/research": 21,
+  "/thesis": 35,
+  "/tutoring": 37,
+  "/website": 27,
   "/zhongkao": 6
  },
  "referrers": {
@@ -399,17 +399,16 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "84IaBEMn3Xq9",
-  "o6IsMitEz7mo"
+  "0ZFC8quBL8nD"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 364,
+  "direct": 379,
   "internal": 157,
   "search:Bing": 30,
   "search:Google": 1,
-  "social:微信": 15,
-  "social:抖音": 8
+  "social:微信": 16,
+  "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 7,
@@ -417,7 +416,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 576,
+  "pv": 596,
   "scroll_50": 123,
   "scroll_90": 70,
   "service_click": 13,
@@ -427,10 +426,10 @@
   "wechat_view": 99,
   "word_tap": 2
  },
- "updatedAt": "2026-09-18 12:49",
+ "updatedAt": "2026-09-18 19:22",
  "visits": {
-  "new": 246,
-  "ret": 86,
-  "total": 332
+  "new": 264,
+  "ret": 88,
+  "total": 352
  }
 }
