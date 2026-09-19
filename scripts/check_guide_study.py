@@ -1,23 +1,53 @@
 """Check the published study attachment, learning navigation and narrow layouts."""
 from pathlib import Path
-import functools, hashlib, http.server, json, os, shutil, sys, threading, time, urllib.request
+import functools, hashlib, http.server, json, os, re, shutil, sys, threading, time, urllib.request
 from playwright.sync_api import sync_playwright
+
+# The custom domain adds one empty Cloudflare analytics script immediately before
+# </body>. The immutable pages.dev deployment serves the original bytes. Remove
+# only this observed injection for comparison; every other byte must still match.
+CF_BEACON = re.compile(
+    rb'<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js/[A-Za-z0-9]+" '
+    rb'integrity="sha512-[A-Za-z0-9+/=]+" data-cf-beacon=\'[^\']+\' crossorigin="anonymous"></script>\n(?=</body>)'
+)
+
+def release_bytes(body):
+    matches = list(CF_BEACON.finditer(body))
+    if len(matches) != 1:
+        return body, False
+    match = matches[0]
+    return body[:match.start()] + body[match.end():], True
+
+# Regression checks: the known injection is removable; page changes, arbitrary
+# scripts, and duplicate injections must remain detectable by the full hash.
+_sample = b'<html><body>study</body></html>'
+_beacon = b'<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/v123" integrity="sha512-YWJj" data-cf-beacon=\'{"version":"test"}\' crossorigin="anonymous"></script>\n'
+_injected = _sample.replace(b'</body>', _beacon+b'</body>')
+assert release_bytes(_sample) == (_sample, False)
+assert release_bytes(_injected) == (_sample, True)
+assert release_bytes(_injected.replace(b'study',b'changed'))[0] != _sample
+assert release_bytes(_sample.replace(b'</body>',b'<script>alert(1)</script></body>'))[0] != _sample
+assert release_bytes(_sample.replace(b'</body>',_beacon+_beacon+b'</body>'))[0] != _sample
 
 ROOT = Path.cwd()
 page_file = ROOT / 'daoyou/study/index.html'
 expected = hashlib.sha256(page_file.read_bytes()).hexdigest()
 url = sys.argv[1] if len(sys.argv) > 1 else None
+verification = {'mode':'local','sourceSha256':expected}
 if url:
     for attempt in range(24):
         try:
             req = urllib.request.Request(url+'?release='+expected[:12], headers={'Cache-Control':'no-cache'})
             with urllib.request.urlopen(req, timeout=25) as r:
                 status, body = r.status, r.read()
-            got = hashlib.sha256(body).hexdigest()
+            raw_hash = hashlib.sha256(body).hexdigest()
+            normalized, beacon_removed = release_bytes(body)
+            got = hashlib.sha256(normalized).hexdigest()
             if status == 200 and got == expected:
-                print('LIVE_HTTP_200_AND_SHA256_MATCH', expected, flush=True)
+                verification = {'mode':'live','httpStatus':status,'responseSha256':raw_hash,'sourceSha256':expected,'cloudflareBeaconExcluded':beacon_removed}
+                print('LIVE_HTTP_200_AND_RELEASE_BYTES_MATCH', json.dumps(verification), flush=True)
                 break
-            print('Waiting for deployment:', status, got, flush=True)
+            print('Waiting for deployment:', status, raw_hash, 'normalized:', got, flush=True)
         except Exception as exc:
             print('Waiting for deployment:', type(exc).__name__, flush=True)
         time.sleep(15)
@@ -134,6 +164,6 @@ with sync_playwright() as p:
     check_width(noscript,'no-script')
     passed('all 55 chapters remain readable without JavaScript')
     browser.close()
-report = {'url':url,'sha256':expected,'passed':checks,'javascriptErrors':errors}
+report = {'url':url,'sha256':expected,'responseVerification':verification,'passed':checks,'javascriptErrors':errors}
 (ROOT/'guide-study-check.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
 print('GUIDE_STUDY_CHECKS_SUCCESS', json.dumps(report,ensure_ascii=False),flush=True)
