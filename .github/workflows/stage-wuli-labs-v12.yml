@@ -1,0 +1,144 @@
+name: Validate physics lab models v1.2
+on:
+  push:
+    branches: [chatgpt/fix-physics-lab-models-v12-20260919]
+    paths:
+      - .github/physics-v12-payload.b64
+      - .github/workflows/stage-wuli-labs-v12.yml
+permissions:
+  contents: write
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify payload and apply lab-only patch
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, hashlib, json, lzma, pathlib, re
+          raw=lzma.decompress(base64.b64decode(pathlib.Path('.github/physics-v12-payload.b64').read_text()))
+          assert hashlib.sha256(raw).hexdigest()=='3a8ee1d7259d99bb2c49ed7bec5e1a7af11d89a0b6f4f22879aad018aee95021'
+          files=json.loads(raw)
+          assert set(files)=={'wuli/lab-models-v1.2.js','scripts/test-wuli-lab-physics.cjs'}
+          for name, content in files.items():
+              p=pathlib.Path(name);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(content,encoding='utf-8')
+          p=pathlib.Path('wuli/index.html');original=p.read_bytes()
+          assert hashlib.sha1(b'blob '+str(len(original)).encode()+b'\0'+original).hexdigest()=='ce83edfb887093514c114d6a6aaf8cac10dc0a08', 'Physics page changed; reconcile rather than overwrite'
+          html=original.decode()
+          assert html.count('</script></body></html>')==1
+          patched=html.replace('</head>','<meta name="physics-lab-version" content="1.2.0">\n</head>',1).replace('</script></body></html>','</script>\n<script src="/wuli/lab-models-v1.2.js"></script>\n</body></html>')
+          assert re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',html)==[x for x in re.findall(r'<script(?:\s[^>]*)?>([\s\S]*?)</script>',patched) if x]
+          p.write_text(patched,encoding='utf-8')
+          print('Exact tested module imported; all original inline scripts and question data preserved.')
+          print('module sha256',hashlib.sha256(pathlib.Path('wuli/lab-models-v1.2.js').read_bytes()).hexdigest())
+          PY
+      - name: Check JavaScript and 3545 mechanical parameter combinations
+        run: |
+          node --check wuli/lab-models-v1.2.js
+          node scripts/test-wuli-lab-physics.cjs "$PWD/wuli/lab-models-v1.2.js" | tee /tmp/physics-v12-results.json
+      - name: Generate sitemap and check fonts
+        run: |
+          python3 scripts/gen_sitemap.py
+          python3 scripts/check_font_coverage.py
+          printf '%s\n' '从水平位置释放，观察哪一侧下落，并比较真正的力臂。' '释放浸没的物体，看它上浮、悬浮或下沉，追踪实际排水体积。' > /tmp/lab-prose.txt
+          python3 .claude/skills/human-writing/scripts/check_prose.py /tmp/lab-prose.txt
+      - name: Install browser test driver
+        run: python3 -m pip install --quiet playwright
+      - name: Test rendered geometry and interaction over HTTP
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, shutil, json, time
+          from playwright.sync_api import sync_playwright
+          server=subprocess.Popen(['python3','-m','http.server','8765'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+          errors=[];checks=[];out=pathlib.Path('/tmp/wuli-v12-evidence');out.mkdir(exist_ok=True)
+          time.sleep(1)
+          try:
+            with sync_playwright() as pw:
+              b=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),headless=True,args=['--no-sandbox'])
+              page=b.new_page(viewport={'width':1280,'height':900})
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              assert page.goto('http://localhost:8765/wuli/').status==200
+              page.wait_for_function("window.WuliPhysics && WuliPhysics.version==='1.2.0'")
+              assert page.evaluate('DATA.lessons.length')==20 and page.evaluate('DATA.questions.length')==160
+              page.evaluate("openLab('lever')");page.wait_for_timeout(100)
+              page.evaluate("labPreset('right')");page.click('#labPlay');page.wait_for_timeout(500)
+              assert page.evaluate('WuliLabDebug.snapshot().state.theta')>0
+              assert page.locator('#leverBeam').evaluate('(e)=>Number(e.getAttribute("y2"))>Number(e.getAttribute("y1"))')
+              page.click('#labPlay');snapshot=page.evaluate('WuliLabDebug.snapshot().state');page.wait_for_timeout(150)
+              assert snapshot==page.evaluate('WuliLabDebug.snapshot().state')
+              page.evaluate('WuliLabDebug.advance(10)');assert page.evaluate('WuliLabDebug.snapshot().state.phase')=='limit'
+              assert '不是两侧力矩相等' in page.locator('#labCanvas').inner_text()
+              page.evaluate("labPreset('left');WuliLabDebug.advance(10)")
+              assert page.locator('#leverBeam').evaluate('(e)=>Number(e.getAttribute("y1"))>Number(e.getAttribute("y2"))')
+              page.evaluate("labPreset('balanced');toggleLabAnimation()")
+              assert page.evaluate('WuliLabDebug.snapshot().state.theta')==0
+              checks.append('lever directions, equality, pause, and limit geometry')
+              page.evaluate("openLab('buoyancy')");page.wait_for_timeout(100)
+              for mode,phase in [('float','floating'),('equal','suspended'),('sink','bottom')]:
+                page.evaluate(f"labPreset('{mode}');WuliLabDebug.advance(20)")
+                assert page.evaluate('WuliLabDebug.snapshot().state.phase')==phase
+                if mode=='float':
+                  ratio=page.evaluate('Number(document.querySelector("#buoySubmerged").getAttribute("height"))/Number(document.querySelector("#buoyObject").getAttribute("height"))')
+                  assert abs(ratio-.6)<1e-10
+                  assert '120' in page.locator('#labValues').inner_text()
+                if mode=='sink': assert '0.98' in page.locator('#labValues').inner_text()
+                page.screenshot(path=str(out/(mode+'.png')))
+              checks.append('floating displacement and rendered submerged height; suspension; bottom support')
+              page.evaluate("labPreset('float');toggleLabAnimation()");page.wait_for_timeout(100)
+              page.evaluate("setLabValue('rhoObj',1500)")
+              assert not page.evaluate('WuliLabDebug.snapshot().playing')
+              assert page.evaluate('WuliLabDebug.snapshot().state.phase')=='held'
+              page.evaluate("toggleLabAnimation();nav('home')");page.wait_for_timeout(100)
+              assert not page.evaluate('WuliLabDebug.snapshot().playing')
+              checks.append('parameter reset and navigation cancel animation')
+              for width in [320,375,768,1280]:
+                page.set_viewport_size({'width':width,'height':850})
+                for lab in ['lever','buoyancy','lens','reflection','motion','circuit']:
+                  page.evaluate(f"openLab('{lab}')");page.wait_for_timeout(40)
+                  assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),(width,lab)
+                  if lab=='lens':
+                    for u in [5,9,10,11,15,20,30,40]:
+                      page.evaluate(f"setLabValue('u',{u})")
+                      assert page.locator('#lensImage').count()==(0 if u==10 else 1)
+                      assert 'NaN' not in page.locator('#labCanvas').inner_html()
+                  if width==375 and lab in ['lever','buoyancy']:page.screenshot(path=str(out/('mobile-'+lab+'.png')),full_page=True)
+              checks.append('all six labs at 320/375/768/1280; focal and imaging boundaries')
+              page.evaluate("openLab('circuit');setLabValue('voltage',0)")
+              assert page.locator('#labCanvas line[marker-end]').count()==0
+              page.evaluate("openLab('buoyancy')");page.wait_for_timeout(60)
+              page.evaluate("labPreset('float');WuliLabDebug.advance(20)")
+              page.fill('#labNote','v1.2 persistence test');page.get_by_role('button',name='记下这次观察',exact=True).click()
+              assert '实验模型 v1.2' in page.locator('#labRecords').inner_text()
+              page.reload();page.wait_for_function("window.WuliPhysics && WuliPhysics.version==='1.2.0'")
+              assert 'v1.2 persistence test' in page.locator('#labRecords').inner_text()
+              checks.append('zero voltage; model-specific observations persist after real HTTP reload')
+              assert not errors,errors
+              report={'status':'passed','checks':checks,'errors':errors};print(json.dumps(report,ensure_ascii=False,indent=2))
+              (out/'browser-results.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
+              b.close()
+          finally:server.terminate()
+          PY
+      - name: Record generated files on this staging branch only
+        run: |
+          test "$GITHUB_REF_NAME" = 'chatgpt/fix-physics-lab-models-v12-20260919'
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add wuli/index.html wuli/lab-models-v1.2.js scripts/test-wuli-lab-physics.cjs sitemap.xml
+          git commit -m 'fix: physically consistent lever and buoyancy animations with regression tests'
+          git push origin HEAD:refs/heads/chatgpt/fix-physics-lab-models-v12-20260919
+          git rev-parse HEAD
+          git ls-tree HEAD wuli/index.html wuli/lab-models-v1.2.js scripts/test-wuli-lab-physics.cjs sitemap.xml
+      - name: Save test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wuli-lab-v12-verification
+          path: |
+            /tmp/wuli-v12-evidence/
+            /tmp/physics-v12-results.json
+          retention-days: 7
