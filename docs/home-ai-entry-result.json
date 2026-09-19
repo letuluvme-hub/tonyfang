@@ -1,0 +1,19 @@
+{
+  "state": "prepared",
+  "base_commit": "e873689a03559306ab60f2389f54428f19b032cf",
+  "candidate_commit": "fb71180e4f50ad595fb5529352113623e6ff4c1a",
+  "homepage_blob": "91ba010c51297c3aa94e20e08f94ba12cd84ada9",
+  "changed_files": [
+    "index.html"
+  ],
+  "added_lines": 1,
+  "deleted_lines": 0,
+  "label": "人工智能训练师三级备考",
+  "href": "/ai-trainer/",
+  "placement": "主页底部，业务之外自己做的，英语导游证旁",
+  "checks": {
+    "one_new_footer_link": true,
+    "other_footer_links_unchanged": true,
+    "all_other_bytes_unchanged": true
+  }
+}
