@@ -11,6 +11,7 @@
 
 @media(max-width:760px){.crumb-prefix{display:none}.breadcrumb{white-space:nowrap}.topbar>.inline:last-child{flex-shrink:0}.brand-icon{flex-shrink:0}}
 </style><meta name="application-version" content="1.1-20260918">
+<meta name="physics-lab-version" content="1.2.0">
 </head><body>
 <div class="mob-overlay" onclick="closeMenu()"></div>
 <aside class="sidebar" aria-label="主导航"><a class="brand" href="#home" onclick="nav('home');return false"><span class="brand-icon" data-icon="atom"></span><span><strong>物理有迹</strong><small>PHYSICS, STEP BY STEP</small></span></a><div class="site-links" style="display:flex;flex-wrap:wrap;gap:12px;padding:0 12px 14px;font-size:12px"><a href="/">全站首页</a><a href="/lianxi/">其他练习</a><a href="/wuli/notes">只读讲义</a></div><div class="nav-label">学习空间</div><nav class="nav-list"><button class="nav-btn" data-page="home" onclick="nav('home')"><span data-icon="home"></span>学习首页</button><button class="nav-btn" data-page="learn" onclick="nav('learn')"><span data-icon="book"></span>循序学习</button><button class="nav-btn" data-page="bank" onclick="nav('bank')"><span data-icon="check"></span>分层练习</button><button class="nav-btn" data-page="lab" onclick="nav('lab')"><span data-icon="flask"></span>互动实验室</button><button class="nav-btn" data-page="review" onclick="nav('review')"><span data-icon="rotate"></span>错题与复习<span class="nav-count" id="wrongCount" hidden></span></button><button class="nav-btn" data-page="progress" onclick="nav('progress')"><span data-icon="chart"></span>学习进度</button></nav><div class="sidebar-bottom"><div class="sidebar-note"><strong>慢慢来，先弄懂。</strong>每一道会解释的题，<br>都是向前的一小步。</div><button class="nav-btn" style="margin-top:18px;padding-left:0" data-page="guide" onclick="nav('guide')"><span data-icon="settings"></span>使用说明与备份</button><div class="bottom-info"><span class="dot"></span><span id="storageLabel">进度保存在本机浏览器</span></div></div></aside>
@@ -244,4 +245,6 @@ init();
 
 document.addEventListener('compositionstart',e=>{if(e.target?.id==='bankSearch')clearTimeout(searchTimer)});
 document.addEventListener('compositionend',e=>{if(e.target?.id==='bankSearch')queueSearch(e.target.value)});
-</script></body></html>
+</script>
+<script src="/wuli/lab-models-v1.2.js"></script>
+</body></html>
