@@ -1,0 +1,44 @@
+name: Audit AI trainer transfer
+on:
+  push:
+    branches: [chatgpt/ai-trainer-v3-import]
+    paths:
+      - .github/workflows/audit-ai-trainer-transfer.yml
+      - .ai-trainer-import/audit.json
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Export staged chunks for byte verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib, urllib.request, urllib.error
+          root = 'https://api.github.com/repos/letuluvme-hub/tonyfang'
+          def get(path):
+              req = urllib.request.Request(root + path, headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=60) as res:
+                  return json.load(res)
+          defaults = '''2a5c7861db132c89185ffde63833b1675aa8023b ccbd3c685a2ff4cac0c04ff3b676e2ec99c6808b feaa663d00955e3a423ebd31f6611bd6efbecaf8 981e745743466bf9ac3e0215f6438ca80cc4ea2f 105268049036e13dcfa41218812c41fead2ed163 81675ea45cf2d18c8251a002e726bbf62c9b0fce 539ce4cccc96baf9538e594afc5a97a2df3d47eb e816db5be7d02d9b6ab6b15d31e178150230fb33 339ecf5ed074856e598eb4ee944803421963b216 ed0a018e402600b51af3c017e9758f8b554c19f6 847f14e319db79586b05a051817549b53e645af0 abb1bce100d64ade06929d9c6bb55394219e6024 2f2d8a84ab0c2221a90119fae05d6fa2b0632002 2eebc39f576747f5edd89459ebac929964ed33ce 721aced65321027eac72ed61c2bf7695c1c9137b c512824b00f0a3c3e17f54f87cb79ef44b199263 e5a87da8fe4da2c7d4f2dcf3d245890e41fbe689 8b765299fb28a3addb9a0532b2e2326a36ddee15 971f46006c1775cfba7c3f4ae77b2d0409763086 21810f1685426721d43cb9be312e036a799b9bef d433669844dbf5fb17e9950bb5020e54d76ff83d bc5c1f3537ac7feb07a95a9aaf16f7e60fa2eac4 563f5cfe64af8346453250b8e56cb79645b3bf14 6757b693d8fdd9aceccdbfc00552597f28d20262 9e16626ef3c5a197a885330392c08b2325db7133 6e8e944fa8bda0897e6da097e96f9e114af610c0 02f08c1d031b55f1f366df1b4655f0ca7f52ca11 b89d2e7a7b438a87ca722b9a46914fbc3eb2f5c2 c804b4c0427302f1a29b25787c7e265d99dee1ec 3a8bb1a78944a3ab5019d52fada52989b3cdd0a2 fa55b98a1e6afb038ce7fa2375d1dfc4c17965dd 665b106474cb754095e25f52712be56b77d189a1 a0796f48987892a3667c6bddb488fdf01cbbe016'''.split()
+          chunks = {str(i): sha for i, sha in enumerate(defaults)}
+          try:
+              entry = get('/contents/.ai-trainer-import/audit.json?ref=' + os.environ['GITHUB_SHA'])
+              chunks = json.loads(base64.b64decode(entry['content']))
+          except urllib.error.HTTPError as exc:
+              if exc.code != 404:
+                  raise
+          out = pathlib.Path('received'); out.mkdir()
+          for i, sha in chunks.items():
+              blob = get('/git/blobs/' + sha)
+              (out / ('part-%02d.words' % int(i))).write_bytes(base64.b64decode(blob['content']))
+          print('Exported', len(chunks), 'staged chunks.')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-trainer-received-chunks
+          path: received/
+          retention-days: 1
