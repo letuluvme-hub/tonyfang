@@ -1,0 +1,56 @@
+name: Verify live homepage subject entries
+on:
+  push:
+    branches: [deploy/home-subject-links-20260919]
+    paths: [.github/workflows/verify-home-subjects-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify published homepage and all three destinations
+        run: |
+          python - <<'PY'
+          import hashlib, json, re, time, urllib.request
+          from pathlib import Path
+          base = 'https://fangtuo.top'
+          pattern = r'<!-- subject-studios:start.*?<!-- subject-studios:end -->'
+          expected = re.search(pattern, Path('index.html').read_text(encoding='utf-8'), re.S).group()
+          def get(path):
+              req = urllib.request.Request(base + path, headers={'Cache-Control':'no-cache', 'User-Agent':'Homepage-deployment-verification'})
+              with urllib.request.urlopen(req, timeout=25) as response:
+                  assert response.status == 200
+                  return response.read().decode('utf-8')
+          for attempt in range(8):
+              try:
+                  home = get('/?verify=home-subject-links-b73cac6')
+                  match = re.search(pattern, home, re.S)
+                  assert match and match.group() == expected, 'New subject group is not live yet'
+                  assert home.index('id="subject-studios"') < home.index('<!-- practice:start')
+                  assert '<!-- shiju-entry:start -->' not in home
+                  hrefs = re.findall(r'<a\b[^>]*href="([^"]+)"', match.group())
+                  assert hrefs == ['/yuwen/', '/wuli/', '/huaxue/'], hrefs
+                  break
+              except Exception as e:
+                  print('Attempt', attempt + 1, str(e))
+                  if attempt == 7:
+                      raise
+                  time.sleep(8)
+          results = [{'url': base + '/', 'status': 200, 'result': 'Live group matches tested source; Chinese, physics and chemistry are adjacent before the practice list'}]
+          for path, keyword in [('/yuwen/', '拾句'), ('/wuli/', '物理'), ('/huaxue/', '化学')]:
+              html = get(path)
+              title = re.search(r'<title>(.*?)</title>', html, re.S | re.I).group(1)
+              assert keyword in title, (path, title)
+              results.append({'url': base + path, 'status': 200, 'title': title})
+          report = {'passed': True, 'verified_at_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'subject_links': hrefs, 'group_sha256': hashlib.sha256(expected.encode()).hexdigest(), 'results': results}
+          Path('live-home-subjects.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
+          print(json.dumps(report, ensure_ascii=False, indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: live-homepage-subjects-verification
+          path: live-home-subjects.json
+          retention-days: 7
