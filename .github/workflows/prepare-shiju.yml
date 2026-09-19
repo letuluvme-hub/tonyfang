@@ -1,0 +1,37 @@
+name: Prepare Shiju deployment
+on:
+  push:
+    branches: [deploy/shiju-grade8-20260918]
+    paths: [scripts/shiju-deploy/ready.json]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Restore and integrate reviewed page
+        run: python scripts/shiju-deploy/prepare.py
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright fonttools brotli
+          python -m playwright install --with-deps chromium
+      - name: Check sitemap, typography and deployment smoke tests
+        run: |
+          python scripts/gen_sitemap.py
+          python scripts/check_font_coverage.py
+          python scripts/shiju-deploy/test_deploy.py
+      - name: Commit verified pages to this feature branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add yuwen index.html lianxi/index.html scripts/gen_sitemap.py sitemap.xml docs/shiju-deployment.md
+          git diff --cached --quiet && exit 0
+          git commit -m 'feat: integrate reviewed Shiju Chinese study site'
+          git push origin HEAD:deploy/shiju-grade8-20260918
