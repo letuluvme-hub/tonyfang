@@ -292,15 +292,18 @@
    "pv": 39,
    "scroll_50": 1,
    "scroll_90": 1
+  },
+  "2026-09-19": {
+   "pv": 10
   }
  },
  "devices": {
-  "d": 208,
+  "d": 218,
   "m": 144
  },
- "lastPoll": 1789726851,
+ "lastPoll": 1789787750,
  "pages": {
-  "/": 228,
+  "/": 230,
   "/about": 2,
   "/blog/": 17,
   "/blog/english-reading-practice-2": 1,
@@ -325,7 +328,7 @@
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 1,
   "/blog/shanghai-sixiao-overview": 6,
-  "/blog/shanghai-zhongkao-2026-zhenti": 8,
+  "/blog/shanghai-zhongkao-2026-zhenti": 9,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -336,13 +339,13 @@
   "/blog/xiaohongshu-data-cleaning": 1,
   "/blog/xiaohongshu-data-collection": 2,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 17,
+  "/blog/zhongkao-2026-chemistry-questions": 19,
   "/blog/zhongkao-2026-chinese-review": 2,
-  "/blog/zhongkao-2026-crosssubject-questions": 31,
+  "/blog/zhongkao-2026-crosssubject-questions": 32,
   "/blog/zhongkao-2026-english-review": 1,
   "/blog/zhongkao-2026-math-questions": 5,
   "/blog/zhongkao-2026-math-review": 6,
-  "/blog/zhongkao-2026-physics-questions": 9,
+  "/blog/zhongkao-2026-physics-questions": 10,
   "/blog/zhongkao-2026-science-questions": 1,
   "/blog/zhongkao-2026-science-review": 2,
   "/blog/zhongkao-english-study-method": 1,
@@ -355,7 +358,7 @@
   "/daoyou/tongji/": 1,
   "/daoyou/zhengce/": 3,
   "/lianxi/": 3,
-  "/lianxi/chem-formula-calculation": 1,
+  "/lianxi/chem-formula-calculation": 2,
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 1,
   "/lianxi/en-dream-forget": 1,
@@ -369,7 +372,7 @@
   "/lianxi/math-similar-triangles": 6,
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 1,
-  "/lianxi/phy-dynamic-circuit": 1,
+  "/lianxi/phy-dynamic-circuit": 2,
   "/lianxi/phy-heat-capacity": 3,
   "/lianxi/phy-sound-mirror": 2,
   "/lianxi/wenyan-yangzhen": 2,
@@ -385,7 +388,7 @@
   "/math/trigonometry/": 1,
   "/research": 21,
   "/thesis": 35,
-  "/tutoring": 37,
+  "/tutoring": 38,
   "/website": 27,
   "/zhongkao": 6
  },
@@ -399,11 +402,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "0ZFC8quBL8nD"
+  "rwwXbU9GQ4ct"
  ],
  "sources": {
   "ai:ChatGPT": 1,
-  "direct": 379,
+  "direct": 389,
   "internal": 157,
   "search:Bing": 30,
   "search:Google": 1,
@@ -416,7 +419,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 596,
+  "pv": 606,
   "scroll_50": 123,
   "scroll_90": 70,
   "service_click": 13,
@@ -426,10 +429,10 @@
   "wechat_view": 99,
   "word_tap": 2
  },
- "updatedAt": "2026-09-19 04:57",
+ "updatedAt": "2026-09-19 12:42",
  "visits": {
-  "new": 264,
-  "ret": 88,
-  "total": 352
+  "new": 273,
+  "ret": 89,
+  "total": 362
  }
 }
