@@ -1,0 +1,50 @@
+name: Prepare and test guide study release
+on:
+  push:
+    branches: [deploy/guide-study-2026-final]
+    paths: ['.guide-import/**', 'scripts/check_guide_study.py', '.github/workflows/prepare-guide-study-final.yml']
+permissions:
+  contents: write
+concurrency:
+  group: prepare-guide-study-final
+  cancel-in-progress: false
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy/guide-study-2026-final
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify attachment and prepare integration
+        run: python3 .guide-import/prepare.py
+      - name: Regenerate existing navigation and sitemap
+        run: |
+          python3 scripts/gen_daoyou.py
+          python3 scripts/gen_sitemap.py
+          python3 scripts/check_font_coverage.py
+      - name: Install browser tools
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Test chapter learning flow and layouts
+        run: python3 scripts/check_guide_study.py
+      - name: Save browser test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-study-staging-check
+          path: guide-study-check.json
+      - name: Commit only prepared release and remove temporary import
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -r .guide-import .github/workflows/prepare-guide-study-final.yml
+          git add daoyou assets/daoyou-bank.js scripts/gen_daoyou.py scripts/gen_sitemap.py sitemap.xml docs/guide-study-2026.md
+          git diff --cached --check
+          git diff --cached --stat
+          git commit -m 'feat: add verified Shanghai English guide chapter study page'
+          git push origin HEAD:deploy/guide-study-2026-final

@@ -1,0 +1,42 @@
+name: Verify live guide study page
+on:
+  push:
+    branches: [claude/tonyfang-top-deployment-j1ogbk]
+    paths: ['daoyou/study/**', 'scripts/check_guide_study.py', '.github/workflows/verify-guide-study.yml']
+permissions:
+  contents: read
+concurrency:
+  group: verify-live-guide-study
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser tools
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Verify served bytes and live learning flow
+        run: python3 scripts/check_guide_study.py https://fangtuo.top/daoyou/study/
+      - name: Verify entry and existing routes
+        run: |
+          python3 - <<'PY'
+          import urllib.request
+          home = urllib.request.urlopen('https://fangtuo.top/daoyou/',timeout=30).read().decode('utf-8')
+          assert '/daoyou/study/' in home, 'Missing chapter study entry'
+          for path in ['/','/daoyou/english/','/daoyou/moni/','/ai-trainer/']:
+              with urllib.request.urlopen('https://fangtuo.top'+path,timeout=30) as r:
+                  assert r.status == 200, path
+                  print('EXISTING_ROUTE_HTTP_200',path)
+          print('GUIDE_NAV_ENTRY_VERIFIED')
+          PY
+      - name: Save live verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-study-live-check
+          path: guide-study-check.json
