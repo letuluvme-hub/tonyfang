@@ -1,0 +1,34 @@
+name: Import reviewed chemistry page
+on:
+  push:
+    branches: [chatgpt/deploy-chemistry-reviewed-v1-1-20260919]
+    paths: [.deploy-chemistry/ready.json]
+permissions:
+  contents: write
+concurrency:
+  group: import-chemistry-reviewed-20260919
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: chatgpt/deploy-chemistry-reviewed-v1-1-20260919
+          fetch-depth: 0
+      - name: Restore verified source and integrate the standalone learning page
+        run: python3 .deploy-chemistry/import.py
+      - name: Regenerate sitemap
+        run: python3 scripts/gen_sitemap.py
+      - name: Check inline JavaScript syntax
+        run: node --check /tmp/chemistry-inline.js
+      - name: Commit generated website files on the feature branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add huaxue/index.html huaxue/README.md huaxue/release.json index.html scripts/gen_sitemap.py sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m 'feat(chemistry): publish reviewed v1.1 learning station with homepage entry'
+            git push origin HEAD:chatgpt/deploy-chemistry-reviewed-v1-1-20260919
+          fi
