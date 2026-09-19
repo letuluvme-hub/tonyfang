@@ -75,7 +75,8 @@ with sync_playwright() as p:
     all_widths(page, 'home')
     passed('home fits 320/375/768/1280 pixels')
     page.evaluate("() => openLesson('A01')")
-    assert page.locator('.knowledge-section').count() == 3
+    assert page.locator('.knowledge-section').count() == 4
+    assert page.locator('#A01-S1, #A01-S2, #A01-S3').count() == 3
     all_widths(page,'lesson')
     click(page,'lesson-quiz','[data-id="A01"]')
     answer_current(page, wrong=True)
