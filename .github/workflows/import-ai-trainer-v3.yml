@@ -17,62 +17,79 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import base64, hashlib, json, lzma, os, re, urllib.request, urllib.error
-          repo = os.environ['GITHUB_REPOSITORY']
-          assert repo == 'letuluvme-hub/tonyfang'
-          root = 'https://api.github.com/repos/' + repo
+          import base64, hashlib, json, lzma, os, pathlib, re, urllib.request, urllib.error
+          root = 'https://api.github.com/repos/' + os.environ['GITHUB_REPOSITORY']
+          assert os.environ['GITHUB_REPOSITORY'] == 'letuluvme-hub/tonyfang'
           def api(path, body=None):
-              headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'],
-                         'Accept': 'application/vnd.github+json',
-                         'X-GitHub-Api-Version': '2022-11-28'}
+              headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28'}
               data = None if body is None else json.dumps(body).encode()
-              if data is not None:
-                  headers['Content-Type'] = 'application/json'
+              if data is not None: headers['Content-Type'] = 'application/json'
               req = urllib.request.Request(root + path, data=data, headers=headers)
-              with urllib.request.urlopen(req, timeout=60) as res:
-                  return json.load(res)
+              with urllib.request.urlopen(req, timeout=60) as res: return json.load(res)
+          def file_bytes(path):
+              entry = api('/contents/' + path + '?ref=' + os.environ['GITHUB_SHA'])
+              return base64.b64decode(entry['content'])
           try:
-              entry = api('/contents/.ai-trainer-import/manifest.json?ref=' + os.environ['GITHUB_SHA'])
+              manifest = json.loads(file_bytes('.ai-trainer-import/manifest.json'))
           except urllib.error.HTTPError as exc:
               if exc.code == 404:
-                  print('Import workflow ready. Waiting for the verified artifact manifest.')
+                  print('Waiting for artifact manifest.')
                   raise SystemExit(0)
               raise
-          manifest = json.loads(base64.b64decode(entry['content']))
-          assert manifest['version'] == 3 and manifest['encoding'] == 'gb18030'
-          assert manifest['codec'] == 'word16-o200k-ascii'
-          assert 0 < len(manifest['parts']) <= 100
-          with urllib.request.urlopen('https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken', timeout=60) as response:
-              table = response.read()
-          assert hashlib.sha256(table).hexdigest() == '446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d'
-          words = []
-          for line in table.splitlines():
-              token, rank = line.split()
-              value = base64.b64decode(token)
-              if re.fullmatch(b' [A-Za-z]+', value):
-                  words.append(value.decode().strip())
-          words = words[:65536]
-          assert len(words) == len(set(words)) == 65536
-          lookup = {word: index for index, word in enumerate(words)}
-          parts = []
-          for index, part in enumerate(manifest['parts']):
-              blob = api('/git/blobs/' + part['sha'])
-              encoded = base64.b64decode(blob['content']).decode('ascii').split()
-              assert len(encoded) == part['word_count'], f'Part {index}: word count mismatch'
-              content = b''.join(lookup[word].to_bytes(2, 'big') for word in encoded)
-              assert len(content) == part['size'], f'Part {index}: size mismatch'
-              assert hashlib.sha256(content).hexdigest() == part['sha256'], f'Part {index}: hash mismatch'
-              parts.append(content)
-          compressed = b''.join(parts)
-          assert hashlib.sha256(compressed).hexdigest() == manifest['compressed_sha256']
-          raw = lzma.decompress(compressed, memlimit=268435456).decode('gb18030').encode('utf-8')
-          assert len(raw) == 1611309
-          assert hashlib.sha256(raw).hexdigest() == '7696729948917895be6358c002adfe08fd5927ccc5e01119ebc33d9f8a9af6bd'
-          sha = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
-          result = api('/git/blobs', {'content': base64.b64encode(raw).decode(), 'encoding': 'base64'})
-          assert result['sha'] == sha
-          print('Verified original v3 HTML bytes:', len(raw))
-          print('SITE_BLOB_SHA=' + sha)
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              summary.write('Original v3 HTML reconstructed and verified.\n\nBlob SHA: `' + sha + '`\n')
+          report = {'verified': False}
+          try:
+              assert manifest['version'] == 3
+              chunks = json.loads(file_bytes('.ai-trainer-import/audit.json'))
+              assert set(chunks) == {str(i) for i in range(56)}
+              repairs = {}
+              hashes = {'a': 'aa34705da5555dcc6924faff989643ab21dcede17dcfe1e8db86835611f95808', 'b': '39df139111fff53f6650c930387d3a951e89273c83a69419752f10bbccc3b4a0', 'c': '909e2e0821ef5fddb6cb50e28f44351dd6cd7c387e041e107386b9201442876a'}
+              for group, expected in hashes.items():
+                  data = file_bytes('.ai-trainer-import/repairs-' + group + '.json')
+                  assert hashlib.sha256(data).hexdigest() == expected, 'Repair file mismatch: ' + group
+                  repairs.update(json.loads(data))
+              with urllib.request.urlopen('https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken', timeout=60) as response: table = response.read()
+              assert hashlib.sha256(table).hexdigest() == '446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d'
+              words = []
+              for line in table.splitlines():
+                  token, rank = line.split()
+                  value = base64.b64decode(token)
+                  if re.fullmatch(b' [A-Za-z]+', value): words.append(value.decode().strip())
+              words = words[:65536]
+              assert len(words) == len(set(words)) == 65536
+              lookup = {word: index for index, word in enumerate(words)}
+              parts = []
+              for index in range(56):
+                  blob = api('/git/blobs/' + chunks[str(index)])
+                  encoded = base64.b64decode(blob['content']).decode('utf-8').split()
+                  for start, end, replacement in reversed(repairs.get(str(index), [])):
+                      assert 0 <= start <= end <= len(encoded)
+                      encoded[start:end] = [words[value] for value in replacement]
+                  assert len(encoded) == (2048 if index < 55 else 1514), 'Word count: ' + str(index)
+                  parts.append(b''.join(lookup[word].to_bytes(2, 'big') for word in encoded))
+              compressed = b''.join(parts)
+              assert len(compressed) == 228308
+              report['compressed_sha256'] = hashlib.sha256(compressed).hexdigest()
+              assert report['compressed_sha256'] == '2f7b3d33d266511cfb33adb453d4993db56a4f21d6866d3127b5b2c89a4e1088'
+              raw = lzma.decompress(compressed, memlimit=268435456).decode('gb18030').encode('utf-8')
+              assert len(raw) == 1611309
+              report['sha256'] = hashlib.sha256(raw).hexdigest()
+              assert report['sha256'] == '7696729948917895be6358c002adfe08fd5927ccc5e01119ebc33d9f8a9af6bd'
+              sha = hashlib.sha1(b'blob ' + str(len(raw)).encode() + b'\0' + raw).hexdigest()
+              result = api('/git/blobs', {'content': base64.b64encode(raw).decode(), 'encoding': 'base64'})
+              assert result['sha'] == sha == '45f30798c9d8c85dc24319a456ce0052dd3eeb08'
+              report.update(verified=True, bytes=len(raw), blob_sha=sha)
+              print(json.dumps(report))
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+                  summary.write('Verified byte-identical v3 HTML.\n\nBlob SHA: `' + sha + '`\n')
+          except Exception as exc:
+              report['error'] = str(exc)
+              raise
+          finally:
+              pathlib.Path('verification.json').write_text(json.dumps(report, indent=2))
           PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-trainer-import-verification
+          path: verification.json
+          retention-days: 1
