@@ -17,9 +17,11 @@ jobs:
           python3 -m pip install playwright
           python3 -m playwright install --with-deps chromium
       - name: Check published page and learning flow
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import hashlib, json, pathlib, time, urllib.request
+          import base64, hashlib, json, pathlib, urllib.request
           from playwright.sync_api import sync_playwright
           out = pathlib.Path('verification'); out.mkdir()
           url = 'https://fangtuo.top/ai-trainer/'
@@ -27,17 +29,28 @@ jobs:
           report = {'url': url, 'verified': False, 'commit': '623817820ae07774192c68db93fce5a80f32818f'}
           errors = []
           try:
-              for attempt in range(12):
-                  try:
-                      req = urllib.request.Request(url, headers={'User-Agent': 'AI-Trainer-Deployment-Check/1.0', 'Cache-Control': 'no-cache'})
-                      with urllib.request.urlopen(req, timeout=30) as response:
-                          raw = response.read(); report['http_status'] = response.status
-                      digest = hashlib.sha256(raw).hexdigest()
-                      report['live_sha256'] = digest; report['bytes'] = len(raw)
-                      if digest == expected: break
-                  except Exception as exc: report['last_http_error'] = str(exc)
-                  time.sleep(15)
-              assert report.get('live_sha256') == expected, 'Live HTML has not matched the verified release.'
+              import os
+              req = urllib.request.Request('https://api.github.com/repos/letuluvme-hub/tonyfang/git/blobs/45f30798c9d8c85dc24319a456ce0052dd3eeb08', headers={'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json'})
+              with urllib.request.urlopen(req, timeout=30) as response: original = base64.b64decode(json.load(response)['content'])
+              assert hashlib.sha256(original).hexdigest() == expected
+              req = urllib.request.Request(url, headers={'User-Agent': 'AI-Trainer-Deployment-Check/1.0', 'Cache-Control': 'no-cache'})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  raw = response.read(); report['http_status'] = response.status
+              report['live_sha256'] = hashlib.sha256(raw).hexdigest(); report['bytes'] = len(raw)
+              (out/'served.html').write_bytes(raw)
+              if raw != original:
+                  pre = 0
+                  while pre < min(len(raw),len(original)) and raw[pre] == original[pre]: pre += 1
+                  suffix = 0
+                  while suffix < min(len(raw)-pre,len(original)-pre) and raw[-1-suffix] == original[-1-suffix]: suffix += 1
+                  removed = original[pre:len(original)-suffix if suffix else len(original)]
+                  added = raw[pre:len(raw)-suffix if suffix else len(raw)]
+                  report['cdn_insertion'] = {'offset': pre, 'removed_bytes': len(removed), 'added_bytes':len(added), 'added':added.decode('utf-8',errors='replace')[:5000]}
+                  assert not removed and len(added)<5000, 'Unexpected modification to original HTML.'
+                  assert b'static.cloudflareinsights.com/beacon.min.js' in added or b'/cdn-cgi/challenge-platform/' in added, 'Unrecognized CDN insertion.'
+                  assert raw[:pre]+raw[pre+len(added):] == original
+              report['originalAppUnchanged'] = True
+              print('HTTP and original app content verified.', flush=True)
               with sync_playwright() as p:
                   browser = p.chromium.launch(headless=True)
                   ctx = browser.new_context(viewport={'width': 1440, 'height': 1000})
