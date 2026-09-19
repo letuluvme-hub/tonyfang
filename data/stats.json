@@ -295,7 +295,7 @@
   },
   "2026-09-19": {
    "ai_pv": 1,
-   "pv": 39,
+   "pv": 41,
    "scroll_50": 16,
    "scroll_90": 12,
    "tts_play": 3,
@@ -305,11 +305,11 @@
  },
  "devices": {
   "d": 223,
-  "m": 157
+  "m": 159
  },
- "lastPoll": 1789815716,
+ "lastPoll": 1789816988,
  "pages": {
-  "/": 251,
+  "/": 253,
   "/about": 3,
   "/blog/": 17,
   "/blog/english-reading-practice-2": 1,
@@ -410,7 +410,7 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "dNkXXIzEYgDA"
+  "uMTpmpgaJxTF"
  ],
  "sources": {
   "ai:ChatGPT": 2,
@@ -418,7 +418,7 @@
   "internal": 163,
   "search:Bing": 30,
   "search:Google": 1,
-  "social:微信": 27,
+  "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
@@ -427,7 +427,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 635,
+  "pv": 637,
   "scroll_50": 139,
   "scroll_90": 82,
   "service_click": 13,
@@ -437,10 +437,10 @@
   "wechat_view": 100,
   "word_tap": 3
  },
- "updatedAt": "2026-09-19 19:06",
+ "updatedAt": "2026-09-19 23:55",
  "visits": {
   "new": 276,
-  "ret": 104,
-  "total": 380
+  "ret": 106,
+  "total": 382
  }
 }
