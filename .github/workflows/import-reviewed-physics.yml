@@ -1,0 +1,31 @@
+name: Import reviewed physics page
+on:
+  push:
+    branches: [chatgpt/deploy-wuli-reviewed-20260918]
+    paths: [scripts/wuli-import/manifest.json]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify source and prepare static pages
+        run: python3 scripts/wuli-import/build.py
+      - name: Check generated JavaScript
+        run: node --check /tmp/wuli-app.js
+      - name: Generate sitemap
+        run: python3 scripts/gen_sitemap.py
+      - name: Check title font coverage
+        run: python3 scripts/check_font_coverage.py
+      - name: Commit only to the staging branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add wuli/ index.html scripts/gen_sitemap.py sitemap.xml
+          git commit -m 'build: materialize reviewed physics learning page and site entry'
+          git push origin HEAD:refs/heads/chatgpt/deploy-wuli-reviewed-20260918
+          git rev-parse HEAD
