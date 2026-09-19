@@ -138,6 +138,7 @@ button{{font-family:inherit;}}
 
 NAV = [
     ("luxian", "学习路线", "/daoyou/"),
+    ("study", "章节学习", "/daoyou/study/"),
     ("moni", "模拟卷", "/daoyou/moni/"),
     ("english", "英语现场", "/daoyou/english/"),
     ("oral", "问答闪卡", "/daoyou/oral/"),

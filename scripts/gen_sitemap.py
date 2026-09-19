@@ -90,6 +90,7 @@ def daoyou_pages():
     if not os.path.isdir(ddir):
         return []
     out = [("daoyou/index.html", "/daoyou/", "weekly", "0.9"),
+           ("daoyou/study/index.html", "/daoyou/study/", "weekly", "0.8"),
            ("daoyou/english/index.html", "/daoyou/english/", "weekly", "0.9"),
            ("daoyou/moni/index.html", "/daoyou/moni/", "monthly", "0.8"),
            ("daoyou/english/gaikuang/index.html", "/daoyou/english/gaikuang/", "monthly", "0.8"),

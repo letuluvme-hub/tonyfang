@@ -105,6 +105,9 @@ def main():
                 ".design-home-app", ".design-daoyou"} & set(p.parts)
     )
 
+    # The standalone study attachment owns its entire stylesheet.
+    files = [p for p in files if p.relative_to(ROOT).as_posix() != "daoyou/study/index.html"]
+
     report = []
     written = skipped = 0
     problems = []
