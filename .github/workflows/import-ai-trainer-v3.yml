@@ -17,7 +17,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import base64, hashlib, json, lzma, os, urllib.request, urllib.error
+          import base64, hashlib, json, lzma, os, re, urllib.request, urllib.error
           repo = os.environ['GITHUB_REPOSITORY']
           assert repo == 'letuluvme-hub/tonyfang'
           root = 'https://api.github.com/repos/' + repo
@@ -40,13 +40,28 @@ jobs:
               raise
           manifest = json.loads(base64.b64decode(entry['content']))
           assert manifest['version'] == 3 and manifest['encoding'] == 'gb18030'
+          assert manifest['codec'] == 'word16-o200k-ascii'
           assert 0 < len(manifest['parts']) <= 100
+          with urllib.request.urlopen('https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken', timeout=60) as response:
+              table = response.read()
+          assert hashlib.sha256(table).hexdigest() == '446a9538cb6c348e3516120d7c08b09f57c36495e2acfffe59a5bf8b0cfb1a2d'
+          words = []
+          for line in table.splitlines():
+              token, rank = line.split()
+              value = base64.b64decode(token)
+              if re.fullmatch(b' [A-Za-z]+', value):
+                  words.append(value.decode().strip())
+          words = words[:65536]
+          assert len(words) == len(set(words)) == 65536
+          lookup = {word: index for index, word in enumerate(words)}
           parts = []
-          for part in manifest['parts']:
+          for index, part in enumerate(manifest['parts']):
               blob = api('/git/blobs/' + part['sha'])
-              content = base64.b64decode(blob['content'])
-              assert len(content) == part['size']
-              assert hashlib.sha256(content).hexdigest() == part['sha256']
+              encoded = base64.b64decode(blob['content']).decode('ascii').split()
+              assert len(encoded) == part['word_count'], f'Part {index}: word count mismatch'
+              content = b''.join(lookup[word].to_bytes(2, 'big') for word in encoded)
+              assert len(content) == part['size'], f'Part {index}: size mismatch'
+              assert hashlib.sha256(content).hexdigest() == part['sha256'], f'Part {index}: hash mismatch'
               parts.append(content)
           compressed = b''.join(parts)
           assert hashlib.sha256(compressed).hexdigest() == manifest['compressed_sha256']
