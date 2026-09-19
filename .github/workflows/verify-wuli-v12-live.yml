@@ -1,0 +1,115 @@
+name: Verify physics lab v1.2 production
+on:
+  push:
+    branches: [chatgpt/fix-physics-lab-models-v12-20260919]
+    paths: [.github/workflows/verify-wuli-v12-live.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Install browser test driver
+        run: python3 -m pip install --quiet playwright
+      - name: Verify live content and released motion in Chrome
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, shutil, time, urllib.request
+          from playwright.sync_api import sync_playwright
+          base='https://fangtuo.top'
+          commit='50d476dbe558c9c07d2ec7469b68f5048695e308'
+          expected='19bb6335aa13d2e58feab84e0c06db743863d2c18e9a45965896050fe309a9cc'
+          out=pathlib.Path('/tmp/wuli-live-v12');out.mkdir(exist_ok=True)
+          checks=[];errors=[]
+          def fetch(path):
+              req=urllib.request.Request(base+path,headers={'User-Agent':'PhysicsLabVerification/1.2'})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  assert r.status==200
+                  data=r.read();print('HTTP',r.status,path,len(data),'bytes')
+                  return data
+          for attempt in range(10):
+              try:
+                  html=fetch('/wuli/?v12-check='+commit).decode()
+                  assert 'physics-lab-version' in html and '/wuli/lab-models-v1.2.js' in html
+                  js=fetch('/wuli/lab-models-v1.2.js?v12-check='+commit)
+                  assert hashlib.sha256(js).hexdigest()==expected
+                  break
+              except Exception as e:
+                  print('Deployment not yet verified',attempt+1,str(e))
+                  if attempt==9:raise
+                  time.sleep(12)
+          checks.append('Production HTML loads exact SHA256-verified v1.2 module')
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'),headless=True,args=['--no-sandbox'])
+              page=browser.new_page(viewport={'width':1280,'height':900})
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              assert page.goto(base+'/wuli/#lab-lever',wait_until='networkidle').status==200
+              page.wait_for_function("window.WuliPhysics && WuliPhysics.version==='1.2.0'")
+              assert page.evaluate('DATA.lessons.length')==20 and page.evaluate('DATA.questions.length')==160
+              page.wait_for_selector('#labPlay')
+              page.evaluate("labPreset('right')")
+              page.click('#labPlay');page.wait_for_timeout(600)
+              assert page.evaluate('WuliLabDebug.snapshot().state.theta')>0
+              assert page.locator('#leverBeam').evaluate('(e)=>Number(e.getAttribute("y2"))>Number(e.getAttribute("y1"))')
+              page.click('#labPlay');state=page.evaluate('WuliLabDebug.snapshot().state')
+              page.wait_for_timeout(200);assert state==page.evaluate('WuliLabDebug.snapshot().state')
+              page.evaluate('WuliLabDebug.advance(10)')
+              assert page.evaluate('WuliLabDebug.snapshot().state.phase')=='limit'
+              page.evaluate("labPreset('left');WuliLabDebug.advance(10)")
+              assert page.locator('#leverBeam').evaluate('(e)=>Number(e.getAttribute("y1"))>Number(e.getAttribute("y2"))')
+              page.evaluate("labPreset('balanced');toggleLabAnimation()")
+              assert page.evaluate('WuliLabDebug.snapshot().state.theta')==0
+              checks.append('Live lever moves correctly both ways, pauses, distinguishes equality from limit stop')
+              page.evaluate("openLab('buoyancy')");page.wait_for_timeout(100)
+              page.evaluate("labPreset('float')");page.click('#labPlay');page.wait_for_timeout(400)
+              assert page.evaluate('WuliLabDebug.snapshot().state.z')<0.14
+              page.click('#labPlay');page.evaluate('WuliLabDebug.advance(20)')
+              assert page.evaluate('WuliLabDebug.snapshot().state.phase')=='floating'
+              ratio=page.evaluate('Number(document.querySelector("#buoySubmerged").getAttribute("height"))/Number(document.querySelector("#buoyObject").getAttribute("height"))')
+              assert abs(ratio-.6)<1e-10
+              assert '120' in page.locator('#labValues').inner_text()
+              assert '1.176' in page.locator('#labValues').inner_text()
+              page.screenshot(path=str(out/'floating-desktop.png'))
+              page.evaluate("labPreset('equal');WuliLabDebug.advance(20)")
+              assert page.evaluate('WuliLabDebug.snapshot().state.phase')=='suspended'
+              page.evaluate("labPreset('sink');WuliLabDebug.advance(20)")
+              assert page.evaluate('WuliLabDebug.snapshot().state.phase')=='bottom'
+              assert '0.98' in page.locator('#labValues').inner_text()
+              checks.append('Live floating ratio is 60 percent, displaced volume 120 cm3, buoyancy 1.176 N; suspension and bottom support 0.98 N')
+              page.fill('#labNote','live-v1.2 verification')
+              page.get_by_role('button',name='记下这次观察',exact=True).click()
+              assert '实验模型 v1.2' in page.locator('#labRecords').inner_text()
+              page.reload(wait_until='networkidle')
+              page.wait_for_function("window.WuliPhysics && WuliPhysics.version==='1.2.0'")
+              assert 'live-v1.2 verification' in page.locator('#labRecords').inner_text()
+              checks.append('Observation saved with model state and survives real HTTPS reload in isolated browser')
+              for width in [320,375,768,1280]:
+                  page.set_viewport_size({'width':width,'height':850})
+                  for lab in ['lever','buoyancy','lens','reflection','motion','circuit']:
+                      page.evaluate(f"openLab('{lab}')");page.wait_for_timeout(50)
+                      assert not page.evaluate('document.documentElement.scrollWidth>innerWidth+1'),(width,lab)
+                      if lab=='lens':
+                          for u in [5,9,10,11,20,30,40]:
+                              page.evaluate(f"setLabValue('u',{u})")
+                              assert page.locator('#lensImage').count()==(0 if u==10 else 1)
+                      if width==375 and lab=='buoyancy':
+                          page.evaluate("labPreset('float');WuliLabDebug.advance(20)")
+                          page.screenshot(path=str(out/'floating-mobile.png'),full_page=True)
+              page.evaluate("openLab('circuit');setLabValue('voltage',0)")
+              assert page.locator('#labCanvas line[marker-end]').count()==0
+              checks.append('All six live models fit four screen widths; lens boundaries and zero-current state pass')
+              assert not errors,errors
+              report={'commit':commit,'module_sha256':expected,'status':'passed','checks':checks,'errors':errors}
+              print(json.dumps(report,ensure_ascii=False,indent=2))
+              (out/'result.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+              browser.close()
+          PY
+      - name: Preserve production verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wuli-v12-live-verification
+          path: /tmp/wuli-live-v12/
+          retention-days: 7
