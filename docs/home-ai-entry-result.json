@@ -1,5 +1,5 @@
 {
-  "state": "prepared",
+  "state": "live_verification_incomplete",
   "base_commit": "e873689a03559306ab60f2389f54428f19b032cf",
   "candidate_commit": "fb71180e4f50ad595fb5529352113623e6ff4c1a",
   "homepage_blob": "91ba010c51297c3aa94e20e08f94ba12cd84ada9",
@@ -15,5 +15,6 @@
     "one_new_footer_link": true,
     "other_footer_links_unchanged": true,
     "all_other_bytes_unchanged": true
-  }
+  },
+  "last_error": "HTTPError: HTTP Error 403: Forbidden"
 }
