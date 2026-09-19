@@ -1,0 +1,25 @@
+{
+  "commit": "fb71180e4f50ad595fb5529352113623e6ff4c1a",
+  "checked_at_utc": "2026-09-19T10:00:11Z",
+  "pages": [
+    {
+      "url": "https://fangtuo.top/",
+      "final_url": "https://fangtuo.top/",
+      "status": 200,
+      "entry_present": true,
+      "label_present": true,
+      "ai_title_present": true,
+      "characters": 116603
+    },
+    {
+      "url": "https://fangtuo.top/ai-trainer/",
+      "final_url": "https://fangtuo.top/ai-trainer/",
+      "status": 200,
+      "entry_present": false,
+      "label_present": false,
+      "ai_title_present": true,
+      "characters": 1009110
+    }
+  ],
+  "deployments": []
+}
