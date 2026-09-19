@@ -1,0 +1,28 @@
+name: Verify physics production page
+on:
+  push:
+    branches: [chatgpt/deploy-wuli-reviewed-20260918]
+    paths:
+      - .github/workflows/verify-physics-live.yml
+      - scripts/wuli-import/verify-live.py
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install browser test driver
+        run: python3 -m pip install --quiet playwright
+      - name: Verify live HTTP content and browser interactions
+        run: python3 scripts/wuli-import/verify-live.py
+      - name: Preserve test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: physics-production-verification
+          path: /tmp/physics-live-test/
+          retention-days: 7
