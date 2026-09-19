@@ -39,6 +39,7 @@ PAGES = [
     # 「上海中考练习材料」这个搜索意图现在落在这里，权重仅次于首页。
     ("lianxi/index.html", "/lianxi/", "weekly", "0.9"),
     ("huaxue/index.html", "/huaxue/", "monthly", "0.8"),
+    ("yuwen/index.html", "/yuwen/", "weekly", "0.8"),
 ]
 
 

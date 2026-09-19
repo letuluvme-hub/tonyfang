@@ -1,0 +1,335 @@
+{
+  "environment": "Chromium over real HTTP; native localStorage; simulated viewport widths (not physical-device testing)",
+  "browser": "153.0.8010.12",
+  "passed": 37,
+  "failed": 0,
+  "results": [
+    {
+      "test": "reviewed original SHA-256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "all reviewed lesson data unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "56 lessons: 17 classical / 31 poetry / 8 modern",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "canonical and sitemap registered",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "HTTP 200 and reviewed release marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "host navigation link",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "native localStorage not mocked",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "56 lessons × 4 tabs render via normal event handler",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "one error in 300 characters: 99.7%, not 100%",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "300 random diff cases vs independent Python DP",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "correct dictation returns 100%",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "editing answer clears old score",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "switching modes preserves draft",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "incorrect answer enters wrong book",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "feedback retry remains assisted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "recitation full masking",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "recitation line reveal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "recitation remasking",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "review interval recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "study results written to native storage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "native storage survives HTTP page reload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "backup export contains study progress",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "malformed backup cannot replace study data",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "valid backup imports on HTTP origin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "corrected Caisangzi answer accepted",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "comprehension-only article empty-input safe",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "320px closed sidebar excluded from keyboard focus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "320px mobile menu opens by real click",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "375px closed sidebar excluded from keyboard focus",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "375px mobile menu opens by real click",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "320/375/768/1440 responsive pages without horizontal overflow",
+      "passed": true,
+      "detail": [
+        [
+          320,
+          "home",
+          true
+        ],
+        [
+          320,
+          "library",
+          true
+        ],
+        [
+          320,
+          "settings",
+          true
+        ],
+        [
+          320,
+          "read",
+          true
+        ],
+        [
+          320,
+          "understand",
+          true
+        ],
+        [
+          320,
+          "recite",
+          true
+        ],
+        [
+          320,
+          "dictation",
+          true
+        ],
+        [
+          375,
+          "home",
+          true
+        ],
+        [
+          375,
+          "library",
+          true
+        ],
+        [
+          375,
+          "settings",
+          true
+        ],
+        [
+          375,
+          "read",
+          true
+        ],
+        [
+          375,
+          "understand",
+          true
+        ],
+        [
+          375,
+          "recite",
+          true
+        ],
+        [
+          375,
+          "dictation",
+          true
+        ],
+        [
+          768,
+          "home",
+          true
+        ],
+        [
+          768,
+          "library",
+          true
+        ],
+        [
+          768,
+          "settings",
+          true
+        ],
+        [
+          768,
+          "read",
+          true
+        ],
+        [
+          768,
+          "understand",
+          true
+        ],
+        [
+          768,
+          "recite",
+          true
+        ],
+        [
+          768,
+          "dictation",
+          true
+        ],
+        [
+          1440,
+          "home",
+          true
+        ],
+        [
+          1440,
+          "library",
+          true
+        ],
+        [
+          1440,
+          "settings",
+          true
+        ],
+        [
+          1440,
+          "read",
+          true
+        ],
+        [
+          1440,
+          "understand",
+          true
+        ],
+        [
+          1440,
+          "recite",
+          true
+        ],
+        [
+          1440,
+          "dictation",
+          true
+        ]
+      ]
+    },
+    {
+      "test": "no uncaught JS errors on study pages",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "test": "/ entry present and unique",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "/lianxi/ entry present and unique",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "practice hub link opens working application",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "JavaScript disabled: 56 readable entries",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "JavaScript disabled: no horizontal overflow",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "uncaught_errors": []
+}
