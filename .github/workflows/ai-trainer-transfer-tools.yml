@@ -1,0 +1,29 @@
+name: Prepare AI trainer transfer tools
+on:
+  push:
+    branches: [chatgpt/ai-trainer-v3-import]
+    paths: [.github/workflows/ai-trainer-transfer-tools.yml]
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Download public encoding table
+        run: |
+          mkdir -p transfer-tools
+          python3 - <<'PY'
+          import hashlib, pathlib, urllib.request
+          url = 'https://openaipublic.blob.core.windows.net/encodings/o200k_base.tiktoken'
+          with urllib.request.urlopen(url, timeout=60) as response:
+              data = response.read()
+          pathlib.Path('transfer-tools/o200k_base.tiktoken').write_bytes(data)
+          print('Public encoding table SHA256:', hashlib.sha256(data).hexdigest())
+          PY
+      - name: Save transfer tools
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-trainer-transfer-tools
+          path: transfer-tools/
+          retention-days: 1
