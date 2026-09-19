@@ -23,6 +23,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # (源文件, 线上路径, changefreq, priority) —— 只列固定页面
 PAGES = [
+    ("wuli/index.html", "/wuli/", "monthly", "0.8"),
+    ("wuli/notes.html", "/wuli/notes", "monthly", "0.6"),
     ("index.html", "/", "weekly", "1.0"),
     ("tutoring.html", "/tutoring", "monthly", "0.9"),
     ("zhongkao.html", "/zhongkao", "weekly", "0.8"),
