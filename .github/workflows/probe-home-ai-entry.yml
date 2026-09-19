@@ -1,0 +1,51 @@
+name: Check homepage AI entry publication
+on:
+  push:
+    branches: [chatgpt/home-ai-trainer-entry-20260919]
+    paths: [.github/workflows/probe-home-ai-entry.yml]
+permissions:
+  contents: write
+  deployments: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read public pages and deployment metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, time, urllib.request, urllib.error
+          repo = 'letuluvme-hub/tonyfang'
+          branch = 'chatgpt/home-ai-trainer-entry-20260919'
+          assert os.environ['GITHUB_REPOSITORY'] == repo
+          assert os.environ['GITHUB_REF_NAME'] == branch
+          def api(path, body=None, method=None):
+              headers = {'Authorization': 'Bearer ' + os.environ['GH_TOKEN'], 'Accept': 'application/vnd.github+json', 'Content-Type': 'application/json'}
+              req = urllib.request.Request('https://api.github.com/repos/' + repo + path, headers=headers, data=None if body is None else json.dumps(body).encode(), method=method)
+              with urllib.request.urlopen(req, timeout=20) as r: return json.load(r)
+          result = {'commit': 'fb71180e4f50ad595fb5529352113623e6ff4c1a', 'checked_at_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'pages': [], 'deployments': []}
+          for url in ['https://fangtuo.top/', 'https://fangtuo.top/ai-trainer/']:
+              try:
+                  req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache'})
+                  with urllib.request.urlopen(req, timeout=20) as r:
+                      text = r.read().decode('utf-8')
+                      result['pages'].append({'url': url, 'final_url': r.url, 'status': r.status, 'entry_present': 'href="/ai-trainer/"' in text, 'label_present': '人工智能训练师三级备考' in text, 'ai_title_present': '人工智能训练师' in text, 'characters': len(text)})
+              except Exception as exc:
+                  result['pages'].append({'url': url, 'error': type(exc).__name__ + ': ' + str(exc)[:300]})
+          try:
+              deployments = api('/deployments?sha=' + result['commit'] + '&per_page=5')
+              for d in deployments:
+                  statuses = api('/deployments/' + str(d['id']) + '/statuses?per_page=3')
+                  result['deployments'].append({'id': d['id'], 'ref': d.get('ref'), 'environment': d.get('environment'), 'statuses': [{k: s.get(k) for k in ['state', 'description', 'environment_url', 'created_at']} for s in statuses]})
+          except Exception as exc:
+              result['deployment_error'] = type(exc).__name__ + ': ' + str(exc)[:300]
+          path = '/contents/docs/home-ai-entry-probe.json'
+          body = {'message': '[CF-Pages-Skip] Record homepage publication probe [skip ci]', 'branch': branch, 'content': base64.b64encode(json.dumps(result, ensure_ascii=False, indent=2).encode()).decode()}
+          try: body['sha'] = api(path + '?ref=' + branch)['sha']
+          except urllib.error.HTTPError as exc:
+              if exc.code != 404: raise
+          api(path, body, 'PUT')
+          print(json.dumps(result, ensure_ascii=False))
+          PY
