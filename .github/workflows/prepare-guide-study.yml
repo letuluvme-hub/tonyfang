@@ -1,0 +1,44 @@
+name: Prepare guide study page
+
+on:
+  push:
+    branches: [deploy/guide-study-2026]
+    paths: [.guide-import/ready.json]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prepare-guide-study-2026
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deploy/guide-study-2026
+          fetch-depth: 0
+      - name: Assemble and verify supplied webpage
+        run: python3 .guide-import/prepare.py
+      - name: Regenerate guide navigation and sitemap
+        run: |
+          python3 scripts/gen_daoyou.py
+          python3 scripts/gen_sitemap.py
+          python3 scripts/check_font_coverage.py
+      - name: Install browser test tools
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Check learning flow and mobile layout
+        run: python3 .guide-import/smoke.py
+      - name: Commit prepared files to the feature branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add daoyou assets/daoyou-bank.js scripts/gen_daoyou.py scripts/gen_sitemap.py sitemap.xml docs/guide-study-2026.md
+          git diff --cached --check
+          git commit -m 'feat: publish expanded Shanghai English guide study workspace'
+          git push origin HEAD:deploy/guide-study-2026
