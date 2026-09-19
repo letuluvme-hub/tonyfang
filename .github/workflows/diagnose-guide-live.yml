@@ -1,0 +1,37 @@
+name: Diagnose guide live response
+on:
+  push:
+    branches: [deploy/guide-study-2026-final]
+    paths: ['.github/workflows/diagnose-guide-live.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare public responses with release
+        run: |
+          python3 -u - <<'PY'
+          from pathlib import Path
+          import urllib.request, hashlib, re, json
+          expected = Path('daoyou/study/index.html').read_bytes()
+          print('EXPECTED',len(expected),hashlib.sha256(expected).hexdigest())
+          urls=['https://fangtuo.top/daoyou/study/','https://fangtuo.top/daoyou/study/?release=9eb9e1155aaf','https://e4844d0f.fangtuo.pages.dev/daoyou/study/']
+          pattern=r'<script id="app-data" type="application/json">(.*?)</script>'
+          expected_data=json.loads(re.search(pattern,expected.decode(),re.S)[1])
+          for url in urls:
+              try:
+                  req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 GuideReleaseCheck','Cache-Control':'no-cache'})
+                  with urllib.request.urlopen(req,timeout=20) as r:
+                      body=r.read()
+                      print('RESPONSE',url,r.status,r.geturl(),len(body),hashlib.sha256(body).hexdigest())
+                      print('HEADERS',dict(r.headers))
+                  text=body.decode('utf-8')
+                  found=re.search(pattern,text,re.S)
+                  print('DATA_EQUAL',bool(found and json.loads(found[1])==expected_data))
+                  print('TAIL',text[-2200:])
+              except Exception as exc:
+                  print('FETCH_ERROR',url,repr(exc))
+          PY
