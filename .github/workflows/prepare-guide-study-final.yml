@@ -21,12 +21,20 @@ jobs:
         with:
           python-version: '3.12'
       - name: Verify attachment and prepare integration
-        run: python3 .guide-import/prepare.py
+        run: |
+          python3 .guide-import/prepare.py
+          python3 .guide-import/compat.py
       - name: Regenerate existing navigation and sitemap
         run: |
           python3 scripts/gen_daoyou.py
           python3 scripts/gen_sitemap.py
           python3 scripts/check_font_coverage.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          assert hashlib.sha256(Path('daoyou/study/index.html').read_bytes()).hexdigest() == '9eb9e1155aafc0a3854ae91555885be42a829cf3abca6e1ad4f837eed8fdba51'
+          print('Standalone study CSS and content preserved after generators')
+          PY
       - name: Install browser tools
         run: |
           python3 -m pip install playwright
@@ -43,7 +51,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git rm -r .guide-import .github/workflows/prepare-guide-study-final.yml
-          git add daoyou assets/daoyou-bank.js scripts/gen_daoyou.py scripts/gen_sitemap.py sitemap.xml docs/guide-study-2026.md
+          git add daoyou assets/daoyou-bank.js scripts/gen_daoyou.py scripts/gen_sitemap.py scripts/gen_css.py scripts/check_guide_study.py sitemap.xml docs/guide-study-2026.md
           git diff --cached --check
           git diff --cached --stat
           git commit -m 'feat: add verified Shanghai English guide chapter study page'
