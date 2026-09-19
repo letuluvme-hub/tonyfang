@@ -1,0 +1,52 @@
+name: Verify deployed chemistry station
+on:
+  push:
+    branches: [chatgpt/deploy-chemistry-reviewed-v1-1-20260919]
+    paths: [.github/workflows/verify-chemistry-live-20260919.yml]
+permissions:
+  contents: read
+jobs:
+  verify-live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Verify live HTML checksum, homepage links, release data and sitemap
+        shell: bash
+        run: |
+          python3 -u - <<'PY'
+          import hashlib,json,re,time,urllib.request
+          origin='https://fangtuo.top'
+          expected='ea1e8101612a53b750ec331a9eec42514bcf9b63bad835dc8c731c804c840ad7'
+          def fetch(path):
+              url=origin+path+'?verify=b6ac2fd-'+str(time.time_ns())
+              req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 ChemistryDeploymentVerification/1.0','Cache-Control':'no-cache'})
+              with urllib.request.urlopen(req,timeout=20) as r:
+                  assert r.status==200,(path,r.status)
+                  body=r.read()
+                  print(json.dumps({'path':path,'status':r.status,'final_url':r.url,'bytes':len(body)},ensure_ascii=False))
+                  return body
+          for attempt in range(8):
+              try:
+                  page=fetch('/huaxue/')
+                  sha=hashlib.sha256(page).hexdigest()
+                  assert sha==expected,('HTML checksum mismatch',sha)
+                  text=page.decode('utf-8')
+                  data=json.loads(re.search(r'<script id="app-data" type="application/json">(.*?)</script>',text,re.S).group(1))
+                  assert data['version']=='1.1.0' and len(data['chapters'])==12 and len(data['questions'])==144
+                  assert 'aria-label="返回全科学习首页"' in text
+                  release=json.loads(fetch('/huaxue/release.json'))
+                  assert release['published_sha256']==expected and release['questions']==144
+                  home=fetch('/').decode('utf-8')
+                  assert 'href="/huaxue/"' in home and 'href="/wuli/"' in home and 'href="/yuwen/"' in home
+                  assert home.count('chemistry-studio:entry')==1
+                  assert home.index('chemistry-studio:entry')<home.index('<!-- practice:start')
+                  sitemap=fetch('/sitemap.xml').decode('utf-8')
+                  assert '<loc>https://fangtuo.top/huaxue/</loc>' in sitemap
+                  print('PASS: production HTML byte-for-byte matches reviewed deployment; 12 chapters, 144 questions; homepage keeps physics/Chinese/chemistry; sitemap and release verified.')
+                  print('SHA256='+sha)
+                  break
+              except Exception as e:
+                  print('Attempt',attempt+1,'failed:',repr(e))
+                  if attempt==7:raise
+                  time.sleep(10)
+          PY
