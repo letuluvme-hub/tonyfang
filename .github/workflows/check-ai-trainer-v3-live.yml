@@ -1,0 +1,104 @@
+name: Verify live AI trainer v3
+on:
+  push:
+    branches: [chatgpt/ai-trainer-v3-import]
+    paths:
+      - .github/workflows/check-ai-trainer-v3-live.yml
+      - .ai-trainer-import/live-check.json
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Install browser test tools
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Check published page and learning flow
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, pathlib, time, urllib.request
+          from playwright.sync_api import sync_playwright
+          out = pathlib.Path('verification'); out.mkdir()
+          url = 'https://fangtuo.top/ai-trainer/'
+          expected = '7696729948917895be6358c002adfe08fd5927ccc5e01119ebc33d9f8a9af6bd'
+          report = {'url': url, 'verified': False, 'commit': '623817820ae07774192c68db93fce5a80f32818f'}
+          errors = []
+          try:
+              for attempt in range(12):
+                  try:
+                      req = urllib.request.Request(url, headers={'User-Agent': 'AI-Trainer-Deployment-Check/1.0', 'Cache-Control': 'no-cache'})
+                      with urllib.request.urlopen(req, timeout=30) as response:
+                          raw = response.read(); report['http_status'] = response.status
+                      digest = hashlib.sha256(raw).hexdigest()
+                      report['live_sha256'] = digest; report['bytes'] = len(raw)
+                      if digest == expected: break
+                  except Exception as exc: report['last_http_error'] = str(exc)
+                  time.sleep(15)
+              assert report.get('live_sha256') == expected, 'Live HTML has not matched the verified release.'
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  ctx = browser.new_context(viewport={'width': 1440, 'height': 1000})
+                  page = ctx.new_page(); page.on('pageerror', lambda e: errors.append(str(e)))
+                  page.goto(url, wait_until='domcontentloaded'); page.wait_for_selector('[data-action="course-continue"]')
+                  report['data'] = page.evaluate('({lessons:DATA.lessons.length,sections:DATA.lessons.reduce((s,l)=>s+l.extension.sections.length,0),chapterQuestions:DATA.questions.filter(q=>q.source==="chapter").length})')
+                  assert report['data'] == {'lessons': 26, 'sections': 104, 'chapterQuestions': 312}
+                  page.screenshot(path=str(out/'home-desktop.png'))
+                  page.locator('[data-action="course-continue"]').click(); page.wait_for_url('**#lesson/map')
+                  assert page.locator('.knowledge-part').count() == 4
+                  page.locator('[data-action="lesson-practice"][data-id="map"]').first.click(); page.wait_for_url('**#chapter/map')
+                  for i in range(12):
+                      keys = page.evaluate('Q.get(S.chapters[U.id].ids[S.chapters[U.id].index]).answer')
+                      for key in keys: page.locator('[data-action="chapter-select"][data-key="'+key+'"]').click()
+                      page.locator('[data-action="chapter-submit"]').click()
+                      assert page.locator('#chapterExplanation').count() == 1
+                      if i < 11: page.locator('[data-action="chapter-next"]').click()
+                  page.locator('[data-action="chapter-finish"].btn-primary').click(); page.wait_for_url('**#chapter-result/map')
+                  report['firstChapter'] = page.evaluate('chapterGrade(S.chapters.map)')
+                  assert report['firstChapter']['correct'] == 12
+                  page.screenshot(path=str(out/'chapter-result.png'))
+                  page.locator('.next-chapter-card [data-action="lesson"]').click(); page.wait_for_url('**#lesson/python')
+                  report['nextChapter'] = page.url.split('#')[1]
+                  page.reload(); page.wait_for_selector('.knowledge-part')
+                  report['savedAfterReload'] = page.evaluate('S.chapterHistory.map.length===1 && S.lastLesson==="python"')
+                  assert report['savedAfterReload']
+                  lesson_ids = page.evaluate('DATA.lessons.map(l=>l.id)')
+                  for lesson_id in lesson_ids:
+                      page.evaluate('(id)=>go("lesson",id)', lesson_id)
+                      page.wait_for_url('**#lesson/'+lesson_id)
+                      assert page.locator('.knowledge-part').count() == 4, lesson_id
+                  report['lessonPagesRendered'] = len(lesson_ids)
+                  last = lesson_ids[-1]
+                  page.evaluate('(id)=>startChapter(id)', last); page.wait_for_url('**#chapter/'+last)
+                  page.on('dialog', lambda dialog: dialog.accept())
+                  page.locator('[data-action="chapter-finish"]').click(); page.wait_for_url('**#chapter-result/'+last)
+                  page.locator('.next-chapter-card [data-action="nav"][data-id="learn"]').click(); page.wait_for_url('**#learn')
+                  report['lastChapterReturnsToCourseList'] = True
+                  ctx.close()
+                  mobile = browser.new_context(viewport={'width':390,'height':844}, is_mobile=True, has_touch=True)
+                  m = mobile.new_page(); m.on('pageerror',lambda e: errors.append(str(e)))
+                  m.goto(url, wait_until='domcontentloaded'); m.wait_for_selector('[data-action="course-continue"]')
+                  report['mobileHomeNoOverflow'] = m.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                  m.locator('[data-action="course-continue"]').click();m.wait_for_url('**#lesson/map')
+                  report['mobileLessonNoOverflow'] = m.evaluate('document.documentElement.scrollWidth<=innerWidth')
+                  m.screenshot(path=str(out/'lesson-mobile.png'))
+                  assert report['mobileHomeNoOverflow'] and report['mobileLessonNoOverflow']
+                  browser.close()
+              report['browserErrors'] = errors
+              assert not errors
+              report['verified'] = True
+          except Exception as exc:
+              report['error'] = str(exc)
+              raise
+          finally:
+              (out/'report.json').write_text(json.dumps(report, ensure_ascii=False, indent=2))
+              print(json.dumps(report, ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-trainer-live-verification
+          path: verification/
+          retention-days: 7
