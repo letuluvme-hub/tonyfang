@@ -1,6 +1,6 @@
 {
  "ai": {
-  "ChatGPT": 1
+  "ChatGPT": 2
  },
  "days": {
   "2026-07-20": {
@@ -294,17 +294,23 @@
    "scroll_90": 1
   },
   "2026-09-19": {
-   "pv": 10
+   "ai_pv": 1,
+   "pv": 39,
+   "scroll_50": 16,
+   "scroll_90": 12,
+   "tts_play": 3,
+   "wechat_view": 1,
+   "word_tap": 1
   }
  },
  "devices": {
-  "d": 218,
-  "m": 144
+  "d": 223,
+  "m": 157
  },
- "lastPoll": 1789787750,
+ "lastPoll": 1789815716,
  "pages": {
-  "/": 230,
-  "/about": 2,
+  "/": 251,
+  "/about": 3,
   "/blog/": 17,
   "/blog/english-reading-practice-2": 1,
   "/blog/english-vocab-forgetting": 2,
@@ -350,7 +356,7 @@
   "/blog/zhongkao-2026-science-review": 2,
   "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 1,
-  "/daoyou/": 14,
+  "/daoyou/": 15,
   "/daoyou/english/": 1,
   "/daoyou/jichu/": 2,
   "/daoyou/oral/": 1,
@@ -361,13 +367,15 @@
   "/lianxi/chem-formula-calculation": 2,
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 1,
+  "/lianxi/en-ai-homework": 1,
+  "/lianxi/en-brain-freeze": 2,
   "/lianxi/en-dream-forget": 1,
   "/lianxi/en-esports-captain": 5,
   "/lianxi/en-running-shoes": 1,
   "/lianxi/en-short-video": 2,
   "/lianxi/math-circle-tangent": 6,
   "/lianxi/math-congruent-tri": 6,
-  "/lianxi/math-quadratic-max": 5,
+  "/lianxi/math-quadratic-max": 6,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 6,
   "/lianxi/math-statistics": 1,
@@ -380,7 +388,7 @@
   "/lianxi/zuowen-dierci": 2,
   "/math/": 6,
   "/math/diagnostic/": 1,
-  "/math/functions/": 1,
+  "/math/functions/": 2,
   "/math/radicals/": 1,
   "/math/review/": 1,
   "/math/similarity/": 1,
@@ -390,27 +398,27 @@
   "/thesis": 35,
   "/tutoring": 38,
   "/website": 27,
-  "/zhongkao": 6
+  "/zhongkao": 7
  },
  "referrers": {
   "bing.com": 4,
-  "chatgpt.com": 1,
+  "chatgpt.com": 2,
   "cn.bing.com": 24,
-  "fangtuo.top": 157,
+  "fangtuo.top": 163,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "rwwXbU9GQ4ct"
+  "dNkXXIzEYgDA"
  ],
  "sources": {
-  "ai:ChatGPT": 1,
-  "direct": 389,
-  "internal": 157,
+  "ai:ChatGPT": 2,
+  "direct": 400,
+  "internal": 163,
   "search:Bing": 30,
   "search:Google": 1,
-  "social:微信": 16,
+  "social:微信": 27,
   "social:抖音": 12
  },
  "totals": {
@@ -419,20 +427,20 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 606,
-  "scroll_50": 123,
-  "scroll_90": 70,
+  "pv": 635,
+  "scroll_50": 139,
+  "scroll_90": 82,
   "service_click": 13,
   "share_click": 1,
-  "tts_play": 2,
+  "tts_play": 5,
   "wechat_copy": 1,
-  "wechat_view": 99,
-  "word_tap": 2
+  "wechat_view": 100,
+  "word_tap": 3
  },
- "updatedAt": "2026-09-19 12:42",
+ "updatedAt": "2026-09-19 19:06",
  "visits": {
-  "new": 273,
-  "ret": 89,
-  "total": 362
+  "new": 276,
+  "ret": 104,
+  "total": 380
  }
 }
