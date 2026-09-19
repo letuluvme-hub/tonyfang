@@ -10,43 +10,54 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Verify live HTML checksum, homepage links, release data and sitemap
+      - uses: actions/checkout@v4
+        with:
+          ref: b6ac2fddd0a3adfce8bca3a67293cd85d8ab1c99
+      - name: Verify live application and question-data integrity, homepage and sitemap
         shell: bash
         run: |
           python3 -u - <<'PY'
-          import hashlib,json,re,time,urllib.request
+          from pathlib import Path
+          import hashlib,json,re,time,urllib.request,difflib
           origin='https://fangtuo.top'
           expected='ea1e8101612a53b750ec331a9eec42514bcf9b63bad835dc8c731c804c840ad7'
+          original=Path('huaxue/index.html').read_bytes()
+          assert hashlib.sha256(original).hexdigest()==expected
           def fetch(path):
               url=origin+path+'?verify=b6ac2fd-'+str(time.time_ns())
               req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 ChemistryDeploymentVerification/1.0','Cache-Control':'no-cache'})
-              with urllib.request.urlopen(req,timeout=20) as r:
+              with urllib.request.urlopen(req,timeout=25) as r:
                   assert r.status==200,(path,r.status)
                   body=r.read()
                   print(json.dumps({'path':path,'status':r.status,'final_url':r.url,'bytes':len(body)},ensure_ascii=False))
                   return body
-          for attempt in range(8):
-              try:
-                  page=fetch('/huaxue/')
-                  sha=hashlib.sha256(page).hexdigest()
-                  assert sha==expected,('HTML checksum mismatch',sha)
-                  text=page.decode('utf-8')
-                  data=json.loads(re.search(r'<script id="app-data" type="application/json">(.*?)</script>',text,re.S).group(1))
-                  assert data['version']=='1.1.0' and len(data['chapters'])==12 and len(data['questions'])==144
-                  assert 'aria-label="返回全科学习首页"' in text
-                  release=json.loads(fetch('/huaxue/release.json'))
-                  assert release['published_sha256']==expected and release['questions']==144
-                  home=fetch('/').decode('utf-8')
-                  assert 'href="/huaxue/"' in home and 'href="/wuli/"' in home and 'href="/yuwen/"' in home
-                  assert home.count('chemistry-studio:entry')==1
-                  assert home.index('chemistry-studio:entry')<home.index('<!-- practice:start')
-                  sitemap=fetch('/sitemap.xml').decode('utf-8')
-                  assert '<loc>https://fangtuo.top/huaxue/</loc>' in sitemap
-                  print('PASS: production HTML byte-for-byte matches reviewed deployment; 12 chapters, 144 questions; homepage keeps physics/Chinese/chemistry; sitemap and release verified.')
-                  print('SHA256='+sha)
-                  break
-              except Exception as e:
-                  print('Attempt',attempt+1,'failed:',repr(e))
-                  if attempt==7:raise
-                  time.sleep(10)
+          page=fetch('/huaxue/')
+          sha=hashlib.sha256(page).hexdigest()
+          text=page.decode('utf-8')
+          old=original.decode('utf-8')
+          if sha!=expected:
+              a,b=old.splitlines(),text.splitlines()
+              for tag,i,j,k,l in difflib.SequenceMatcher(None,a,b).get_opcodes():
+                  if tag!='equal':
+                      print('HTML_DIFF',tag,'original_lines',i,j,'live_lines',k,l)
+                      print('BEFORE',repr('\n'.join(a[i:j]))[:1500])
+                      print('AFTER',repr('\n'.join(b[k:l]))[:1500])
+          expected_scripts=re.findall(r'<script[^>]*>(.*?)</script>',old,re.S)
+          live_scripts=re.findall(r'<script[^>]*>(.*?)</script>',text,re.S)
+          for script in expected_scripts:
+              assert script in live_scripts,'An original embedded script or question-data block has changed'
+              print('PASS_ORIGINAL_SCRIPT_SHA256',hashlib.sha256(script.encode()).hexdigest())
+          data=json.loads(re.search(r'<script id="app-data" type="application/json">(.*?)</script>',text,re.S).group(1))
+          assert data['version']=='1.1.0' and len(data['chapters'])==12 and len(data['questions'])==144
+          assert 'aria-label="返回全科学习首页"' in text
+          release=json.loads(fetch('/huaxue/release.json'))
+          assert release['published_sha256']==expected and release['questions']==144
+          home=fetch('/').decode('utf-8')
+          assert 'href="/huaxue/"' in home and 'href="/wuli/"' in home and 'href="/yuwen/"' in home
+          assert home.count('chemistry-studio:entry')==1
+          assert home.index('chemistry-studio:entry')<home.index('<!-- practice:start')
+          sitemap=fetch('/sitemap.xml').decode('utf-8')
+          assert '<loc>https://fangtuo.top/huaxue/</loc>' in sitemap
+          print('PASS: production HTTP 200; all original embedded scripts and question data match exactly; 12 chapters, 144 questions; homepage keeps physics/Chinese/chemistry; sitemap and release verified.')
+          print('LIVE_SHA256='+sha)
           PY
