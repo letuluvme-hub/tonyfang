@@ -1,0 +1,11 @@
+{
+  "version": "1.1.0",
+  "source_sha256": "b84b2e957d81970a8d80501a8c70d877dfc687cf80e222a24380479e9f98739b",
+  "published_sha256": "ea1e8101612a53b750ec331a9eec42514bcf9b63bad835dc8c731c804c840ad7",
+  "chapters": 12,
+  "questions": 144,
+  "auto_graded": 129,
+  "self_assessed": 15,
+  "local_storage_key": "chemistry-studio-sh-v1",
+  "url": "https://fangtuo.top/huaxue/"
+}
