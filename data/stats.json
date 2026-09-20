@@ -303,14 +303,14 @@
    "word_tap": 1
   },
   "2026-09-20": {
-   "pv": 1
+   "pv": 3
   }
  },
  "devices": {
-  "d": 223,
-  "m": 160
+  "d": 224,
+  "m": 161
  },
- "lastPoll": 1789836456,
+ "lastPoll": 1789873057,
  "pages": {
   "/": 254,
   "/about": 3,
@@ -385,7 +385,7 @@
   "/lianxi/math-trig-ratio": 1,
   "/lianxi/phy-dynamic-circuit": 2,
   "/lianxi/phy-heat-capacity": 3,
-  "/lianxi/phy-sound-mirror": 2,
+  "/lianxi/phy-sound-mirror": 3,
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 2,
@@ -399,7 +399,7 @@
   "/math/trigonometry/": 1,
   "/research": 21,
   "/thesis": 35,
-  "/tutoring": 38,
+  "/tutoring": 39,
   "/website": 27,
   "/zhongkao": 7
  },
@@ -413,11 +413,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "hRKNBq8UE4Lh"
+  "WK8PJ7R7wdYA"
  ],
  "sources": {
   "ai:ChatGPT": 2,
-  "direct": 401,
+  "direct": 403,
   "internal": 163,
   "search:Bing": 30,
   "search:Google": 1,
@@ -430,7 +430,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 638,
+  "pv": 640,
   "scroll_50": 139,
   "scroll_90": 82,
   "service_click": 13,
@@ -440,10 +440,10 @@
   "wechat_view": 100,
   "word_tap": 3
  },
- "updatedAt": "2026-09-20 04:45",
+ "updatedAt": "2026-09-20 12:58",
  "visits": {
-  "new": 277,
+  "new": 279,
   "ret": 106,
-  "total": 383
+  "total": 385
  }
 }
