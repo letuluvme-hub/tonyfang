@@ -1,0 +1,40 @@
+name: Inspect AI trainer production response
+on:
+  push:
+    branches: [chatgpt/ai-trainer-audit-20260921]
+    paths: [.github/workflows/probe-ai-trainer-audit-live.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Read public response and record verification details
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,datetime,hashlib,json,os,time,urllib.request,urllib.error,urllib.parse
+          expected='b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72'
+          out={'commit':'1db12de1f22f5fa16cd41d6c95ea7b1f017752a4','expected_sha256':expected,'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'responses':[]}
+          for url in ['https://fangtuo.top/ai-trainer/','https://fangtuo.top/ai-trainer/audit.json','https://fangtuo.top/']:
+              result={'url':url}
+              try:
+                  req=urllib.request.Request(url+'?v=verify-'+str(int(time.time())),headers={'Cache-Control':'no-cache','User-Agent':'Mozilla/5.0'})
+                  with urllib.request.urlopen(req,timeout=35) as r:
+                      raw=r.read();result.update(status=r.status,final_url=r.url,content_type=r.headers.get('Content-Type'),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
+                  text=raw.decode('utf-8');result.update(version_marker='3.1-audited-20260921' in text,footer_link='href="/ai-trainer/"' in text,exact_candidate_match=result['sha256']==expected)
+                  if url.endswith('/audit.json'):result['audit']=json.loads(text)
+                  elif result['sha256']!=expected and url.endswith('/ai-trainer/'):
+                      result['prefix']=text[:200];result['suffix']=text[-400:]
+              except Exception as e:result['error']=type(e).__name__+': '+str(e)[:300]
+              out['responses'].append(result)
+          repo=os.environ['GITHUB_REPOSITORY'];assert repo=='letuluvme-hub/tonyfang'
+          root='https://api.github.com/repos/'+repo+'/contents/docs/ai-trainer-live-probe.json'
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+          body={'message':'[CF-Pages-Skip] Record production HTTP checks','branch':'chatgpt/ai-trainer-audit-20260921','content':base64.b64encode(json.dumps(out,ensure_ascii=False,indent=2).encode()).decode()}
+          req=urllib.request.Request(root,data=json.dumps(body).encode(),headers=headers,method='PUT')
+          with urllib.request.urlopen(req,timeout=30) as r:assert r.status in (200,201)
+          print(json.dumps(out,ensure_ascii=False))
+          PY
