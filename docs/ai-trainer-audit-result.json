@@ -1,0 +1,45 @@
+{
+  "state": "tests_passed_awaiting_publication",
+  "base_commit": "d80a5feecaf7703eb0f1cc2b0d2fcac9e6a8a966",
+  "candidate_commit": "1db12de1f22f5fa16cd41d6c95ea7b1f017752a4",
+  "changed_files": [
+    "ai-trainer/index.html",
+    "ai-trainer/audit.json"
+  ],
+  "report": {
+    "version": "3.1",
+    "reviewed_at_utc": "2026-09-21T15:50:48.155495+00:00",
+    "html_sha256": "b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72",
+    "counts": {
+      "review": 900,
+      "mock": 190,
+      "foundation": 104,
+      "practical": 40,
+      "guide": 6,
+      "points": 300,
+      "chapter": 312,
+      "lesson": 26,
+      "sections": 104,
+      "totalQuestionEntries": 1506,
+      "supplements": 12,
+      "supplementQuestions": 24
+    },
+    "mock_issues": 44,
+    "content_checks_passed": 32,
+    "teaching_code_examples_executed": 22,
+    "browser_checks_passed": 192,
+    "chapter_questions_clicked": 312,
+    "supplement_questions_clicked": 24,
+    "javascript_errors": [],
+    "source_mock_answer_keys_verified": 190,
+    "source_answers_preserved": true,
+    "source_practical_tasks_preserved": 40,
+    "limits": [
+      "710道复习原题没有附件标准答案，不自动评分。",
+      "原CSV、Excel、Notebook框架、ONNX模型、labels和测试图像未提供，未独立复算原题结果。",
+      "上传范围900道原题、40项实操，不是竞赛方案所列1800道理论题和48项实操的全库。",
+      "原卷有歧义或错误时保留原文原答，技术说明单独显示；原卷匹配分不等于技术正确率。"
+    ],
+    "scope": "对照上传认定要素、题目、答案和操作要求，补充官方技术文档与法律原文核对。300个考点为索引与相关课程映射，不表示每个考点都有独立长篇讲义。"
+  }
+}
