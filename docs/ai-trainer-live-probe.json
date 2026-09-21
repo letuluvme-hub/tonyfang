@@ -1,0 +1,78 @@
+{
+  "commit": "1db12de1f22f5fa16cd41d6c95ea7b1f017752a4",
+  "expected_sha256": "b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72",
+  "checked_at_utc": "2026-09-21T15:55:32.758626+00:00",
+  "responses": [
+    {
+      "url": "https://fangtuo.top/ai-trainer/",
+      "status": 200,
+      "final_url": "https://fangtuo.top/ai-trainer/?v=verify-1790006132",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 1655973,
+      "sha256": "cbbd86deafbccf736ad56e60f46229c5981f39c116f89de2e39d55f45becbd5f",
+      "version_marker": true,
+      "footer_link": false,
+      "exact_candidate_match": false,
+      "prefix": "<!DOCTYPE html>\n\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\"/><meta content=\"width=device-width, initial-scale=1\" name=\"viewport\"/>\n<meta content=\"根据上传材料整理的人工智能训练师三级离线学习与模拟考试工作台。\" name=\"descripti",
+      "suffix": "e();\n\n\n</script>\n<script type=\"module\" src=\"https://static.cloudflareinsights.com/beacon.min.js/v31edd6df95cf4e85bb4c19e7a9bdbcba1788362987495\" integrity=\"sha512-iIg7k2xntmwu6/uSb5tpc/hySgZc4eoL31yB29W6tJFo2akwjPWcEqnCEdJvGexCL0KEQwVYv5BlowfhVz26hg==\" data-cf-beacon='{\"version\":\"2024.11.0\",\"token\":\"5adf9477037c45c49b83489973931e44\",\"r\":1,\"spa\":2}' crossorigin=\"anonymous\"></script>\n</body>\n</html>\n"
+    },
+    {
+      "url": "https://fangtuo.top/ai-trainer/audit.json",
+      "status": 200,
+      "final_url": "https://fangtuo.top/ai-trainer/audit.json?v=verify-1790006134",
+      "content_type": "application/json",
+      "bytes": 1454,
+      "sha256": "066ac3c1d12c6e9180afbdeac1defed5080b2762b662082a3bb0853f076d25a0",
+      "version_marker": false,
+      "footer_link": false,
+      "exact_candidate_match": false,
+      "audit": {
+        "version": "3.1",
+        "reviewed_at_utc": "2026-09-21T15:50:48.155495+00:00",
+        "html_sha256": "b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72",
+        "counts": {
+          "review": 900,
+          "mock": 190,
+          "foundation": 104,
+          "practical": 40,
+          "guide": 6,
+          "points": 300,
+          "chapter": 312,
+          "lesson": 26,
+          "sections": 104,
+          "totalQuestionEntries": 1506,
+          "supplements": 12,
+          "supplementQuestions": 24
+        },
+        "mock_issues": 44,
+        "content_checks_passed": 32,
+        "teaching_code_examples_executed": 22,
+        "browser_checks_passed": 192,
+        "chapter_questions_clicked": 312,
+        "supplement_questions_clicked": 24,
+        "javascript_errors": [],
+        "source_mock_answer_keys_verified": 190,
+        "source_answers_preserved": true,
+        "source_practical_tasks_preserved": 40,
+        "limits": [
+          "710道复习原题没有附件标准答案，不自动评分。",
+          "原CSV、Excel、Notebook框架、ONNX模型、labels和测试图像未提供，未独立复算原题结果。",
+          "上传范围900道原题、40项实操，不是竞赛方案所列1800道理论题和48项实操的全库。",
+          "原卷有歧义或错误时保留原文原答，技术说明单独显示；原卷匹配分不等于技术正确率。"
+        ],
+        "scope": "对照上传认定要素、题目、答案和操作要求，补充官方技术文档与法律原文核对。300个考点为索引与相关课程映射，不表示每个考点都有独立长篇讲义。"
+      }
+    },
+    {
+      "url": "https://fangtuo.top/",
+      "status": 200,
+      "final_url": "https://fangtuo.top/?v=verify-1790006135",
+      "content_type": "text/html; charset=utf-8",
+      "bytes": 131174,
+      "sha256": "119b233af2d38a7a9013b3152a94f2aa6f3d4a77f2c0142fb29f8cfb6170776b",
+      "version_marker": false,
+      "footer_link": true,
+      "exact_candidate_match": false
+    }
+  ]
+}
