@@ -10,31 +10,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Read public response and record verification details
+      - name: Verify exact reviewed content and the observed CDN-only addition
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 - <<'PY'
-          import base64,datetime,hashlib,json,os,time,urllib.request,urllib.error,urllib.parse
-          expected='b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72'
-          out={'commit':'1db12de1f22f5fa16cd41d6c95ea7b1f017752a4','expected_sha256':expected,'checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'responses':[]}
-          for url in ['https://fangtuo.top/ai-trainer/','https://fangtuo.top/ai-trainer/audit.json','https://fangtuo.top/']:
-              result={'url':url}
-              try:
-                  req=urllib.request.Request(url+'?v=verify-'+str(int(time.time())),headers={'Cache-Control':'no-cache','User-Agent':'Mozilla/5.0'})
-                  with urllib.request.urlopen(req,timeout=35) as r:
-                      raw=r.read();result.update(status=r.status,final_url=r.url,content_type=r.headers.get('Content-Type'),bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())
-                  text=raw.decode('utf-8');result.update(version_marker='3.1-audited-20260921' in text,footer_link='href="/ai-trainer/"' in text,exact_candidate_match=result['sha256']==expected)
-                  if url.endswith('/audit.json'):result['audit']=json.loads(text)
-                  elif result['sha256']!=expected and url.endswith('/ai-trainer/'):
-                      result['prefix']=text[:200];result['suffix']=text[-400:]
-              except Exception as e:result['error']=type(e).__name__+': '+str(e)[:300]
-              out['responses'].append(result)
+          import base64,datetime,hashlib,json,os,re,time,urllib.request
           repo=os.environ['GITHUB_REPOSITORY'];assert repo=='letuluvme-hub/tonyfang'
-          root='https://api.github.com/repos/'+repo+'/contents/docs/ai-trainer-live-probe.json'
-          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'}
-          body={'message':'[CF-Pages-Skip] Record production HTTP checks','branch':'chatgpt/ai-trainer-audit-20260921','content':base64.b64encode(json.dumps(out,ensure_ascii=False,indent=2).encode()).decode()}
-          req=urllib.request.Request(root,data=json.dumps(body).encode(),headers=headers,method='PUT')
-          with urllib.request.urlopen(req,timeout=30) as r:assert r.status in (200,201)
+          api='https://api.github.com/repos/'+repo
+          auth={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','Content-Type':'application/json'}
+          with urllib.request.urlopen(urllib.request.Request(api+'/git/blobs/9122ed0ecda55488babc7e8628209de1a2a60349',headers=auth),timeout=35) as r:original=base64.b64decode(json.load(r)['content'])
+          expected='b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72'
+          assert hashlib.sha256(original).hexdigest()==expected
+          def get(url):
+              req=urllib.request.Request(url+'?v=verify-'+str(int(time.time())),headers={'Cache-Control':'no-cache','User-Agent':'Mozilla/5.0'})
+              with urllib.request.urlopen(req,timeout=35) as r:return r.status,r.read()
+          status,raw=get('https://fangtuo.top/ai-trainer/')
+          assert status==200
+          pattern=rb'<script type="module" src="https://static\.cloudflareinsights\.com/beacon\.min\.js/[^"<>]+"[^<>]*></script>\n?'
+          matches=list(re.finditer(pattern,raw));assert len(matches)<=1
+          normalized=re.sub(pattern,b'',raw)
+          assert normalized==original,'Live content differs beyond the separately identified Cloudflare beacon'
+          audit_status,audit_raw=get('https://fangtuo.top/ai-trainer/audit.json')
+          audit=json.loads(audit_raw)
+          assert audit_status==200 and audit['version']=='3.1' and audit['html_sha256']==expected
+          home_status,home=get('https://fangtuo.top/')
+          assert home_status==200 and b'href="/ai-trainer/"' in home
+          out={'state':'live_verified','commit':'1db12de1f22f5fa16cd41d6c95ea7b1f017752a4','checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'url':'https://fangtuo.top/ai-trainer/','status':status,'version_marker':b'3.1-audited-20260921' in raw,'raw_response_bytes':len(raw),'raw_response_sha256':hashlib.sha256(raw).hexdigest(),'cloudflare_analytics_script_count':len(matches),'cdn_added_bytes':len(raw)-len(normalized),'candidate_bytes':len(original),'normalized_html_sha256':hashlib.sha256(normalized).hexdigest(),'matches_tested_candidate_exactly_except_cdn_beacon':True,'public_audit_report_verified':True,'homepage_status':home_status,'homepage_footer_entry_present':True}
+          body={'message':'[CF-Pages-Skip] Record verified live AI trainer v3.1 content','branch':'chatgpt/ai-trainer-audit-20260921','content':base64.b64encode(json.dumps(out,ensure_ascii=False,indent=2).encode()).decode()}
+          req=urllib.request.Request(api+'/contents/docs/ai-trainer-audit-live-verified.json',data=json.dumps(body).encode(),headers=auth,method='PUT')
+          with urllib.request.urlopen(req,timeout=30) as r:assert r.status==201
           print(json.dumps(out,ensure_ascii=False))
           PY
