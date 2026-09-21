@@ -304,17 +304,20 @@
   },
   "2026-09-20": {
    "pv": 5
+  },
+  "2026-09-22": {
+   "pv": 5
   }
  },
  "devices": {
-  "d": 226,
+  "d": 231,
   "m": 161
  },
- "lastPoll": 1789907181,
+ "lastPoll": 1790007138,
  "pages": {
   "/": 255,
   "/about": 3,
-  "/blog/": 18,
+  "/blog/": 19,
   "/blog/english-reading-practice-2": 1,
   "/blog/english-vocab-forgetting": 2,
   "/blog/grade9-chemistry-prep": 1,
@@ -323,7 +326,7 @@
   "/blog/math-practice-algebra": 1,
   "/blog/math-practice-equation-applications": 1,
   "/blog/math-practice-functions": 1,
-  "/blog/math-practice-geometry": 1,
+  "/blog/math-practice-geometry": 2,
   "/blog/math-practice-polynomials": 1,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
@@ -348,9 +351,9 @@
   "/blog/xiaohongshu-data-cleaning": 1,
   "/blog/xiaohongshu-data-collection": 2,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 19,
+  "/blog/zhongkao-2026-chemistry-questions": 20,
   "/blog/zhongkao-2026-chinese-review": 2,
-  "/blog/zhongkao-2026-crosssubject-questions": 32,
+  "/blog/zhongkao-2026-crosssubject-questions": 33,
   "/blog/zhongkao-2026-english-review": 1,
   "/blog/zhongkao-2026-math-questions": 5,
   "/blog/zhongkao-2026-math-review": 6,
@@ -374,7 +377,7 @@
   "/lianxi/en-brain-freeze": 2,
   "/lianxi/en-dream-forget": 1,
   "/lianxi/en-esports-captain": 5,
-  "/lianxi/en-running-shoes": 1,
+  "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
   "/lianxi/math-circle-tangent": 6,
   "/lianxi/math-congruent-tri": 6,
@@ -413,11 +416,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "ZmQfoqmu6prB"
+  "yT0UCyBlBpit"
  ],
  "sources": {
   "ai:ChatGPT": 2,
-  "direct": 405,
+  "direct": 410,
   "internal": 163,
   "search:Bing": 30,
   "search:Google": 1,
@@ -430,7 +433,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 642,
+  "pv": 647,
   "scroll_50": 139,
   "scroll_90": 82,
   "service_click": 13,
@@ -440,10 +443,10 @@
   "wechat_view": 100,
   "word_tap": 3
  },
- "updatedAt": "2026-09-21 20:55",
+ "updatedAt": "2026-09-22 06:00",
  "visits": {
-  "new": 281,
+  "new": 286,
   "ret": 106,
-  "total": 387
+  "total": 392
  }
 }
