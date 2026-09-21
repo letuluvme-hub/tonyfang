@@ -1,0 +1,18 @@
+{
+  "state": "live_verified",
+  "commit": "1db12de1f22f5fa16cd41d6c95ea7b1f017752a4",
+  "checked_at_utc": "2026-09-21T15:56:38.485941+00:00",
+  "url": "https://fangtuo.top/ai-trainer/",
+  "status": 200,
+  "version_marker": true,
+  "raw_response_bytes": 1655973,
+  "raw_response_sha256": "cbbd86deafbccf736ad56e60f46229c5981f39c116f89de2e39d55f45becbd5f",
+  "cloudflare_analytics_script_count": 1,
+  "cdn_added_bytes": 367,
+  "candidate_bytes": 1655606,
+  "normalized_html_sha256": "b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72",
+  "matches_tested_candidate_exactly_except_cdn_beacon": true,
+  "public_audit_report_verified": true,
+  "homepage_status": 200,
+  "homepage_footer_entry_present": true
+}
