@@ -1,0 +1,177 @@
+name: Verify AI trainer completion v3.2
+on:
+  push:
+    branches: [chatgpt/ai-trainer-completion-20260922]
+    paths: [.github/workflows/verify-ai-trainer-completion.yml]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconstruct reviewed sources and verify the existing study page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p work/base
+          cat > work/github_api.py <<'PY'
+          import os,json,urllib.request,base64
+          ROOT='https://api.github.com/repos/letuluvme-hub/tonyfang'
+          def api(path,body=None,method=None):
+              h={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}
+              raw=None if body is None else json.dumps(body).encode()
+              if raw is not None:h['Content-Type']='application/json'
+              req=urllib.request.Request(ROOT+path,data=raw,headers=h,method=method)
+              with urllib.request.urlopen(req,timeout=90) as r:return json.load(r)
+          def blob(sha):
+              return base64.b64decode(api('/git/blobs/'+sha)['content'])
+          PY
+          cd work
+          python - <<'PY'
+          import json,lzma,hashlib,re
+          from pathlib import Path
+          from github_api import api,blob
+          shas=['6e9718e1b9992e4e5e17efd922a8171cb084b897','5add91cd7edabf0692e95f6d507d41b6b2ea33c3','13d18f10863c44f3f7499649c77ba2710e2beb7e','4f613bb2ad58be8ab27d47c89bbe7741c5d49f1b','5c10efe9cff857fb0fc5c12223e04e68374f001b','6dbd7bcaff552ce7eac8cfd1dd6b0b28d5b7ace5','4413366eb669d3767bf02fc6770e6a42032af170','7f313014015bd65511422284d512f82206b82362','e935384700abeaa0253e0bd9ca1e6110ddfeed48','be32f6e6a2e89ea33d6491b1a0f8d936c63fa888','252c13fb4ba8bf1c60c874a46808d33702965b3d','5e116234753bdb80d5ad7d59b1e416fbadeddcc1']
+          parts=[]
+          for sha in shas:
+              raw=blob(sha)
+              assert hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()==sha
+              parts.append(raw)
+          payload=b''.join(parts)
+          assert len(payload)==81248
+          assert hashlib.sha256(payload).hexdigest()=='e2fd6e416eacd15c2d199c0b1a2fad3685d62447bc7dd2a1b85eef09205e340e'
+          source=json.loads(lzma.decompress(payload,memlimit=268435456).decode('gb18030'))
+          allowed={'build_v32.py','new_ui.js','answers_tf.txt','answers_single.txt','answers_multi.txt','mock_variants.txt','site/test_regression.py','site/test_new.py','kit/README.md','kit/requirements.txt','kit/make_data.py','kit/labs.py','kit/build_materials.py','kit/validate_kit.py'}
+          assert set(source)==allowed
+          for name,text in source.items():
+              p=Path(name);p.parent.mkdir(parents=True,exist_ok=True);p.write_text(text,encoding='utf-8')
+          entry=api('/contents/ai-trainer/index.html?ref=1db12de1f22f5fa16cd41d6c95ea7b1f017752a4')
+          raw=blob(entry['sha'])
+          assert hashlib.sha256(raw).hexdigest()=='b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72'
+          Path('base/index.html').write_bytes(raw)
+          html=raw.decode('utf-8')
+          data=json.loads(re.search(r'<script id="payload" type="application/json">(.*?)</script>',html,re.S)[1])
+          Path('data_v31.json').write_text(json.dumps(data,ensure_ascii=False),encoding='utf-8')
+          scripts=[m[1] for m in re.finditer(r'<script(?:\s[^>]*)?>(.*?)</script>',html,re.S) if 'const DATA=JSON.parse' in m[1]]
+          assert len(scripts)==1
+          Path('app_v31.js').write_text(scripts[0],encoding='utf-8')
+          PY
+          python build_v32.py
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          assert hashlib.sha256(Path('site/index.html').read_bytes()).hexdigest()=='1d5ec1612ade0553121aac102c8ebd65c528046dc8a3586f064db14347d2baae'
+          PY
+          node --check app_v32.js
+      - name: Install the actual training and browser environments
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r work/kit/requirements.txt playwright beautifulsoup4
+          python -m playwright install --with-deps chromium
+          python - <<'PY'
+          import os
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as p:
+              with open(os.environ['GITHUB_ENV'],'a') as f:f.write('CHROME_PATH='+p.chromium.executable_path+'\n')
+          PY
+      - name: Acquire attributed public UCI data and generate synthetic teaching inputs
+        run: |
+          python - <<'PY'
+          import urllib.request,zipfile,io,json,hashlib,time,datetime
+          from pathlib import Path
+          url='https://archive.ics.uci.edu/static/public/9/auto+mpg.zip'
+          for attempt in range(3):
+              try:
+                  with urllib.request.urlopen(url,timeout=60) as r:raw=r.read()
+                  break
+              except Exception:
+                  if attempt==2:raise
+                  time.sleep(5)
+          d=Path('work/kit/data');d.mkdir(parents=True,exist_ok=True)
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              for name in ['auto-mpg.data','auto-mpg.names']:
+                  matches=[n for n in z.namelist() if n.split('/')[-1]==name]
+                  assert len(matches)==1
+                  (d/name).write_bytes(z.read(matches[0]))
+          provenance={'source':'UCI Machine Learning Repository','dataset':'Auto MPG','creator':'R. Quinlan','year':1993,'doi':'10.24432/C5859H','page':'https://archive.ics.uci.edu/dataset/9/auto%2Bmpg','download':url,'license':'CC BY 4.0','license_url':'https://creativecommons.org/licenses/by/4.0/','downloaded_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'archive_sha256':hashlib.sha256(raw).hexdigest(),'original_exam_csv':False,'modification':'The two source files are redistributed unchanged. Processed CSV outputs are generated separately by the teaching script.'}
+          (d/'uci_provenance.json').write_text(json.dumps(provenance,ensure_ascii=False,indent=2),encoding='utf-8')
+          (d/'UCI_LICENSE_AND_CITATION.txt').write_text('Auto MPG. Quinlan, R. (1993). UCI Machine Learning Repository. DOI: 10.24432/C5859H.\nDataset page: https://archive.ics.uci.edu/dataset/9/auto%2Bmpg\nLicensed under Creative Commons Attribution 4.0 International: https://creativecommons.org/licenses/by/4.0/\nSource auto-mpg.data and auto-mpg.names are unchanged. Derived outputs are teaching transformations. This is not a claim that these bytes equal any school examination CSV.\n',encoding='utf-8')
+          PY
+          python work/kit/make_data.py
+          python work/kit/build_materials.py
+      - name: Run all six labs and execute all six notebooks
+        run: python work/kit/validate_kit.py
+      - name: Test original chapter flows and newly completed answer flows over real HTTP
+        run: |
+          python work/site/test_regression.py
+          python work/site/test_new.py
+      - name: Package verified materials and prepare an isolated production commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd work
+          python - <<'PY'
+          import json,hashlib,zipfile,base64,datetime,urllib.error
+          from pathlib import Path
+          from github_api import api,blob
+          sha256=lambda b:hashlib.sha256(b).hexdigest()
+          build=json.loads(Path('build_result_v32.json').read_text())
+          browser=json.loads(Path('site/browser_test_result.json').read_text())
+          new=json.loads(Path('site/new_test_result.json').read_text())
+          labs=json.loads(Path('kit/validation.json').read_text())
+          assert browser['status']==new['status']==labs['status']=='passed'
+          assert browser['checks_passed']==192 and new['checks_passed']>=112
+          assert new['memory_only'] is False and new['question_interactions']==754
+          assert len(labs['executed_notebooks'])==6 and len(labs['executed_labs'])==6
+          page=Path('site/index.html').read_bytes()
+          assert sha256(page)==build['html_sha256']==browser['html_sha256']==new['html_sha256']
+          kit=Path('kit')
+          pack=Path('site/practice-pack-v3.2.zip')
+          with zipfile.ZipFile(pack,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
+              for p in sorted(kit.rglob('*')):
+                  if p.is_file() and '__pycache__' not in p.parts and '.ipynb_checkpoints' not in p.parts and p.suffix!='.pyc':
+                      z.write(p,'AI-trainer-teaching-v3.2/'+p.relative_to(kit).as_posix())
+          with zipfile.ZipFile(pack) as z:assert z.testzip() is None
+          report={'version':'3.2','checked_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'build':build,'browser_checks_original':browser['checks_passed'],'browser_checks_added':new['checks_passed'],'browser_check_total':browser['checks_passed']+new['checks_passed'],'chapter_questions_clicked':312,'supplement_questions_clicked':24,'new_teaching_questions_clicked':754,'javascript_errors':browser['javascript_errors']+new['javascript_errors'],'http_persistence_tested':True,'teaching_lab_execution':{'count':6,'notebooks':labs['executed_notebooks'],'python':labs['python'],'packages':labs['versions'],'original_exam_materials_used':False},'html_sha256':sha256(page),'package_sha256':sha256(pack.read_bytes()),'package_bytes':pack.stat().st_size,'source_originals_preserved':True,'institution_answer_keys_recovered':False,'scope':'710道原题补教学分析，44道原卷疑点有独立澄清题；不更改原题、选项和附件标准答案。6套实训使用明确标注的公开或合成数据，真实执行代码、模型与Notebook。','limits':['机构对710题的标准答案与44道疑点题的正式勘误仍未取得；新增答案和改写题为教学参考。','未取得考场原CSV、Excel、Notebook、ResNet、labels和测试图；公开数据与六色ONNX教学模型不是原考场素材。','原认定资料的900道复习题和40项实操均保留，不以自编内容冒充竞赛1800题与48项实操全库。']}
+          Path('site/audit.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
+          # The candidate inherits the latest production tree. No branch ref is changed here.
+          prod='claude/tonyfang-top-deployment-j1ogbk'
+          latest=api('/commits?sha=claude%2Ftonyfang-top-deployment-j1ogbk&per_page=1')[0]
+          base=latest['sha'];tree=latest['commit']['tree']['sha']
+          entry=api('/contents/ai-trainer/index.html?ref='+base)
+          assert sha256(blob(entry['sha']))=='b13d45f38ce4778ca077d5d8517724488f4293dd6b6bd79363498e611be28a72','Production AI page changed; reconcile before release.'
+          entries=[]
+          for name in ['index.html','audit.json','practice-pack-v3.2.zip']:
+              data=Path('site',name).read_bytes()
+              b=api('/git/blobs',{'content':base64.b64encode(data).decode(),'encoding':'base64'})
+              entries.append({'path':'ai-trainer/'+name,'mode':'100644','type':'blob','sha':b['sha']})
+          t=api('/git/trees',{'base_tree':tree,'tree':entries})
+          c=api('/git/commits',{'message':'补齐AI训练师原题教学解答与六套可运行实训','tree':t['sha'],'parents':[base]})
+          result={'state':'tests_passed_awaiting_publication','base_commit':base,'candidate_commit':c['sha'],'changed_files':[e['path'] for e in entries],'report':report}
+          Path('completion-result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf-8')
+          path='/contents/docs/ai-trainer-completion-result.json'
+          body={'message':'[CF-Pages-Skip] Record verified AI trainer v3.2 candidate and lab results','branch':'chatgpt/ai-trainer-completion-20260922','content':base64.b64encode(Path('completion-result.json').read_bytes()).decode()}
+          try:body['sha']=api(path+'?ref=chatgpt%2Fai-trainer-completion-20260922')['sha']
+          except urllib.error.HTTPError as exc:
+              if exc.code!=404:raise
+          api(path,body,method='PUT')
+          print(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - name: Preserve candidate, outputs and test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-trainer-v32-verification
+          retention-days: 14
+          path: |
+            work/site/
+            work/kit/
+            work/build_result_v32.json
+            work/completion-result.json
