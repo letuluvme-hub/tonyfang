@@ -1,0 +1,38 @@
+name: Export AI study audit input
+on:
+  push:
+    branches: [chatgpt/ai-trainer-completion-20260922]
+    paths: [.github/workflows/export-ai-audit-input.yml]
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Export current source and prior test bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import urllib.request,os,json,base64,lzma,hashlib,shutil
+          from pathlib import Path
+          p=Path('audit-export');p.mkdir()
+          def blob(sha):
+              req=urllib.request.Request('https://api.github.com/repos/letuluvme-hub/tonyfang/git/blobs/'+sha,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              with urllib.request.urlopen(req,timeout=45) as r:return base64.b64decode(json.load(r)['content'])
+          for name in ['index.html','audit.json']:
+              shutil.copyfile('ai-trainer/'+name,p/name)
+          raw=b''.join(blob(x) for x in ['232d70784219a5bf2560168da93d9131805cf431','4037efe0e6e298e22995e7eee7f5be96f3fa6cbb','437cd49ae7485b101d088c43fa69167dec2c32e7'])
+          assert hashlib.sha256(raw).hexdigest()=='f66dc6670f5a48dcddd2ff4ad08c08de69d0ed381bee93a7e9181c6cb79c3ea0'
+          bundle=json.loads(lzma.decompress(raw,memlimit=268435456).decode('gb18030'))
+          for n,s in bundle.items():
+              assert n in {'build_revision.py','patch.json','test_browser.py','content_test_result.json','build_result.json'}
+              (p/n).write_text(s,encoding='utf-8')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-study-audit-input
+          path: audit-export/
+          retention-days: 7
