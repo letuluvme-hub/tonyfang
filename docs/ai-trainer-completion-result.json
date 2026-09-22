@@ -1,0 +1,76 @@
+{
+  "state": "tests_passed_awaiting_publication",
+  "base_commit": "ed3e97f49ff7f8789a89f6bdacbe0a68a74e0267",
+  "candidate_commit": "5994c0bcc4c8d871ce3ee8a37b63459e0f6f18ea",
+  "changed_files": [
+    "ai-trainer/index.html",
+    "ai-trainer/audit.json",
+    "ai-trainer/practice-pack-v3.2.zip"
+  ],
+  "report": {
+    "version": "3.2",
+    "checked_at_utc": "2026-09-22T09:41:22.027798+00:00",
+    "build": {
+      "version": "3.2",
+      "original_question_records_preserved": 1506,
+      "original_mock_answers_preserved": 190,
+      "new_teaching_questions": 754,
+      "review_solutions_added": 710,
+      "mock_clarifications": 44,
+      "original_wording_teaching": 398,
+      "rephrased_teaching": 356,
+      "original_practical_tasks_preserved": 40,
+      "lessons": 26,
+      "chapter_questions": 312,
+      "html_sha256": "1d5ec1612ade0553121aac102c8ebd65c528046dc8a3586f064db14347d2baae",
+      "teaching_answers_not_official": true
+    },
+    "browser_checks_original": 192,
+    "browser_checks_added": 112,
+    "browser_check_total": 304,
+    "chapter_questions_clicked": 312,
+    "supplement_questions_clicked": 24,
+    "new_teaching_questions_clicked": 754,
+    "javascript_errors": [],
+    "http_persistence_tested": true,
+    "teaching_lab_execution": {
+      "count": 6,
+      "notebooks": [
+        "1.1.1_patient.ipynb",
+        "2.1.1_mpg.ipynb",
+        "2.2.1_credit.ipynb",
+        "3.1.1_speaker.ipynb",
+        "3.2.1_onnx.ipynb",
+        "4.2.1_retail.ipynb"
+      ],
+      "python": "3.12.14",
+      "packages": {
+        "numpy": "2.5.3",
+        "pandas": "3.0.6",
+        "scikit-learn": "1.9.1",
+        "imbalanced-learn": "0.14.2",
+        "scipy": "1.18.1",
+        "pillow": "12.3.0",
+        "onnx": "1.23.0",
+        "onnxruntime": "1.30.0",
+        "python-docx": "1.2.0",
+        "nbformat": "5.11.1",
+        "nbclient": "0.11.0",
+        "nbconvert": "7.17.1",
+        "ipykernel": "7.3.0"
+      },
+      "original_exam_materials_used": false
+    },
+    "html_sha256": "1d5ec1612ade0553121aac102c8ebd65c528046dc8a3586f064db14347d2baae",
+    "package_sha256": "d568eabdabaaeafdf218922fb0bde7b65fffaec92e2f41a812539158a211e8e8",
+    "package_bytes": 543912,
+    "source_originals_preserved": true,
+    "institution_answer_keys_recovered": false,
+    "scope": "710道原题补教学分析，44道原卷疑点有独立澄清题；不更改原题、选项和附件标准答案。6套实训使用明确标注的公开或合成数据，真实执行代码、模型与Notebook。",
+    "limits": [
+      "机构对710题的标准答案与44道疑点题的正式勘误仍未取得；新增答案和改写题为教学参考。",
+      "未取得考场原CSV、Excel、Notebook、ResNet、labels和测试图；公开数据与六色ONNX教学模型不是原考场素材。",
+      "原认定资料的900道复习题和40项实操均保留，不以自编内容冒充竞赛1800题与48项实操全库。"
+    ]
+  }
+}
