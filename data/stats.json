@@ -313,14 +313,16 @@
    "wechat_view": 2
   },
   "2026-09-23": {
-   "pv": 1
+   "article_read": 2,
+   "pv": 4,
+   "scroll_50": 2
   }
  },
  "devices": {
-  "d": 239,
+  "d": 241,
   "m": 165
  },
- "lastPoll": 1790149801,
+ "lastPoll": 1790174266,
  "pages": {
   "/": 257,
   "/about": 3,
@@ -362,7 +364,7 @@
   "/blog/zhongkao-2026-chinese-review": 3,
   "/blog/zhongkao-2026-crosssubject-questions": 33,
   "/blog/zhongkao-2026-english-review": 1,
-  "/blog/zhongkao-2026-math-questions": 5,
+  "/blog/zhongkao-2026-math-questions": 8,
   "/blog/zhongkao-2026-math-review": 6,
   "/blog/zhongkao-2026-physics-questions": 11,
   "/blog/zhongkao-2026-science-questions": 1,
@@ -416,32 +418,33 @@
  "referrers": {
   "bing.com": 4,
   "chatgpt.com": 2,
-  "cn.bing.com": 25,
+  "cn.bing.com": 28,
   "fangtuo.top": 163,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "a9xW7FjbQrmW"
+  "OHBNKRxgzwl6",
+  "aNhtdGbBtvl0"
  ],
  "sources": {
   "ai:ChatGPT": 2,
   "direct": 421,
   "internal": 163,
-  "search:Bing": 31,
+  "search:Bing": 34,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 7,
-  "article_read": 35,
+  "article_read": 37,
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 659,
-  "scroll_50": 141,
+  "pv": 662,
+  "scroll_50": 143,
   "scroll_90": 83,
   "service_click": 13,
   "share_click": 1,
@@ -450,10 +453,10 @@
   "wechat_view": 102,
   "word_tap": 3
  },
- "updatedAt": "2026-09-23 19:44",
+ "updatedAt": "2026-09-24 01:08",
  "visits": {
-  "new": 296,
-  "ret": 108,
-  "total": 404
+  "new": 297,
+  "ret": 109,
+  "total": 406
  }
 }
