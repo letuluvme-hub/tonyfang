@@ -326,13 +326,16 @@
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
+  },
+  "2026-09-27": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 247,
+  "d": 248,
   "m": 166
  },
- "lastPoll": 1790428714,
+ "lastPoll": 1790446864,
  "pages": {
   "/": 258,
   "/about": 3,
@@ -402,7 +405,7 @@
   "/lianxi/math-congruent-tri": 6,
   "/lianxi/math-quadratic-max": 6,
   "/lianxi/math-radicals": 1,
-  "/lianxi/math-similar-triangles": 6,
+  "/lianxi/math-similar-triangles": 7,
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 1,
   "/lianxi/phy-dynamic-circuit": 2,
@@ -435,11 +438,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "qHImENzyRXad"
+  "65S2YtB31cAJ"
  ],
  "sources": {
   "ai:ChatGPT": 2,
-  "direct": 427,
+  "direct": 428,
   "internal": 163,
   "search:Bing": 35,
   "search:Google": 1,
@@ -452,7 +455,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 669,
+  "pv": 670,
   "scroll_50": 144,
   "scroll_90": 84,
   "service_click": 13,
@@ -462,10 +465,10 @@
   "wechat_view": 103,
   "word_tap": 3
  },
- "updatedAt": "2026-09-27 00:27",
+ "updatedAt": "2026-09-27 05:14",
  "visits": {
-  "new": 304,
+  "new": 305,
   "ret": 109,
-  "total": 413
+  "total": 414
  }
 }
