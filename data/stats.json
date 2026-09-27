@@ -329,15 +329,20 @@
   },
   "2026-09-27": {
    "pv": 1
+  },
+  "2026-09-28": {
+   "pv": 9,
+   "scroll_50": 2,
+   "scroll_90": 2
   }
  },
  "devices": {
-  "d": 248,
+  "d": 257,
   "m": 166
  },
- "lastPoll": 1790446864,
+ "lastPoll": 1790528374,
  "pages": {
-  "/": 258,
+  "/": 260,
   "/about": 3,
   "/blog/": 19,
   "/blog/english-reading-practice-2": 2,
@@ -362,7 +367,7 @@
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 2,
   "/blog/shanghai-sixiao-overview": 8,
-  "/blog/shanghai-zhongkao-2026-zhenti": 10,
+  "/blog/shanghai-zhongkao-2026-zhenti": 11,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -373,14 +378,14 @@
   "/blog/xiaohongshu-data-cleaning": 1,
   "/blog/xiaohongshu-data-collection": 2,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 22,
+  "/blog/zhongkao-2026-chemistry-questions": 23,
   "/blog/zhongkao-2026-chinese-review": 3,
   "/blog/zhongkao-2026-crosssubject-questions": 33,
-  "/blog/zhongkao-2026-english-review": 1,
-  "/blog/zhongkao-2026-math-questions": 10,
+  "/blog/zhongkao-2026-english-review": 2,
+  "/blog/zhongkao-2026-math-questions": 11,
   "/blog/zhongkao-2026-math-review": 6,
-  "/blog/zhongkao-2026-physics-questions": 11,
-  "/blog/zhongkao-2026-science-questions": 1,
+  "/blog/zhongkao-2026-physics-questions": 12,
+  "/blog/zhongkao-2026-science-questions": 2,
   "/blog/zhongkao-2026-science-review": 2,
   "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 1,
@@ -424,7 +429,7 @@
   "/math/trigonometry/": 1,
   "/research": 22,
   "/thesis": 35,
-  "/tutoring": 40,
+  "/tutoring": 41,
   "/website": 29,
   "/zhongkao": 7
  },
@@ -438,11 +443,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "65S2YtB31cAJ"
+  "jLA669udKGCz"
  ],
  "sources": {
   "ai:ChatGPT": 2,
-  "direct": 428,
+  "direct": 437,
   "internal": 163,
   "search:Bing": 35,
   "search:Google": 1,
@@ -455,9 +460,9 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 670,
-  "scroll_50": 144,
-  "scroll_90": 84,
+  "pv": 679,
+  "scroll_50": 146,
+  "scroll_90": 86,
   "service_click": 13,
   "share_click": 1,
   "tts_play": 5,
@@ -465,10 +470,10 @@
   "wechat_view": 103,
   "word_tap": 3
  },
- "updatedAt": "2026-09-27 20:08",
+ "updatedAt": "2026-09-28 01:01",
  "visits": {
-  "new": 305,
-  "ret": 109,
-  "total": 414
+  "new": 312,
+  "ret": 111,
+  "total": 423
  }
 }
