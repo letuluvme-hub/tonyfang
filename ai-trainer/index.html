@@ -39,8 +39,36 @@
 #repairQuestion h2{line-height:1.65;overflow-wrap:anywhere}.next-chapter-card .actions{flex-wrap:wrap}
 @media(max-width:600px){.repair-item summary{font-size:15px}.repair-promo{padding:18px}.repair-promo h2{font-size:21px}}
 </style>
-<meta name="study-content-version" content="3.2-completed-20260922">
+<meta name="study-content-version" content="3.3-codeguide-20260927">
 <style>.audit-supplement{border-top:1px solid var(--line,#d9dfdd);padding-top:24px}.audit-supplement h2{scroll-margin-top:90px}.audit-supplement .codebox{max-width:100%;overflow:auto}</style>
+<style id="code-guide-style">
+.code-guide-home{background:#eaf3e8;border:1px solid #c9ddcf}
+.code-guide-home h2{margin:8px 0}.code-guide-home p{max-width:760px}
+.code-guide-button{background:#e3f0e6;color:#114a44;border-color:#b7d3c3}
+.code-guide-promo{padding:24px;margin:30px 0;border:1px solid #b9d4bd;background:#edf5e9;border-radius:16px}
+.code-guide-promo h2{font-size:21px;margin:7px 0}.code-guide-promo .actions{flex-wrap:wrap}
+.code-guide-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:15px 18px;border-radius:14px;background:#e3f0e6;margin:20px 0}
+.code-guide-head span{color:#526b62;font-size:13px}
+.code-guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.code-guide-tile{display:block;text-decoration:none;color:inherit;transition:transform .15s ease,border-color .15s ease}
+.code-guide-tile:hover{transform:translateY(-2px);border-color:#8bbb9e}
+.code-guide-tile>span{color:#12675a;font-size:12px;font-weight:700}.code-guide-tile h2{font-size:17px;margin:8px 0}.code-guide-tile p{color:#607570;font-size:13px;margin:0}
+.code-guide-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:20px;align-items:start}
+.code-guide-article{min-width:0;line-height:1.85}.code-guide-article h2{font-size:20px;margin:27px 0 12px}.code-guide-article h2:first-child{margin-top:0}
+.code-guide-sample,.code-guide-template{background:#eff5f1;border:1px solid #c9ddcf;padding:15px 18px;border-radius:11px;white-space:pre-wrap;overflow-x:auto;font:14px/1.75 ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace}
+.code-guide-steps{padding-left:25px}.code-guide-steps li{padding:5px 0}
+.code-guide-try{margin-top:25px;padding:22px;background:#fff9ed;border:1px solid #eedabb;border-radius:14px}
+.code-guide-try h2{margin-top:0}.code-guide-try label{display:block;margin:8px 0 6px;font-weight:700}
+.code-guide-entry{display:flex;gap:9px;margin-bottom:12px}.code-guide-entry input{min-width:0;flex:1;border:1px solid #c8d2cc;border-radius:8px;padding:10px 12px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.code-guide-try .actions{flex-wrap:wrap}.code-guide-feedback,.code-guide-hint,.code-guide-explain{margin:13px 0 0;padding:12px 14px;border-radius:9px;background:#fff1d6;color:#664520}
+.code-guide-feedback.good,.code-guide-explain{background:#e9f3e8;color:#1e5144}
+.code-guide-explain p{margin:4px 0 0}.code-guide-transfer{margin:25px 0 12px;padding-top:12px;border-top:1px solid #dce4df}
+.code-guide-transfer .actions{flex-wrap:wrap}.code-guide-aside{position:sticky;top:20px}.code-guide-aside p{font-size:13px;color:#526b62}.code-guide-aside .actions{flex-wrap:wrap}
+@media(max-width:960px){.code-guide-layout{grid-template-columns:1fr}.code-guide-aside{position:static}}
+@media(max-width:600px){.code-guide-grid{grid-template-columns:1fr}.code-guide-head{display:block}.code-guide-head span{display:block}.code-guide-entry{flex-direction:column}.code-guide-article{padding:18px}.code-guide-try{padding:16px}.code-guide-sample,.code-guide-template{font-size:12px}}
+@media print{.code-guide-aside,.code-guide-entry,.code-guide-try .actions{display:none!important}.code-guide-layout{display:block}.code-guide-try{background:#fff;border:1px solid #ddd}}
+
+</style>
 </head>
 <body>
 <div class="app-shell">
@@ -102,7 +130,7 @@ function tag(t,c=''){return `<span class="tag ${c}">${esc(t)}</span>`;}
 function toast(t){const x=document.getElementById('toast');x.textContent=t;x.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>x.classList.remove('show'),3300);}
 function options(items,value){return items.map(([id,name])=>`<option value="${esc(id)}" ${id===value?'selected':''}>${esc(name)}</option>`).join('');}
 function title(label,heading,sub,actions=''){return `<div class="page-heading"><div><div class="eyebrow">${esc(label)}</div><h1>${esc(heading)}</h1><p>${esc(sub)}</p></div><div class="actions">${actions}</div></div>`;}
-function footer(){return `<footer class="footer">三级备考学习页 · v3.2 · 原题解答与实训补全 · 根据上传资料整理，非考试机构官方网站<br>可离线使用。学习记录保存在当前浏览器，建议定期导出备份；资料来源与使用范围见“资料与设置”。</footer>`;}
+function footer(){return `<footer class="footer">三级备考学习页 · v3.3 · 编程做题带练与原题实训 · 根据上传资料整理，非考试机构官方网站<br>可离线使用。学习记录保存在当前浏览器，建议定期导出备份；资料来源与使用范围见“资料与设置”。</footer>`;}
 function sourceLabel(q){return `${q.sourceName} / ${TYPE[q.type]} ${q.number}`;}
 function formatAnswer(q,a){if(!a||a.length===0)return '未作答';if(q.type==='tf')return a[0]==='T'?'正确（√）':'错误（×）';return a.join('、');}
 function rich(text){
@@ -135,7 +163,7 @@ function render(preserve=false){
  let focus=null;if(preserve){const a=document.activeElement;if(a&&a.id)focus={id:a.id,start:a.selectionStart,end:a.selectionEnd};}
  const navView=['repair-run','repair-result'].includes(U.view)?'completion':['lesson','chapter','chapter-result'].includes(U.view)?'learn':U.view==='case'?'practical':U.view;
  document.getElementById('nav').innerHTML=NAV.map(([v,ico,t])=>`<button class="navbtn ${v===navView?'active':''}" data-action="nav" data-id="${v}" ${v===navView?'aria-current="page"':''}><span class="navicon" aria-hidden="true">${ico}</span>${t}</button>`).join('');
- const pages={completion:completionPage,'repair-run':remedialPage,'repair-result':remedialResultPage,home:homePage,learn:learnPage,lesson:lessonPage,chapter:chapterQuestionPage,'chapter-result':chapterResultPage,practice:practicePage,exam:examPage,practical:practicalPage,case:casePage,lab:labPage,notebook:notebookPage,outline:outlinePage,resources:resourcesPage};
+ const pages={completion:completionPage,'repair-run':remedialPage,'repair-result':remedialResultPage,home:homePage,learn:learnPage,lesson:lessonPage,chapter:chapterQuestionPage,'chapter-result':chapterResultPage,practice:practicePage,exam:examPage,practical:practicalPage,case:casePage,lab:labPage,notebook:notebookPage,outline:outlinePage,resources:resourcesPage,'code-guide':codeGuidePage};
  try{document.getElementById('main').innerHTML=(pages[U.view]||homePage)()+footer();}
  catch(e){console.error(e);document.getElementById('main').innerHTML=`<div class="card"><h2>这一页暂时无法显示</h2><p>你的已保存记录未被删除。可以返回总览或导出备份。</p>${btn('返回总览','nav','home')}${btn('导出进度','export')}</div>`;}
  updateStorage();updateTimers();
@@ -145,7 +173,7 @@ function render(preserve=false){
 function homePage(){
  const st=answerStats(),read=Object.values(S.learned).filter(Boolean).length,completed=completedChapters(),next=courseNext();
  return `<section class="hero"><div><div class="eyebrow">人工智能训练师 · 三级 · 章节学习版</div><h1>学清一章，练一组题，<br><em>再进入下一章。</em></h1><p>26章从计算机基础讲到数据处理、模型训练与交互设计。每章四个知识小节，配12道专属练习；另补12个易混专题和24道自查题。</p><div class="actions">${btn(next.text,'course-continue','','btn-primary')}${btn('查看全部26章','nav','learn','btn-ghost')}</div><div class="hero-current">本次入口：${esc(next.sub)}</div></div><div class="hero-map"><div class="hero-map-header"><span>每一章都有清楚的终点</span><span>LEARN / PRACTICE</span></div><div class="learning-lane"><div><span>01</span><strong>读讲解与例子</strong><small>概念、代码、输入输出</small></div><div><span>02</span><strong>完成本章12题</strong><small>每个知识小节对应3题</small></div><div><span>03</span><strong>复盘并学下一章</strong><small>错题可回看，加练可跳过</small></div></div></div></section>
- <div class="grid-4"><div class="stat"><div class="label">章节学习</div><strong>26<span class="unit">章</span></strong><div class="sub">104个详细知识小节</div></div><div class="stat"><div class="label">新增专属练习</div><strong>312<span class="unit">题</span></strong><div class="sub">每章12题，均有解析</div></div><div class="stat"><div class="label">你的章节进度</div><strong>${completed}<span class="unit"> / 26</span></strong><div class="sub">整章题组已做完 · ${read}章标记已读</div></div><div class="stat"><div class="label">全部练习记录</div><strong>${st.attempted}<span class="unit">题已答</span></strong><div class="sub">${st.wrong}题待复习 · 记录可导出</div></div></div>
+ ${codeGuideHome()}<div class="grid-4"><div class="stat"><div class="label">章节学习</div><strong>26<span class="unit">章</span></strong><div class="sub">104个详细知识小节</div></div><div class="stat"><div class="label">新增专属练习</div><strong>312<span class="unit">题</span></strong><div class="sub">每章12题，均有解析</div></div><div class="stat"><div class="label">你的章节进度</div><strong>${completed}<span class="unit"> / 26</span></strong><div class="sub">整章题组已做完 · ${read}章标记已读</div></div><div class="stat"><div class="label">全部练习记录</div><strong>${st.attempted}<span class="unit">题已答</span></strong><div class="sub">${st.wrong}题待复习 · 记录可导出</div></div></div>
  <div class="section grid-2"><div class="card"><div class="card-title"><h2>继续你的学习</h2>${tag('知识 → 练习 → 下一章','green')}</div><h3>${esc(next.sub)}</h3><p>${next.view==='chapter'?'上次的选项和已提交答案都还在，继续完成这一章的题组。':next.view==='chapter-result'?'本次还留有未提交题，可从结果页补答。':'先读例子和代码拆解，读完后从章末进入固定12题练习。'}</p><div class="actions">${btn(next.text,'course-continue','','btn-primary')}${btn('错题与收藏','nav','notebook')}</div><div class="divider"></div><p class="small muted">“标记已读”与“整章题组已做完”分开统计。做完12题不表示全部答对；结果页会列出具体薄弱小节。</p></div><div class="card"><div class="card-title"><h2>原题与实操仍然保留</h2>${tag('按上传附件')}</div><div class="compact-row"><div class="grow"><strong>900道理论复习原题 / 190题模拟卷</strong><p>190题模拟卷有附件答案，其余未附答案的原题不擅自补成官方答案。</p></div>${btn('查看原卷','nav','exam','btn-small')}</div><div class="compact-row"><div class="grow"><strong>40项操作任务 / 6项分步导学</strong><p>从医疗分组统计开始，再看清洗、Logistic与图像推理。</p></div>${btn('看操作训练','nav','practical','btn-small')}</div><p class="source-line">新增312题是教学编写题，与原题分开。基础题共104道，含本次新增24道复核题；可在“独立刷题”中练习。</p></div></div>
  <div class="section-heading"><h2>按章节顺着学</h2>${btn('全部章节','nav','learn','btn-small')}</div><div class="grid-3">${DATA.lessons.slice(0,6).map((l,i)=>courseCard(l,i)).join('')}</div>
  <div class="section grid-2"><div class="card plan-card"><div class="card-title"><h2>考前组合复习（可选）</h2>${tag('14组 · 保留旧版记录')}</div><p class="small muted">第一次学习请按上方章节顺序进行。下列安排用于学过之后组合复习，沿用旧版勾选记录；可拆成多天，不必照此跳读新章节。</p><div class="study-plan">${DATA.plan.map(([t,ls,d],i)=>`<div class="plan-item ${S.plan['d'+i]?'done':''}"><input type="checkbox" data-plan="d${i}" aria-label="阶段${i+1}已完成" ${S.plan['d'+i]?'checked':''}><div class="day">${String(i+1).padStart(2,'0')}</div><div><strong>${esc(t)}</strong><p>${esc(d)}</p>${ls.length?btn('进入对应章节','lesson',ls[0],'btn-small'):btn('开始演练','nav',i===12?'exam':'practical','btn-small')}</div></div>`).join('')}</div></div><div><div class="card"><h2>理论模块配分</h2>${[['基本要求',15],['业务分析',20],['智能训练',30],['智能系统设计',30],['培训与指导',5]].map(([t,n])=>`<div class="weights-row"><span>${t}</span><div class="progressbar"><span style="width:${n/30*100}%"></span></div><strong>${n}%</strong></div>`).join('')}<p class="source-line">按上传《认定要素细目表》的大类配分列示。章节为教学重组，300个原考点名称保留在索引中。</p></div><div class="card section"><h2>用小数据检查理解</h2><p>能说出定义以后，再手算一次分组比例、混淆矩阵和缩放结果，检查公式里每一个数字的含义。</p>${btn('打开交互实验室','nav','lab')}<div class="divider"></div><p class="small muted">记录只保存在当前浏览器。更新网页或换设备前，请先导出进度。</p>${btn('导出进度备份','export','','btn-small')}${btn('导入旧版备份','import','','btn-small')}</div></div></div>`;
@@ -163,9 +191,9 @@ function lessonPage(){
  const l=L.get(U.id),index=DATA.lessons.indexOf(l),ext=l.extension,rel=relatedQuestions(l),c=S.chapters[l.id],next=nextLesson(l.id),status=chapterStatus(l.id);
  const toc=`<ol class="lesson-toc">${ext.sections.map((s,i)=>`<li>${btn(esc(s.title),'scroll-part',String(i),'toc-button')}</li>`).join('')}</ol>`;
  return title('第'+String(index+1).padStart(2,'0')+'章 / 共26章',l.title,ext.goal,btn('返回章节目录','nav','learn','btn-small'))+studyStep(l.id,0)+
- `<div class="chapter-intro"><div class="tagrow">${tag(l.domain,'green')}${tag('4个知识小节')}${tag('12道对应练习','blue')}${tag('约'+l.studyMinutes+'分钟学习')}</div><p>${esc(l.lead)}</p><div class="actions">${chapterButton(l.id)}${btn(S.learned[l.id]?'已标记读完 ✓':'标记本章读完','complete-lesson',l.id,'btn-small')}</div>${status.complete?`<p class="small muted">已完成过整章12题，最好成绩${status.best}/12。已读标记与答题进度独立保存。</p>`:''}</div>
+ `<div class="chapter-intro"><div class="tagrow">${tag(l.domain,'green')}${tag('4个知识小节')}${tag('12道对应练习','blue')}${tag('约'+l.studyMinutes+'分钟学习')}</div><p>${esc(l.lead)}</p><div class="actions">${codeGuideButton(l.id)}${chapterButton(l.id)}${btn(S.learned[l.id]?'已标记读完 ✓':'标记本章读完','complete-lesson',l.id,'btn-small')}</div>${status.complete?`<p class="small muted">已完成过整章12题，最好成绩${status.best}/12。已读标记与答题进度独立保存。</p>`:''}</div>
  <details class="mobile-toc"><summary>本章目录 · 点击定位到具体小节</summary>${toc}</details>
- <div class="reading-layout rich-lesson"><article class="card reading lesson-reading">${ext.sections.map((s,i)=>sectionMarkup(l,s,i)).join('')}${supplementMarkup(l.id)}
+ <div class="reading-layout rich-lesson"><article class="card reading lesson-reading">${ext.sections.map((s,i)=>sectionMarkup(l,s,i)).join('')}${supplementMarkup(l.id)}${codeGuidePromo(l.id)}
  <div class="chapter-check"><h3>读完后，试着自己回答</h3><p>${esc(l.check)}</p><p class="small muted">本章12道题按四个小节编排，每小节两道单选、一组多选；计算和代码题穿插其中。</p>${chapterButton(l.id)}</div>
  <details><summary>本章考点速记与原版简要讲解</summary>${rich(l.body)}${l.analogy?`<p>${esc(l.analogy)}</p>`:''}${l.code?`<div class="code-header"><span>原有教学代码</span>${btn('复制原有代码','copy-lesson',l.id,'btn-small')}</div><pre class="codebox"><code>${esc(l.code)}</code></pre>`:''}<div class="notice small">${esc(l.pitfall)}</div></details>
  <details><summary>对应的原模拟卷与基础题 · ${rel.length}题（可选加练）</summary><p class="small muted">这些题保留原有来源与答案口径。章节主线不要求完成全部加练题。</p><div class="actions">${btn('打开相关原卷与基础题','extra-lesson',l.id)}${btn('查300个原考点','nav','outline','btn-small')}</div>${rel.slice(0,6).map(q=>`<p class="small related-question"><span>${esc(q.id)}</span> ${esc(q.stem)} ${btn('查看','review-question',q.id,'btn-small')}</p>`).join('')}</details>
@@ -461,7 +489,7 @@ function chapterQuestionPage(){
  `<div class="chapter-context" id="chapterTop"><div><strong>${c.mode==='wrong'?'本章错题复习':'本章练习'} · 第 ${c.index+1} / ${c.ids.length} 题</strong><span>对应小节 ${q.section+1}：${esc(section.title)}</span></div>${btn('返回本章讲解','section',id+'.'+q.section,'btn-small')}</div><div class="chapter-progress" aria-label="本次已提交${g.answered}题，共${g.total}题"><span style="width:${g.answered/g.total*100}%"></span></div>
  <div class="quiz-layout chapter-layout"><article class="card question-card"><div class="q-top"><div class="tagrow">${tag(TYPE[q.type],'green')}${tag(q.level)}${tag('章节教学题 · 非原题','blue')}</div>${btn(S.stars[qid]?'★ 已收藏':'☆ 收藏','star',qid,'btn-small')}</div><h2 class="q-stem" id="chapterQuestion" tabindex="-1">${esc(q.stem)}</h2><p class="small muted">${q.type==='multi'?'多选题：选全所有正确项，再提交。全对计1题，少选、多选不计部分分。':'单选题：选择一个答案后提交。可使用键盘A至E。'}</p>
  <div class="options" role="group" aria-label="${TYPE[q.type]}选项">${q.options.map(o=>{const right=sent&&q.answer.includes(o.key),wrong=sent&&sel.includes(o.key)&&!right;return `<button id="opt_chapter_${qid}_${o.key}" class="option ${sel.includes(o.key)?'selected':''} ${right?'is-right':wrong?'is-wrong':''}" data-action="chapter-select" data-id="${qid}" data-key="${o.key}" aria-pressed="${sel.includes(o.key)}" ${sent?'disabled':''}><span class="letter">${o.key}</span><span>${esc(o.text)}${sent&&(right||wrong)?`<small class="option-verdict">${right?'正确选项':'本次误选'}</small>`:''}</span></button>`;}).join('')}</div>
- ${sent?`<div id="chapterExplanation" class="chapter-explanation" aria-live="polite"><div class="answer-box ${equal(sel,q.answer)?'':'wrong'}"><h3>${equal(sel,q.answer)?'回答正确':'这道题需要再看一下'}</h3><div class="answer-key">教学参考答案：${formatAnswer(q,q.answer)}　你的选择：${formatAnswer(q,sel)}</div><p>${esc(q.explanation)}</p>${btn('回看具体小节：'+esc(section.title),'section',id+'.'+q.section,'btn-small')}</div></div>`:''}
+ ${sent?`<div id="chapterExplanation" class="chapter-explanation" aria-live="polite"><div class="answer-box ${equal(sel,q.answer)?'':'wrong'}"><h3>${equal(sel,q.answer)?'回答正确':'这道题需要再看一下'}</h3><div class="answer-key">教学参考答案：${formatAnswer(q,q.answer)}　你的选择：${formatAnswer(q,sel)}</div><p>${esc(q.explanation)}</p>${codeGuideButton(l.id)}${btn('回看具体小节：'+esc(section.title),'section',id+'.'+q.section,'btn-small')}</div></div>`:''}
  <div class="q-bottom"><div class="actions"><button class="btn" data-action="chapter-prev" ${c.index===0?'disabled':''}>上一题</button>${btn('保存并回到本章','lesson',id,'btn-small')}</div><div class="actions">${!sent?btn('提交并看解析','chapter-submit','','btn-primary'):c.index===c.ids.length-1?btn('查看本章结果','chapter-finish','','btn-primary'):btn('下一题','chapter-next','','btn-primary')}</div></div>
  <div class="field chapter-note"><label for="chapterNote">我为什么选错 / 还不清楚的地方 · 自动保存</label><textarea id="chapterNote" data-note="q_${qid}" maxlength="20000" placeholder="例如：这里的分母应当是组内人数。">${esc(S.notes['q_'+qid]||'')}</textarea></div></article>
  <aside class="card quiz-aside sticky"><h3>本次进度</h3><p class="small muted">已提交 ${g.answered} / ${g.total} 题。绿底有提交记录，当前题有深色标记。</p><div class="palette chapter-palette">${c.ids.map((x,i)=>`<button class="${i===c.index?'current':c.submitted[x]?'answered':''}" data-action="chapter-jump" data-id="${i}" aria-label="跳到第${i+1}题${c.submitted[x]?'，已提交':''}">${i+1}</button>`).join('')}</div><div class="divider"></div>${btn(g.missing.length?'查看当前结果':'查看本章结果','chapter-finish','','btn-small')}<p class="small muted">本章题组有终点。结果页的主按钮会带你学习下一章；加练和重做错题由你选择。</p>${btn('回到章节目录','nav','learn','btn-small')}</aside></div>`;
@@ -475,7 +503,7 @@ function chapterResultPage(){
  <section class="next-chapter-card"><div class="grow"><div class="eyebrow">${next?'接下来学习':'26章课程已到末章'}</div><h2>${next?esc(next.title):'回到课程总览，检查学习进度'}</h2><p>${next?esc(next.extension.goal):'可以查看未完成的章节，或根据需要安排理论模考与操作训练。'}</p></div>${next?btn('学习下一章','lesson',next.id,'btn-primary'):btn('回到课程总览','nav','learn','btn-primary')}</section>
  <div class="actions chapter-result-actions">${g.missing.length?btn('继续补答 '+g.missing.length+' 题','chapter-missing',id):''}${remedial.length?btn('只复习错题与未答 · '+remedial.length+'题','chapter-wrong',id):''}${btn('重读本章','lesson',id)}${btn('重新练本章12题','chapter-restart',id,'btn-small')}${btn('本章相关原卷题（可选）','extra-lesson',id,'btn-small')}</div>
  <div class="section-heading"><h2>按知识小节复盘</h2><span class="small muted">点击可直接回到讲解位置</span></div><div class="grid-2 chapter-breakdown">${l.extension.sections.map((s,i)=>{const ids=c.ids.filter(qid=>Q.get(qid).section===i);if(!ids.length)return '';const submitted=ids.filter(qid=>c.submitted[qid]),correct=submitted.filter(qid=>equal(c.selections[qid],Q.get(qid).answer)).length;return `<div class="card"><div class="tagrow">${tag('小节 '+(i+1))}${tag(correct+'/'+ids.length+'题正确',correct===ids.length?'green':'amber')}</div><h3>${esc(s.title)}</h3><p class="small muted">已提交${submitted.length}题${submitted.length<ids.length?'，尚有'+(ids.length-submitted.length)+'题未提交':''}。</p>${btn('回看这一小节','section',id+'.'+i,'btn-small')}</div>`;}).join('')}</div>
- <div class="section-heading"><h2>本次逐题解析</h2><span class="small muted">错题和未提交题默认展开</span></div><div class="card chapter-review">${c.ids.map((qid,i)=>{const q=Q.get(qid),done=!!c.submitted[qid],ok=done&&equal(c.selections[qid],q.answer);return `<details ${ok?'':'open'}><summary><span class="review-status ${ok?'ok':'needs-review'}">${!done?'未提交':ok?'答对':'待复习'}</span>${i+1}. ${esc(q.stem)}</summary><div class="review-options">${q.options.map(o=>`<p><strong>${o.key}.</strong> ${esc(o.text)}</p>`).join('')}</div><p class="answer-key">教学参考答案：${formatAnswer(q,q.answer)} · 本次提交：${done?formatAnswer(q,c.selections[qid]):'未提交'}</p><p>${esc(q.explanation)}</p>${btn('回看小节 '+(q.section+1),'section',id+'.'+q.section,'btn-small')}${btn(S.stars[qid]?'★ 已收藏':'☆ 收藏','star',qid,'btn-small')}</details>`;}).join('')}</div><div class="next-footer">${next?btn('复盘结束，学习下一章','lesson',next.id,'btn-primary'):btn('回到课程总览','nav','learn','btn-primary')}</div>`;
+ <div class="section-heading"><h2>本次逐题解析</h2><span class="small muted">错题和未提交题默认展开</span></div><div class="card chapter-review">${c.ids.map((qid,i)=>{const q=Q.get(qid),done=!!c.submitted[qid],ok=done&&equal(c.selections[qid],q.answer);return `<details ${ok?'':'open'}><summary><span class="review-status ${ok?'ok':'needs-review'}">${!done?'未提交':ok?'答对':'待复习'}</span>${i+1}. ${esc(q.stem)}</summary><div class="review-options">${q.options.map(o=>`<p><strong>${o.key}.</strong> ${esc(o.text)}</p>`).join('')}</div><p class="answer-key">教学参考答案：${formatAnswer(q,q.answer)} · 本次提交：${done?formatAnswer(q,c.selections[qid]):'未提交'}</p><p>${esc(q.explanation)}</p>${codeGuideButton(l.id)}${btn('回看小节 '+(q.section+1),'section',id+'.'+q.section,'btn-small')}${btn(S.stars[qid]?'★ 已收藏':'☆ 收藏','star',qid,'btn-small')}</details>`;}).join('')}</div><div class="next-footer">${next?btn('复盘结束，学习下一章','lesson',next.id,'btn-primary'):btn('回到课程总览','nav','learn','btn-primary')}</div>`;
 }
 
 function courseCard(l,i){
@@ -663,9 +691,263 @@ function repairSearchInput(ev){if(ev.target.id==='repairSearch'&&!ev.isComposing
 document.addEventListener('input',repairSearchInput);document.addEventListener('compositionend',repairSearchInput);
 document.addEventListener('keydown',ev=>{if(U.view!=='repair-run'||['INPUT','SELECT','TEXTAREA'].includes(ev.target.tagName)||ev.ctrlKey||ev.altKey||ev.metaKey||ev.repeat)return;const r=S.remedial,q=r&&Q.get(r.ids[r.index]);const k=ev.key.toUpperCase();if(q?.options.some(o=>o.key===k)){ev.preventDefault();selectRemedial(k);}});
 
+/* 编程带练：教学示例与原题资料分开。页面只核对固定填空，不执行输入的代码。 */
+const CODE_GUIDES = [
+  {
+    id:'syntax', lesson:'python', title:'01 · 从右往左读赋值，再看索引',
+    task:'ages = [20, 26, 40]。要取前两项，切片的冒号两边填什么？',
+    sample:'位置：       0   1   2\n列表 ages： 20  26  40',
+    steps:['先看右侧列表，得到三个值；变量 ages 只是给这组值起名字。','索引从 0 开始，前两项位于位置 0、1。','切片包含起点，不包含终点；因此结束位置写 2。'],
+    code:'ages = [20, 26, 40]\nprint(ages[0])\nprint(ages[0:2])',
+    output:'20\n[20, 26]',
+    template:'ages[____]', answer:'0:2', aliases:['0 : 2'],
+    hint:'先写起点 0；要取到位置 1，结束位置应写在它后面。',
+    explain:'0:2 取得位置 0、1，位置 2 不包含在切片内。ages[0:3] 会多取一个 40。',
+    transfer:'碰到 [-5:][::-1]，也先分两次读：取末尾 5 项，再把顺序反转。',
+    refs:[['Python 官方教程：索引与切片','https://docs.python.org/3/tutorial/introduction.html#lists']]
+  },
+  {
+    id:'table', lesson:'frame', title:'02 · 看表格的行、列和列名',
+    task:'三条记录，两列 Age 和 BMI。想得到列数，而非记录数，应填什么表达式？',
+    sample:'Age  BMI\n20   25\n30   23\n40   26',
+    steps:['一行是一条记录，所以 len(data) 是 3。','shape 给出 (行数, 列数)，这里为 (3, 2)。','shape[0] 取第一个数，shape[1] 取第二个数；列名大小写必须吻合。'],
+    code:"import pandas as pd\ndata = pd.DataFrame({'Age':[20,30,40], 'BMI':[25,23,26]})\nprint(data.shape)\nprint(data.shape[1])\nprint(data[['Age', 'BMI']].columns.tolist())",
+    output:"(3, 2)\n2\n['Age', 'BMI']",
+    template:'print(____)  # 输出列数 2', answer:'data.shape[1]',
+    hint:'shape 是二元组；列数放在第二个位置，索引从 0 开始。',
+    explain:'data.shape[1] 才是列数。data.shape[0] 和 len(data) 都是行数。KeyError 时先用 data.columns.tolist() 查真实列名。',
+    transfer:'汽车题读入 CSV 后，先 head()、shape、dtypes、columns，再使用题目要求的精确字段名。',
+    refs:[['pandas 官方教程：DataFrame 的选列','https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html']]
+  },
+  {
+    id:'mask', lesson:'python', title:'03 · 两个条件逐行筛选',
+    task:'只保留年龄大于 25 且 BMI 不小于 24 的记录；两列条件之间填哪个符号？',
+    sample:'行1：Age 20，BMI 25 → 年龄不合格\n行2：Age 30，BMI 23 → BMI 不合格\n行3：Age 40，BMI 26 → 两项都合格',
+    steps:['先分别计算 Age > 25 与 BMI >= 24，得到两列 True/False。','题干说“且”，两列逐行同时成立，用 &；各比较式分别加括号。','把掩码放进 data.loc[掩码, 所需列]，只留下第三行。'],
+    code:"import pandas as pd\ndata = pd.DataFrame({'Age':[20,30,40], 'BMI':[25,23,26]})\nmask = (data['Age'] > 25) & (data['BMI'] >= 24)\nprint(mask.tolist())\nprint(data.loc[mask, ['Age','BMI']].to_dict('records'))",
+    output:"[False, False, True]\n[{'Age': 40, 'BMI': 26}]",
+    template:"(data['Age'] > 25) ____ (data['BMI'] >= 24)", answer:'&',
+    hint:'题干的“且”是两个 Series 逐行同时满足，不能写普通 Python 的 and。',
+    explain:'& 是 Pandas 的逐元素“且”。| 是“或”，在本例会保留三行；and 不能直接组合这两列布尔值。',
+    transfer:'读筛选题时圈出“> / >=”和“且 / 或”两个地方，分别决定比较运算符与连接符。',
+    refs:[['pandas 官方教程：条件筛选','https://pandas.pydata.org/docs/getting_started/intro_tutorials/03_subset_data.html']]
+  },
+  {
+    id:'clean', lesson:'clean', title:'04 · 把问号转成缺失，再删除',
+    task:"马力列是 ['100', '?', None, '80']。让问号变成缺失，errors 参数填什么？",
+    sample:"原值：'100'  '?'  None  '80'\n转数值：100  NaN  NaN   80\n删缺失后：100、80，共 2 条",
+    steps:['read_csv 读进来后，问号可能让 horsepower 整列看起来像文本。','to_numeric 负责转换；errors="coerce" 将无法解析的问号变成 NaN。','再用 dropna(subset=["horsepower"]) 删除马力缺失行，最后复查行数。'],
+    code:"import pandas as pd\ndata = pd.DataFrame({'horsepower':['100','?',None,'80']})\ndata['horsepower'] = pd.to_numeric(data['horsepower'], errors='coerce')\nprint(data['horsepower'].isna().sum())\ndata = data.dropna(subset=['horsepower']).copy()\nprint(len(data))",
+    output:'2\n2',
+    template:"pd.to_numeric(data['horsepower'], errors='____')", answer:'coerce',
+    hint:'这个参数的意思是：无法解析时将结果设为 NaN，随后才能被 dropna 找到。',
+    explain:'填 coerce。仅在数值转换前 dropna 可能漏掉字符串问号；转换后要再查一次缺失。',
+    transfer:'汽车题 2.1.1 先查缺失、转换 horsepower、再次查缺失，再继续选择 X 与 y。',
+    caseId:'2.1.1',
+    refs:[['pandas 官方文档：to_numeric','https://pandas.pydata.org/docs/reference/api/pandas.to_numeric.html']]
+  },
+  {
+    id:'group', lesson:'group', title:'05 · 分组占比，先找分母',
+    task:'A 组 3 人中 2 人高风险，B 组 1 人且高风险。要得到每组的高风险比例，mean 前应选择哪列？',
+    sample:'A：True、False、True → 2/3 ≈ 0.667\nB：True → 1/1 = 1.000\n总体：3/4 = 0.750',
+    steps:['先把“高风险”转为每行 True/False；True 按 1、False 按 0 求均值。','groupby("Group") 将 A、B 分开，每组的分母就是该组有效记录数。','如果想数人数用 size；count 只数所选列非缺失的值，别把两者混用。'],
+    code:"import pandas as pd\ndata = pd.DataFrame({'Group':['A','A','A','B'],\n                     'HighRisk':[True,False,True,True]})\nsummary = data.groupby('Group')['HighRisk'].agg(['size','mean'])\nprint(summary.round(3))",
+    output:'       size   mean\nGroup             \nA         3  0.667\nB         1  1.000',
+    template:"data.groupby('Group')['____'].mean()", answer:'HighRisk',
+    hint:'需要求平均的是每人的高风险布尔值，不是组名或年龄。',
+    explain:'选 HighRisk。A 组算 True、False、True 的均值为 2/3，不能用全体 4 人作 A 组分母。',
+    transfer:'医疗题 1.1.1 的“总体占比”和“某 BMI 组内占比”分母不同，先在纸上写人数再写代码。',
+    caseId:'1.1.1',
+    refs:[['pandas 官方文档：groupby','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.groupby.html']]
+  },
+  {
+    id:'bins', lesson:'bins', title:'06 · 用边界值检查 pd.cut',
+    task:'BMI 24 要归“超重”，区间为 [18.5,24)、[24,28)。right 应填 True 还是 False？',
+    sample:'18.49 → 偏瘦；18.5 → 正常\n23.95 → 正常；24 → 超重；28 → 肥胖',
+    steps:['方括号表示包含端点，圆括号表示不包含端点。','希望 24 落入从 24 开始的后一段，应使用左闭右开。','bins 有 5 个边界就形成 4 段，labels 也必须有 4 项。'],
+    code:"import numpy as np\nimport pandas as pd\nvalues = pd.Series([18.49,18.5,23.95,24,28])\nlabels = pd.cut(values, [0,18.5,24,28,np.inf],\n                labels=['偏瘦','正常','超重','肥胖'], right=False)\nprint(labels.astype(str).tolist())",
+    output:"['偏瘦', '正常', '正常', '超重', '肥胖']",
+    template:'pd.cut(values, bins=bins, labels=labels, right=____)', answer:'False', aliases:['false'],
+    hint:'False 表示不把右边界包含在当前区间内。',
+    explain:'填 False。右边界不属于前段，24 正好是 [24,28) 的左端点。练习时一定测试边界下方、边界本身、边界上方。',
+    transfer:'原年龄分箱假定整数年龄；若输入 25.9，虽会落入 [0,26)，却不能写作“≤25岁”。',
+    caseId:'1.1.1',
+    refs:[['pandas 官方文档：cut','https://pandas.pydata.org/docs/reference/api/pandas.cut.html']]
+  },
+  {
+    id:'labels', lesson:'label', title:'07 · X 是输入，y 是要预测的答案',
+    task:'信用评分表有 Age、Income、Default 三列。预测 Default 时，y 应选哪列？',
+    sample:'Age  Income  Default\n24   3000       0\n45   8000       1',
+    steps:['先问“考试要预测什么”：此处是 Default，已有历史答案就是 y。','预测时会提供的 Age、Income 组成 X。','不能把 Default 又放进 X；这等于训练时偷看答案。'],
+    code:"import pandas as pd\ndata = pd.DataFrame({'Age':[24,45], 'Income':[3000,8000],\n                     'Default':[0,1]})\nX = data[['Age', 'Income']]\ny = data['Default']\nprint(X.columns.tolist())\nprint(y.tolist())",
+    output:"['Age', 'Income']\n[0, 1]",
+    template:"y = data['____']", answer:'Default',
+    hint:'题干中的预测目标是什么，就选它作为 y；这一列不应再进 X。',
+    explain:'y 选 Default，X 选 Age、Income。若把目标列也放进 X，模型在训练数据中直接看见答案，测试会失真。',
+    transfer:'汽车题 y 是 mpg；信用题 y 是 SeriousDlqin2yrs。名称要按各自文件，不要照搬。',
+    refs:[['scikit-learn 官方指南：监督学习流程','https://scikit-learn.org/stable/getting_started.html']]
+  },
+  {
+    id:'split', lesson:'split', title:'08 · 同步划分 X、y，再缩放',
+    task:'训练数据是 40、60，测试新值是 70。StandardScaler 在训练数据拟合后，测试值应调用哪个方法？',
+    sample:'训练均值 50，总体标准差 10\n测试值 70 → (70−50)/10 = 2',
+    steps:['X 和 y 放进同一次 train_test_split，保证每条输入仍对应正确标签。','StandardScaler 的 fit 从训练数据学均值和标准差；训练特征可用 fit_transform。','测试特征只能用 transform，沿用训练坐标；不能在测试集重新 fit。'],
+    code:"from sklearn.preprocessing import StandardScaler\nimport numpy as np\ntrain = np.array([[40.], [60.]])\ntest = np.array([[70.]])\nscaler = StandardScaler()\nscaler.fit(train)\nprint(scaler.transform(test).ravel().tolist())",
+    output:'[2.0]',
+    template:'X_test_scaled = scaler.____(X_test)', answer:'transform',
+    hint:'fit 会学习参数；测试集只能使用已学到的参数。',
+    explain:'填 transform。若对测试集再调用 fit_transform，就会用测试数据计算新均值，评估时发生信息泄漏。原汽车参考答案采用先全量缩放的顺序；独立评估应先划分、仅在训练侧拟合。',
+    transfer:'汽车题 2.1.1 需要区分原卷参考代码与避免泄漏的训练流程，写答案时注明口径。',
+    caseId:'2.1.1',
+    refs:[['scikit-learn 官方指南：预处理与泄漏','https://scikit-learn.org/stable/common_pitfalls.html']]
+  },
+  {
+    id:'fit', lesson:'train', title:'09 · 建模型、训练、预测是三步',
+    task:'已经创建 model = LogisticRegression(max_iter=1000)，现在让它从训练数据学习，缺哪一个调用？',
+    sample:'X_train：已知样本的特征；y_train：这些样本的真实标签\nX_test：未参与训练的特征；y_test：只在评价时使用',
+    steps:['创建对象只确定算法与设置，还没有学习任何样本。','fit(X_train,y_train) 训练；这一步才使用训练标签。','predict(X_test) 生成预测；真实 y_test 留给指标函数核对。'],
+    code:'import numpy as np\nfrom sklearn.linear_model import LogisticRegression\nX_train = np.array([[0],[1],[2],[3]])\ny_train = np.array([0,0,1,1])\nX_test = np.array([[0.5],[2.5]])\nmodel = LogisticRegression(max_iter=1000)\nmodel.fit(X_train, y_train)\ny_pred = model.predict(X_test)\nprint(y_pred.tolist())',
+    output:'[0, 1]',
+    template:'model.____(X_train, y_train)', answer:'fit',
+    hint:'该方法接收训练特征和训练标签，调用后才得到已拟合模型。',
+    explain:'填 fit。predict 只接收待预测特征；把 y_test 传给 predict 会把真实答案混进预测阶段。max_iter=1000 是迭代上限，不等于训练已完成。',
+    transfer:'信用题 2.2.1 依次检查：X/y → 划分 → fit → predict → 报告 → 保存。',
+    caseId:'2.2.1',
+    refs:[['scikit-learn 官方入门：fit 与 predict','https://scikit-learn.org/stable/getting_started.html']]
+  },
+  {
+    id:'metrics', lesson:'metrics', title:'10 · 先填四格，再算召回率',
+    task:'真实正类 12 条，预测为正 10 条，其中 8 条预测正确。正类召回率的分母是多少？',
+    sample:'TP=8；FP=10−8=2；FN=12−8=4\n共有 100 条时，真实负类 88 → TN=88−2=86',
+    steps:['正类是题干关注的风险类；真正例 TP 为 8。','真实正类总数 = TP+FN = 12，所以 FN 为 4。','召回率问“真实正类找回多少”，用 TP/(TP+FN)=8/12。精确率才用 TP/(TP+FP)。'],
+    code:'tp, fp, fn, tn = 8, 2, 4, 86\nprint(round(tp/(tp+fn), 4))  # recall\nprint(round(tp/(tp+fp), 4))  # precision\nprint(round((tp+tn)/(tp+fp+fn+tn), 4))  # accuracy',
+    output:'0.6667\n0.8\n0.94',
+    template:'recall = TP / (TP + ____)', answer:'FN', aliases:['fn'],
+    hint:'召回率的分母要覆盖所有真实正类；漏报也属于真实正类。',
+    explain:'填 FN。召回率=8/(8+4)≈66.67%，精确率=8/(8+2)=80%，准确率=94%；名称不同，分母也不同。',
+    transfer:'信用题 2.2.1 若少数风险类漏报多，整体准确率很高也不能证明风险识别有效。',
+    caseId:'2.2.1',
+    refs:[['scikit-learn 官方文档：classification_report','https://scikit-learn.org/stable/modules/generated/sklearn.metrics.classification_report.html']]
+  },
+  {
+    id:'smote', lesson:'balance', title:'11 · SMOTE 只改训练数据',
+    task:'先把 X、y 划分好，要为少数类补训练样本，fit_resample 应接收哪个特征变量？',
+    sample:'训练：负类 5 条、正类 3 条 → 演示采样后各 5 条\n测试：保留原有分布，不参与采样',
+    steps:['先保留测试集；它要模拟真正未见过的新记录。','SMOTE 在训练集少数类邻近点之间生成合成点，不能先对全体数据采样再划分。','重训后仍在同一份原测试集上比较精确率、召回率和 F1。'],
+    code:'import numpy as np\nfrom imblearn.over_sampling import SMOTE\nX_train = np.array([[0,0],[0,1],[1,0],[1,1],[2,0],\n                    [4,4],[4,5],[5,4]], dtype=float)\ny_train = np.array([0,0,0,0,0,1,1,1])\nX_test = np.array([[3,3],[6,6]], dtype=float)\nsmote = SMOTE(k_neighbors=2, random_state=42)\nX_resampled, y_resampled = smote.fit_resample(X_train, y_train)\nprint(np.bincount(y_train).tolist())\nprint(np.bincount(y_resampled).tolist())\nprint(len(X_test))',
+    output:'[5, 3]\n[5, 5]\n2',
+    template:'smote.fit_resample(____, y_train)', answer:'X_train',
+    hint:'y_train 已说明这是训练侧标签，特征也应来自相同的训练侧。',
+    explain:'填 X_train。对 X_test 采样会改变测试分布，也可能造成泄漏。示例 k_neighbors=2 是因为此例少数类只有 3 条；默认 5 个近邻要求至少 6 条少数类训练样本。',
+    transfer:'信用题 2.2.1 先保留基线报告，再重采样训练集；SMOTE 不保证所有指标同时提高。',
+    caseId:'2.2.1',
+    refs:[['imbalanced-learn 官方指南：常见采样错误','https://imbalanced-learn.org/stable/common_pitfalls.html']]
+  },
+  {
+    id:'image', lesson:'onnx', title:'12 · 看清图片数组的维度',
+    task:'一张 224×224 的 RGB 图片，NumPy 形状是 HWC=(224,224,3)。变成 CHW 时，transpose 的轴顺序是什么？',
+    sample:'原顺序：高度 H、宽度 W、通道 C → (224,224,3)\n重排：C、H、W → (3,224,224)\n加批次 N → (1,3,224,224)',
+    steps:['RGB 表示 3 个颜色通道，但模型输入顺序要看模型说明。','题中要求 NCHW：先把第 2 轴通道放最前，再放第 0、1 轴。','expand_dims(axis=0) 添加单张图片的批次维；传模型前核对 float32 和输入名。'],
+    code:'import numpy as np\nimage = np.zeros((224,224,3), dtype=np.float32)\nchw = np.transpose(image, (2,0,1))\nbatch = np.expand_dims(chw, axis=0)\nprint(image.shape, chw.shape, batch.shape)',
+    output:'(224, 224, 3) (3, 224, 224) (1, 3, 224, 224)',
+    template:'np.transpose(image, (____))', answer:'2,0,1', aliases:['2, 0, 1','(2,0,1)','(2, 0, 1)'],
+    hint:'把原来最后一轴 C（编号 2）放到最前，再接 H（0）和 W（1）。',
+    explain:'填 2,0,1。不能把 (1,224,224,3) 直接送给要求 NCHW 的模型；也不能凭文件名猜模型输入，实际还要读 ONNX 元数据。',
+    transfer:'图像题 3.2.1 的模型、标签和图片原件未给出，网页示例只演示形状与流程，不声称原题识别结果。',
+    caseId:'3.2.1',
+    refs:[['ONNX Runtime 官方教程：推理输入','https://onnxruntime.ai/docs/api/python/api_summary.html']]
+  },
+  {
+    id:'topk', lesson:'onnx', title:'13 · 概率、索引、标签逐个对齐',
+    task:'scores=[0.1,0.6,0.3]，labels=[猫,狗,鸟]。要取得概率最高的两个索引，应在 argsort 后写哪段切片？',
+    sample:'索引 0→猫 0.1；索引 1→狗 0.6；索引 2→鸟 0.3\n从大到小：索引 [1,2] → 狗、鸟',
+    steps:['argsort 返回的是“索引按分数升序排列”，此例得到 [0,2,1]。','[-2:] 取末尾两个高分索引，得到 [2,1]。','[::-1] 反转，得到 [1,2]；再用相同索引取标签和分数。'],
+    code:"import numpy as np\nscores = np.array([0.1,0.6,0.3])\nlabels = ['猫','狗','鸟']\norder = np.argsort(scores)[-2:][::-1]\nprint(order.tolist())\nprint([(labels[i],float(scores[i])) for i in order])",
+    output:"[1, 2]\n[('狗', 0.6), ('鸟', 0.3)]",
+    template:'np.argsort(scores)____', answer:'[-2:][::-1]', aliases:['[-2:] [::-1]'],
+    hint:'先取升序列表末尾 2 项，再反向；两个切片要接着写。',
+    explain:'填 [-2:][::-1]。单张图显示前两名只是排序结果；Top-2 准确率需要多张有真实标签的图片来统计。',
+    transfer:'原图像题用 Top-5：把这里的 2 改成 5，并确认模型输出是否需要 softmax，标签顺序是否对应。',
+    caseId:'3.2.1',
+    refs:[['NumPy 官方文档：argsort','https://numpy.org/doc/stable/reference/generated/numpy.argsort.html']]
+  },
+  {
+    id:'patient', lesson:'group', title:'14 · 把一道患者题从头做完',
+    task:'4 条教学记录中，住院天数为 7、8、未知、9。若只统计已知天数患者，高风险占比的分母是多少？',
+    sample:'7 → 非高风险；8 → 高风险；未知 → 不参与此口径；9 → 高风险\n有效 3 人，高风险 2 人，占比 2/3',
+    steps:['先识别题干规定的高风险条件：住院天数严格大于 7，恰好 7 不算。','有未知天数时，先明确统计范围；本例只统计已知天数的 3 人。','建立布尔列后 sum 数 True，mean 算占比；最后输出可核对的分子和分母。'],
+    code:"import pandas as pd\ndata = pd.DataFrame({'DaysInHospital':[7,8,None,9]})\nknown = data.dropna(subset=['DaysInHospital']).copy()\nknown['HighRisk'] = known['DaysInHospital'] > 7\nprint(int(known['HighRisk'].sum()), len(known))\nprint(round(known['HighRisk'].mean(), 3))",
+    output:'2 3\n0.667',
+    template:'high_risk_ratio = high_risk_count / ____', answer:'len(known)', aliases:['known.shape[0]'],
+    hint:'本例的口径是“已知住院天数的人”，先数 known 的行数。',
+    explain:'填 len(known)。分母为 3，不是原表的 4；若未先处理未知，直接判断 >7 会把缺失值当作 False，导致错误归为非高风险。',
+    transfer:'原卷 1.1.1 的附件参考代码保留原样；这套小数据专门训练缺失、严格边界和分母检查。',
+    caseId:'1.1.1',
+    refs:[['pandas 官方文档：dropna','https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.dropna.html']]
+  }
+];
+
+const CODE_LESSONS={python:'syntax',frame:'table',clean:'clean',group:'group',bins:'bins',scale:'split',label:'labels',split:'split',models:'fit',train:'fit',metrics:'metrics',balance:'smote',onnx:'image'};
+const CODE_DETAIL={
+ 'C-python-05':'把位置写成 0、1、2；0:2 包含 0 和 1，结束位置 2 不取。实际结果是 [20,26]，若写 0:3 才会多出 40。',
+ 'C-python-07':'第一行 20>25 为假；第二行 23≥24 为假；第三行 40>25 且 26≥24 都为真，因此只保留第三行。',
+ 'C-frame-01':'shape 的顺序固定为 (行数,列数)。题中 3 条记录、4 个字段，所以是 (3,4)，不是单元格总数 12。',
+ 'C-frame-08':'逗号前的 data["Age"]>25 是行条件；逗号后的两个列名是输出列。先筛行，再选这两列。',
+ 'C-clean-04':'逐个转换：100 和 80 可解析，问号变 NaN，None 本来缺失，因此 isna().sum()=2；不要只算问号。',
+ 'C-clean-11':'ffill 先得到 [缺失,10,10,20]，bfill 再把首位用后面的 10 补齐；顺序一换或跨设备填充，含义就变了。',
+ 'C-group-01':'A 组高风险分子为 3，A 组人数分母为 4，3÷4=75%。总体 10 人不用于 A 组内比例。',
+ 'C-group-07':'金额非缺失的是第一、第三行，所以 count=2；用户 U1、U2 两个不同取值，所以 nunique=2；总行数仍为 3。',
+ 'C-bins-02':'[18.5,24) 不包含 24；[24,28) 包含 24。写 pd.cut(...,right=False) 时，恰好落在边界的值进后一段。',
+ 'C-bins-08':'数轴上 25.9<26，因此进入 [0,26)，但文本“≤25岁”并不包含 25.9；源题分组默认整数年龄。',
+ 'C-scale-05':'训练范围宽度 30−10=20；新值与下界距离 40−10=30，30÷20=1.5。测试新值可以超出 1，不要重拟合。',
+ 'C-scale-07':'scaler 在 X_train 已 fit，X_test 只能 transform。重新 fit_transform 会让测试集提供均值、方差，评估就泄漏了。',
+ 'C-label-04':'题干要求“框出每个瑕疵位置并给类别”，因此同时需要位置和类别。整图分类只给整张图一个标签，不能逐个指出瑕疵。',
+ 'C-split-04':'1000 先留 20%=200 做测试，剩 800；再从 800 取 25%=200 验证，训练为 800−200=600。',
+ 'C-split-05':'把 X、y 同时传给一次 train_test_split；如果各自随机拆分，同一行输入可能配到另一行标签。',
+ 'C-train-02':'实例化仅创建对象；调用 model.fit(X_train,y_train) 才学习参数，再调用 predict(X_test) 生成测试预测。',
+ 'C-train-07':'训练 99%、验证 70% 是泛化差距的线索。先查重复样本、泄漏及类别比例，再考虑降低复杂度，不能只背“过拟合”。',
+ 'C-metrics-02':'TP=8；预测正类 10，故 FP=2；真实正类 12，故 FN=4；真实负类 88，减去 FP=2，TN=86。',
+ 'C-metrics-05':'F1=2TP/(2TP+FP+FN)=16/(16+2+4)=16/22≈72.73%。它不是精确率与召回率的普通平均数。',
+ 'C-balance-07':'先拆训练/测试；仅对训练数据 fit_resample。测试保留原分布，才能比较改进前后模型。',
+ 'C-balance-10':'先求分子 2×0.6×0.2=0.24；分母 0.6+0.2=0.8；F1=0.3，而算术平均 0.4 是误选。',
+ 'C-onnx-05':'先有 HWC=(224,224,3)，transpose(2,0,1) 变 CHW=(3,224,224)，增加批次后才是 NCHW=(1,3,224,224)。',
+ 'C-onnx-07':'按分数升序的索引是 [0,2,1]，反转得到 [1,2,0]；分数最大的是位置 1，而不是数组第一个。'
+};
+
+let codeState={solved:{},attempts:{},revealed:{},drafts:{}};
+function codeSave(){try{localStorage.setItem('ai_trainer_code_guide_v1',JSON.stringify(codeState));}catch(e){}}
+function codeNorm(s){return String(s||'').trim().replace(/\s+/g,'').replace(/[“”‘’]/g,"'");}
+function codeGuideButton(lid){const id=CODE_LESSONS[lid];return id?`<a class="btn btn-small code-guide-button" href="#code-guide/${id}">先做编程带练</a>`:'';}
+function codeGuidePromo(lid){const a=CODE_GUIDES.filter(x=>x.lesson===lid || (lid==='scale'&&x.id==='split') || (lid==='metrics'&&x.id==='fit'));
+ if(!a.length)return '';return `<section class="code-guide-promo"><div class="eyebrow">从讲解走到做题</div><h2>用小数据，手写这一章的关键一步</h2><p>读题、拆条件、看每行代码的输出，再填一处关键代码。做完带练后回来做本章12题。</p><div class="actions">${a.map(x=>`<a class="btn btn-small" href="#code-guide/${x.id}">${esc(x.title)}</a>`).join('')}</div></section>`;}
+function codeGuideHome(){return `<section class="card section code-guide-home"><div><div class="eyebrow">新增 · 编程带练</div><h2>看懂讲解后，自己写出关键那一行</h2><p>14 个小练习从变量、表格、筛选一直做到模型评价与图像推理。每题有小数据、分步思路、代码输出、提示和易错解释。</p><a class="btn btn-primary" href="#code-guide">开始编程带练</a></div></section>`;}
+function codeGuidePage(){
+ const m=CODE_GUIDES.find(x=>x.id===U.id);const totalSolved=Object.values(codeState.solved).filter(Boolean).length;
+ if(!m)return title('编程做题带练','从读懂一行到做出一道题','先用能手算的小数据练习，再回到章节题和操作任务。填空只核对给定写法；页面不会执行输入的代码。')+
+ `<div class="code-guide-head"><strong>已完成 ${totalSolved} / ${CODE_GUIDES.length} 题</strong><span>本模块单独保存进度，不改变原卷成绩。</span></div><div class="code-guide-grid">${CODE_GUIDES.map((x,i)=>`<a class="card code-guide-tile" href="#code-guide/${x.id}"><span>${codeState.solved[x.id]?'✓ 已做对':'练习 '+String(i+1).padStart(2,'0')}</span><h2>${esc(x.title)}</h2><p>${esc(x.task)}</p></a>`).join('')}</div>`;
+ const i=CODE_GUIDES.indexOf(m),draft=codeState.drafts[m.id]||'',tries=codeState.attempts[m.id]||0,solved=!!codeState.solved[m.id],revealed=!!codeState.revealed[m.id];
+ return title('编程带练 · '+(i+1)+' / '+CODE_GUIDES.length,m.title,'这一题的目标：看懂输入和输出，再自己填关键一步。',`<a class="btn btn-small" href="#code-guide">查看全部14题</a>`)+
+ `<div class="code-guide-layout"><article class="card code-guide-article"><h2>题目说了什么</h2><p>${esc(m.task)}</p><pre class="code-guide-sample">${esc(m.sample)}</pre><h2>一步步拆</h2><ol class="code-guide-steps">${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="code-header"><span>可对照的教学代码</span></div><pre class="codebox"><code>${esc(m.code)}</code></pre><div class="example-output"><div class="micro-label">用上面的小数据得到</div><pre>${esc(m.output)}</pre></div>
+ <section class="code-guide-try" aria-labelledby="codeTryTitle"><h2 id="codeTryTitle">轮到你填一行</h2><pre class="code-guide-template">${esc(m.template)}</pre><label for="codeAnswer">只填空白处</label><div class="code-guide-entry"><input id="codeAnswer" data-code-input="${m.id}" autocomplete="off" spellcheck="false" value="${esc(draft)}" placeholder="在此写代码或参数"><button class="btn btn-primary" data-code-action="check">检查这一空</button></div><div class="actions"><button class="btn btn-small" data-code-action="hint">看提示</button><button class="btn btn-small" data-code-action="reveal">显示答案与原因</button></div>${tries&&!solved?`<p class="code-guide-feedback" role="status">${revealed?'参考答案：'+esc(m.answer)+'。':'这次尚未匹配示例写法。先按提示核对关键字、括号与边界；同义写法可看答案自行核对。'}</p>`:''}${solved?'<p class="code-guide-feedback good" role="status">这一空写对了。请再说一遍它的输入、动作和输出。</p>':''}${U.codeHint===m.id?`<p class="code-guide-hint">提示：${esc(m.hint)}</p>`:''}${revealed||solved?`<div class="code-guide-explain"><strong>为什么这样填</strong><p>${esc(m.explain)}</p></div>`:''}</section>
+ <div class="code-guide-transfer"><h2>换到考试任务</h2><p>${esc(m.transfer)}</p><div class="actions"><a class="btn btn-small" href="#lesson/${m.lesson}">回到相关章节</a>${m.caseId?`<a class="btn btn-small" href="#case/${m.caseId}">对照操作题 ${m.caseId}</a>`:''}</div></div><p class="source-line">教学数据与答案为本页编写。技术依据：${m.refs.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join(' · ')}。</p></article>
+ <aside class="card code-guide-aside"><h3>这套带练怎么用</h3><p>先遮住示例输出，按题干写出预期结果；对照逐步解释后，再自己填代码。答错时先看提示，不必死记整段程序。</p><p>完成 ${Object.values(codeState.solved).filter(Boolean).length} / ${CODE_GUIDES.length} 题</p><div class="actions">${i>0?`<a class="btn btn-small" href="#code-guide/${CODE_GUIDES[i-1].id}">上一题</a>`:''}${i<CODE_GUIDES.length-1?`<a class="btn btn-primary btn-small" href="#code-guide/${CODE_GUIDES[i+1].id}">下一题</a>`:''}</div></aside></div>`;
+}
+function initCodeGuide(){
+ try{const old=JSON.parse(localStorage.getItem('ai_trainer_code_guide_v1')||'{}');if(old&&typeof old==='object')for(const k of ['solved','attempts','revealed','drafts'])if(old[k]&&typeof old[k]==='object'&&!Array.isArray(old[k]))codeState[k]=old[k];}catch(e){}
+ NAV.splice(2,0,['code-guide','⌨','编程做题带练']);
+ for(const [id,detail] of Object.entries(CODE_DETAIL)){const q=Q.get(id);if(q)q.explanation+=' 解题步骤：'+detail;}
+}
+document.addEventListener('input',ev=>{if(ev.target.dataset.codeInput){codeState.drafts[ev.target.dataset.codeInput]=ev.target.value;codeSave();}});
+document.addEventListener('click',ev=>{const e=ev.target.closest('[data-code-action]');if(!e)return;const m=CODE_GUIDES.find(x=>x.id===U.id);if(!m)return;
+ if(e.dataset.codeAction==='hint'){U.codeHint=m.id;render(true);return;}
+ if(e.dataset.codeAction==='reveal'){codeState.revealed[m.id]=true;codeState.attempts[m.id]=(codeState.attempts[m.id]||0)+1;codeSave();render(true);return;}
+ if(e.dataset.codeAction==='check'){const a=codeNorm(document.getElementById('codeAnswer')?.value);codeState.attempts[m.id]=(codeState.attempts[m.id]||0)+1;if([m.answer,...(m.aliases||[])].some(x=>codeNorm(x)===a))codeState.solved[m.id]=true;codeSave();render(true);}
+});
+
 window.addEventListener('hashchange',route);
 window.addEventListener('pagehide',save);
 setInterval(updateTimers,1000);
+initCodeGuide();
 route();
 
 
