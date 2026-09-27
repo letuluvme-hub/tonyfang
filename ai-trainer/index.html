@@ -965,9 +965,6 @@ document.addEventListener('click',ev=>{const e=ev.target.closest('[data-code-act
  if(e.dataset.codeAction==='check'){const a=codeNorm(document.getElementById('codeAnswer')?.value);codeState.attempts[m.id]=(codeState.attempts[m.id]||0)+1;if([m.answer,...(m.aliases||[])].some(x=>codeNorm(x)===a))codeState.solved[m.id]=true;codeSave();render(true);}
 });
 
-window.addEventListener('hashchange',route);
-window.addEventListener('pagehide',save);
-setInterval(updateTimers,1000);
 initCodeGuide();
 // v4: one curriculum, five navigation areas, focused lesson and reference views.
 const STAGES=[
@@ -978,6 +975,9 @@ const STAGES=[
  {id:'applications',name:'文本与图像应用',goal:'理解模型结构，走通文本表示和图像推理流程。',groups:[['理解网络结构',['deep']],['文本与图像两条应用线',['nlp','onnx']]],check:'跟踪图像形状、数据类型和类别索引；解释文本词表从哪里得到。',cases:['3.2.1']},
  {id:'delivery',name:'业务分析与交付',goal:'把数据结论写成方案，完成交互、部署、工具选择与培训。',groups:[['分析业务与产品',['workflow','product']],['设计交互与系统交付',['interaction','deploy']],['工具选择与技术指导',['tools','teach']]],check:'交出有数据依据、改进措施、验收方法和文件清单的完整方案。',cases:['3.1.1','4.2.1']}
 ];
+const CODE_ORDER_V4=['syntax','table','mask','clean','group','bins','patient','labels','split','fit','metrics','smote','image','topk'];
+CODE_GUIDES.sort((a,b)=>CODE_ORDER_V4.indexOf(a.id)-CODE_ORDER_V4.indexOf(b.id));
+for(const guide of CODE_GUIDES)guide.title=guide.title.replace(/^\d+\s*·\s*/, '');
 const PREREQUISITES={map:[],office:['map'],ethics:['map'],data:['office'],python:['office'],frame:['python','data'],clean:['frame'],group:['clean'],bins:['frame','group'],label:['clean'],models:['label'],split:['label','models'],scale:['split'],train:['models','scale'],metrics:['train','group'],balance:['metrics','split'],features:['train','scale'],deep:['train','metrics'],nlp:['frame','label','split','metrics'],onnx:['python','deep'],workflow:['data','group'],product:['workflow','group'],interaction:['product'],deploy:['train','metrics','interaction'],tools:['deploy'],teach:['tools','ethics']};
 const STAGE_IDS=STAGES.flatMap(s=>s.groups.flatMap(g=>g[1]));
 const LESSON_STAGE=new Map(STAGES.flatMap(s=>s.groups.flatMap(g=>g[1]).map(id=>[id,s])));
@@ -1090,6 +1090,9 @@ function searchPage(){
 globalSearch=function(){const q=document.getElementById('globalSearch').value.trim();if(!q){toast('请输入知识、题目或任务关键词。');return;}if(Q.has(q)){openQuestion(q);return;}U.searchType='';go('search',q);};
 document.addEventListener('click',ev=>{const e=ev.target.closest('[data-action]');if(!e)return;const a=e.dataset.action,id=e.dataset.id;if(a==='st-bank'){Object.assign(U,{bank:id,type:'all',domain:'all',lesson:'all',keyword:'',only:'all',practiceIndex:0,practiceIds:null,selectedId:null});go('practice');}else if(a==='st-search-kind'){U.searchType=id;render();}});
 
+window.addEventListener('hashchange',route);
+window.addEventListener('pagehide',save);
+setInterval(updateTimers,1000);
 route();
 
 
