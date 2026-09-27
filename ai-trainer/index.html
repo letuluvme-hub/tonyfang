@@ -98,8 +98,8 @@ const TYPE={tf:'判断题',single:'单选题',multi:'多选题'};
 const SOURCE={chapter:'章节教学题 · 312题',foundation:'基础巩固 · 104题',mock:'原模拟卷 · 190题',review:'复习原题 · 900题'};
 const BASIS={source:'附件原答案','mock-match':'同题匹配模拟卷答案',teaching:'教学参考答案（本页编写）',none:'附件未附标准答案'};
 const NAV=[['home','⌂','学习总览'],['learn','▤','课程与知识点'],['practice','✎','题库练习'],['exam','◷','限时模考'],['practical','⌘','操作训练'],['lab','⚗','交互实验室'],['notebook','☆','我的复习'],['outline','▦','300考点索引'],['resources','⚙','查阅与设置']];
-const DEFAULT=()=>({version:1,mode:'cert',learned:{},answers:{},stars:{},notes:{},checks:{},fills:{},plan:{},chapters:{},chapterHistory:{},lastLesson:'',exams:[],activeExam:null,activeSkill:null,remedial:null});
-let S=DEFAULT(),storageOK=true,toastTimer;
+const DEFAULT=()=>({version:1,mode:'cert',learned:{},reading:{},answers:{},stars:{},notes:{},checks:{},fills:{},plan:{},chapters:{},chapterHistory:{},lastLesson:'',exams:[],activeExam:null,activeSkill:null,remedial:null});
+let S=DEFAULT(),storageOK=true,codeStorageOK=true,toastTimer;
 try{const raw=localStorage.getItem(KEY);if(raw)S=validateState(JSON.parse(raw));localStorage.setItem(KEY,JSON.stringify(S));}catch(e){storageOK=false;}
 let U={view:'home',id:'',bank:'foundation',type:'all',domain:'all',lesson:'all',keyword:'',only:'all',practiceIndex:0,practiceIds:null,selectedId:null,drafts:{},revealed:{},learnDomain:'all',practicalUnit:'all',practicalKeyword:'',caseTab:'guide',fillChecked:{},notebookTab:'wrong',outlineQuery:'',outlineDomain:'all',labTab:'metrics',glossQuery:'',historyId:null};
 function plain(v){return !!v && typeof v==='object' && !Array.isArray(v);}
@@ -107,6 +107,7 @@ function validateState(v){
  if(!plain(v)||v.version!==1)throw new Error('进度格式不正确，或版本不兼容。');
  const n=DEFAULT();n.mode=v.mode==='contest'?'contest':'cert';
  for(const k of ['learned','stars','plan'])if(plain(v[k]))for(const [a,b] of Object.entries(v[k]))if(typeof b==='boolean'&&(k==='learned'?L.has(a):k==='stars'?Q.has(a):/^d([0-9]|1[0-3])$/.test(a)))n[k][a]=b;
+ if(plain(v.reading))for(const [id,part] of Object.entries(v.reading))if(L.has(id)&&Number.isInteger(part)&&part>=0&&part<4)n.reading[id]=part;
  if(plain(v.answers))for(const [id,a] of Object.entries(v.answers)){
   if(!Q.has(id)||!plain(a)||!Array.isArray(a.selected))continue;
   const q=Q.get(id),allowed=new Set(q.options.map(o=>o.key));
@@ -132,7 +133,7 @@ function validateState(v){
  return n;
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));storageOK=true;}catch(e){storageOK=false;}updateStorage();}
-function updateStorage(){const el=document.getElementById('storageStatus');if(el)el.textContent=storageOK?'学习记录已启用本地保存':'此环境不能保存，请及时导出进度';const w=document.getElementById('storageWarning');if(w){w.hidden=storageOK;w.textContent=storageOK?'':'当前浏览器未允许本地保存。离开页面前请导出进度，下次打开后再导入备份。';}}
+function updateStorage(){const ok=storageOK&&codeStorageOK,el=document.getElementById('storageStatus');if(el)el.textContent=ok?'学习记录已启用本地保存':'部分学习记录未能保存，请及时导出进度';const w=document.getElementById('storageWarning');if(w){w.hidden=ok;w.textContent=ok?'':'部分学习记录未能写入或读取本地存储。请先导出当前进度备份，再检查浏览器存储空间或权限。';}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function equal(a,b){return [...a].sort().join('|')===[...b].sort().join('|');}
 function btn(label,action,id='',cls=''){return `<button class="btn ${cls}" data-action="${esc(action)}" data-id="${esc(id)}">${label}</button>`;}
@@ -582,7 +583,7 @@ document.addEventListener('click',async event=>{
  case 'copy-answer':await copyText(P.get(id)?.answer||'');break;
  case 'download-answer':if(P.get(id)?.answer)downloadText(id+'_附件参考文字.txt','文字来源：上传的操作技能模拟卷。非本网页运行结果，代码缩进需自行核对。\n\n'+P.get(id).answer);break;
  case 'download-note':downloadText('我的笔记_'+id+'.txt',S.notes[id]||'');break;
- case 'lab-tab':U.labTab=id;render();break;
+ case 'lab-tab':go('lab',id);break;
  case 'demo-csv':{const cols=['PatientID','Age','BMI','DaysInHospital'];downloadText('教学样本_非考题原数据.csv','\uFEFF'+[cols.join(','),...DEMO_PATIENTS.map(r=>cols.map(c=>r[c]).join(','))].join('\r\n'),'text/csv;charset=utf-8');break;}
  case 'notebook-tab':U.notebookTab=id;render();break;
  case 'notebook-redo':useQuestionSet(DATA.questions.filter(q=>id==='stars'?S.stars[q.id]:S.answers[q.id]?.correct===false).map(q=>q.id));break;
@@ -925,18 +926,19 @@ const CODE_DETAIL={
 };
 
 function codeValidated(raw){
- const n={solved:{},attempts:{},revealed:{},drafts:{}};
+ const n={solved:{},attempts:{},revealed:{},drafts:{},checkedDrafts:{}};
  if(!raw||typeof raw!=='object'||Array.isArray(raw))return n;
  for(const m of CODE_GUIDES){const id=m.id;
   if(raw.solved?.[id]===true)n.solved[id]=true;
   if(Number.isSafeInteger(raw.attempts?.[id]))n.attempts[id]=Math.max(0,Math.min(raw.attempts[id],1000000));
   if(raw.revealed?.[id]===true)n.revealed[id]=true;
   if(typeof raw.drafts?.[id]==='string')n.drafts[id]=raw.drafts[id].slice(0,200);
+  if(typeof raw.checkedDrafts?.[id]==='string')n.checkedDrafts[id]=raw.checkedDrafts[id].slice(0,200);
  }
  return n;
 }
 let codeState=codeValidated(null);
-function codeSave(){try{localStorage.setItem('ai_trainer_code_guide_v1',JSON.stringify(codeState));}catch(e){}}
+function codeSave(){try{localStorage.setItem('ai_trainer_code_guide_v1',JSON.stringify(codeState));codeStorageOK=true;}catch(e){codeStorageOK=false;}updateStorage();}
 function codeNorm(s){return String(s||'').trim().replace(/\s+/g,'').replace(/[“”‘’]/g,"'");}
 function codeGuideButton(lid){const id=CODE_LESSONS[lid];return id?`<a class="btn btn-small code-guide-button" href="#code-guide/${id}">先做编程带练</a>`:'';}
 function codeGuidePromo(lid){const a=CODE_GUIDES.filter(x=>x.lesson===lid || (lid==='scale'&&x.id==='split') || (lid==='metrics'&&x.id==='fit'));
@@ -946,23 +948,24 @@ function codeGuidePage(){
  const m=CODE_GUIDES.find(x=>x.id===U.id);const totalSolved=Object.values(codeState.solved).filter(Boolean).length;
  if(!m)return title('编程做题带练','从读懂一行到做出一道题','先用能手算的小数据练习，再回到章节题和操作任务。填空只核对给定写法；页面不会执行输入的代码。')+
  `<div class="code-guide-head"><strong>已完成 ${totalSolved} / ${CODE_GUIDES.length} 题</strong><span>完成记录会包含在“导出进度”备份中，不改变原卷成绩。</span></div><div class="code-guide-grid">${CODE_GUIDES.map((x,i)=>`<a class="card code-guide-tile" href="#code-guide/${x.id}"><span>${codeState.solved[x.id]?'✓ 已做对':'练习 '+String(i+1).padStart(2,'0')}</span><h2>${esc(x.title)}</h2><p>${esc(x.task)}</p></a>`).join('')}</div>`;
- const i=CODE_GUIDES.indexOf(m),draft=codeState.drafts[m.id]||'',tries=codeState.attempts[m.id]||0,solved=!!codeState.solved[m.id],revealed=!!codeState.revealed[m.id];
+ const i=CODE_GUIDES.indexOf(m),draft=codeState.drafts[m.id]||'',checked=codeState.checkedDrafts[m.id]!==undefined&&codeState.checkedDrafts[m.id]===draft,correct=checked&&[m.answer,...(m.aliases||[])].some(x=>codeNorm(x)===codeNorm(draft)),revealed=!!codeState.revealed[m.id];
  return title('编程带练 · '+(i+1)+' / '+CODE_GUIDES.length,m.title,'这一题的目标：看懂输入和输出，再自己填关键一步。',`<a class="btn btn-small" href="#code-guide">查看全部14题</a>`)+
  `<div class="code-guide-layout"><article class="card code-guide-article"><h2>题目说了什么</h2><p>${esc(m.task)}</p><pre class="code-guide-sample">${esc(m.sample)}</pre><h2>一步步拆</h2><ol class="code-guide-steps">${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="code-header"><span>可对照的教学代码</span></div><pre class="codebox"><code>${esc(m.code)}</code></pre><div class="example-output"><div class="micro-label">用上面的小数据得到</div><pre>${esc(m.output)}</pre></div>
- <section class="code-guide-try" aria-labelledby="codeTryTitle"><h2 id="codeTryTitle">轮到你填一行</h2><pre class="code-guide-template">${esc(m.template)}</pre><label for="codeAnswer">只填空白处</label><div class="code-guide-entry"><input id="codeAnswer" data-code-input="${m.id}" autocomplete="off" spellcheck="false" value="${esc(draft)}" placeholder="在此写代码或参数"><button class="btn btn-primary" data-code-action="check">检查这一空</button></div><div class="actions"><button class="btn btn-small" data-code-action="hint">看提示</button><button class="btn btn-small" data-code-action="reveal">显示答案与原因</button></div>${tries&&!solved?`<p class="code-guide-feedback" role="status">${revealed?'参考答案：'+esc(m.answer)+'。':'这次尚未匹配示例写法。先按提示核对关键字、括号与边界；同义写法可看答案自行核对。'}</p>`:''}${solved?'<p class="code-guide-feedback good" role="status">这一空写对了。请再说一遍它的输入、动作和输出。</p>':''}${U.codeHint===m.id?`<p class="code-guide-hint">提示：${esc(m.hint)}</p>`:''}${revealed||solved?`<div class="code-guide-explain"><strong>为什么这样填</strong><p>${esc(m.explain)}</p></div>`:''}</section>
+ <section class="code-guide-try" aria-labelledby="codeTryTitle"><h2 id="codeTryTitle">轮到你填一行</h2><pre class="code-guide-template">${esc(m.template)}</pre><label for="codeAnswer">只填空白处</label><div class="code-guide-entry"><input id="codeAnswer" data-code-input="${m.id}" maxlength="200" autocomplete="off" spellcheck="false" value="${esc(draft)}" placeholder="在此写代码或参数"><button class="btn btn-primary" data-code-action="check">检查这一空</button></div><div class="actions"><button class="btn btn-small" data-code-action="hint">看提示</button><button class="btn btn-small" data-code-action="reveal">显示答案与原因</button></div>${checked?`<p class="code-guide-feedback ${correct?'good':''}" role="status">${correct?'这一空写对了。请再说一遍它的输入、动作和输出。':!codeNorm(draft)?'请先填写空白处，再检查答案。':'本次填写未匹配示例写法。请核对关键字、括号与边界；同义写法可看答案自行核对。'}</p>`:''}${revealed?`<p class="code-guide-reference">参考写法：<code>${esc(m.answer)}</code></p>`:''}${U.codeHint===m.id?`<p class="code-guide-hint">提示：${esc(m.hint)}</p>`:''}${revealed||correct?`<div class="code-guide-explain"><strong>为什么这样填</strong><p>${esc(m.explain)}</p></div>`:''}</section>
  <div class="code-guide-transfer"><h2>换到考试任务</h2><p>${esc(m.transfer)}</p><div class="actions"><a class="btn btn-small" href="#lesson/${m.lesson}">回到相关章节</a>${m.caseId?`<a class="btn btn-small" href="#case/${m.caseId}">对照操作题 ${m.caseId}</a>`:''}</div></div><p class="source-line">教学数据与答案为本页编写。技术依据：${m.refs.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join(' · ')}。</p></article>
  <aside class="card code-guide-aside"><h3>这套带练怎么用</h3><p>先自己判断预计输出，再对照示例；看完逐步解释，自己填关键代码。答错时先看提示，不必死记整段程序。</p><p>完成 ${Object.values(codeState.solved).filter(Boolean).length} / ${CODE_GUIDES.length} 题</p><div class="actions">${i>0?`<a class="btn btn-small" href="#code-guide/${CODE_GUIDES[i-1].id}">上一题</a>`:''}${i<CODE_GUIDES.length-1?`<a class="btn btn-primary btn-small" href="#code-guide/${CODE_GUIDES[i+1].id}">下一题</a>`:''}</div></aside></div>`;
 }
 function initCodeGuide(){
- try{codeState=codeValidated(JSON.parse(localStorage.getItem('ai_trainer_code_guide_v1')||'{}'));}catch(e){}
+ try{codeState=codeValidated(JSON.parse(localStorage.getItem('ai_trainer_code_guide_v1')||'{}'));}catch(e){codeStorageOK=false;}
  NAV.splice(2,0,['code-guide','⌨','编程做题带练']);
  for(const [id,detail] of Object.entries(CODE_DETAIL)){const q=Q.get(id);if(q)q.explanation+=' 解题步骤：'+detail;}
 }
-document.addEventListener('input',ev=>{if(ev.target.dataset.codeInput){codeState.drafts[ev.target.dataset.codeInput]=ev.target.value;codeSave();}});
+document.addEventListener('input',ev=>{if(ev.target.dataset.codeInput){codeState.drafts[ev.target.dataset.codeInput]=ev.target.value.slice(0,200);codeSave();if(!ev.isComposing)render(true);}});
+document.addEventListener('compositionend',ev=>{if(ev.target.dataset.codeInput)render(true);});
 document.addEventListener('click',ev=>{const e=ev.target.closest('[data-code-action]');if(!e)return;const m=CODE_GUIDES.find(x=>x.id===U.id);if(!m)return;
  if(e.dataset.codeAction==='hint'){U.codeHint=m.id;render(true);return;}
- if(e.dataset.codeAction==='reveal'){codeState.revealed[m.id]=true;codeState.attempts[m.id]=(codeState.attempts[m.id]||0)+1;codeSave();render(true);return;}
- if(e.dataset.codeAction==='check'){const a=codeNorm(document.getElementById('codeAnswer')?.value);codeState.attempts[m.id]=(codeState.attempts[m.id]||0)+1;if([m.answer,...(m.aliases||[])].some(x=>codeNorm(x)===a))codeState.solved[m.id]=true;codeSave();render(true);}
+ if(e.dataset.codeAction==='reveal'){codeState.revealed[m.id]=true;codeSave();render(true);return;}
+ if(e.dataset.codeAction==='check'){const raw=(document.getElementById('codeAnswer')?.value||'').slice(0,200),a=codeNorm(raw);codeState.drafts[m.id]=raw;codeState.checkedDrafts[m.id]=raw;if(a){codeState.attempts[m.id]=(codeState.attempts[m.id]||0)+1;if([m.answer,...(m.aliases||[])].some(x=>codeNorm(x)===a))codeState.solved[m.id]=true;}codeSave();render(true);}
 });
 
 initCodeGuide();
@@ -1000,13 +1003,13 @@ route=function(){
  const raw=location.hash.slice(1).split('/'),view=raw[0]||'home';let id='';try{id=decodeURIComponent(raw.slice(1).join('/'));}catch(e){}
  if(view==='q'&&Q.has(id)){const q=Q.get(id);Object.assign(U,{bank:q.source,type:'all',domain:'all',lesson:'all',keyword:'',only:'all',selectedId:id,practiceIds:null,view:'practice',id:''});}
  else if(view==='section'){const m=/^([a-z]+)\.([0-3])$/.exec(id);if(m&&L.has(m[1]))Object.assign(U,{view:'lesson',id:m[1],lessonTab:'read',lessonPart:Number(m[2])});else Object.assign(U,{view:'learn',id:''});}
- else if(['lesson','lesson-drill','lesson-reference'].includes(view)&&L.has(id)){Object.assign(U,{view:'lesson',id,lessonTab:view==='lesson-drill'?'drill':view==='lesson-reference'?'reference':'read',lessonPart:0});}
+ else if(['lesson','lesson-drill','lesson-reference'].includes(view)&&L.has(id)){Object.assign(U,{view:'lesson',id,lessonTab:view==='lesson-drill'?'drill':view==='lesson-reference'?'reference':'read',lessonPart:S.reading[id]??0});}
  else if(['chapter','chapter-result'].includes(view)&&L.has(id)){Object.assign(U,{view,id});}
  else if(['repair-run','repair-result'].includes(view)){Object.assign(U,{view,id:''});}
  else if(view==='case'&&P.has(id)){Object.assign(U,{view,id,caseTab:P.get(id).guide?'guide':'original'});}
  else if(Object.hasOwn(PRIMARY_AREA,view)){Object.assign(U,{view,id});if(view==='lab'&&['metrics','bins','scale','glossary'].includes(id))U.labTab=id;}
  else Object.assign(U,{view:'home',id:''});
- if(['lesson','chapter','chapter-result'].includes(U.view)){S.lastLesson=U.id;save();}
+ if(['lesson','chapter','chapter-result'].includes(U.view)){S.lastLesson=U.id;if(U.view==='lesson'&&U.lessonTab==='read')S.reading[U.id]=U.lessonPart;save();}
  render();window.scrollTo(0,0);
 };
 render=function(preserve=false){
@@ -1017,7 +1020,7 @@ render=function(preserve=false){
  updateStorage();updateTimers();if(U.view==='lab')updateLab();if(U.view==='resources')updateRuleCalc();
  if(focus){const a=document.getElementById(focus.id);if(a){a.focus({preventScroll:true});if(a.setSelectionRange&&focus.start!==null)try{a.setSelectionRange(focus.start,focus.end);}catch(e){}}}
 };
-footer=function(){return `<footer class="footer">人工智能训练师三级 · v4.0 · 6阶段结构化学习<br>根据上传资料整理，非考试机构官方网站。学习记录保存在当前浏览器，可在“查阅与设置”备份。</footer>`;};
+footer=function(){return `<footer class="footer">人工智能训练师三级 · v4.1 · 6阶段结构化学习<br>根据上传资料整理，非考试机构官方网站。学习记录保存在当前浏览器，可在“查阅与设置”备份。</footer>`;};
 homePage=function(){
  const next=courseNext(),stage=LESSON_STAGE.get(next.id),st=answerStats();
  return `<section class="st-hero"><div><div class="eyebrow">人工智能训练师 · 三级</div><h1>按六个阶段，<br>学到能独立做题。</h1><p>先学一个知识小节，再做对应练习；学完一组课程，用完整任务检验。查资料和考前冲刺各有入口。</p><div class="actions">${btn(next.text,'course-continue','','btn-primary')}${slink('查看课程与知识点','learn')}</div><p class="st-current">接着学：${esc(stage.name)} / ${esc(next.sub)}</p></div><aside><span class="st-caption">你的学习记录</span><strong>${completedChapters()} <small>/ 26 章题组完成</small></strong><div class="progressbar"><span style="width:${completedChapters()/26*100}%"></span></div><p>${Object.values(S.learned).filter(Boolean).length} 章标记已读 · ${st.wrong} 道错题待复习</p><p class="small muted">已读、题组完成与答对分别记录。</p>${slink('查看我的复习','notebook')}</aside></section>
