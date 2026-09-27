@@ -400,8 +400,8 @@ function resourcesPage(){
 }
 function updateRuleCalc(){const el=document.getElementById('ruleResult');if(!el)return;const t=finiteInput('theoryScore',{min:0}),p=finiteInput('skillScore',{min:0});if(t===null||p===null||t>100||p>100){el.textContent='请填写两个0到100之间的分数，再查看对应规则。';return;}if(S.mode==='cert'){const pass=t>=60&&p>=60;el.innerHTML=`<strong>认定版：${pass?'两科均达到合格线':'未同时达到两科合格线'}</strong><br>理论${num(t,2)}分${t>=60?'≥':'＜'}60；技能${num(p,2)}分${p>=60?'≥':'＜'}60。不用加权总分代替单科要求。`;}else{const w=t*.3+p*.7;el.innerHTML=`<strong>竞赛版：加权成绩 ${num(w,2)} 分，${w>=60?'达到60分参考线':'未达到60分参考线'}</strong><br>${num(t,2)}×30%＋${num(p,2)}×70%＝${num(w,2)}。按上传竞赛方案口径计算。`;}}
 function downloadText(filename,text,type='text/plain;charset=utf-8'){const blob=new Blob([text],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function exportProgress(){downloadText('训练师三级_学习进度_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(S,null,2),'application/json;charset=utf-8');toast('进度备份已生成，请妥善保存。');}
-async function importProgress(file){if(!file)return;if(file.size>8*1024*1024){toast('备份文件过大，请选择本网页导出的进度JSON。');return;}try{const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''));const next=validateState(raw);if(!confirm('导入后会替换当前浏览器的学习记录。建议先导出当前记录。继续导入吗？'))return;S=next;U.drafts={};U.revealed={};U.historyId=null;U.fillChecked={};save();render();toast('已导入学习进度。');}catch(e){toast('导入失败：'+e.message);}}
+function exportProgress(){downloadText('训练师三级_学习进度_'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({...S,codeGuide:codeState},null,2),'application/json;charset=utf-8');toast('进度备份已生成，请妥善保存。');}
+async function importProgress(file){if(!file)return;if(file.size>8*1024*1024){toast('备份文件过大，请选择本网页导出的进度JSON。');return;}try{const raw=JSON.parse((await file.text()).replace(/^\uFEFF/,''));const next=validateState(raw);if(!confirm('导入后会替换当前浏览器的学习记录。建议先导出当前记录。继续导入吗？'))return;S=next;U.drafts={};U.revealed={};U.historyId=null;U.fillChecked={};codeState=codeValidated(raw.codeGuide);codeSave();save();render();toast('已导入学习进度。');}catch(e){toast('导入失败：'+e.message);}}
 async function copyText(text){try{await navigator.clipboard.writeText(text);toast('已复制。');}catch(e){const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();toast(ok?'已复制。':'此浏览器限制复制，请选中文字后手动复制。');}}
 function openQuestion(id,reveal=false){if(!Q.has(id))return;if(reveal){U.drafts[id]=[...(S.answers[id]?.selected||[])];U.revealed[id]=true;}go('q',id);}
 function useQuestionSet(ids){U.practiceIds=ids.filter(id=>Q.has(id));U.practiceIndex=0;U.selectedId=null;U.keyword='';U.type='all';U.domain='all';U.lesson='all';U.only='all';for(const id of ids){U.drafts[id]=[];delete U.revealed[id];}go('practice');}
@@ -578,7 +578,7 @@ document.addEventListener('click',async event=>{
  case 'notebook-redo':useQuestionSet(DATA.questions.filter(q=>id==='stars'?S.stars[q.id]:S.answers[q.id]?.correct===false).map(q=>q.id));break;
  case 'export':exportProgress();break;
  case 'import':document.getElementById('importFile').click();break;
- case 'reset-data':if(confirm('清空此浏览器保存的课程、答题、错题、笔记、考试记录和计时？请先导出备份。这个操作不会删除你的HTML文件。')){S=DEFAULT();U.drafts={};U.revealed={};U.historyId=null;U.fillChecked={};save();render();toast('本地学习记录已清空。');}break;
+ case 'reset-data':if(confirm('清空此浏览器保存的课程、答题、错题、笔记、考试记录和计时？请先导出备份。这个操作不会删除你的HTML文件。')){S=DEFAULT();codeState=codeValidated(null);codeSave();U.drafts={};U.revealed={};U.historyId=null;U.fillChecked={};save();render();toast('本地学习记录已清空。');}break;
  case 'global-search':globalSearch();break;
  case 'print':window.print();break;
  default:if(!action.startsWith('repair-'))console.warn('Unknown action',action);
@@ -914,7 +914,18 @@ const CODE_DETAIL={
  'C-onnx-07':'按分数升序的索引是 [0,2,1]，反转得到 [1,2,0]；分数最大的是位置 1，而不是数组第一个。'
 };
 
-let codeState={solved:{},attempts:{},revealed:{},drafts:{}};
+function codeValidated(raw){
+ const n={solved:{},attempts:{},revealed:{},drafts:{}};
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return n;
+ for(const m of CODE_GUIDES){const id=m.id;
+  if(raw.solved?.[id]===true)n.solved[id]=true;
+  if(Number.isSafeInteger(raw.attempts?.[id]))n.attempts[id]=Math.max(0,Math.min(raw.attempts[id],1000000));
+  if(raw.revealed?.[id]===true)n.revealed[id]=true;
+  if(typeof raw.drafts?.[id]==='string')n.drafts[id]=raw.drafts[id].slice(0,200);
+ }
+ return n;
+}
+let codeState=codeValidated(null);
 function codeSave(){try{localStorage.setItem('ai_trainer_code_guide_v1',JSON.stringify(codeState));}catch(e){}}
 function codeNorm(s){return String(s||'').trim().replace(/\s+/g,'').replace(/[“”‘’]/g,"'");}
 function codeGuideButton(lid){const id=CODE_LESSONS[lid];return id?`<a class="btn btn-small code-guide-button" href="#code-guide/${id}">先做编程带练</a>`:'';}
@@ -924,16 +935,16 @@ function codeGuideHome(){return `<section class="card section code-guide-home"><
 function codeGuidePage(){
  const m=CODE_GUIDES.find(x=>x.id===U.id);const totalSolved=Object.values(codeState.solved).filter(Boolean).length;
  if(!m)return title('编程做题带练','从读懂一行到做出一道题','先用能手算的小数据练习，再回到章节题和操作任务。填空只核对给定写法；页面不会执行输入的代码。')+
- `<div class="code-guide-head"><strong>已完成 ${totalSolved} / ${CODE_GUIDES.length} 题</strong><span>本模块单独保存进度，不改变原卷成绩。</span></div><div class="code-guide-grid">${CODE_GUIDES.map((x,i)=>`<a class="card code-guide-tile" href="#code-guide/${x.id}"><span>${codeState.solved[x.id]?'✓ 已做对':'练习 '+String(i+1).padStart(2,'0')}</span><h2>${esc(x.title)}</h2><p>${esc(x.task)}</p></a>`).join('')}</div>`;
+ `<div class="code-guide-head"><strong>已完成 ${totalSolved} / ${CODE_GUIDES.length} 题</strong><span>完成记录会包含在“导出进度”备份中，不改变原卷成绩。</span></div><div class="code-guide-grid">${CODE_GUIDES.map((x,i)=>`<a class="card code-guide-tile" href="#code-guide/${x.id}"><span>${codeState.solved[x.id]?'✓ 已做对':'练习 '+String(i+1).padStart(2,'0')}</span><h2>${esc(x.title)}</h2><p>${esc(x.task)}</p></a>`).join('')}</div>`;
  const i=CODE_GUIDES.indexOf(m),draft=codeState.drafts[m.id]||'',tries=codeState.attempts[m.id]||0,solved=!!codeState.solved[m.id],revealed=!!codeState.revealed[m.id];
  return title('编程带练 · '+(i+1)+' / '+CODE_GUIDES.length,m.title,'这一题的目标：看懂输入和输出，再自己填关键一步。',`<a class="btn btn-small" href="#code-guide">查看全部14题</a>`)+
  `<div class="code-guide-layout"><article class="card code-guide-article"><h2>题目说了什么</h2><p>${esc(m.task)}</p><pre class="code-guide-sample">${esc(m.sample)}</pre><h2>一步步拆</h2><ol class="code-guide-steps">${m.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="code-header"><span>可对照的教学代码</span></div><pre class="codebox"><code>${esc(m.code)}</code></pre><div class="example-output"><div class="micro-label">用上面的小数据得到</div><pre>${esc(m.output)}</pre></div>
  <section class="code-guide-try" aria-labelledby="codeTryTitle"><h2 id="codeTryTitle">轮到你填一行</h2><pre class="code-guide-template">${esc(m.template)}</pre><label for="codeAnswer">只填空白处</label><div class="code-guide-entry"><input id="codeAnswer" data-code-input="${m.id}" autocomplete="off" spellcheck="false" value="${esc(draft)}" placeholder="在此写代码或参数"><button class="btn btn-primary" data-code-action="check">检查这一空</button></div><div class="actions"><button class="btn btn-small" data-code-action="hint">看提示</button><button class="btn btn-small" data-code-action="reveal">显示答案与原因</button></div>${tries&&!solved?`<p class="code-guide-feedback" role="status">${revealed?'参考答案：'+esc(m.answer)+'。':'这次尚未匹配示例写法。先按提示核对关键字、括号与边界；同义写法可看答案自行核对。'}</p>`:''}${solved?'<p class="code-guide-feedback good" role="status">这一空写对了。请再说一遍它的输入、动作和输出。</p>':''}${U.codeHint===m.id?`<p class="code-guide-hint">提示：${esc(m.hint)}</p>`:''}${revealed||solved?`<div class="code-guide-explain"><strong>为什么这样填</strong><p>${esc(m.explain)}</p></div>`:''}</section>
  <div class="code-guide-transfer"><h2>换到考试任务</h2><p>${esc(m.transfer)}</p><div class="actions"><a class="btn btn-small" href="#lesson/${m.lesson}">回到相关章节</a>${m.caseId?`<a class="btn btn-small" href="#case/${m.caseId}">对照操作题 ${m.caseId}</a>`:''}</div></div><p class="source-line">教学数据与答案为本页编写。技术依据：${m.refs.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join(' · ')}。</p></article>
- <aside class="card code-guide-aside"><h3>这套带练怎么用</h3><p>先遮住示例输出，按题干写出预期结果；对照逐步解释后，再自己填代码。答错时先看提示，不必死记整段程序。</p><p>完成 ${Object.values(codeState.solved).filter(Boolean).length} / ${CODE_GUIDES.length} 题</p><div class="actions">${i>0?`<a class="btn btn-small" href="#code-guide/${CODE_GUIDES[i-1].id}">上一题</a>`:''}${i<CODE_GUIDES.length-1?`<a class="btn btn-primary btn-small" href="#code-guide/${CODE_GUIDES[i+1].id}">下一题</a>`:''}</div></aside></div>`;
+ <aside class="card code-guide-aside"><h3>这套带练怎么用</h3><p>先自己判断预计输出，再对照示例；看完逐步解释，自己填关键代码。答错时先看提示，不必死记整段程序。</p><p>完成 ${Object.values(codeState.solved).filter(Boolean).length} / ${CODE_GUIDES.length} 题</p><div class="actions">${i>0?`<a class="btn btn-small" href="#code-guide/${CODE_GUIDES[i-1].id}">上一题</a>`:''}${i<CODE_GUIDES.length-1?`<a class="btn btn-primary btn-small" href="#code-guide/${CODE_GUIDES[i+1].id}">下一题</a>`:''}</div></aside></div>`;
 }
 function initCodeGuide(){
- try{const old=JSON.parse(localStorage.getItem('ai_trainer_code_guide_v1')||'{}');if(old&&typeof old==='object')for(const k of ['solved','attempts','revealed','drafts'])if(old[k]&&typeof old[k]==='object'&&!Array.isArray(old[k]))codeState[k]=old[k];}catch(e){}
+ try{codeState=codeValidated(JSON.parse(localStorage.getItem('ai_trainer_code_guide_v1')||'{}'));}catch(e){}
  NAV.splice(2,0,['code-guide','⌨','编程做题带练']);
  for(const [id,detail] of Object.entries(CODE_DETAIL)){const q=Q.get(id);if(q)q.explanation+=' 解题步骤：'+detail;}
 }
