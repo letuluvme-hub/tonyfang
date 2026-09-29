@@ -336,16 +336,16 @@
    "scroll_90": 3
   },
   "2026-09-29": {
-   "pv": 1
+   "pv": 4
   }
  },
  "devices": {
-  "d": 259,
+  "d": 262,
   "m": 166
  },
- "lastPoll": 1790646683,
+ "lastPoll": 1790677473,
  "pages": {
-  "/": 262,
+  "/": 263,
   "/about": 3,
   "/blog/": 19,
   "/blog/english-reading-practice-2": 2,
@@ -370,7 +370,7 @@
   "/blog/shanghai-bada-jingang": 1,
   "/blog/shanghai-fenxiao-wuhu": 2,
   "/blog/shanghai-sixiao-overview": 8,
-  "/blog/shanghai-zhongkao-2026-zhenti": 11,
+  "/blog/shanghai-zhongkao-2026-zhenti": 13,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -446,11 +446,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "8uaGYtoHTyP7"
+  "Q6DHL1xlJiL7"
  ],
  "sources": {
   "ai:ChatGPT": 2,
-  "direct": 439,
+  "direct": 442,
   "internal": 163,
   "search:Bing": 35,
   "search:Google": 1,
@@ -463,7 +463,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 681,
+  "pv": 684,
   "scroll_50": 147,
   "scroll_90": 87,
   "service_click": 13,
@@ -473,10 +473,10 @@
   "wechat_view": 103,
   "word_tap": 3
  },
- "updatedAt": "2026-09-29 13:48",
+ "updatedAt": "2026-09-29 20:59",
  "visits": {
-  "new": 313,
+  "new": 316,
   "ret": 112,
-  "total": 425
+  "total": 428
  }
 }
