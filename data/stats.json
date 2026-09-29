@@ -337,16 +337,22 @@
   },
   "2026-09-29": {
    "pv": 4
+  },
+  "2026-09-30": {
+   "pv": 1,
+   "scroll_50": 1,
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 262,
+  "d": 263,
   "m": 166
  },
- "lastPoll": 1790677473,
+ "lastPoll": 1790701429,
  "pages": {
   "/": 263,
-  "/about": 3,
+  "/about": 4,
   "/blog/": 19,
   "/blog/english-reading-practice-2": 2,
   "/blog/english-vocab-forgetting": 2,
@@ -446,11 +452,13 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "Q6DHL1xlJiL7"
+  "Fb2lSiMoJzFc",
+  "c0haee9Exke2",
+  "vAyDtwH5UetH"
  ],
  "sources": {
   "ai:ChatGPT": 2,
-  "direct": 442,
+  "direct": 443,
   "internal": 163,
   "search:Bing": 35,
   "search:Google": 1,
@@ -463,20 +471,20 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 684,
-  "scroll_50": 147,
-  "scroll_90": 87,
+  "pv": 685,
+  "scroll_50": 148,
+  "scroll_90": 88,
   "service_click": 13,
   "share_click": 1,
   "tts_play": 5,
   "wechat_copy": 1,
-  "wechat_view": 103,
+  "wechat_view": 104,
   "word_tap": 3
  },
- "updatedAt": "2026-09-29 20:59",
+ "updatedAt": "2026-09-30 06:20",
  "visits": {
-  "new": 316,
+  "new": 317,
   "ret": 112,
-  "total": 428
+  "total": 429
  }
 }
