@@ -339,21 +339,22 @@
    "pv": 4
   },
   "2026-09-30": {
-   "pv": 1,
+   "pv": 3,
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 263,
+  "d": 265,
   "m": 166
  },
- "lastPoll": 1790701429,
+ "lastPoll": 1790746066,
  "pages": {
   "/": 263,
   "/about": 4,
   "/blog/": 19,
+  "/blog/chemistry-practice-basics": 1,
   "/blog/english-reading-practice-2": 2,
   "/blog/english-vocab-forgetting": 2,
   "/blog/grade9-chemistry-prep": 1,
@@ -367,7 +368,7 @@
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
   "/blog/math-practice-similarity": 4,
-  "/blog/math-practice-statistics": 1,
+  "/blog/math-practice-statistics": 2,
   "/blog/math-practice-transformations": 1,
   "/blog/math-practice-trigonometry": 1,
   "/blog/physics-practice-electricity": 1,
@@ -452,13 +453,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "Fb2lSiMoJzFc",
-  "c0haee9Exke2",
-  "vAyDtwH5UetH"
+  "vVkeZxzVtb31"
  ],
  "sources": {
   "ai:ChatGPT": 2,
-  "direct": 443,
+  "direct": 445,
   "internal": 163,
   "search:Bing": 35,
   "search:Google": 1,
@@ -471,7 +470,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 685,
+  "pv": 687,
   "scroll_50": 148,
   "scroll_90": 88,
   "service_click": 13,
@@ -481,10 +480,10 @@
   "wechat_view": 104,
   "word_tap": 3
  },
- "updatedAt": "2026-09-30 06:20",
+ "updatedAt": "2026-09-30 13:38",
  "visits": {
-  "new": 317,
+  "new": 319,
   "ret": 112,
-  "total": 429
+  "total": 431
  }
 }
