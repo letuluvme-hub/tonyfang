@@ -339,19 +339,19 @@
    "pv": 4
   },
   "2026-09-30": {
-   "pv": 3,
+   "pv": 4,
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 265,
+  "d": 266,
   "m": 166
  },
- "lastPoll": 1790746066,
+ "lastPoll": 1790772010,
  "pages": {
-  "/": 263,
+  "/": 264,
   "/about": 4,
   "/blog/": 19,
   "/blog/chemistry-practice-basics": 1,
@@ -444,7 +444,7 @@
   "/zhongkao": 7
  },
  "referrers": {
-  "bing.com": 4,
+  "bing.com": 5,
   "chatgpt.com": 2,
   "cn.bing.com": 29,
   "fangtuo.top": 163,
@@ -453,13 +453,13 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "vVkeZxzVtb31"
+  "GmX7u8lAixHa"
  ],
  "sources": {
   "ai:ChatGPT": 2,
   "direct": 445,
   "internal": 163,
-  "search:Bing": 35,
+  "search:Bing": 36,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
@@ -470,7 +470,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 687,
+  "pv": 688,
   "scroll_50": 148,
   "scroll_90": 88,
   "service_click": 13,
@@ -480,10 +480,10 @@
   "wechat_view": 104,
   "word_tap": 3
  },
- "updatedAt": "2026-09-30 13:38",
+ "updatedAt": "2026-09-30 20:42",
  "visits": {
-  "new": 319,
+  "new": 320,
   "ret": 112,
-  "total": 431
+  "total": 432
  }
 }
