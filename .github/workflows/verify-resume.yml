@@ -1,0 +1,52 @@
+name: Verify personal resume
+on:
+  push:
+    branches:
+      - codex/resume-cn-20260930
+      - claude/tonyfang-top-deployment-j1ogbk
+    paths:
+      - cv/**
+      - scripts/verify_resume.cjs
+      - .github/workflows/verify-resume.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Regenerate existing sitemap
+        run: python3 scripts/gen_sitemap.py
+      - name: Check resume copy
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          class Text(HTMLParser):
+              def __init__(self):
+                  super().__init__(); self.skip=0; self.parts=[]
+              def handle_starttag(self, tag, attrs):
+                  if tag in ('style', 'script'): self.skip+=1
+                  if tag in ('p', 'li', 'h1', 'h2', 'h3', 'h4', 'div', 'section'): self.parts.append('\n')
+              def handle_endtag(self, tag):
+                  if tag in ('style', 'script'): self.skip-=1
+              def handle_data(self, data):
+                  if not self.skip: self.parts.append(data)
+          parser=Text()
+          parser.feed(Path('cv/index.html').read_text())
+          result=subprocess.run(['python3', '.claude/skills/human-writing/scripts/check_prose.py', '-'], input=''.join(parser.parts), text=True)
+          raise SystemExit(result.returncode)
+          PY
+      - name: Install isolated browser checker
+        run: |
+          npm install --prefix "$RUNNER_TEMP/resume-check" --ignore-scripts --no-audit --no-fund playwright@1.62.1
+          node "$RUNNER_TEMP/resume-check/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Verify mobile, no-JS, copy and print behavior
+        run: RESUME_PLAYWRIGHT_PATH="$RUNNER_TEMP/resume-check/node_modules/playwright" node scripts/verify_resume.cjs
