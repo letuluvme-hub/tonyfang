@@ -37,8 +37,11 @@
 
 | 分支 | 用途 |
 |---|---|
-| `claude/tonyfang-top-deployment-j1ogbk` | **生产分支**，Cloudflare Pages 从这里构建 https://fangtuo.top/ ，push 即上线 |
-| `claude/design-project-import-yqglix` | 仓库默认分支，**不部署**，只为让 GitHub Actions schedule 能触发 |
+| `claude/tonyfang-top-deployment-j1ogbk` | **生产分支，也是仓库默认分支**。Cloudflare Pages 从这里构建 https://fangtuo.top/ ，push 即上线；Actions 的 schedule 和 issues 事件读的也是这份 |
+| `claude/design-project-import-yqglix` | 2026-08-16 之前的旧默认分支，已停用、**不部署**，只作存档 |
+
+旧默认分支有 10 个提交不在生产分支上（公众号推广方案、朋友圈宣传图），需要时从那里取，
+不要把整个分支合进生产分支。
 
 **所有改动都在生产分支上做。** 功能分支必须从生产分支拉出来，改完快进推回去。
 
@@ -108,23 +111,19 @@ python3 scripts/gen_sitemap.py
 第 4 步不能省。「推送成功」不等于「上线成功」，构建失败时两者看起来一模一样。构建要一两
 分钟，第一次拿到旧内容就等一会儿再试；试几次还是旧的就如实说没上成，不要当成已上线。
 
-#### 第 0 步：先站到生产分支上
+#### 第 0 步：认生产分支
 
-会话默认检出的往往是默认分支 `claude/design-project-import-yqglix`，**它和生产分支是两套
-不同的文件树**，不只是新旧差几个提交。有过一次教训：在默认分支上照着 `blog/` 的结构写了两篇
-物理文章、跑了 `gen_blog.py`、合进了默认分支，全程没有一处报错，但线上毫无变化，因为
-「上海中考边读边练」在生产分支上根本不是博客文章，而是 `data/practice/*.json` 生成的
-`lianxi/` 练习页。默认分支上连 `data/practice/` 和 `scripts/gen_practice.py` 都不存在。
+2026-10-01 起默认分支就是生产分支，会话检出即生产分支，这一步的坑已经填掉。但旧默认分支
+`claude/design-project-import-yqglix` 还在，它的派生分支仍带旧版 `assets/analytics.js`，
+**不要把旧默认分支或它的派生分支合进生产分支**，否则会覆盖掉线上的来源识别。要移植就逐项重新落。
 
-所以切到生产分支之后、动手写之前，先花十秒看清这边有什么，照它的结构写：
+动手写之前照例先花十秒看清手上这份的结构，别按记忆里的路径写：
 
 ```bash
 ls scripts/ data/        # 有哪些生成脚本、哪些数据源，跟你以为的一样吗
 ```
 
-功能分支必须是从生产分支拉的。**不要把默认分支或它的派生分支合进生产分支**，那边的
-`assets/analytics.js` 是旧版，合过来会覆盖掉线上的来源识别（README 的「分支拓扑」一节记了
-这件事）。要移植就逐项重新落。
+功能分支必须是从生产分支拉的。
 
 #### 第 3 步：两条路，先走快进推送
 
