@@ -1,6 +1,6 @@
 {
  "ai": {
-  "ChatGPT": 2
+  "ChatGPT": 3
  },
  "days": {
   "2026-07-20": {
@@ -343,13 +343,22 @@
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
+  },
+  "2026-10-01": {
+   "ai_pv": 1,
+   "article_read": 3,
+   "pv": 6,
+   "scroll_50": 5,
+   "scroll_90": 5,
+   "service_click": 1,
+   "wechat_view": 5
   }
  },
  "devices": {
-  "d": 266,
+  "d": 270,
   "m": 166
  },
- "lastPoll": 1790772010,
+ "lastPoll": 1790823917,
  "pages": {
   "/": 264,
   "/about": 4,
@@ -363,7 +372,7 @@
   "/blog/math-practice-algebra": 1,
   "/blog/math-practice-equation-applications": 1,
   "/blog/math-practice-functions": 1,
-  "/blog/math-practice-geometry": 3,
+  "/blog/math-practice-geometry": 4,
   "/blog/math-practice-polynomials": 1,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
@@ -374,9 +383,9 @@
   "/blog/physics-practice-electricity": 1,
   "/blog/physics-practice-mechanics": 1,
   "/blog/physics-practice-sound-light-heat": 1,
-  "/blog/shanghai-bada-jingang": 1,
+  "/blog/shanghai-bada-jingang": 2,
   "/blog/shanghai-fenxiao-wuhu": 2,
-  "/blog/shanghai-sixiao-overview": 8,
+  "/blog/shanghai-sixiao-overview": 9,
   "/blog/shanghai-zhongkao-2026-zhenti": 13,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
@@ -396,7 +405,7 @@
   "/blog/zhongkao-2026-math-review": 6,
   "/blog/zhongkao-2026-physics-questions": 12,
   "/blog/zhongkao-2026-science-questions": 2,
-  "/blog/zhongkao-2026-science-review": 2,
+  "/blog/zhongkao-2026-science-review": 3,
   "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 1,
   "/daoyou/": 15,
@@ -439,51 +448,51 @@
   "/math/trigonometry/": 1,
   "/research": 22,
   "/thesis": 35,
-  "/tutoring": 41,
+  "/tutoring": 42,
   "/website": 29,
-  "/zhongkao": 7
+  "/zhongkao": 8
  },
  "referrers": {
   "bing.com": 5,
-  "chatgpt.com": 2,
-  "cn.bing.com": 29,
-  "fangtuo.top": 163,
+  "chatgpt.com": 3,
+  "cn.bing.com": 31,
+  "fangtuo.top": 165,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "GmX7u8lAixHa"
+  "EYMT14MxjJxN"
  ],
  "sources": {
-  "ai:ChatGPT": 2,
-  "direct": 445,
-  "internal": 163,
-  "search:Bing": 36,
+  "ai:ChatGPT": 3,
+  "direct": 446,
+  "internal": 165,
+  "search:Bing": 38,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 7,
-  "article_read": 38,
+  "article_read": 41,
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 688,
-  "scroll_50": 148,
-  "scroll_90": 88,
-  "service_click": 13,
+  "pv": 694,
+  "scroll_50": 153,
+  "scroll_90": 93,
+  "service_click": 14,
   "share_click": 1,
   "tts_play": 5,
   "wechat_copy": 1,
-  "wechat_view": 104,
+  "wechat_view": 109,
   "word_tap": 3
  },
- "updatedAt": "2026-10-01 06:20",
+ "updatedAt": "2026-10-01 14:03",
  "visits": {
-  "new": 320,
-  "ret": 112,
-  "total": 432
+  "new": 323,
+  "ret": 113,
+  "total": 436
  }
 }
