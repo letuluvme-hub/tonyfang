@@ -352,13 +352,16 @@
    "scroll_90": 6,
    "service_click": 1,
    "wechat_view": 5
+  },
+  "2026-10-02": {
+   "pv": 2
   }
  },
  "devices": {
-  "d": 273,
+  "d": 275,
   "m": 166
  },
- "lastPoll": 1790867516,
+ "lastPoll": 1790947290,
  "pages": {
   "/": 266,
   "/about": 4,
@@ -383,7 +386,7 @@
   "/blog/physics-practice-electricity": 1,
   "/blog/physics-practice-mechanics": 1,
   "/blog/physics-practice-sound-light-heat": 1,
-  "/blog/shanghai-bada-jingang": 2,
+  "/blog/shanghai-bada-jingang": 4,
   "/blog/shanghai-fenxiao-wuhu": 2,
   "/blog/shanghai-sixiao-overview": 9,
   "/blog/shanghai-zhongkao-2026-zhenti": 13,
@@ -463,11 +466,12 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "MeXNHZhpiPKX"
+  "TT531SA8YVqJ",
+  "Wg9693d45TEL"
  ],
  "sources": {
   "ai:ChatGPT": 3,
-  "direct": 449,
+  "direct": 451,
   "internal": 165,
   "search:Bing": 38,
   "search:Google": 1,
@@ -480,7 +484,7 @@
   "blog_click": 44,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 697,
+  "pv": 699,
   "scroll_50": 154,
   "scroll_90": 94,
   "service_click": 14,
@@ -490,10 +494,10 @@
   "wechat_view": 109,
   "word_tap": 3
  },
- "updatedAt": "2026-10-02 20:43",
+ "updatedAt": "2026-10-03 06:18",
  "visits": {
-  "new": 325,
+  "new": 327,
   "ret": 114,
-  "total": 439
+  "total": 441
  }
 }
