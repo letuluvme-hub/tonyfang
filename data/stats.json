@@ -357,20 +357,23 @@
    "pv": 2
   },
   "2026-10-03": {
-   "pv": 24,
-   "scroll_50": 1,
-   "scroll_90": 1
+   "answer_reveal": 1,
+   "blog_click": 1,
+   "pv": 39,
+   "scroll_50": 6,
+   "scroll_90": 5,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 298,
+  "d": 307,
   "m": 166
  },
- "lastPoll": 1791001257,
+ "lastPoll": 1791027705,
  "pages": {
-  "/": 271,
-  "/about": 4,
-  "/blog/": 19,
+  "/": 283,
+  "/about": 5,
+  "/blog/": 20,
   "/blog/chemistry-practice-basics": 1,
   "/blog/english-reading-practice-2": 3,
   "/blog/english-vocab-forgetting": 2,
@@ -447,7 +450,7 @@
   "/lianxi/phy-sound-mirror": 3,
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
-  "/lianxi/zuowen-dierci": 2,
+  "/lianxi/zuowen-dierci": 3,
   "/math/": 6,
   "/math/diagnostic/": 1,
   "/math/functions/": 2,
@@ -466,43 +469,43 @@
   "bing.com": 5,
   "chatgpt.com": 3,
   "cn.bing.com": 31,
-  "fangtuo.top": 165,
+  "fangtuo.top": 167,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "emjy3aTzFrbl"
+  "TAjjNUmRLcRY"
  ],
  "sources": {
   "ai:ChatGPT": 3,
-  "direct": 475,
-  "internal": 165,
+  "direct": 488,
+  "internal": 167,
   "search:Bing": 38,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
-  "answer_reveal": 7,
+  "answer_reveal": 8,
   "article_read": 41,
-  "blog_click": 44,
+  "blog_click": 45,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 723,
-  "scroll_50": 155,
-  "scroll_90": 95,
+  "pv": 738,
+  "scroll_50": 160,
+  "scroll_90": 99,
   "service_click": 14,
   "share_click": 1,
   "tts_play": 5,
   "wechat_copy": 1,
-  "wechat_view": 109,
+  "wechat_view": 110,
   "word_tap": 3
  },
- "updatedAt": "2026-10-03 13:23",
+ "updatedAt": "2026-10-03 19:44",
  "visits": {
   "new": 348,
-  "ret": 116,
-  "total": 464
+  "ret": 125,
+  "total": 473
  }
 }
