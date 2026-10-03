@@ -210,11 +210,61 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
 .mini-cells .c.out{overflow:visible}
 .mini-cells .c.out span{transform:translate(42%,-46%) rotate(-10deg);color:var(--rouge);font-size:38px}
 @media (min-width:980px){
-  .screen[data-step="8"]{max-width:1080px}
+  .screen[data-step="10"]{max-width:1080px}
   .final-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:start}
   .final-r .h-kit{margin-top:0}
   .final-r .kit{grid-template-columns:1fr}
 }
+.readbox{background:var(--card);border:1.5px solid var(--grid-strong);padding:16px 18px;margin-bottom:22px}
+.readbox .rl{font-size:.8rem;color:var(--muted)}
+.readbox p.rt{font-family:var(--display);font-size:1.12rem;line-height:1.85;white-space:pre-wrap;margin-bottom:10px}
+.readbox p.rt:last-child{margin-bottom:0}
+.cq{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.cq .cqt{font-weight:600;margin-bottom:4px}
+.cq .cqh{font-size:.9rem;color:var(--muted);margin-bottom:10px}
+.cq .cqf{margin-top:12px}
+.cq .cqf label{display:block;font-size:.92rem;color:var(--green);margin-bottom:6px}
+.cq input[type=text],.beat input{width:100%;border:1.5px dashed var(--grid-strong);border-radius:12px;background:var(--card);padding:11px 14px;font-size:1rem}
+.cq input:focus,.beat input:focus{outline:none;border-style:solid;border-color:var(--ink)}
+.cq .ex,.beat .ex{font-size:.82rem;color:var(--muted);margin-top:5px}
+.demo{background:var(--card);border:1.5px solid var(--ink);padding:0 16px;margin-bottom:22px}
+.demo summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-weight:600;list-style:none}
+.demo summary::-webkit-details-marker{display:none}
+.demo summary::after{content:"+";margin-left:auto;font-family:var(--display);font-size:1.5rem;color:var(--rouge)}
+.demo[open] summary::after{content:"−"}
+.demo-b{padding-bottom:14px}
+.demo-b .dk{font-size:.88rem;color:var(--muted);margin-top:8px}
+.demo-b .ds{font-family:var(--display);font-size:1.12rem;line-height:1.8;border-left:3px solid var(--green);padding-left:10px}
+.demo-b .dn{font-size:.92rem;margin-top:12px;color:var(--green)}
+.bgroup{border:1.5px solid var(--grid-strong);background:var(--card);margin-bottom:18px}
+.bgroup.bkey{border-color:var(--rouge)}
+.bgh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 16px;border-bottom:1px solid var(--grid)}
+.bgh b{font-family:var(--display);font-weight:400;font-size:1.3rem}
+.bgh span{font-size:.82rem;color:var(--muted)}
+.bgh em{font-style:normal;font-size:.75rem;background:var(--rouge);color:var(--on-rouge);padding:1px 8px;margin-left:8px;vertical-align:3px}
+.beat{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 16px;border-bottom:1px solid var(--grid)}
+.beat:last-child{border-bottom:0}
+.beat .bn{font-family:var(--display);font-size:1.25rem;color:var(--muted);line-height:1.5}
+.beat.done .bn{color:var(--green)}
+.beat label{display:block;font-size:.97rem;margin-bottom:6px}
+.beat label small{color:var(--muted);font-size:.8rem;margin-left:6px}
+.beat .ex::before{content:"示范：";}
+.list-para{padding:12px 0;border-bottom:1px solid var(--grid)}
+.list-para:last-child{border-bottom:0}
+.list-para .ph{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between}
+.list-para .ph b{font-family:var(--display);font-weight:400;font-size:1.15rem;color:var(--ink)}
+.list-para.bkey .ph b{color:var(--rouge)}
+.list-para ol{margin:6px 0 0;padding-left:1.6em}
+.list-para li{font-family:var(--display);font-size:1.05rem;line-height:1.75;margin:2px 0}
+.list-para li::marker{color:var(--muted);font-family:var(--body);font-size:.85rem}
+.sheet-more{margin-top:14px}
+.sheet-more summary{cursor:pointer;min-height:48px;display:flex;align-items:center;color:var(--muted);font-size:.95rem}
+.howto{background:var(--card);border:1.5px solid var(--ink);padding:18px 20px;margin-bottom:8px}
+.howto h3{font-family:var(--display);font-weight:400;font-size:1.25rem;margin:0 0 8px}
+.howto ol,.howto ul{padding-left:1.3em;margin-bottom:16px}
+.howto ul{margin-bottom:0}
+.howto li{font-size:.96rem;margin-bottom:6px}
+.howto b{font-weight:600}
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 20px calc(10px + env(safe-area-inset-bottom,0px))}
 .nav-in{max-width:1120px;margin:0 auto;display:flex;gap:12px;align-items:center}
@@ -228,6 +278,8 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
 
 @media (max-width:360px){body{font-size:17px}.top-in,.stage,.nav{padding-left:14px;padding-right:14px}.pc{width:26px;height:26px;font-size:.9rem}.mark span{display:none}}
 @media (max-width:420px){.step-txt{display:none}}
+@media (max-width:540px){.mark span{display:none}.pc{width:27px;height:27px;font-size:.92rem}}
+@media (max-width:360px){.pc{width:24px;height:24px;font-size:.82rem}}
 @media print{.top,.nav,.actions,.transfer,.toast{display:none!important}body{background:#fff}}
 </style>
 </head>
@@ -251,8 +303,8 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
       <div class="leap">美</div>
     </div>
     <p class="lead">美，不一定待在格子里。</p>
-    <p class="small">点点按钮，10 分钟想清楚这篇写什么。几乎不用打字，想多写的地方也可以自己填。</p>
-    <div class="promise"><div><strong>7</strong>步</div><div><strong>7</strong>招写作方法</div><div><strong>1</strong>份你自己的提纲</div></div>
+    <p class="small">前面点按钮想方向，后面自己写几个关键词把它拆细。15 分钟想完整，下笔就不卡。</p>
+    <div class="promise"><div><strong>9</strong>步</div><div><strong>9</strong>招写作方法</div><div><strong>1</strong>份能直接照着写的句子清单</div></div>
   </section>
 
   <section class="screen" data-step="1" hidden aria-labelledby="h1">
@@ -328,27 +380,60 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
   </section>
 
   <section class="screen" data-step="7" hidden aria-labelledby="h7">
-    <h2 class="q" id="h7">最后，自己查三件事</h2>
+    <h2 class="q" id="h7">连起来读一遍，通不通？</h2>
+    <p class="sub">按钮拼出来的句子，常常前后对不上。读不通的地方，下笔时一定会卡住。</p>
+    <div class="readbox" id="readBox"></div>
+    <div id="cohere"></div>
+  </section>
+
+  <section class="screen" data-step="8" hidden aria-labelledby="h8b">
+    <h2 class="q" id="h8b">把每一段拆成几拍</h2>
+    <p class="sub">每拍只记几个关键词，不用写成句子。写作文时，一拍变成一两句话。灰色的"示范"是别人的故事，看它怎么拆，别照抄。</p>
+    <details class="demo"><summary>先看示范：关键词怎么变成句子</summary>
+      <div class="demo-b"><p class="dk">关键词：外婆拿起碗 → 拇指摸缺口 → 停住</p><p class="ds">外婆把碗端起来，拇指在那个缺口上来回摸了两下，忽然停住了。</p>
+      <p class="dk">关键词："这是你五岁那年摔的"</p><p class="ds">"这是你五岁那年摔的。"她没抬头，声音很轻。</p>
+      <p class="dn">看出来了吗？关键词管"写什么"，句子只是把它说完整，再加一点点动作或声音。</p></div>
+    </details>
+    <div id="beats"></div>
+  </section>
+
+  <section class="screen" data-step="9" hidden aria-labelledby="h9">
+    <h2 class="q" id="h9">最后，自己查三件事</h2>
     <p class="sub">哪项是"还没有"，就回去补一下。</p>
     <div id="checks"></div>
   </section>
 
-  <section class="screen" data-step="8" hidden aria-labelledby="h8">
-    <h2 class="sr" id="h8">你的提纲</h2>
+  <section class="screen" data-step="10" hidden aria-labelledby="h10">
+    <h2 class="sr" id="h10">你的提纲和句子清单</h2>
     <div class="final-head">
       <div class="done-seal" id="doneSeal" aria-hidden="true">成</div>
-      <div><p class="done-time" id="doneTime"></p><p class="sub" style="margin:0">照着提纲写，每段回答绿色的问题，45 分钟内写完。</p></div>
+      <div><p class="done-time" id="doneTime"></p><p class="sub" style="margin:0">照着句子清单写：一拍变成一两句话。先写"那一刻"。</p></div>
     </div>
     <div class="final-grid">
     <div class="final-l">
-    <div class="sheet final" id="finalSheet"></div>
+    <div class="sheet final" id="beatSheet"></div>
+    <details class="sheet-more"><summary>看四段提纲</summary><div class="sheet final" id="finalSheet"></div></details>
     <div class="actions">
-      <button class="btn primary" type="button" id="copyBtn" style="flex:0 1 auto">复制提纲</button>
+      <button class="btn primary" type="button" id="copyBtn" style="flex:0 1 auto">复制句子清单</button>
       <button class="btn" type="button" id="restartBtn">重新开始</button>
     </div>
     </div>
     <div class="final-r">
-    <h3 class="h-kit">今天你用了这 7 招</h3>
+    <div class="howto">
+      <h3>怎么写</h3>
+      <ol>
+        <li><b>先写"那一刻"。</b>细节最多、最有把握，写出来以后，其他段就顺了。</li>
+        <li><b>再写"第一眼"，然后开头，最后结尾。</b></li>
+        <li><b>一段 10 分钟左右，写完先不回头改。</b>整篇写完再统一看一遍。</li>
+      </ol>
+      <h3>每写完一段，问自己</h3>
+      <ul>
+        <li>有没有一个看得见的动作？</li>
+        <li>有没有一句原话，或者一个具体的颜色、声音？</li>
+        <li>有没有把"很美、很感动"换成了细节？</li>
+      </ul>
+    </div>
+    <h3 class="h-kit">今天你用了这 9 招</h3>
     <p class="sub" style="margin:0">以后不管遇到什么题，都按这个顺序走一遍。</p>
     <ol class="kit" id="kit"></ol>
     <details class="transfer"><summary>换一道题试试：《这里也有乐趣》</summary><ol id="transfer"></ol></details>
@@ -375,9 +460,10 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
 (() => {
   'use strict';
   const KEY = 'bujuyige_v2';
-  const TOTAL = 7;
+  const TOTAL = 9; const FINAL = 10;
   const $ = id => document.getElementById(id);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
 
   const PAIRS = [
     { a:'公园里的樱花开得整整齐齐，粉成一片，真美。', b:'楼下修车师傅满手油污，修好车时手上那一下利落，也很美。', right:'b',
@@ -427,7 +513,9 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
     4:['抑','先抑后扬','先写你嫌弃它、看不上它，再写你怎么改变了看法。前面压得越低，后面越有力量。','写人、写物、写成长，都可以用。'],
     5:['慢','慢镜头','只抓一个瞬间，把它放慢：一双手、一句原话、一道痕迹。一个真实的细节，胜过十个形容词。','以后每篇作文，至少要有一个慢镜头。'],
     6:['收','结尾三句话','原来……（看法变了），……藏在……（道理在哪），从那以后我……（我变了）。最后再扣一次题目。','大部分记叙文的结尾，都能这样收。'],
-    7:['查','交前三查','有没有一件具体的事？有没有扣住题目里的关键词？有没有一个让你转变的瞬间？','每篇作文写完，都查这三件事。']
+    7:['通','连起来读一遍','列完提纲先从头读一遍：主角是不是同一个？那一刻是不是只发生了一件事？读不通的地方，写的时候一定会卡住。','以后每次列完提纲，都先读一遍再动笔。'],
+    8:['拆','拆节拍','一段话拆成四五拍，每拍只记几个关键词。写的时候一拍变成一两句话，就不会对着空白发呆。','这是从"会想"到"会写"的桥，任何作文都能用。'],
+    9:['查','交前三查','有没有一件具体的事？有没有扣住题目里的关键词？有没有一个让你转变的瞬间？','每篇作文写完，都查这三件事。']
   };
   const TRANSFER = [
     ['圈题眼','关键词是"也"。说明这里一般被认为没意思。'],
@@ -444,6 +532,7 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
   let s = blank();
   try { const raw = localStorage.getItem(KEY); if (raw) s = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+  if (!s.v4) { if (s.last>=7) { s.last=7; s.finishedAt=null; } if (s.step>=7) s.step=0; s.v4=1; save(); }
 
   const isP = () => s.cat==='一个人';
   const pron = () => isP() ? '他' : '它';
@@ -566,6 +655,8 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
   /* ---------- draft text ---------- */
   const join = arr => arr.length>1 ? arr.slice(0,-1).join('、')+'，又'+arr[arr.length-1] : (arr[0]||'');
   const G = '……';
+  const focusName = () => (s.cnt==='many' && (s.focus||'').trim()) ? s.focus.trim() : '';
+  const subj = () => focusName() || v('item') || pron();
   function paras(){
     const std=v('standards').join('、');
     const first=v('first'), det=v('details');
@@ -574,26 +665,27 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
     let p2 = '';
     if (v('item')) {
       p2 = v('item') + (v('trait')?'，'+v('trait'):'') + '。';
+      if (focusName()) p2 += `我最想写的，是其中的${focusName()}。`;
       if (first.length) p2 += `第一次注意到${pron()}时，我${join(first)}` + (v('react')?`，${v('react')}`:'') + '。';
       if (note('subjectNote')) p2 += '\n' + note('subjectNote');
       if (note('firstNote')) p2 += '\n' + note('firstNote');
     }
     let p3 = '';
     if (v('time')||v('event')) {
-      p3 = [v('time'),v('event')].filter(Boolean).join('，') + '。';
-      if (det.length) p3 += `我注意到了${det.join('和')}。`;
+      p3 = [v('time'), (s.coh==='no' && (s.eventFix||'').trim()) ? s.eventFix.trim() : v('event')].filter(Boolean).join('，') + '。';
+      if (det.length) p3 += `我注意到了${det.map(d=>(s.detailAns&&(s.detailAns[d]||'').trim())?`${d}：${s.detailAns[d].trim()}`:d).join('；')}。`;
       if (v('feel')) p3 += `那一刻，我${v('feel')}。`;
       if (note('momentNote')) p3 += '\n' + note('momentNote');
     }
     let p4 = '';
     if (v('b1')&&v('b2')) p4 += `原来，美不一定是${v('b1')}的，${v('b2')}也可以很美。`;
-    if (v('hide')) p4 += `${pron()}的美，藏在${v('hide')}。`;
+    if (v('hide')) p4 += `${focusName()||pron()}的美，藏在${v('hide')}。`;
     if (v('after')) p4 += `从那以后，我${v('after')}。`;
     if (note('insightNote')) p4 += '\n' + note('insightNote');
     return [
       { h:'开头', len:'约 100 字', text:p1, ghost:'第 2 步会写在这里', tip:'你为什么会这样想？举一个你觉得"标准的美"的例子。', step:2 },
       { h:'第一眼', len:'约 150 字', text:p2, ghost:'第 3、4 步会写在这里', tip:`${pron()}具体是什么样子？和"${std||'标准的美'}"差在哪？`, step:[3,4] },
-      { h:'那一刻', len:'约 250 字', text:p3, ghost:'第 5 步会写在这里', tip:det.map(d=>DETAILS[d]).join(' ')||'那一刻你看到、听到了什么？', step:5 },
+      { h:'那一刻', len:'约 250 字', text:p3, ghost:'第 5 步会写在这里', tip:det.map(d=>DETAILS[d]).join(' ')||'那一刻你看到、听到了什么？', step:[5,7] },
       { h:'结尾', len:'约 100 字', text:p4, ghost:'第 6 步会写在这里', tip:'最后一句试着用上"不拘一格"。', step:6 }
     ];
   }
@@ -632,16 +724,127 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
     sec.insertBefore(d, sec.querySelector('.method'));
   }
 
+  /* ---------- 通：连起来读 ---------- */
+  function buildCohere(){
+    const P=paras(); const rb=$('readBox'); rb.innerHTML='';
+    [[1,'第一眼'],[2,'那一刻']].forEach(([i,h])=>{ rb.appendChild(el('div','rl',h)); rb.appendChild(el('p','rt',P[i].text||'……')); });
+    const box=$('cohere'); box.innerHTML='';
+    // Q1 主角
+    const q1=el('div','cq'); q1.append(el('p','cqt','1. 你的主角是"一个"，还是"一堆、好几个"？'), el('p','cqh','慢镜头只能对准一个。写一堆，就哪个都写不细。'));
+    q1.appendChild(ynRow('cnt',[['one','就一个'],['many','一堆 / 好几个']]));
+    if (s.cnt==='many') q1.appendChild(field('focus','那就聚焦到其中一个。是哪一个？','比如：那堆碗里，缺口最大的那只'));
+    box.appendChild(q1);
+    // Q2 一件事
+    const q2=el('div','cq'); q2.append(el('p','cqt','2. 读上面的"那一刻"：是不是只发生了一件事，前后对得上？'), el('p','cqh','检查办法：看有没有两件事挤在一起，或者互相打架，比如"差点被扔掉"又"不见了"。'));
+    q2.appendChild(ynRow('coh',[['ok','读得通'],['no','好像不通 / 有两件事']]));
+    if (s.coh==='no') q2.appendChild(field('eventFix','用一句话说：那一刻到底发生了什么？只写一件事。','比如：外婆要把旧碗都收进纸箱'));
+    box.appendChild(q2);
+    // Q3 细节说具体
+    const det=v('details');
+    if (det.length){
+      const q3=el('div','cq'); q3.append(el('p','cqt','3. 你选的细节，具体是什么样？'), el('p','cqh','"一种颜色"不算细节，"洗得发白的粉色"才算。几个字就够。'));
+      s.detailAns=s.detailAns||{};
+      det.forEach(d=>{ const f=el('div','cqf'); const id='da-'+d; const lb=el('label',null,`${d}：${DETAILS[d]}`); lb.htmlFor=id;
+        const inp=el('input'); inp.type='text'; inp.id=id; inp.value=s.detailAns[d]||''; inp.placeholder='几个字就行';
+        inp.addEventListener('input',()=>{ s.detailAns[d]=inp.value; save(); refreshRead(); updateNav(); });
+        f.append(lb,inp); q3.appendChild(f); });
+      box.appendChild(q3);
+    }
+  }
+  function refreshRead(){ const P=paras(); const ps=$('readBox').querySelectorAll('p.rt'); if(ps[0]) ps[0].textContent=P[1].text||'……'; if(ps[1]) ps[1].textContent=P[2].text||'……'; renderSheet($('draftSheet'),false); }
+  function ynRow(key,opts){
+    const r=el('div','yn'); r.setAttribute('role','group');
+    opts.forEach(([val,l])=>{ const b=el('button',null,l); b.type='button'; b.setAttribute('aria-pressed',s[key]===val?'true':'false');
+      b.onclick=()=>{ s[key]=val; save(); buildCohere(); refreshLight(); }; r.appendChild(b); });
+    return r;
+  }
+  function field(key,label,ph){
+    const f=el('div','cqf'); const id='f-'+key; const lb=el('label',null,label); lb.htmlFor=id;
+    const inp=el('input'); inp.type='text'; inp.id=id; inp.value=s[key]||''; inp.placeholder=ph;
+    inp.addEventListener('input',()=>{ s[key]=inp.value; save(); refreshRead(); updateNav(); });
+    f.append(lb,inp); return f;
+  }
+
+  /* ---------- 拆：节拍 ---------- */
+  function beatDefs(){
+    const std=v('standards').join('、')||'整齐';
+    const dets=v('details');
+    const detPre = dets.map(d=>(s.detailAns&&(s.detailAns[d]||'').trim())||'').filter(Boolean).join('，');
+    const endPre = (v('b1')&&v('b2')) ? `原来美不一定是${v('b1')}的，${v('b2')}也可以很美` : '';
+    return [
+      { h:'开头', len:100, beats:[
+        {k:'o1', q:`你心里"${std}"的美，是在哪里见过的？`, ex:'家具店里的样板间'},
+        {k:'o2', q:'那个"标准的美"具体长什么样？说一个画面', ex:'床单一条褶都没有，枕头排成一排'},
+        {k:'o3', q:'可你身边，偏偏有个正好相反的什么？', ex:'我家碗柜里那只缺口碗', pre:v('item')}
+      ]},
+      { h:'第一眼', len:150, beats:[
+        {k:'f1', q:`${subj()}是什么样子？说两个具体的地方（数量、颜色、摆法）`, ex:'碗沿有个黄豆大的缺口，釉色发黄'},
+        {k:'f2', q:`它哪里不"${std}"？`, ex:'和新买的白瓷碗摆在一起，像个老人', pre:v('trait')},
+        {k:'f3', q:'当时谁说过它不好？原话是什么？没人说，就写你自己怎么想', ex:'我说："这碗该扔了吧。"'},
+        {k:'f4', q:'你当时做了什么？', ex:'吃饭时故意挑别的碗', pre:v('react')}
+      ]},
+      { h:'那一刻', len:250, key:true, beats:[
+        {k:'m1', q:'那天在哪里，是什么情况？', ex:'周末大扫除，厨房', pre:s.coh==='ok'?v('time'):''},
+        {k:'m2', q:'那一刻发生了什么？只写一件事', ex:'外婆要把旧碗都收进纸箱', pre:(s.coh==='no'&&(s.eventFix||'').trim())?s.eventFix.trim():''},
+        {k:'m3', q:'慢镜头：把一个动作拆成两三个小动作，用箭头连起来', ex:'外婆拿起碗 → 拇指摸缺口 → 停住'},
+        {k:'m4', q:`你注意到的细节${dets.length?'（'+dets.join('、')+'）':''}，具体什么样？`, ex:'缺口被磨得发亮', pre:detPre},
+        {k:'m5', q:'有没有一句原话，或者你心里冒出的一句话？', ex:'"这是你五岁那年摔的。"'},
+        {k:'m6', q:'你的反应：做了什么动作？', ex:'我伸手把碗接了过来', pre:v('feel')?('我'+v('feel')):''}
+      ]},
+      { h:'结尾', len:100, beats:[
+        {k:'e1', q:'现在你怎么看它？用"原来"开头', ex:'原来美不一定是新的', pre:endPre},
+        {k:'e2', q:`它的美，具体藏在${subj()}的哪里？`, ex:'藏在那道磨亮的缺口里'},
+        {k:'e3', q:'从那以后，你做了什么不一样的事？写一个动作', ex:'我每次吃饭都挑那只碗', pre:v('after')?('我'+v('after')):''},
+        {k:'e4', q:'最后一句，怎么用上"不拘一格"？', ex:'美，本来就不拘一格', opt:true}
+      ]}
+    ];
+  }
+  function buildBeats(){
+    s.beats=s.beats||{};
+    const defs=beatDefs();
+    defs.forEach(g=>g.beats.forEach(b=>{ if(s.beats[b.k]===undefined && b.pre) s.beats[b.k]=b.pre; }));
+    save();
+    const box=$('beats'); box.innerHTML='';
+    defs.forEach(g=>{
+      const gr=el('div','bgroup'+(g.key?' bkey':''));
+      const h=el('div','bgh'); const hb=el('b',null,g.h); if(g.key) hb.appendChild(el('em',null,'先写这段'));
+      h.append(hb, el('span',null,`约 ${g.len} 字 · ${g.beats.length} 拍`)); gr.appendChild(h);
+      g.beats.forEach((b,i)=>{
+        const row=el('div','beat'+((s.beats[b.k]||'').trim()?' done':''));
+        const n=el('span','bn',String(i+1)); n.setAttribute('aria-hidden','true');
+        const body=el('div'); const id='b-'+b.k;
+        const lb=el('label',null,b.q); lb.htmlFor=id; if(b.opt) lb.appendChild(el('small',null,'可不填'));
+        const inp=el('input'); inp.type='text'; inp.id=id; inp.value=s.beats[b.k]||''; inp.placeholder='几个关键词';
+        inp.addEventListener('input',()=>{ s.beats[b.k]=inp.value; row.classList.toggle('done',!!inp.value.trim()); save(); updateNav(); });
+        body.append(lb,inp,el('p','ex',b.ex)); row.append(n,body); gr.appendChild(row);
+      });
+      box.appendChild(gr);
+    });
+  }
+  function beatsLeft(){ s.beats=s.beats||{}; return beatDefs().flatMap(g=>g.beats).filter(b=>!b.opt && !(s.beats[b.k]||'').trim()).length; }
+  function renderBeatSheet(){
+    const el0=$('beatSheet'); el0.innerHTML='';
+    const head=el('div','sheet-h'); const row=el('div','mini-cells'); row.setAttribute('role','img'); row.setAttribute('aria-label','不拘一格的美');
+    [...'不拘一格的美'].forEach((ch,i)=>{ const c=el('div','c'+(i===5?' out':'')); c.appendChild(el('span',null,ch)); row.appendChild(c); });
+    head.append(row, el('span',null,'句子清单：一行变成一两句话')); el0.appendChild(head);
+    beatDefs().forEach(g=>{
+      const d=el('div','list-para'+(g.key?' bkey':'')); const ph=el('div','ph'); ph.append(el('b',null,g.h+(g.key?'（先写）':'')), el('span',null,`约 ${g.len} 字`));
+      const ol=el('ol'); g.beats.forEach(b=>{ const t=(s.beats&&s.beats[b.k]||'').trim(); if(t) ol.appendChild(el('li',null,t)); });
+      d.append(ph,ol); el0.appendChild(d);
+    });
+  }
+
   /* ---------- outline & copy ---------- */
   function buildFinal(){
-    renderSheet($('finalSheet'), true);
+    renderSheet($('finalSheet'), true); renderBeatSheet();
     const mins = s.startedAt ? Math.max(1,Math.round(((s.finishedAt||Date.now())-s.startedAt)/60000)) : 0;
     $('doneTime').textContent = mins ? `想清楚了，用了 ${mins} 分钟。` : '想清楚了。';
     const seal=$('doneSeal'); seal.classList.remove('play'); void seal.offsetWidth; seal.classList.add('play');
   }
   $('copyBtn').onclick=async()=>{
-    const txt='不拘一格的美 · 提纲\n\n'+paras().map(p=>`【${p.h}】（${p.len}）\n${p.text||G}\n写的时候想：${p.tip}`).join('\n\n')
-      +'\n\n写作七招\n'+Object.values(METHODS).map(([,n,b],i)=>`${i+1}. ${n}：${b}`).join('\n');
+    const list='不拘一格的美 · 句子清单（一行变成一两句话，先写"那一刻"）\n\n'+beatDefs().map(g=>`【${g.h}】（约 ${g.len} 字）\n`+g.beats.map(b=>(s.beats&&s.beats[b.k]||'').trim()).filter(Boolean).map((t,i)=>`${i+1}. ${t}`).join('\n')).join('\n\n');
+    const txt=list+'\n\n——\n四段提纲\n\n'+paras().map(p=>`【${p.h}】（${p.len}）\n${p.text||G}`).join('\n\n')
+      +'\n\n写作九招\n'+Object.values(METHODS).map(([,n,b],i)=>`${i+1}. ${n}：${b}`).join('\n');
     try { await navigator.clipboard.writeText(txt); toast('已复制，可以发给爸爸'); }
     catch(e){ const ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');toast('已复制');}catch(_){toast('复制没成功，截个图也行');} ta.remove(); }
   };
@@ -653,7 +856,7 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
 
   /* ---------- refresh ---------- */
   function refreshLight(){
-    if (s.step>=2 && s.step<=7) renderSheet($('draftSheet'), false);
+    if (s.step>=2 && s.step<=9) renderSheet($('draftSheet'), false);
     renderInlineDraft();
     updateNav();
   }
@@ -685,15 +888,24 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
       case 4: return !filled('first')?'点一下你当时的想法':'';
       case 5: return !filled('time')?'点一下是什么时候':!filled('event')?'点一下发生了什么':!filled('details')?'点一下你注意到了什么':!filled('feel')?'点一下那一刻的感受':'';
       case 6: return filled('b1')&&filled('b2')&&filled('hide')?'':'前三行各点一个';
-      case 7: return Object.keys(s.checks).length===CHECKS.length?'':'三项都回答一下';
+      case 7: {
+        if(!s.cnt) return '先回答第 1 题';
+        if(s.cnt==='many' && !(s.focus||'').trim()) return '写下你要聚焦的那一个';
+        if(!s.coh) return '读一读"那一刻"，回答第 2 题';
+        if(s.coh==='no' && !(s.eventFix||'').trim()) return '用一句话写下那一刻发生了什么';
+        const miss=v('details').filter(d=>!(s.detailAns&&(s.detailAns[d]||'').trim()));
+        return miss.length?`把"${miss[0]}"写具体`:'';
+      }
+      case 8: { const n=beatsLeft(); return n?`还有 ${n} 拍没填，几个关键词就行`:''; }
+      case 9: return Object.keys(s.checks).length===CHECKS.length?'':'三项都回答一下';
       default: return '';
     }
   }
   function updateNav(){
     const msg=need();
     $('prevBtn').hidden = s.step===0;
-    $('nextBtn').hidden = s.step===8;
-    $('nextBtn').textContent = s.step===0 ? (s.last>1?'接着上次':'开始') : s.step===7 ? '生成我的提纲' : '下一步';
+    $('nextBtn').hidden = s.step===FINAL;
+    $('nextBtn').textContent = s.step===0 ? (s.last>1?'接着上次':'开始') : s.step===9 ? '生成句子清单' : '下一步';
     $('nextBtn').disabled = !!msg;
     $('need').textContent = msg;
   }
@@ -701,18 +913,18 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
     const c=$('cells'); c.innerHTML=''; c.classList.toggle('off', s.step===0);
     for(let i=1;i<=TOTAL;i++){
       const d=document.createElement('span');
-      const done = s.step===8 || i<s.step;
+      const done = s.step===FINAL || i<s.step;
       d.className='pc'+(done?' done':'')+(i===s.step?' now':'');
       d.textContent = done ? METHODS[i][0] : '';
       c.appendChild(d);
     }
-    c.setAttribute('aria-label', s.step===0?'还没开始':s.step===8?'7 步全部完成':`第 ${s.step} 步，共 ${TOTAL} 步`);
-    $('stepTxt').textContent = s.step===0 ? '' : s.step===8 ? '完成' : `第 ${s.step} 步，共 ${TOTAL} 步`;
+    c.setAttribute('aria-label', s.step===0?'还没开始':s.step===FINAL?'9 步全部完成':`第 ${s.step} 步，共 ${TOTAL} 步`);
+    $('stepTxt').textContent = s.step===0 ? '' : s.step===FINAL ? '完成' : `第 ${s.step} 步，共 ${TOTAL} 步`;
   }
   function go(n){
     const dir = n>=s.step ? 'fwd' : 'back';
     s.step=n; if(n>0) s.last=n; save();
-    $('stage').classList.toggle('with-draft', n>=2 && n<=7);
+    $('stage').classList.toggle('with-draft', n>=2 && n<=9);
     document.querySelectorAll('.screen').forEach(sec=>{
       const on=+sec.dataset.step===n; sec.hidden=!on;
       sec.classList.remove('fwd','back');
@@ -720,8 +932,10 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
     });
     if(n===0){ const h=$('hero'); h.classList.remove('play'); void h.offsetWidth; h.classList.add('play'); }
     if(n===1) buildPairs();
-    if(n===7) buildChecks();
-    if(n===8){ if(!s.finishedAt){ s.finishedAt=Date.now(); save(); } buildFinal(); }
+    if(n===7) buildCohere();
+    if(n===8) buildBeats();
+    if(n===9) buildChecks();
+    if(n===FINAL){ if(!s.finishedAt){ s.finishedAt=Date.now(); save(); } buildFinal(); }
     refresh(); renderProgress(); updateNav();
     window.scrollTo({top:0, behavior: reduce?'auto':'instant'});
     if (n>0){ const h=document.querySelector(`.screen[data-step="${n}"] h2`); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } }
