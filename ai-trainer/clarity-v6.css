@@ -1,0 +1,53 @@
+/* A reading rhythm for background, definitions, demonstration and application. */
+.v6-background{margin:26px 0 30px;padding:0 0 0 20px;border-left:3px solid var(--accent,#315c4a)}
+.v6-background h3,.v6-background h2{margin-top:0}
+.v6-background p:last-child{margin-bottom:0}
+.v6-definitions{margin:16px 0 32px}
+.v6-definitions>div{display:grid;grid-template-columns:minmax(110px,.32fr) minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid #dce1da}
+.v6-definitions>div:last-child{border-bottom:1px solid #dce1da}
+.v6-definitions dt{font-weight:650;color:#284d40;line-height:1.7;overflow-wrap:anywhere}
+.v6-definitions dd{margin:0;color:#35453e;line-height:1.9;overflow-wrap:anywhere}
+.v6-worked{margin:32px 0;padding:26px 28px;background:#f3f5ef;border:1px solid #d9dfd5;border-radius:12px}
+.v6-caption{display:block;margin:0 0 10px;color:#51644f;font-size:12px;font-weight:600;line-height:1.7;letter-spacing:.05em}
+.v6-worked h3{margin:0 0 18px!important;font-size:22px!important;line-height:1.55}
+.v6-given{padding-bottom:20px;border-bottom:1px solid #d6ddcf}
+.v6-walkthrough{counter-reset:walk;list-style:none!important;margin:20px 0!important;padding:0!important}
+.v6-walkthrough>li{counter-increment:walk;position:relative;margin:0;padding:15px 0 15px 39px;line-height:1.95}
+.v6-walkthrough>li+li{border-top:1px solid #dde2d7}
+.v6-walkthrough>li:before{content:counter(walk,decimal-leading-zero);position:absolute;left:0;top:19px;color:#476c55;font:600 12px/1.8 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.v6-meaning{padding-top:20px;border-top:1px solid #cbd5c4}
+.v6-meaning h4{font-size:14px;margin:0 0 8px;color:#284d40}
+.v6-meaning p{margin-bottom:0!important}
+.v6-prereqs{padding:22px 4px 0;margin-top:22px;border-top:1px solid #dce1da}
+.v6-prereqs h3{font-size:13px;margin:0 0 8px}
+.v6-prereqs p{font-size:12px;line-height:1.85;color:#5c675f}
+.v6-prereqs a{display:block;margin:10px 0;font-size:12px;line-height:1.8}
+.v6-code-reading{margin:32px 0}
+.v6-code-reading>p{font-size:15px}
+.v6-run-guide{border-top:1px solid #dce1da;margin-top:30px;padding-top:24px}
+.v6-case-reading>p,.v6-case-reading li,.v6-code-guide>p,.v6-lesson>section p{line-height:1.95}
+.v6-recovery{padding:0 0 0 18px;border-left:2px solid #a38961;margin:26px 0}
+.v6-recovery h3{margin-top:0}
+.v6-exercise-entry{margin-top:36px!important}
+.v6-progress-card{margin:24px 0}
+.v6-progress-card h2{margin-top:8px}
+.v6-saved-question h2{font-size:20px}
+.v6-answer-reading h3{margin-top:0}
+.v6-answer-text{font-weight:600;color:#284d40}
+.v6-optional{margin-top:30px}
+.v6-code-guide .code-guide-sample{white-space:pre-wrap;overflow-wrap:anywhere}
+.v6-lesson .code-guide-sample{white-space:pre-wrap;overflow-wrap:anywhere}
+.v6-case-reading code,.v6-code-guide code{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .v6-worked{padding:23px 20px;margin:27px 0}
+ .v6-worked h3{font-size:20px!important}
+ .v6-background{padding-left:16px;margin:24px 0}
+ .v6-definitions>div{grid-template-columns:1fr;gap:4px;padding:14px 0}
+ .v6-definitions dt{font-size:14px}
+ .v6-prereqs{padding-top:14px;margin-top:12px}
+ .v6-prereqs p{margin:6px 0}
+ .v6-prereqs a{display:inline-block;margin:5px 12px 5px 0}
+ .v6-walkthrough>li{padding-left:30px}
+ .v6-case-reading .v5-contract{margin:24px 0}
+}
+@media(max-width:380px){.v6-worked{padding:20px 16px}.v6-walkthrough>li{padding-left:27px}.v6-worked h3{font-size:19px!important}}

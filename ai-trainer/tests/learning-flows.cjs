@@ -23,15 +23,17 @@ function harness(data={},settings={}){
  assert.equal(r('NAV.length'),5);assert.equal(r('STAGE_IDS.length'),26);assert.equal(r('new Set(STAGE_IDS).size'),26);
  assert(r('Object.entries(PREREQUISITES).every(([id,ls])=>ls.every(x=>STAGE_IDS.indexOf(x)<STAGE_IDS.indexOf(id)))'));
  assert.equal(new Set(original.questions.map(q=>q.id)).size,2260);
- // v5: each small lesson has a concrete example and its own three-question destination.
+ // Every section teaches context and definitions before a complete worked example.
  assert.equal(r('Object.keys(CLARITY_GUIDES).length'),26);
  for(const l of original.lessons){
   assert.equal(r(`CLARITY_GUIDES[${JSON.stringify(l.id)}].length`),4);
   for(let i=0;i<4;i++){
+   const guide=r(`CLARITY_GUIDES[${JSON.stringify(l.id)}][${i}]`);
+   assert(guide.background.length>30);assert(guide.terms.length>=3);assert.equal(guide.example.steps.length,3);
    const h=a.visit('#section-check/'+l.id+'.'+i);
    assert.equal((h.match(/data-action="st-section-submit"/g)||[]).length,3);
    assert(h.includes('回看本节'));
-   if(i<3)assert(h.includes('学习下一小节'));else assert(h.includes('进入本章整合练习'));
+   if(i<3)assert(h.includes('学习下一小节'));else assert(h.includes('查看章节进度'));
   }
  }
  a.visit('#section-check/python.0');
@@ -45,11 +47,31 @@ function harness(data={},settings={}){
  assert(a.els.main.innerHTML.includes('本节三题已完成'));
  const miniReload=harness(a.data);miniReload.visit('#section-check/python.0');
  assert.equal(miniReload.run('v5SectionStatus("python",0).answered'),3);
+ // A small drill counts immediately; the chapter entry queues only the nine missing items.
+ a.run('startChapter("python")');a.flush();
+ assert.equal(r('S.chapters.python.ids.length'),9);
+ assert(r('S.chapters.python.ids.every(id=>!v5SectionIds("python",0).includes(id))'));
+ assert.equal(r('chapterStatus("python").answered'),3);
+ for(let i=0;i<9;i++){
+  for(const key of r('Q.get(S.chapters.python.ids[S.chapters.python.index]).answer'))r('selectChapter(S.chapters.python.ids[S.chapters.python.index],'+JSON.stringify(key)+')');
+  r('submitChapter()');if(i<8)r('moveChapter(1)');
+ }
+ r('finishChapter()');a.flush();assert(r('chapterStatus("python").complete'));
+ assert.equal(r('chapterStatus("python").answered'),12);
+ assert(a.visit('#lesson-drill/python').includes('本章练习已完成'));
+ assert(!a.els.main.innerHTML.includes('data-action="chapter-start"'));
+ const doneMini=a.visit('#section-check/python.0');assert(!doneMini.includes('data-action="st-section-submit"'));
+ const sharedReload=harness(a.data);sharedReload.visit('#chapter-result/python');assert(sharedReload.run('chapterStatus("python").complete'));
+ // Latest wrong resubmission remains visible without erasing completion or re-queuing correct items.
+ r('recordAnswer(Q.get("C-python-01"),[Q.get("C-python-01").options.find(o=>!Q.get("C-python-01").answer.includes(o.key)).key]);save()');
+ r('startChapter("python","wrong")');a.flush();assert.equal(r('S.chapters.python.ids.length'),1);assert.equal(r('S.chapters.python.ids[0]'),'C-python-01');
+ r('S.chapters.python.selections["C-python-01"]=[...Q.get("C-python-01").answer];submitChapter();finishChapter()');a.flush();assert.equal(r('chapterStatus("python").correct'),12);
  for(const id of r('Object.keys(TASK_GUIDES)')){
   assert(a.visit('#case/'+id+'/prepare').includes('输入材料'));
   for(let i=0;i<5;i++){
    const h=a.visit('#case/'+id+'/step-'+i);
    assert(h.includes('应该看到什么'));assert(h.includes('结果不一致'));
+   assert(h.includes('这一步为什么要做'));assert(h.includes('这个结果说明什么'));
    assert(h.includes('data-check="v5_step_'+id+'_'+i+'"'));
   }
   assert(a.visit('#case/'+id+'/verify').includes('自查分'));
@@ -66,14 +88,16 @@ function harness(data={},settings={}){
  for(const p of original.practicals.filter(p=>!p.guide)){
   for(const v of ['prepare','step-0','verify','reference'])assert(!a.visit('#case/'+p.id+'/'+v).includes('任务不存在'));
  }
+ for(const p of original.practicals){const h=a.visit('#case/'+p.id+'/step-0');assert(h.includes('已给出完整过程'));}
  a.visit('#section-check/unknown.9');assert.equal(r('U.view'),'learn');
  for(const q of original.questions){assert(original.lessons.some(l=>l.id===q.lesson));assert.equal(new Set(q.options.map(o=>o.key)).size,q.options.length);if(q.answer)for(const key of q.answer)assert(q.options.some(o=>o.key===key));}
- for(const l of original.lessons){for(let i=0;i<4;i++){const h=a.visit('#section/'+l.id+'.'+i);assert.equal((h.match(/class="knowledge-part"/g)||[]).length,1);assert(h.includes('id="knowledge-'+i+'"'));assert.equal(original.questions.filter(q=>q.source==='chapter'&&q.lesson===l.id&&q.section===i).length,3);}for(const v of ['lesson','lesson-drill','lesson-reference','chapter','chapter-result'])a.visit('#'+v+'/'+l.id);}
+ for(const l of original.lessons){for(let i=0;i<4;i++){const h=a.visit('#section/'+l.id+'.'+i);assert.equal((h.match(/class="knowledge-part v6-lesson"/g)||[]).length,1);assert(h.includes('id="knowledge-'+i+'"'));assert(h.indexOf('先了解这件事')<h.indexOf('这里的几个词'));assert(h.indexOf('这里的几个词')<h.indexOf('跟着看一遍'));assert(!h.includes('先自己想'));assert.equal(original.questions.filter(q=>q.source==='chapter'&&q.lesson===l.id&&q.section===i).length,3);}for(const v of ['lesson','lesson-drill','lesson-reference','chapter','chapter-result'])a.visit('#'+v+'/'+l.id);}
  for(const p of original.practicals){a.visit('#case/'+p.id);if(p.guide)await a.click('case-tab',p.id?'materials':'guide');}
  for(const id of r('CODE_GUIDES.map(m=>m.id)'))a.visit('#code-guide/'+id);
  for(const v of ['home','learn','train-hub','code-guide','practice','completion','exam','practical','practical/tasks','practical/exam','notebook','resources','resources/sources','resources/rules','resources/backup','outline','lab','lab/glossary','search/分组','repair-run','repair-result'])a.visit('#'+v);
  // Reading position survives tab changes, navigation, reload and progress import.
- a.visit('#section/python.2');a.visit('#lesson-drill/python');assert.equal(r('U.lessonPart'),2);a.visit('#home');await a.click('course-continue');assert.equal(r('U.id'),'python');assert.equal(r('U.lessonPart'),2);
+ a.visit('#section/frame.2');a.visit('#lesson-drill/frame');assert.equal(r('U.lessonPart'),2);a.visit('#home');await a.click('course-continue');assert.equal(r('U.id'),'frame');assert.equal(r('U.lessonPart'),2);
+ r('S.reading.python=2;save()');
  const b=harness(a.data);b.visit('#lesson/python');assert.equal(b.run('U.lessonPart'),2);
  // Each submitted code attempt is judged independently from historic completion.
  a.visit('#code-guide/syntax');assert((await a.code('0:2')).includes('这一空写对了'));
@@ -82,6 +106,10 @@ function harness(data={},settings={}){
  // All 26 fixed chapter sets can submit, finish, review and advance.
  for(const l of original.lessons){r(`startChapter(${JSON.stringify(l.id)},'restart')`);a.flush();for(let i=0;i<12;i++){const keys=r('Q.get(S.chapters[U.id].ids[S.chapters[U.id].index]).answer');for(const key of keys)r('selectChapter(S.chapters[U.id].ids[S.chapters[U.id].index],'+JSON.stringify(key)+')');r('submitChapter()');if(i<11)r('moveChapter(1)');}r('finishChapter()');a.flush();assert.equal(r('chapterStatus(U.id).best'),12);assert(r('chapterStatus(U.id).complete'));}
  assert.equal(r('completedChapters()'),26);
+ // Old backups that contain chapter history without answer-map entries still count once.
+ const historyOnly=harness(JSON.parse(JSON.stringify(a.data)));historyOnly.run('S.answers={};save()');
+ assert.equal(historyOnly.run('completedChapters()'),26);
+ historyOnly.run('startChapter("map")');historyOnly.flush();assert.equal(historyOnly.run('U.view'),'chapter-result');
  // Original score is 100, blanks zero, and partial multiple choice is zero for that item.
  r("startExam('original')");a.flush();assert.equal(r('S.activeExam.ids.length'),190);assert.equal(r('gradeExam(S.activeExam).total'),100);assert.equal(r('gradeExam(S.activeExam).score'),0);
  r('for(const id of S.activeExam.ids)S.activeExam.answers[id]=[...Q.get(id).answer]');assert.equal(r('gradeExam(S.activeExam).score'),100);
@@ -102,8 +130,8 @@ function harness(data={},settings={}){
  const d=harness({}, {failCodeWrites:true});d.run("codeState.drafts.syntax='0:2';codeSave();save()");assert.equal(d.els.storageWarning.hidden,false);
  // Experiment tabs keep shareable URLs; filters use the intended question source.
  await a.click('lab-tab','scale');assert.equal(a.context.location.hash,'#lab/scale');assert.equal(r('U.labTab'),'scale');await a.click('st-bank','corrected');assert.equal(r('filteredQuestions().length'),44);assert.equal(r('U.view'),'practice');
- for(const h of [a,b,c,d])assert.deepEqual(h.errors,[]);
+ for(const h of [a,b,c,d,sharedReload,historyOnly])assert.deepEqual(h.errors,[]);
  if(process.env.AUDIT_GUIDES_OUTPUT)fs.writeFileSync(process.env.AUDIT_GUIDES_OUTPUT,r('JSON.stringify(CODE_GUIDES)'));
  if(process.env.AUDIT_RENDER_OUTPUT)fs.writeFileSync(process.env.AUDIT_RENDER_OUTPUT,JSON.stringify(rendered));
- console.log(JSON.stringify({pagesRendered:checks,chaptersCompleted:26,questionRecords:2260,grading:'passed',readingResume:'passed',independentCodeFeedback:'passed',reloadAndDeadline:'passed',backupCompatibility:'passed',storageFailureNotice:'passed',runtimeErrors:0},null,2));
+ console.log(JSON.stringify({pagesRendered:checks,chaptersCompleted:26,questionRecords:2260,beginnerSections:104,practicalExplanations:40,sharedProgress:'passed',missingOnlyQueue:'passed',optionalWrongReview:'passed',legacyChapterFallback:'passed',grading:'passed',readingResume:'passed',independentCodeFeedback:'passed',reloadAndDeadline:'passed',backupCompatibility:'passed',storageFailureNotice:'passed',runtimeErrors:0},null,2));
 })().catch(e=>{console.error(e);process.exitCode=1;});

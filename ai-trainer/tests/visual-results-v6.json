@@ -1,0 +1,91 @@
+{
+  "version": "6.0-background-20261003",
+  "fixture": "tests/layout-preview.html",
+  "checks": [
+    {
+      "route": "#case/1.1.1/step-2",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "route": "#case/1.1.1/step-2",
+      "viewport": 360,
+      "documentWidth": 360,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "route": "#case/1.1.2/step-0",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "route": "#code-guide/syntax",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [
+        {
+          "type": "v5-detail v6-optional",
+          "padding": "0px",
+          "bodyPadding": "18px 16px"
+        }
+      ]
+    },
+    {
+      "route": "#section/python.1",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "route": "#section/python.1",
+      "viewport": 360,
+      "documentWidth": 360,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "route": "#section/python.1",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "route": "#case/1.1.1/prepare",
+      "viewport": 753,
+      "documentWidth": 753,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "route": "#case/1.1.1/step-2",
+      "viewport": 1265,
+      "documentWidth": 1265,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "route": "#case/1.1.2/step-0",
+      "viewport": 360,
+      "documentWidth": 360,
+      "overflow": [],
+      "insets": []
+    }
+  ],
+  "interactions": [
+    "Existing submitted answer retained",
+    "Submit remaining two section questions",
+    "Chapter progress shows 3/12",
+    "Only nine unsubmitted questions queued",
+    "Uploaded final candidate preserves shared progress"
+  ],
+  "applicationConsoleErrors": [],
+  "excludedExtensionErrors": 49
+}
