@@ -15,7 +15,7 @@
 
 新增一篇
   1. 在对应题型的 items 里加一条，slug 用拼音，定下来就别改（改了就是改线上 URL）
-  2. 跑本脚本，它会检查字数、段数、slug 重复
+  2. 跑本脚本，它会检查字数（600-700）、段数、slug 重复、引号是不是“”
   3. 跑 python3 .claude/skills/human-writing/scripts/check_prose.py 查正文（名家原文除外）
 
 页面不用标题字体子集，标题走 Google Fonts 的 ZCOOL XiaoWei，跟其他作文页一致，
@@ -32,6 +32,7 @@ DATA = os.path.join(ROOT, "data", "fanwen.json")
 OUT = os.path.join(ROOT, "zuowen", "fanwen")
 NUMS = "①②③④"
 MIN_CHARS = 600
+MAX_CHARS = 700   # 题目要求“600字左右”，超过 700 就不算左右了
 
 e = lambda s: html.escape(s, quote=False)
 ea = lambda s: html.escape(s, quote=True)
@@ -59,6 +60,10 @@ def check(data):
                 n = chars(it["paras"])
                 if n < MIN_CHARS:
                     errs.append(f"《{it['title']}》只有 {n} 字，不到 {MIN_CHARS}")
+                if n > MAX_CHARS:
+                    errs.append(f"《{it['title']}》有 {n} 字，超过 {MAX_CHARS}，不像“600字左右”")
+                if "「" in "".join(p["text"] for p in it["paras"]):
+                    errs.append(f"《{it['title']}》用了「」，中考按国家标点规范用“”")
                 for k in ("eye", "eyeNote", "material", "beats", "steal", "try", "hook"):
                     if not it.get(k):
                         errs.append(f"《{it['title']}》缺 {k}")

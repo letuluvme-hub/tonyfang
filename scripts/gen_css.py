@@ -53,6 +53,17 @@ LEGACY = [
 # 缘由见 scripts/gen_demo.py 开头「不外链字体」那句。
 SELF_CONTAINED = {"demo/index.html"}
 
+# 自带整套样式、不注入共享块的页面（前缀匹配，目录以 / 结尾）
+OWN_STYLESHEET = (
+    "daoyou/study/index.html",
+    "zuowen/",          # 作文：题型地图、引导页、手册、范文逐篇讲（gen_fanwen.py 生成）
+    "wuli/",            # 物理有迹
+    "yuwen/",           # 语文古诗文
+    "huaxue/",
+    "ai-trainer/",
+    "cv/",
+)
+
 # 原来外链的桌面样式表，规则已并入 base.css
 LEGACY_LINK = '<link rel="stylesheet" href="/assets/desktop.css">\n'
 
@@ -105,8 +116,11 @@ def main():
                 ".design-home-app", ".design-daoyou"} & set(p.parts)
     )
 
-    # The standalone study attachment owns its entire stylesheet.
-    files = [p for p in files if p.relative_to(ROOT).as_posix() != "daoyou/study/index.html"]
+    # 这些页面自带整套样式（自己的 :root、版心和配色），从来没注入过共享块。
+    # 注入进去会被全站 token 和 base.css 覆盖，字体外链也会被 LEGACY_LINK 清掉。
+    # 2026-10-03 跑 gen_practice.py 连带本脚本，一次改坏了下面二十多个页面，
+    # 所以按目录挡掉。新加一个自带样式的页面或目录，记得登记在这里。
+    files = [p for p in files if not p.relative_to(ROOT).as_posix().startswith(OWN_STYLESHEET)]
 
     report = []
     written = skipped = 0

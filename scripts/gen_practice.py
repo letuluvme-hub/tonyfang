@@ -1276,6 +1276,29 @@ def build_block(subjects, items):
 
 INDEX_OUT = os.path.join(OUT_DIR, "index.html")
 
+
+# lianxi/index.html 里有别处手工插进来的块（八年级语文学习入口，见
+# docs/shiju-deployment.md），本脚本整页重写时会把它冲掉。重写前从旧文件里
+# 取出来，插回 h1 后面。2026-10-03 跑本脚本时漏掉过一次，入口在线下消失了。
+HAND_BLOCKS = ("shiju-entry",)
+
+
+def keep_hand_blocks(path, html_text):
+    try:
+        old = open(path, encoding="utf-8").read()
+    except FileNotFoundError:
+        return html_text
+    for name in HAND_BLOCKS:
+        m = re.search(r"<!-- %s:start -->.*?<!-- %s:end -->\n*" % (name, name), old, re.S)
+        if not m or ("<!-- %s:start -->" % name) in html_text:
+            continue
+        h1 = html_text.find("</h1>")
+        if h1 < 0:
+            sys.exit("lianxi/index.html 找不到 </h1>，手工块 %s 没处放" % name)
+        cut = h1 + len("</h1>\n")
+        html_text = html_text[:cut] + m.group(0) + html_text[cut:]
+    return html_text
+
 INDEX_HEAD = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -1516,7 +1539,7 @@ def main():
 
     for it in items:
         write(os.path.join(OUT_DIR, it["slug"] + ".html"), render(it, subjects, items))
-    write(INDEX_OUT, build_lianxi_index(subjects, items))
+    write(INDEX_OUT, keep_hand_blocks(INDEX_OUT, build_lianxi_index(subjects, items)))
     print("已生成 %d 个练习页，外加 /lianxi/ 首页" % len(items))
 
     touched, missing_cards = write_blog_cards(items)
