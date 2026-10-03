@@ -359,19 +359,19 @@
   "2026-10-03": {
    "answer_reveal": 1,
    "blog_click": 1,
-   "pv": 39,
-   "scroll_50": 6,
-   "scroll_90": 5,
+   "pv": 42,
+   "scroll_50": 7,
+   "scroll_90": 6,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 307,
+  "d": 309,
   "m": 166
  },
- "lastPoll": 1791027705,
+ "lastPoll": 1791038993,
  "pages": {
-  "/": 283,
+  "/": 285,
   "/about": 5,
   "/blog/": 20,
   "/blog/chemistry-practice-basics": 1,
@@ -454,7 +454,7 @@
   "/math/": 6,
   "/math/diagnostic/": 1,
   "/math/functions/": 2,
-  "/math/radicals/": 1,
+  "/math/radicals/": 2,
   "/math/review/": 1,
   "/math/similarity/": 1,
   "/math/statistics/": 1,
@@ -469,18 +469,18 @@
   "bing.com": 5,
   "chatgpt.com": 3,
   "cn.bing.com": 31,
-  "fangtuo.top": 167,
+  "fangtuo.top": 168,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "TAjjNUmRLcRY"
+  "lCxQDewna0Zz"
  ],
  "sources": {
   "ai:ChatGPT": 3,
-  "direct": 488,
-  "internal": 167,
+  "direct": 490,
+  "internal": 168,
   "search:Bing": 38,
   "search:Google": 1,
   "social:微信": 29,
@@ -492,9 +492,9 @@
   "blog_click": 45,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 738,
-  "scroll_50": 160,
-  "scroll_90": 99,
+  "pv": 741,
+  "scroll_50": 161,
+  "scroll_90": 100,
   "service_click": 14,
   "share_click": 1,
   "tts_play": 5,
@@ -502,10 +502,10 @@
   "wechat_view": 110,
   "word_tap": 3
  },
- "updatedAt": "2026-10-03 19:44",
+ "updatedAt": "2026-10-04 00:26",
  "visits": {
   "new": 348,
-  "ret": 125,
-  "total": 473
+  "ret": 127,
+  "total": 475
  }
 }
