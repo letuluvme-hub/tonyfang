@@ -1,11 +1,18 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>学习页布局验收</title><style>body{font:15px/1.6 system-ui;margin:18px;background:#ecefea;color:#183435}label{margin-right:14px}select,button{font:inherit;padding:9px}iframe{display:block;height:900px;border:1px solid #bbb;background:white;margin-top:14px}pre{white-space:pre-wrap;max-width:950px}nav{display:flex;gap:10px;flex-wrap:wrap}</style></head><body>
 <h1>学习页布局验收</h1><nav><label>显示宽度 <select id="width"><option>320</option><option selected>375</option><option>768</option><option>1280</option></select></label><label>页面 <select id="route"><option value="home">学习起点</option><option value="learn">理论目录</option><option value="section/python.1">Python 小节</option><option value="section-check/python.1">本节三题</option><option value="code-guide/syntax">编程带练</option><option value="practical">实操目录</option><option value="case/1.1.1/prepare">任务准备</option><option value="case/1.1.1/step-2">操作步骤</option><option value="case/1.1.1/verify">交付检查</option><option value="case/1.1.2/step-0">原题拆解</option><option value="setup">环境准备</option><option value="resources/backup">进度备份</option></select></label><button id="check">检查页面宽度</button></nav>
+<p><label>加载本地页面 <input id="source" type="file" accept=".html,text/html"></label><button id="expand">展开所有说明</button><button id="collapse">收起所有说明</button></p>
 <pre id="result" role="status">选择页面后检查。</pre><iframe id="page" title="学习页预览" style="width:375px" src="../index.html#home"></iframe>
 <script>
 const frame=document.getElementById('page');
+let sourceURL='../index.html';
 document.getElementById('width').onchange=e=>frame.style.width=e.target.value+'px';
-document.getElementById('route').onchange=e=>frame.src='../index.html#'+e.target.value;
+document.getElementById('route').insertAdjacentHTML('afterbegin','<option value="section/map.1">截图中的解释与表格</option>');
+document.getElementById('route').onchange=e=>frame.src=sourceURL+'#'+e.target.value;
+document.getElementById('source').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(sourceURL.startsWith('blob:'))URL.revokeObjectURL(sourceURL);sourceURL=URL.createObjectURL(new Blob([await file.text()],{type:'text/html'}));frame.src=sourceURL+'#'+document.getElementById('route').value;};
+document.getElementById('expand').onclick=()=>frame.contentDocument.querySelectorAll('main details').forEach(d=>d.open=true);
+document.getElementById('collapse').onclick=()=>frame.contentDocument.querySelectorAll('main details').forEach(d=>d.open=false);
+frame.onload=()=>document.getElementById('result').textContent='页面已载入。';
 document.getElementById('check').onclick=()=>{
 const d=frame.contentDocument,w=d.documentElement.clientWidth;
 const bad=[...d.querySelectorAll('body *')].filter(el=>{
@@ -13,6 +20,7 @@ const r=el.getBoundingClientRect();if(r.width===0||r.right<=w+1||r.left>=w)retur
 let parent=el.parentElement;while(parent&&parent!==d.body){const s=frame.contentWindow.getComputedStyle(parent);if(['auto','scroll','hidden'].includes(s.overflowX)&&parent.getBoundingClientRect().right<=w+1)return false;parent=parent.parentElement;}
 return true;
 }).map(el=>el.tagName+'.'+el.className).slice(0,20);
-document.getElementById('result').textContent=JSON.stringify({viewport:w,documentWidth:d.documentElement.scrollWidth,overflow:bad},null,2);
+const insets=[...d.querySelectorAll('.v5-detail[open],.v5-terms[open]')].map(el=>({type:el.className,padding:frame.contentWindow.getComputedStyle(el).padding,bodyPadding:el.querySelector('.v51-detail-body')?frame.contentWindow.getComputedStyle(el.querySelector('.v51-detail-body')).padding:null}));
+document.getElementById('result').textContent=JSON.stringify({route:frame.contentWindow.location.hash,viewport:w,documentWidth:d.documentElement.scrollWidth,overflow:bad,insets},null,2);
 };
 </script></body></html>
