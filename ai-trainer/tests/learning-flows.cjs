@@ -23,6 +23,50 @@ function harness(data={},settings={}){
  assert.equal(r('NAV.length'),5);assert.equal(r('STAGE_IDS.length'),26);assert.equal(r('new Set(STAGE_IDS).size'),26);
  assert(r('Object.entries(PREREQUISITES).every(([id,ls])=>ls.every(x=>STAGE_IDS.indexOf(x)<STAGE_IDS.indexOf(id)))'));
  assert.equal(new Set(original.questions.map(q=>q.id)).size,2260);
+ // v5: each small lesson has a concrete example and its own three-question destination.
+ assert.equal(r('Object.keys(CLARITY_GUIDES).length'),26);
+ for(const l of original.lessons){
+  assert.equal(r(`CLARITY_GUIDES[${JSON.stringify(l.id)}].length`),4);
+  for(let i=0;i<4;i++){
+   const h=a.visit('#section-check/'+l.id+'.'+i);
+   assert.equal((h.match(/data-action="st-section-submit"/g)||[]).length,3);
+   assert(h.includes('回看本节'));
+   if(i<3)assert(h.includes('学习下一小节'));else assert(h.includes('进入本章整合练习'));
+  }
+ }
+ a.visit('#section-check/python.0');
+ assert.equal(r('v5SectionStatus("python",0).answered'),0);
+ for(const id of r('v5SectionIds("python",0)')){
+  for(const key of r(`Q.get(${JSON.stringify(id)}).answer`))await a.click('st-section-select',id,key);
+  await a.click('st-section-submit',id);
+ }
+ assert.equal(r('v5SectionStatus("python",0).correct'),3);
+ assert.equal(r('chapterStatus("python").complete'),false); // Small drills must not claim a full chapter completion.
+ assert(a.els.main.innerHTML.includes('本节三题已完成'));
+ const miniReload=harness(a.data);miniReload.visit('#section-check/python.0');
+ assert.equal(miniReload.run('v5SectionStatus("python",0).answered'),3);
+ for(const id of r('Object.keys(TASK_GUIDES)')){
+  assert(a.visit('#case/'+id+'/prepare').includes('输入材料'));
+  for(let i=0;i<5;i++){
+   const h=a.visit('#case/'+id+'/step-'+i);
+   assert(h.includes('应该看到什么'));assert(h.includes('结果不一致'));
+   assert(h.includes('data-check="v5_step_'+id+'_'+i+'"'));
+  }
+  assert(a.visit('#case/'+id+'/verify').includes('自查分'));
+  assert(a.visit('#case/'+id+'/reference').includes('原题完整任务单'));
+ }
+ a.visit('#case/1.1.1/step-2');
+ for(const fn of a.events.change)fn({target:{dataset:{check:'v5_step_1.1.1_2'},checked:true}});
+ for(const fn of a.events.input)fn({target:{dataset:{note:'v5_result_1.1.1_2'},value:'BMI24归入超重组'}});
+ const taskReload=harness(a.data);const reloaded=taskReload.visit('#case/1.1.1/step-2');
+ assert.equal(taskReload.run('U.caseTab'),'step-2');
+ assert(taskReload.run('S.checks["v5_step_1.1.1_2"]'));
+ assert(reloaded.includes('BMI24归入超重组'));
+ assert(a.visit('#setup').includes('.venv\\Scripts\\python.exe'));
+ for(const p of original.practicals.filter(p=>!p.guide)){
+  for(const v of ['prepare','step-0','verify','reference'])assert(!a.visit('#case/'+p.id+'/'+v).includes('任务不存在'));
+ }
+ a.visit('#section-check/unknown.9');assert.equal(r('U.view'),'learn');
  for(const q of original.questions){assert(original.lessons.some(l=>l.id===q.lesson));assert.equal(new Set(q.options.map(o=>o.key)).size,q.options.length);if(q.answer)for(const key of q.answer)assert(q.options.some(o=>o.key===key));}
  for(const l of original.lessons){for(let i=0;i<4;i++){const h=a.visit('#section/'+l.id+'.'+i);assert.equal((h.match(/class="knowledge-part"/g)||[]).length,1);assert(h.includes('id="knowledge-'+i+'"'));assert.equal(original.questions.filter(q=>q.source==='chapter'&&q.lesson===l.id&&q.section===i).length,3);}for(const v of ['lesson','lesson-drill','lesson-reference','chapter','chapter-result'])a.visit('#'+v+'/'+l.id);}
  for(const p of original.practicals){a.visit('#case/'+p.id);if(p.guide)await a.click('case-tab',p.id?'materials':'guide');}
