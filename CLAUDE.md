@@ -65,6 +65,9 @@ python3 scripts/gen_blog.py        # 连带 sitemap
 # 参禅公案（data/chan.json）
 python3 scripts/gen_chan.py        # 连带 css
 
+# 作文范文（data/fanwen.json）
+python3 scripts/gen_fanwen.py      # 生成 /zuowen/fanwen/ 目录页和每篇一页，自带字数、段数、slug 检查
+
 # 样式（assets/*.css）
 python3 scripts/gen_css.py
 
@@ -172,6 +175,7 @@ git push origin <功能分支>:claude/tonyfang-top-deployment-j1ogbk
 | 战力模型 `assets/power.js` / 权重系数 | `python3 scripts/gen_math.py`（重算 `assets/power-table.js`）后跟 `gen_kanban.py`、`gen_css.py` |
 | 博客 `data/posts.json` | `python3 scripts/gen_blog.py`（连带 sitemap） |
 | 参禅公案 `data/chan.json` | `python3 scripts/gen_chan.py`（连带 css；页面不进 sitemap） |
+| 作文范文 `data/fanwen.json` | `python3 scripts/gen_fanwen.py`（页面不进 sitemap；slug 定了别改，改了就是改线上 URL） |
 | 只改固定页面 | `python3 scripts/gen_sitemap.py` |
 | 样式 `assets/*.css` | `python3 scripts/gen_css.py` |
 | 后端 `functions/` | `npx wrangler pages dev . --compatibility-date=2026-08-20` 起本地跑一遍，`node` 直接测 `functions/_plan.js` 的纯逻辑 |

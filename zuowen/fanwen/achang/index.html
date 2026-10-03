@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171F" media="(prefers-color-scheme: dark)">
+<title>《阿长与《山海经》》片段精读 · 发现转变型</title>
+<meta name="description" content="鲁迅《阿长与《山海经》》片段，对照发现转变型的结构条逐段讲，先把保姆写得讨人嫌，一句“三哼经”把她扬起来。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>:root{
+  --bg:#F5F6F2;--card:#FFFFFF;--ink:#1E2A45;--muted:#5D6678;--line:#D4DAD4;
+  --grid:#B9D3C6;--grid-strong:#6FA58B;--soft:#E9EEE9;
+  --yellow:#E9B824;--rouge:#B8323F;--green:#2D7560;--on-ink:#FFFFFF;--on-rouge:#FFFFFF;
+  --display:"ZCOOL XiaoWei","Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --body:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}}
+:root[data-theme="dark"]{--bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.85;-webkit-text-size-adjust:100%;
+  background-image:linear-gradient(color-mix(in srgb,var(--grid) 40%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--grid) 40%,transparent) 1px,transparent 1px);
+  background-size:36px 36px;background-position:-1px -1px;background-attachment:fixed;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2,h3,p,ol,ul,dl{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top-in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;min-height:58px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.05rem;white-space:nowrap;text-decoration:none}
+.mark .cm{width:28px;height:28px;border:1.5px solid var(--grid-strong);display:grid;place-items:center}
+.mark .cm b{font-weight:400;color:var(--rouge);transform:translate(4px,-5px) rotate(-8deg)}
+.chipnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px)}
+.chipnav::-webkit-scrollbar{display:none}
+.chipnav a{font-size:.84rem;text-decoration:none;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
+.writing-links{max-width:980px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px}
+.writing-links a{display:flex;align-items:center;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.85rem;line-height:1.35;text-decoration:none;white-space:nowrap}
+.writing-links a[aria-current="page"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:0 20px 80px}
+.narrow{max-width:740px;margin:0 auto}
+footer{max-width:740px;margin:0 auto;padding:20px;color:var(--muted);font-size:.85rem;text-align:center}
+.kicker{font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,7.4vw,46px);line-height:1.25;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,5.6vw,32px);line-height:1.3}
+h3{font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.4}
+.tag{display:inline-block;font-size:.74rem;line-height:1.7;padding:0 7px;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
+.tag.real{background:var(--rouge);color:var(--on-rouge)}
+.tag.classic{background:var(--ink);color:var(--on-ink)}
+.tag.drill{border:1px solid var(--grid-strong);color:var(--muted);line-height:1.5}
+.note{border-left:4px solid var(--yellow);background:var(--card);padding:12px 16px;margin:14px 0;font-size:.95rem}
+.note b{display:block;font-size:.8rem;letter-spacing:.1em;color:var(--muted)}
+.method{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--ink);padding:14px 16px;margin:16px 0}
+.seal{width:44px;height:44px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.4rem;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px var(--rouge),inset 0 0 0 4.5px var(--on-rouge)}
+.method b{font-family:var(--display);font-weight:400;font-size:1.15rem;display:block}
+.method p{font-size:.96rem}
+.flowbar{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--grid-strong);background:var(--card)}
+.flowbar li{padding:6px 4px;text-align:center;font-size:.82rem;line-height:1.4;border-right:1px solid var(--grid);color:var(--muted)}
+.flowbar li:last-child{border-right:0}
+.flowbar li b{display:block;font-weight:400;font-family:var(--display);font-size:1rem;color:var(--ink)}
+.flowbar li.k{background:var(--rouge);color:var(--on-rouge)}
+.flowbar li.k b{color:var(--on-rouge)}
+@media (max-width:360px){body{font-size:17px}.top-in,main,.writing-links{padding-left:14px;padding-right:14px}.flowbar li{font-size:.74rem;padding:6px 2px}}
+@media print{.top,.writing-links,.toggle,.pager{display:none!important}body{background:#fff;font-size:12pt}}
+.crumb{font-size:.85rem;color:var(--muted);padding:22px 0 0}
+.crumb a{color:var(--muted)}
+.head{padding:14px 0 18px}
+.head h1{margin:8px 0 4px}
+.head .hook{color:var(--muted);font-size:.98rem}
+.head .kicker{display:block;margin-top:6px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.93rem;line-height:1.7;margin:4px 0 18px;background:var(--card);border:1.5px solid var(--grid-strong);padding:12px 14px}
+.meta dt{color:var(--muted);white-space:nowrap}
+.meta dd{margin:0}
+.meta .sig{color:var(--rouge);font-weight:600;margin-right:8px}
+.prompt{font-size:.9rem;color:var(--ink)}
+.paper{background:var(--card);border:1.5px solid var(--grid-strong);padding:6px 20px 14px;margin-top:16px}
+.para{padding:12px 0;border-top:1px dashed var(--grid)}
+.para:first-child{border-top:0}
+.para .seg{font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.para.k .seg{color:var(--rouge);font-weight:600}
+.para .seg .tag{margin-left:6px;background:var(--rouge);color:var(--on-rouge)}
+.para .txt{text-indent:2em;font-size:1.05rem;line-height:2}
+.para.k .txt{background:color-mix(in srgb,var(--rouge) 6%,var(--card));box-shadow:-10px 0 0 color-mix(in srgb,var(--rouge) 6%,var(--card)),10px 0 0 color-mix(in srgb,var(--rouge) 6%,var(--card))}
+.pz{margin-top:8px;border-left:4px solid var(--yellow);background:var(--soft);padding:9px 12px;font-size:.93rem;line-height:1.75}
+.pz b,.try b{display:block;font-size:.78rem;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.bare .pz,.bare .beats{display:none}
+.beats{margin:18px 0 4px}
+.beats .bh{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.beats ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:bt}
+.beats li{counter-increment:bt;font-size:.86rem;line-height:1.4;padding:4px 10px 4px 4px;border:1.5px solid var(--rouge);color:var(--rouge);background:var(--card);display:flex;align-items:center;gap:6px}
+.beats li::before{content:counter(bt);width:18px;height:18px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-size:.72rem;line-height:1;flex:0 0 auto}
+.try{border:1.5px dashed var(--green);padding:12px 16px;margin-top:14px;background:var(--card)}
+.try p{font-size:.95rem}
+.plabel{font-size:.82rem;color:var(--rouge);font-weight:600;margin:16px 0 4px}
+.orig{margin:0;padding:12px 16px;border-left:3px solid var(--ink);background:var(--card);font-family:var(--display);font-size:1.04rem;line-height:2}
+.orig p{text-indent:2em}
+.orig p+p{margin-top:4px}
+.src{font-size:.8rem;color:var(--muted);margin-top:8px}
+h2.h{font-size:1.3rem;margin:26px 0 10px}
+.map{display:grid;grid-template-columns:auto 1fr;border:1.5px solid var(--grid-strong);background:var(--card)}
+.map dt,.map dd{margin:0;padding:10px 12px;border-bottom:1px solid var(--grid);font-size:.94rem;line-height:1.75}
+.map dt{font-family:var(--display);white-space:nowrap;border-right:1px solid var(--grid)}
+.map dt.k{color:var(--rouge)}
+.map dt:last-of-type,.map dd:last-of-type{border-bottom:0}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pager a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1.5px solid var(--grid-strong);padding:12px 14px;text-decoration:none;min-height:64px}
+.pager a small{color:var(--muted);font-size:.8rem}
+.pager a span{font-family:var(--display);font-size:1.05rem;line-height:1.4}
+.pager a.next{text-align:right}
+.pager .back{grid-column:1/-1;text-align:center;align-items:center;justify-content:center;flex-direction:row;min-height:48px}
+.toggle{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;border:1.5px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.toggle[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+.toggle[hidden]{display:none}
+@media (max-width:360px){.paper{padding:4px 14px 12px}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="/zuowen/fanwen/"><span class="cm" aria-hidden="true"><b>范</b></span><span>范文逐篇讲</span></a>
+    <nav class="chipnav" aria-label="题型"></nav>
+  </div>
+</header>
+<nav class="writing-links" aria-label="作文工具">
+  <a href="/zuowen/">题型地图</a>
+  <a href="/zuowen/bujuyige/">不拘一格引导</a>
+  <a href="/zuowen/shouce/">写作手册</a>
+  <a href="/zuowen/fanwen/" aria-current="page">范文逐篇讲</a>
+</nav>
+<main><div class="narrow">
+<p class="crumb"><a href="../">范文逐篇讲</a> / <a href="../#s1">变 发现转变型</a></p>
+<div class="head"><span class="tag classic">名家片段</span> <span class="kicker">鲁迅 · 1926 年，收入《朝花夕拾》</span><h1>《阿长与《山海经》》</h1><p class="hook">先把保姆写得讨人嫌，一句“三哼经”把她扬起来</p></div>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>原来的看法</li><li><b>②</b>第一眼</li><li class="k"><b>③</b>那一刻</li><li><b>④</b>新的看法</li></ol>
+<p class="plabel">抑 · 原来的看法</p><blockquote class="orig"><p>虽然背地里说人长短不是好事情，但倘使要我说句真心话，我可只得说：我实在不大佩服她。最讨厌的是常喜欢切切察察，向人们低声絮说些什么事，还竖起第二个手指，在空中上下摇动，或者点着对手或自己的鼻尖。我的家里一有些小风波，不知怎的我总疑心和这“切切察察”有些关系。又不许我走动，拔一株草，翻一块石头，就说我顽皮，要告诉我的母亲去了。一到夏天，睡觉时她又伸开两脚两手，在床中间摆成一个“大”字，挤得我没有馀地翻身，久睡在一角的席子上，又已经烤得那么热。推她呢，不动；叫她呢，也不闻。</p></blockquote>
+<p class="plabel">扬 · 那一刻和新的看法</p><blockquote class="orig"><p>过了十多天，或者一个月罢，我还记得，是她告假回家以后的四五天，她穿着新的蓝布衫回来了，一见面，就将一包书递给我，高兴地说道：</p><p>“哥儿，有画儿的‘三哼经’，我给你买来了！”</p><p>我似乎遇着了一个霹雳，全体都震悚起来；赶紧去接过来，打开纸包，是四本小小的书，略略一翻，人面的兽，九头的蛇，……果然都在内。</p><p>这又使我发生新的敬意了，别人不肯做，或不能做的事，她却能够做成功。她确有伟大的神力。谋害隐鼠的怨恨，从此完全消灭了。</p></blockquote>
+<p class="src">原文据维基文库《阿長與〈山海經〉》，“著”统一改作“着”。鲁迅 1936 年去世，作品已进入公有领域。</p>
+<h2 class="h">对着结构条读</h2><dl class="map">
+<dt>原来的看法</dt><dd>鲁迅用了大半篇写长妈妈讨人嫌。切切察察，睡成一个“大”字，元旦逼他说“恭喜恭喜”，还踩死了他的隐鼠。每一件都有动作，“一条臂膊还搁在我的颈子上”这种句子，读的人自己就觉得热。抑写得这么足，后面一扬才有分量。</dd>
+<dt class="k">那一刻</dt><dd>她把书名说错了，说成“三哼经”。这个错很要紧。一个连书名都念不对的人，偏偏买回了家里识字的大人都没给他找的书。一句说错的原话，把人写活了。</dd>
+<dt class="k">慢镜头</dt><dd>“赶紧去接过来，打开纸包，是四本小小的书，略略一翻”。接、打开、翻，三个动作一个接一个，前面再垫一句“遇着了一个霹雳”写身体的反应。整个转变就落在这几秒钟里。</dd>
+<dt>新的看法</dt><dd>他给了转变的理由，“别人不肯做，或不能做的事，她却能够做成功”。考场作文的第四段也要这样，写清楚到底是哪一点让你改了看法。</dd>
+</dl>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>让人物说错一个字、做一件笨手笨脚的事。完美的人写不活，有毛病的人才像真的。</p></div></div>
+<div class="note"><b>注意</b>原文中间还有一次敬意（长毛的故事），后来又淡了，到《山海经》才彻底转过来。六百字的考场作文装不下两次转变，只写一次。</div>
+<nav class="pager" aria-label="上一篇和下一篇"><span></span><a class="next" href="../meixiangdao/"><small>下一篇 →</small><span>《没想到，真没想到》</span></a><a class="back" href="../#s1"><span>回到目录 · 变 发现转变型</span></a></nav>
+</div></main>
+<footer>范文逐篇讲 · 名家原文已进入公有领域</footer>
+</body>
+</html>

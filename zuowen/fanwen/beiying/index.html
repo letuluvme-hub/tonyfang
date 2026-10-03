@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171F" media="(prefers-color-scheme: dark)">
+<title>《背影》片段精读 · 情感关系型</title>
+<meta name="description" content="朱自清《背影》片段，对照情感关系型的结构条逐段讲，胖父亲爬月台，攀、缩、倾三个动作。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>:root{
+  --bg:#F5F6F2;--card:#FFFFFF;--ink:#1E2A45;--muted:#5D6678;--line:#D4DAD4;
+  --grid:#B9D3C6;--grid-strong:#6FA58B;--soft:#E9EEE9;
+  --yellow:#E9B824;--rouge:#B8323F;--green:#2D7560;--on-ink:#FFFFFF;--on-rouge:#FFFFFF;
+  --display:"ZCOOL XiaoWei","Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --body:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}}
+:root[data-theme="dark"]{--bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.85;-webkit-text-size-adjust:100%;
+  background-image:linear-gradient(color-mix(in srgb,var(--grid) 40%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--grid) 40%,transparent) 1px,transparent 1px);
+  background-size:36px 36px;background-position:-1px -1px;background-attachment:fixed;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2,h3,p,ol,ul,dl{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top-in{max-width:980px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;min-height:58px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.05rem;white-space:nowrap;text-decoration:none}
+.mark .cm{width:28px;height:28px;border:1.5px solid var(--grid-strong);display:grid;place-items:center}
+.mark .cm b{font-weight:400;color:var(--rouge);transform:translate(4px,-5px) rotate(-8deg)}
+.chipnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px)}
+.chipnav::-webkit-scrollbar{display:none}
+.chipnav a{font-size:.84rem;text-decoration:none;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
+.writing-links{max-width:980px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px}
+.writing-links a{display:flex;align-items:center;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.85rem;line-height:1.35;text-decoration:none;white-space:nowrap}
+.writing-links a[aria-current="page"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:0 20px 80px}
+.narrow{max-width:740px;margin:0 auto}
+footer{max-width:740px;margin:0 auto;padding:20px;color:var(--muted);font-size:.85rem;text-align:center}
+.kicker{font-size:.8rem;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,7.4vw,46px);line-height:1.25;text-wrap:balance}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,5.6vw,32px);line-height:1.3}
+h3{font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.4}
+.tag{display:inline-block;font-size:.74rem;line-height:1.7;padding:0 7px;letter-spacing:.02em;vertical-align:2px;white-space:nowrap}
+.tag.real{background:var(--rouge);color:var(--on-rouge)}
+.tag.classic{background:var(--ink);color:var(--on-ink)}
+.tag.drill{border:1px solid var(--grid-strong);color:var(--muted);line-height:1.5}
+.note{border-left:4px solid var(--yellow);background:var(--card);padding:12px 16px;margin:14px 0;font-size:.95rem}
+.note b{display:block;font-size:.8rem;letter-spacing:.1em;color:var(--muted)}
+.method{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--ink);padding:14px 16px;margin:16px 0}
+.seal{width:44px;height:44px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.4rem;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px var(--rouge),inset 0 0 0 4.5px var(--on-rouge)}
+.method b{font-family:var(--display);font-weight:400;font-size:1.15rem;display:block}
+.method p{font-size:.96rem}
+.flowbar{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--grid-strong);background:var(--card)}
+.flowbar li{padding:6px 4px;text-align:center;font-size:.82rem;line-height:1.4;border-right:1px solid var(--grid);color:var(--muted)}
+.flowbar li:last-child{border-right:0}
+.flowbar li b{display:block;font-weight:400;font-family:var(--display);font-size:1rem;color:var(--ink)}
+.flowbar li.k{background:var(--rouge);color:var(--on-rouge)}
+.flowbar li.k b{color:var(--on-rouge)}
+@media (max-width:360px){body{font-size:17px}.top-in,main,.writing-links{padding-left:14px;padding-right:14px}.flowbar li{font-size:.74rem;padding:6px 2px}}
+@media print{.top,.writing-links,.toggle,.pager{display:none!important}body{background:#fff;font-size:12pt}}
+.crumb{font-size:.85rem;color:var(--muted);padding:22px 0 0}
+.crumb a{color:var(--muted)}
+.head{padding:14px 0 18px}
+.head h1{margin:8px 0 4px}
+.head .hook{color:var(--muted);font-size:.98rem}
+.head .kicker{display:block;margin-top:6px}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:.93rem;line-height:1.7;margin:4px 0 18px;background:var(--card);border:1.5px solid var(--grid-strong);padding:12px 14px}
+.meta dt{color:var(--muted);white-space:nowrap}
+.meta dd{margin:0}
+.meta .sig{color:var(--rouge);font-weight:600;margin-right:8px}
+.prompt{font-size:.9rem;color:var(--ink)}
+.paper{background:var(--card);border:1.5px solid var(--grid-strong);padding:6px 20px 14px;margin-top:16px}
+.para{padding:12px 0;border-top:1px dashed var(--grid)}
+.para:first-child{border-top:0}
+.para .seg{font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.para.k .seg{color:var(--rouge);font-weight:600}
+.para .seg .tag{margin-left:6px;background:var(--rouge);color:var(--on-rouge)}
+.para .txt{text-indent:2em;font-size:1.05rem;line-height:2}
+.para.k .txt{background:color-mix(in srgb,var(--rouge) 6%,var(--card));box-shadow:-10px 0 0 color-mix(in srgb,var(--rouge) 6%,var(--card)),10px 0 0 color-mix(in srgb,var(--rouge) 6%,var(--card))}
+.pz{margin-top:8px;border-left:4px solid var(--yellow);background:var(--soft);padding:9px 12px;font-size:.93rem;line-height:1.75}
+.pz b,.try b{display:block;font-size:.78rem;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.bare .pz,.bare .beats{display:none}
+.beats{margin:18px 0 4px}
+.beats .bh{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.beats ol{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;counter-reset:bt}
+.beats li{counter-increment:bt;font-size:.86rem;line-height:1.4;padding:4px 10px 4px 4px;border:1.5px solid var(--rouge);color:var(--rouge);background:var(--card);display:flex;align-items:center;gap:6px}
+.beats li::before{content:counter(bt);width:18px;height:18px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-size:.72rem;line-height:1;flex:0 0 auto}
+.try{border:1.5px dashed var(--green);padding:12px 16px;margin-top:14px;background:var(--card)}
+.try p{font-size:.95rem}
+.plabel{font-size:.82rem;color:var(--rouge);font-weight:600;margin:16px 0 4px}
+.orig{margin:0;padding:12px 16px;border-left:3px solid var(--ink);background:var(--card);font-family:var(--display);font-size:1.04rem;line-height:2}
+.orig p{text-indent:2em}
+.orig p+p{margin-top:4px}
+.src{font-size:.8rem;color:var(--muted);margin-top:8px}
+h2.h{font-size:1.3rem;margin:26px 0 10px}
+.map{display:grid;grid-template-columns:auto 1fr;border:1.5px solid var(--grid-strong);background:var(--card)}
+.map dt,.map dd{margin:0;padding:10px 12px;border-bottom:1px solid var(--grid);font-size:.94rem;line-height:1.75}
+.map dt{font-family:var(--display);white-space:nowrap;border-right:1px solid var(--grid)}
+.map dt.k{color:var(--rouge)}
+.map dt:last-of-type,.map dd:last-of-type{border-bottom:0}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.pager a{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1.5px solid var(--grid-strong);padding:12px 14px;text-decoration:none;min-height:64px}
+.pager a small{color:var(--muted);font-size:.8rem}
+.pager a span{font-family:var(--display);font-size:1.05rem;line-height:1.4}
+.pager a.next{text-align:right}
+.pager .back{grid-column:1/-1;text-align:center;align-items:center;justify-content:center;flex-direction:row;min-height:48px}
+.toggle{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;border:1.5px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.toggle[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+.toggle[hidden]{display:none}
+@media (max-width:360px){.paper{padding:4px 14px 12px}}</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="/zuowen/fanwen/"><span class="cm" aria-hidden="true"><b>范</b></span><span>范文逐篇讲</span></a>
+    <nav class="chipnav" aria-label="题型"></nav>
+  </div>
+</header>
+<nav class="writing-links" aria-label="作文工具">
+  <a href="/zuowen/">题型地图</a>
+  <a href="/zuowen/bujuyige/">不拘一格引导</a>
+  <a href="/zuowen/shouce/">写作手册</a>
+  <a href="/zuowen/fanwen/" aria-current="page">范文逐篇讲</a>
+</nav>
+<main><div class="narrow">
+<p class="crumb"><a href="../">范文逐篇讲</a> / <a href="../#s3">情 情感关系型</a></p>
+<div class="head"><span class="tag classic">名家片段</span> <span class="kicker">朱自清 · 1925 年</span><h1>《背影》</h1><p class="hook">胖父亲爬月台，攀、缩、倾三个动作</p></div>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>这个人</li><li><b>②</b>平时</li><li class="k"><b>③</b>那个细节</li><li><b>④</b>情感</li></ol>
+<p class="plabel">平时 · 我嫌他迂</p><blockquote class="orig"><p>我们过了江，进了车站。我买票，他忙着照看行李。行李太多了，得向脚夫行些小费，才可过去。他便又忙着和他们讲价钱。我那时真是聪明过分，总觉他说话不大漂亮，非自己插嘴不可。但他终于讲定了价钱；就送我上车。他给我拣定了靠车门的一张椅子；我将他给我做的紫毛大衣铺好坐位。他嘱我路上小心，夜里要警醒些，不要受凉。又嘱托茶房好好照应我。我心里暗笑他的迂；他们只认得钱，托他们直是白托！而且我这样大年纪的人，难道还不能料理自己么？唉，我现在想想，那时真是太聪明了！</p></blockquote>
+<p class="plabel">那个细节 · 买橘子</p><blockquote class="orig"><p>我说道，“爸爸，你走吧。”他望车外看了看，说，“我买几个橘子去。你就在此地，不要走动。”我看那边月台的栅栏外有几个卖东西的等着顾客。走到那边月台，须穿过铁道，须跳下去又爬上去。父亲是一个胖子，走过去自然要费事些。我本来要去的，他不肯，只好让他去。我看见他戴着黑布小帽，穿着黑布大马褂，深青布棉袍，蹒跚地走到铁道边，慢慢探身下去，尚不大难。可是他穿过铁道，要爬上那边月台，就不容易了。他用两手攀着上面，两脚再向上缩；他肥胖的身子向左微倾，显出努力的样子。这时我看见他的背影，我的泪很快地流下来了。我赶紧拭干了泪，怕他看见，也怕别人看见。</p></blockquote>
+<p class="src">原文据维基文库《背影》，即 1925 年《文学周报》初刊本，个别字与课本不同。朱自清 1948 年去世，作品已进入公有领域。</p>
+<h2 class="h">对着结构条读</h2><dl class="map">
+<dt>这个人</dt><dd>全文第一句就是“我最不能忘记的是他的背影”。镜头一开始就定好了，后面所有的事都往这个背影上收。</dd>
+<dt>平时</dt><dd>这里有父子之间的小矛盾，儿子嫌父亲说话不漂亮，暗笑他迂。“那时真是太聪明了”是后来的自己在笑当年的自己。没有这一层嫌弃，后面的眼泪就太容易了。</dd>
+<dt class="k">那个细节</dt><dd>爬月台拆成了三个动作，两手攀着上面，两脚向上缩，身子向左微倾。前面还交代了“父亲是一个胖子”，所以这三个动作看着就吃力。父亲全程只说了一句“我买几个橘子去”。</dd>
+<dt>情感</dt><dd>眼泪流下来，马上“赶紧拭干了泪，怕他看见”。擦眼泪、怕被看见，这个动作比眼泪本身更能说明这对父子平时是怎么相处的。</dd>
+</dl>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>写一个人，把镜头推近到一个姿势或一个身体部位。朱自清只写了背影，没写父亲的脸。你的作文也可以只写一双手、一个弯腰的动作。</p></div></div>
+<div class="note"><b>注意</b>原文里父亲回来时还有一段，“先将橘子散放在地上，自己慢慢爬下，再抱起橘子走”，又是一组慢动作。可以找全文来读，看同一个人做同一件事，去和回写得有什么不一样。</div>
+<nav class="pager" aria-label="上一篇和下一篇"><a class="prev" href="../daijin/"><small>← 上一篇</small><span>《这事，真带劲》</span></a><a class="next" href="../youyizhongtian/"><small>下一篇 →</small><span>《有一种甜》</span></a><a class="back" href="../#s3"><span>回到目录 · 情 情感关系型</span></a></nav>
+</div></main>
+<footer>范文逐篇讲 · 名家原文已进入公有领域</footer>
+</body>
+</html>
