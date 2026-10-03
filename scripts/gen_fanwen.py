@@ -233,11 +233,13 @@ def head(title, desc, css):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12171F" media="(prefers-color-scheme: dark)">
+<script src="/zuowen/theme.js?v=20261003"></script>
 <title>{e(title)}</title>
 <meta name="description" content="{ea(desc)}">
 {FONT}
 <style>{CSS.strip()}
 {css.strip()}</style>
+<link rel="stylesheet" href="/zuowen/theme.css?v=20261003">
 </head>
 <body>"""
 
