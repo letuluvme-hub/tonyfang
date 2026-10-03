@@ -1,0 +1,278 @@
+{
+  "version": "5.1-quality-20261003",
+  "scope": "Same-origin local HTML preview, desktop browser iframe widths; scrollbar reduces content viewport by 15px.",
+  "cases": [
+    {
+      "width": 320,
+      "route": "#home",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#learn",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#section/map.1",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [
+        {
+          "type": "v5-terms",
+          "padding": "7px 16px",
+          "bodyPadding": null
+        },
+        {
+          "type": "v5-detail",
+          "padding": "0px",
+          "bodyPadding": "18px 16px"
+        },
+        {
+          "type": "v5-terms",
+          "padding": "12px 16px",
+          "bodyPadding": null
+        }
+      ],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#section/python.1",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [
+        {
+          "type": "v5-terms",
+          "padding": "7px 16px",
+          "bodyPadding": null
+        },
+        {
+          "type": "v5-detail",
+          "padding": "0px",
+          "bodyPadding": "18px 16px"
+        },
+        {
+          "type": "v5-terms",
+          "padding": "12px 16px",
+          "bodyPadding": null
+        }
+      ],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#section-check/python.1",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#code-guide/syntax",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [
+        {
+          "type": "v5-detail",
+          "padding": "0px",
+          "bodyPadding": "18px 16px"
+        }
+      ],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#practical",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#setup",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#case/1.1.1/prepare",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#case/1.1.1/step-2",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#case/1.1.1/verify",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 320,
+      "route": "#case/1.1.2/step-0",
+      "viewport": 305,
+      "documentWidth": 305,
+      "overflow": [],
+      "insets": [],
+      "contrast": []
+    },
+    {
+      "width": 375,
+      "route": "#section/map.1",
+      "viewport": 360,
+      "documentWidth": 360,
+      "overflow": [],
+      "insets": [
+        {
+          "type": "v5-terms",
+          "padding": "7px 16px",
+          "bodyPadding": null
+        },
+        {
+          "type": "v5-detail",
+          "padding": "0px",
+          "bodyPadding": "18px"
+        },
+        {
+          "type": "v5-terms",
+          "padding": "12px 16px",
+          "bodyPadding": null
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "route": "#code-guide/syntax",
+      "viewport": 360,
+      "documentWidth": 360,
+      "overflow": [],
+      "insets": [
+        {
+          "type": "v5-detail",
+          "padding": "0px",
+          "bodyPadding": "18px"
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "route": "#case/1.1.1/step-2",
+      "viewport": 360,
+      "documentWidth": 360,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "width": 375,
+      "route": "#case/1.1.1/verify",
+      "viewport": 360,
+      "documentWidth": 360,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "width": 768,
+      "route": "#home",
+      "viewport": 753,
+      "documentWidth": 753,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "width": 768,
+      "route": "#section/map.1",
+      "viewport": 753,
+      "documentWidth": 753,
+      "overflow": [],
+      "insets": [
+        {
+          "type": "v5-terms",
+          "padding": "7px 18px",
+          "bodyPadding": null
+        },
+        {
+          "type": "v5-detail",
+          "padding": "0px",
+          "bodyPadding": "22px"
+        },
+        {
+          "type": "v5-terms",
+          "padding": "12px 18px",
+          "bodyPadding": null
+        }
+      ]
+    },
+    {
+      "width": 1280,
+      "route": "#home",
+      "viewport": 1265,
+      "documentWidth": 1265,
+      "overflow": [],
+      "insets": []
+    },
+    {
+      "width": 1280,
+      "route": "#section/map.1",
+      "viewport": 1265,
+      "documentWidth": 1265,
+      "overflow": [],
+      "insets": [
+        {
+          "type": "v5-terms",
+          "padding": "12px 18px",
+          "bodyPadding": null
+        },
+        {
+          "type": "v5-detail",
+          "padding": "0px",
+          "bodyPadding": "22px"
+        },
+        {
+          "type": "v5-terms",
+          "padding": "12px 18px",
+          "bodyPadding": null
+        }
+      ]
+    }
+  ],
+  "interactionChecks": [
+    "correct and incorrect answer feedback",
+    "code fill answer 0:2",
+    "skip link focuses main",
+    "expanded explanation and table",
+    "current subsection visible in horizontal navigation"
+  ],
+  "applicationConsoleErrors": []
+}

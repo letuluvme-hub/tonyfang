@@ -8,7 +8,7 @@ let rendered=[],checks=0;
 function harness(data={},settings={}){
  const errors=[],events={},win={},clock={value:Date.now()},toasts=[];
  class ClockDate extends Date{static now(){return clock.value;}}
- const els={payload:{textContent:payload},main:{innerHTML:''},nav:{innerHTML:''},storageStatus:{textContent:''},storageWarning:{hidden:true,textContent:''},globalSearch:{value:''},toast:{textContent:'',classList:{add(){},remove(){}}}};
+ const els={payload:{textContent:payload},main:{innerHTML:'',setAttribute(){},classList:{add(){},remove(){}},focus(){}},nav:{innerHTML:''},storageStatus:{textContent:''},storageWarning:{hidden:true,textContent:''},globalSearch:{value:''},toast:{textContent:'',classList:{add(){},remove(){}}}};
  const context=vm.createContext({console:{log(){},warn:(...a)=>errors.push(a.join(' ')),error:(...a)=>errors.push(a.join(' '))},URL,Date:ClockDate,document:{getElementById:id=>els[id]||null,activeElement:{},querySelectorAll:()=>[],addEventListener:(type,fn)=>(events[type]??=[]).push(fn)},window:{addEventListener:(type,fn)=>(win[type]??=[]).push(fn),scrollTo(){}},localStorage:{getItem:k=>data[k]??null,setItem:(k,v)=>{if(settings.failCodeWrites&&k==='ai_trainer_code_guide_v1')throw new Error('quota');data[k]=v;}},location:{hash:'#home'},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},requestAnimationFrame:fn=>fn(),confirm:()=>true});
  const run=s=>vm.runInContext(s,context);vm.runInContext(source,context);context.testToast=t=>toasts.push(t);run('toast=testToast');
  function flush(){for(const f of win.hashchange)f();assert(!els.main.innerHTML.includes('这一页暂时无法显示'));assert(!els.main.innerHTML.includes('undefined'));}

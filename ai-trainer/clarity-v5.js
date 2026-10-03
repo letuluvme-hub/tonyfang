@@ -1,6 +1,12 @@
 // v5. Chinese teaching adapts STE principles; it does not claim English STE conformance.
 // CLARITY_GUIDES and TASK_GUIDES are embedded by build-clarity.py.
-NAV.splice(0,NAV.length,['home','⌂','学习起点'],['learn','▤','理论学习'],['practical','⌘','实操训练'],['train-hub','✎','练习考试'],['notebook','☆','复习与资料']);
+function v51Icon(path){return '<svg class="v51-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';}
+NAV.splice(0,NAV.length,
+ ['home',v51Icon('<path d="m3 10 9-7 9 7v10H3Z"/><path d="M9 20v-7h6v7"/>'),'学习起点'],
+ ['learn',v51Icon('<path d="M3 4h6a4 4 0 0 1 3 1 4 4 0 0 1 3-1h6v16h-6a4 4 0 0 0-3 1 4 4 0 0 0-3-1H3Z"/><path d="M12 5v16M6 9h3m6 0h3M6 13h3m6 0h3"/>'),'理论学习'],
+ ['practical',v51Icon('<rect x="3" y="4" width="18" height="14" rx="2"/><path d="m7 8 3 3-3 3m6 0h4M9 21h6m-3-3v3"/>'),'实操训练'],
+ ['train-hub',v51Icon('<path d="M14 4H5v17h14v-9M9 13l1-4 8-8 3 3-8 8Zm-3 4h7"/>'),'练习考试'],
+ ['notebook',v51Icon('<path d="M5 3h14v19l-7-4-7 4Z"/><path d="M9 7h6M9 11h6"/>'),'复习与资料']);
 Object.assign(PRIMARY_AREA,{learn:'learn',lesson:'learn',chapter:'learn','chapter-result':'learn','section-check':'learn',resources:'notebook',outline:'notebook',lab:'notebook',search:'notebook',setup:'practical'});
 const v5OriginalLesson=lessonPage,v5OriginalPractical=practicalPage,v5OriginalCase=casePage,v5OriginalCode=codeGuidePage,v5OriginalResources=resourcesPage;
 function v5SectionIds(lid,part){return DATA.questions.filter(q=>q.source==='chapter'&&q.lesson===lid&&q.section===part).map(q=>q.id);}
@@ -19,10 +25,10 @@ contextNav=function(){
 };
 homePage=function(){
  const next=courseNext(),stats=answerStats(),first=DATA.lessons[0],resume=!!S.lastLesson;
- return `<header class="v5-intro"><span class="v5-label">人工智能训练师 · 三级</span><h1>理论学清楚，<br>实操做出来。</h1><p>每次学一个知识点，用三道题检查理解。动手时跟着一个步骤做，再核对实际结果。</p></header>
+ return `<header class="v5-intro v51-home-head"><div><span class="v5-label">人工智能训练师 · 三级</span><h1>理论学清楚，<br><span>实操做出来。</span></h1><p>每次学一个知识点，用三道题检查理解。动手时跟着一个步骤做，再核对实际结果。</p></div><aside class="v51-overview" aria-label="学习内容概览"><p>从理解到独立完成</p><dl><div><dt>知识小节</dt><dd>104</dd></div><div><dt>分步实训</dt><dd>06</dd></div><div><dt>编程带练</dt><dd>14</dd></div></dl></aside></header>
  <section class="v5-resume"><div><strong>${resume?'继续上次的学习':'第一次来，从入门开始'}</strong><p>${resume?esc(next.sub):'先分清样本、特征和目标，再读数据处理与模型课程。'}</p></div>${btn(resume?next.text:'开始第一节','course-continue','','btn-primary')}</section>
- <div class="v5-paths"><article class="v5-path"><span class="v5-label">理解概念与判断题目</span><h2>理论学习</h2><p>26 章按六阶段排列。每小节先讲清概念，再给小例子和对应练习。</p><p class="small">读要点 → 想例子 → 做本节 3 题 → 进入下一节</p>${slink('进入理论课程','learn','','btn btn-primary')}</article>
- <article class="v5-path"><span class="v5-label">运行代码与完成交付</span><h2>实操训练</h2><p>6 套教学实训逐步带做。每步列出操作、预期结果和出错后的检查方法。</p><p class="small">准备材料 → 按步骤做 → 核对结果 → 检查交付文件</p>${slink('进入实操任务','practical','','btn btn-primary')}</article></div>
+ <div class="v5-paths"><article class="v5-path"><span class="v51-path-index" aria-hidden="true">01</span><span class="v5-label">理解概念与判断题目</span><h2>理论学习</h2><p>26 章按六阶段排列。每小节先讲清概念，再给小例子和对应练习。</p><p class="small">读要点 → 想例子 → 做本节 3 题 → 进入下一节</p>${slink('进入理论课程','learn','','btn btn-primary')}</article>
+ <article class="v5-path"><span class="v51-path-index" aria-hidden="true">02</span><span class="v5-label">运行代码与完成交付</span><h2>实操训练</h2><p>6 套教学实训逐步带做。每步列出操作、预期结果和出错后的检查方法。</p><p class="small">准备材料 → 按步骤做 → 核对结果 → 检查交付文件</p>${slink('进入实操任务','practical','','btn btn-primary')}</article></div>
  <section class="v5-small-grid"><article class="card"><h3>已经学过，直接练</h3><p>选择编程填空、原题练习或限时模考。</p>${slink('选择练习','train-hub')}</article><article class="card"><h3>查看薄弱处</h3><p>${stats.wrong} 道错题待复习；${completedChapters()} / 26 章完成整章题组。</p>${slink('打开我的复习','notebook')}</article><article class="card"><h3>查术语或备份进度</h3><p>学习记录保存在当前浏览器，换设备前请导出。</p>${slink('资料与设置','resources')}</article></section>`;
 };
 learnPage=function(){
@@ -38,7 +44,7 @@ sectionMarkup=function(l,s,i){
  <div class="v5-section-lead"><span class="v5-label">本节要点</span><p>${esc(g.core)}</p></div>
  <div class="v5-example"><h3>用一个小例子理解</h3><p>${esc(g.try)}</p><details><summary>先自己想，再展开核对</summary><p>${esc(g.check)}</p></details></div>
  ${s.code?`<div class="code-header"><span>对照本节代码</span>${btn('复制代码','copy-part',l.id+'.'+i,'btn-small')}</div><pre class="codebox"><code>${esc(s.code)}</code></pre>${s.output?`<div class="example-output"><div class="micro-label">预期输出</div><pre>${esc(s.output)}</pre></div>`:''}`:''}
- <details class="v5-detail"><summary>展开完整解释${s.table?'与对照表':''}</summary>${paragraphHtml(s.text)}${s.example?`<div class="worked-example">${paragraphHtml(s.example)}</div>`:''}${lessonTable(s.table)}${!s.code&&s.output?`<pre class="codebox">${esc(s.output)}</pre>`:''}</details>
+ <details class="v5-detail"><summary>完整解释${s.table?'与对照表':''}</summary><div class="v51-detail-body">${paragraphHtml(s.text)}${s.example?`<div class="worked-example">${paragraphHtml(s.example)}</div>`:''}${lessonTable(s.table)}${!s.code&&s.output?`<pre class="codebox">${esc(s.output)}</pre>`:''}</div></details>
  ${terms.length?`<details class="v5-terms"><summary>本节术语</summary><dl>${terms.map(t=>`<dt>${esc(t.term)}</dt><dd>${esc(t.text)}</dd>`).join('')}</dl></details>`:''}
  <div class="v5-next"><div><strong>现在用三道题检查理解</strong><p>${status.answered?'已保存 '+status.answered+'/3 题，其中 '+status.correct+' 题答对。':'提交后显示解析；做完可直接进入下一节。'}</p></div>${slink('做本节 3 题','section-check',l.id+'.'+i,'btn btn-primary')}</div></section>`;
 };
@@ -82,10 +88,10 @@ practicalPage=function(){
 };
 function v5TaskHeader(p,tab){return title('实操任务 '+p.id,p.title,TASK_GUIDES[p.id]?.summary||p.unitGuide.text)+v5TaskTabs(p,tab);}
 function v5TaskReference(p){
- return `<section class="card"><h2>原题要求与资料</h2><p class="source-line">以下保留上传资料的原文与原参考。新增步骤属于教学指导。</p><details class="v5-detail"><summary>展开原题完整任务单</summary><div class="v5-original">${esc(p.task)}</div></details>
+ return `<section class="card"><h2>原题要求与资料</h2><p class="source-line">以下保留上传资料的原文与原参考。新增步骤属于教学指导。</p><details class="v5-detail"><summary>原题完整任务单</summary><div class="v51-detail-body"><div class="v5-original">${esc(p.task)}</div></div></details>
  ${p.guide?.pitfalls?`<div class="notice small">${esc(p.guide.pitfalls)}</div>`:''}
- <details class="v5-detail"><summary>${p.answer?'展开附件参考答案':'本任务未附完整参考答案'}</summary>${p.answer?`<p>参考文字按附件保留，不能当作本次实际运行结果。</p><pre class="raw-answer">${esc(p.answer)}</pre><div class="actions">${btn('复制参考文字','copy-answer',p.id,'btn-small')}${btn('保存参考文字','download-answer',p.id,'btn-small')}</div>`:`<p>${esc(p.unitGuide.text)}</p><div class="actions">${p.unitGuide.lessons.map(id=>slink(L.get(id).title,'lesson',id,'btn btn-small')).join('')}</div>`}</details>
- ${p.guide?`<details class="v5-detail"><summary>原版分步提示与关键字填空</summary>${v5TaskLink(p.id,'legacy','打开原版填空练习')}</details>`:''}</section>`;
+ <details class="v5-detail"><summary>${p.answer?'附件参考答案':'本任务未附完整参考答案'}</summary><div class="v51-detail-body">${p.answer?`<p>参考文字按附件保留，不能当作本次实际运行结果。</p><pre class="raw-answer">${esc(p.answer)}</pre><div class="actions">${btn('复制参考文字','copy-answer',p.id,'btn-small')}${btn('保存参考文字','download-answer',p.id,'btn-small')}</div>`:`<p>${esc(p.unitGuide.text)}</p><div class="actions">${p.unitGuide.lessons.map(id=>slink(L.get(id).title,'lesson',id,'btn btn-small')).join('')}</div>`}</div></details>
+ ${p.guide?`<details class="v5-detail"><summary>原版分步提示与关键字填空</summary><div class="v51-detail-body">${v5TaskLink(p.id,'legacy','打开原版填空练习')}</div></details>`:''}</section>`;
 }
 casePage=function(){
  const p=P.get(U.id),g=TASK_GUIDES[U.id];if(!p)return '<p>任务不存在。</p>';
@@ -99,7 +105,7 @@ casePage=function(){
  h+=`<section class="card v5-operation"><h2>先确认本次要做什么</h2><p>${esc(g?.summary||p.unitGuide.text)}</p><div class="v5-contract"><div><h3>输入材料</h3><p class="v5-files">${g?esc(g.input):'按原题核对数据、模型或答题模板。'}</p>${g?`<p class="small">逐格运行文件 <code>notebooks/${esc(g.notebook)}</code></p>`:`<p class="small v5-files">题目提到的文件 ${esc(files.join('、')||'请查看原题要求')}</p>`}</div><div><h3>做完后检查</h3><p>${esc(g?.check||'逐项对照原题评分要求，保留能证明完成情况的文件和记录。')}</p>${g?`<p class="small v5-files">教学结果目录 <code>${esc(g.output)}</code></p>`:''}</div></div>
  <div class="v5-checks">${v5Check('v5_ready_'+p.id+'_files','材料已准备好',g?'已完整解压教学包，能找到上述输入。':'原题素材需要另行取得，任务文字不等于已提供素材。')}${v5Check('v5_ready_'+p.id+'_goal','能说明输入与交付要求','这些勾选是自查记录，不代表程序已经运行。')}</div>
  <h3>先补这些理论</h3><div class="actions">${(p.guide?.lessons||p.unitGuide.lessons).map(id=>slink(L.get(id).title,'lesson',id,'btn btn-small')).join('')}</div>
- ${g?`<h3>先运行完整示例，确认环境</h3><pre class="codebox"><code>.venv\\Scripts\\python.exe labs.py ${g.slug}</code></pre><p class="small">在解压后的项目文件夹执行。macOS / Linux 使用 <code>.venv/bin/python labs.py ${g.slug}</code>。随后打开 Notebook 按步骤理解和修改。</p>`:`<details class="v5-detail" open><summary>本题工作任务</summary><div class="v5-original">${esc(p.task.split(/2[.．、]\s*工作任务/)[1]?.split(/3[.．、]\s*技能要求/)[0]||p.task)}</div></details>`}
+ ${g?`<h3>先运行完整示例，确认环境</h3><pre class="codebox"><code>.venv\\Scripts\\python.exe labs.py ${g.slug}</code></pre><p class="small">在解压后的项目文件夹执行。macOS / Linux 使用 <code>.venv/bin/python labs.py ${g.slug}</code>。随后打开 Notebook 按步骤理解和修改。</p>`:`<details class="v5-detail" open><summary>本题工作任务</summary><div class="v51-detail-body"><div class="v5-original">${esc(p.task.split(/2[.．、]\s*工作任务/)[1]?.split(/3[.．、]\s*技能要求/)[0]||p.task)}</div></div></details>`}
  <div class="v5-next"><div><strong>${g?'材料备齐后开始操作':'先把任务拆成可检查的动作'}</strong><p>${g?'每一步都有预期结果和排错提示。':'本题保留原要求与评分表，完整素材需自行准备。'}</p></div>${v5TaskLink(p.id,'step-0',g?'进入第 1 步':'拆解本题要求','btn btn-primary')}</div><div class="actions section">${g?slink('查看环境准备','setup'):''}${v5TaskLink(p.id,'reference','查看原题与参考')}</div></section>`;
  }else if(tab.startsWith('step-')){
  if(g){
@@ -125,16 +131,16 @@ codeGuidePage=function(){
  <section class="code-guide-try"><h2>自己填关键一步</h2><pre class="code-guide-template">${esc(m.template)}</pre><label for="codeAnswer">只填空白处</label><div class="code-guide-entry"><input id="codeAnswer" data-code-input="${m.id}" maxlength="200" autocomplete="off" spellcheck="false" value="${esc(draft)}" placeholder="在此写代码或参数"><button class="btn btn-primary" data-code-action="check">检查这一空</button></div><div class="actions"><button class="btn" data-code-action="hint">看提示</button><button class="btn" data-code-action="reveal">查看参考答案</button></div>
  ${checked?`<p class="code-guide-feedback ${correct?'good':''}" role="status">${correct?'这一空写对了。再核对整段代码的输出。':!codeNorm(draft)?'请先填写空白处，再检查答案。':'本次填写未匹配示例写法。核对关键字、括号和边界；其他等价写法可对照参考自行判断。'}</p>`:''}
  ${U.codeHint===m.id?`<p class="code-guide-hint">${esc(m.hint)}</p>`:''}${revealed||correct?`<div class="code-guide-explain"><p>参考写法 <code>${esc(m.answer)}</code></p><p>${esc(m.explain)}</p></div>`:''}</section>
- <details class="v5-detail"><summary>对照完整代码与预期输出</summary><pre class="codebox"><code>${esc(m.code)}</code></pre><h3>预期输出</h3><pre class="code-guide-sample">${esc(m.output)}</pre></details>
+ <details class="v5-detail"><summary>完整代码与预期输出</summary><div class="v51-detail-body"><pre class="codebox"><code>${esc(m.code)}</code></pre><h3>预期输出</h3><pre class="code-guide-sample">${esc(m.output)}</pre></div></details>
  <div class="v5-next"><div><strong>把这一行放回完整任务</strong><p>${esc(m.transfer)}</p></div>${m.caseId?v5TaskLink(m.caseId,'prepare','进入相关实操'):slink('返回本章练习','lesson-drill',m.lesson)}</div>
  <div class="st-next-actions">${slink('返回相关理论','lesson',m.lesson)}${i<CODE_GUIDES.length-1?slink('下一项编程带练','code-guide',CODE_GUIDES[i+1].id):slink('完成，返回练习目录','train-hub')}</div>
  <p class="source-line">示例为教学编写。技术依据 ${m.refs.map(([label,url])=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`).join(' · ')}</p></article>`;
 };
 resourcesPage=function(){return v5OriginalResources()+`<details class="card section"><summary>内容如何组织</summary><p>中文课程参考 ASD-STE100 的写作原则，统一术语，缩短句子，把操作按先后拆开，并给出检查结果。英文标准的词表与单词计数规则不直接套用于中文，本页不宣称获得 STE 合规认证。</p><a href="https://www.asd-ste100.org/assets/files/ASD-STE100_ISSUE9.pdf" target="_blank" rel="noopener noreferrer">ASD-STE100 Issue 9 原文</a></details>`;};
-footer=function(){return `<footer class="footer">人工智能训练师三级 · v5.0 · 理论与实操分步学习<br>原题与原答案按资料保留。教学例子单独说明。${slink('备份进度','resources','backup','st-inline-link')} · ${slink('资料来源','resources','sources','st-inline-link')}</footer>`;};
+footer=function(){return `<footer class="footer">人工智能训练师三级 · v5.1 · 理论与实操分步学习<br>原题与原答案按资料保留。教学例子单独说明。${slink('备份进度','resources','backup','st-inline-link')} · ${slink('资料来源','resources','sources','st-inline-link')}</footer>`;};
 const v5PreviousRoute=route;
 route=function(){
- const raw=location.hash.slice(1).split('/'),view=raw[0]||'home';let id='';try{id=decodeURIComponent(raw.slice(1).join('/'));}catch(e){}
+ const raw=location.hash.slice(1).split('/'),view=raw[0]||'home';if(view==='main'){Object.assign(U,{view:'home',id:''});render();document.getElementById('main').focus();return;}let id='';try{id=decodeURIComponent(raw.slice(1).join('/'));}catch(e){}
  if(view==='section-check'){
  const m=/^([a-z]+)\.([0-3])$/.exec(id);
  if(!m||!L.has(m[1])){Object.assign(U,{view:'learn',id:''});}else{Object.assign(U,{view,id});S.lastLesson=m[1];S.reading[m[1]]=Number(m[2]);save();}
@@ -163,3 +169,31 @@ document.addEventListener('click',event=>{
  else{const selected=draftFor(q);if(!selected.length){toast('请先选择答案。');return;}recordAnswer(q,selected);save();render(true);}
 });
 
+
+function v51UpdateTables(){
+ document.querySelectorAll('.lesson-table').forEach(box=>{
+  box.setAttribute('tabindex','0');box.setAttribute('role','region');box.setAttribute('aria-label','知识对照表，可左右滚动');
+  const tip=box.nextElementSibling?.classList.contains('v51-scroll-caption')?box.nextElementSibling:null;
+  if(box.scrollWidth>box.clientWidth+2&&!tip){
+   const tip=document.createElement('span');tip.className='v51-scroll-caption';tip.textContent='左右滑动查看完整表格';box.after(tip);
+  }else if(box.scrollWidth<=box.clientWidth+2&&tip)tip.remove();
+ });
+}
+const v51ContentRender=render;
+render=function(preserve=false){
+ v51ContentRender(preserve);
+ const main=document.getElementById('main');
+ main.setAttribute('tabindex','-1');
+ if(!preserve)main.classList.add('v51-main-ready');
+ v51UpdateTables();
+ if(!preserve)document.querySelectorAll('.st-lesson-toc nav,.v5-stepnav').forEach(nav=>{
+  const current=nav.querySelector('[aria-current="step"]');
+  if(current&&nav.scrollWidth>nav.clientWidth+2)nav.scrollLeft=Math.max(0,current.offsetLeft-nav.offsetLeft-4);
+ });
+};
+window.addEventListener('resize',v51UpdateTables);
+document.addEventListener('toggle',v51UpdateTables,true);
+document.addEventListener('click',event=>{
+ if(!event.target.closest('.v51-skip'))return;
+ event.preventDefault();const main=document.getElementById('main');main.focus();main.scrollIntoView({block:'start'});
+});
