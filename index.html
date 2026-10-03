@@ -6,10 +6,10 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <title>上海中考边读边练 · 44 份练习材料免费用 · 方拓工作室</title>
-<meta name="description" content="语数英物化 44 份上海中考练习材料加 88 道数学题库，点开就能做，不用注册也不收费。文言文和英语点词看注释，数理化例题先自己做再展开分步解答，数学题填了答案当场判对错，练过的都汇总在我的看板。">
+<meta name="description" content="上海中考五科学习入口，含古诗文默写、英语词汇、物理化学、数学题库和作文写作工具。按科选练习，查看本机学习记录，也可进入人工智能训练师与英语导游备考。">
 <meta name="keywords" content="上海中考,中考练习材料,文言文阅读练习,中考英语阅读,初中数理化例题,初中化学练习,上海中考辅导,初三一对一,中考学习方法,方拓">
 <meta property="og:title" content="上海中考边读边练 · 44 份练习材料免费用 · 方拓工作室">
-<meta property="og:description" content="44 份练习材料加 88 道数学题库，点开就能做，不用注册也不收费。答案和解析收在按钮后面，先自己做完再对，做过的都汇总在我的看板。">
+<meta property="og:description" content="学科学习、作文写作与考试备考分区整理，练习材料免费使用，无需注册。">
 <meta property="og:type" content="website">
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
 <link rel="canonical" href="https://fangtuo.top/">
@@ -23,7 +23,7 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","name":"方拓","jobTitle":"独立顾问 / 全栈开发者","description":"上海个人工作室：初中全科辅导（中考方向）、毕业论文一对一指导、网站全栈开发、社媒公开数据调研","email":"mailto:15900858511@163.com","knowsAbout":["上海中考","初中全科辅导","中考学习方法","毕业论文指导","开题报告","网站全栈开发","小红书数据分析"],"@id":"https://fangtuo.top/#person","alternateName":"Tony","url":"https://fangtuo.top/","image":"https://fangtuo.top/assets/og-cover.png","address":{"@type":"PostalAddress","addressLocality":"上海市","addressCountry":"CN"},"alumniOf":[{"@type":"HighSchool","name":"江苏省南通中学"},{"@type":"CollegeOrUniversity","name":"东华大学","sameAs":"https://www.dhu.edu.cn"},{"@type":"CollegeOrUniversity","name":"复旦大学","sameAs":"https://www.fudan.edu.cn"},{"@type":"CollegeOrUniversity","name":"University of California, Berkeley","alternateName":"加州大学伯克利分校","sameAs":"https://www.berkeley.edu"}],"worksFor":{"@id":"https://fangtuo.top/#studio"}},{"@type":"WebSite","name":"方拓个人工作室","url":"https://fangtuo.top/","inLanguage":"zh-CN","publisher":{"@id":"https://fangtuo.top/#studio"},"about":{"@id":"https://fangtuo.top/#studio"}},{"@type":"ProfessionalService","@id":"https://fangtuo.top/#studio","name":"方拓个人工作室","description":"上海一人工作室，提供初中全科辅导、论文写作指导、网站全栈开发、社媒公开数据调研四项服务，同一个人全程对接。","url":"https://fangtuo.top/","image":"https://fangtuo.top/assets/og-cover.png","founder":{"@id":"https://fangtuo.top/#person"},"employee":{"@id":"https://fangtuo.top/#person"},"address":{"@type":"PostalAddress","addressLocality":"上海市","addressCountry":"CN"},"areaServed":[{"@type":"City","name":"上海市"},{"@type":"Country","name":"中国"}],"availableLanguage":"zh-CN","knowsLanguage":"zh-CN","hasOfferCatalog":{"@type":"OfferCatalog","name":"服务目录","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"初中全科辅导","url":"https://fangtuo.top/tutoring"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"论文写作指导","url":"https://fangtuo.top/thesis"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"网站全栈开发","url":"https://fangtuo.top/website"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"数据调研","url":"https://fangtuo.top/research"}}]}}]}</script>
-<noscript></noscript>
+<noscript><style>#menu-toggle{display:none!important}</style></noscript>
 <style>
 /* css:start 由 scripts/gen_css.py 生成，勿手改 —— 改 assets/tokens.css 或 assets/base.css */
 :root {
@@ -420,91 +420,282 @@ table,
   }
 }
 /* css:end */
-/* 页脚「业务之外自己做的」那行：安静地待着，hover 才亮起来 */
-.aside-link{transition:color var(--dur-base) var(--ease-out),border-color var(--dur-base) var(--ease-out);}
-.aside-link:hover{color:var(--color-tutoring) !important;border-bottom-color:var(--color-tutoring) !important;}
-/* 首页正文只讲产品，评价轮播和转发钩子 2026-08-21 一起删了，它们的样式
-   （.review-dot、.review-toggle、@keyframes pulse-cta）也跟着删。
-   .symptoms 那张「你正卡在哪」的清单更早随辅导板块搬去 /tutoring，
-   tutoring.html 有自己的一份。 */
+
+/* 首页目录使用宽版心；正文面板保留阅读宽度。设计边界见 design.md。 */
+.home-main *, .home-header * { box-sizing:border-box; }
+.home-shell { max-width:1180px; width:100%; box-shadow:none; border-top:3px solid var(--color-brand); }
+.home-header { display:flex; align-items:center; gap:20px; padding:12px 22px; background:var(--color-paper); border-bottom:1px solid var(--color-border); position:sticky; top:0; z-index:25; }
+.home-brand { display:flex; align-items:center; gap:10px; color:var(--color-ink); font-size:16px; font-weight:700; white-space:nowrap; }
+.home-mark { width:32px; height:32px; display:grid; place-items:center; border-radius:8px; background:var(--color-brand); color:var(--color-paper); font-family:var(--font-display); font-size:21px; }
+.home-header #menu-toggle { margin-left:auto; width:44px; height:44px; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:5px; border:1px solid var(--color-border); border-radius:10px; background:transparent; cursor:pointer; }
+.home-header #menu-toggle span { display:block; width:18px; height:1.5px; background:var(--color-ink); }
+.home-header #menu-panel { display:none; position:absolute; top:100%; right:0; left:0; padding:12px 22px; background:var(--color-paper); border-bottom:1px solid var(--color-border); box-shadow:0 12px 20px rgba(38,37,31,.08); }
+#menu-panel a { padding:12px 4px; font-size:14px; border-bottom:1px solid var(--color-rule); }
+.home-shell .tabbar-inner { max-width:1180px; border-radius:0; }
+.home-shell .tabbar-inner > a { color:var(--color-muted); font-size:12px; height:56px; }
+.home-shell .tabbar-inner > a[aria-current='page'] { color:var(--color-brand); font-weight:700; }
+.home-shell .tabpanel { scroll-margin-top:100px; }
+.home-shell .tabpanel:not(#tab-home) { max-width:640px; margin:0 auto; padding-top:10px; min-height:55vh; }
+.home-shell .tabpanel:focus { outline:none; }
+.home-main { padding:0 22px 30px; }
+.home-hero { padding:24px 0 20px; }
+.home-hero h1 { font-family:var(--font-display); font-size:44px; font-weight:800; line-height:1.35; margin:16px 0; letter-spacing:-1.2px; }
+.home-hero h1 > span { color:var(--color-brand); }
+.home-hero p { margin:0; max-width:40em; color:var(--color-muted); font-size:14px; line-height:1.8; }
+.home-actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 18px; margin-top:24px; }
+.home-primary { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 20px; border-radius:10px; color:var(--color-paper); background:var(--color-brand); font-size:14px; font-weight:700; }
+.home-primary span { padding-left:26px; font-size:20px; }
+.home-primary:hover { background:var(--color-ink); }
+.home-primary:focus-visible { outline-color:var(--color-ink); }
+.home-text-link { display:inline-flex; align-items:center; gap:10px; min-height:44px; font-size:14px; text-decoration:underline; text-underline-offset:4px; }
+.home-section { padding-top:30px; scroll-margin-top:100px; }
+.home-section-head { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:6px 16px; margin-bottom:14px; }
+.home-section h2 { font-family:var(--font-display); font-size:25px; font-weight:800; line-height:1.5; margin:0; }
+.home-section-head p { margin:0; font-size:13px; line-height:1.7; color:var(--color-muted); }
+.home-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; }
+.home-card { position:relative; min-width:0; padding:16px; border:1px solid var(--color-border); border-radius:12px; background:var(--color-white); color:var(--color-ink); transition:border-color var(--dur-short) var(--ease-out),background-color var(--dur-short) var(--ease-out); }
+.home-card:hover { border-color:var(--color-muted-2); background:var(--color-paper-warm); }
+.home-card strong { display:block; font-size:16px; line-height:1.6; font-weight:700; }
+.home-card p { margin:5px 0 14px; color:var(--color-muted); font-size:13px; line-height:1.75; }
+.home-card-meta { display:flex; align-items:center; justify-content:space-between; gap:5px; font-size:12px; line-height:1.5; color:var(--color-muted); }
+.home-card-meta span:last-child { font-size:16px; color:var(--color-ink); }
+.home-writing { margin-top:30px; padding:24px; border:1px solid var(--color-border-2); border-radius:4px; background:var(--color-paper-2); }
+.home-writing .home-section-head { display:block; }
+.home-writing .home-section-head p { margin-top:5px; }
+.home-writing-links { display:grid; gap:0; }
+.home-writing-links a { display:flex; gap:14px; align-items:center; min-height:70px; padding:12px 0; border-top:1px solid var(--color-border); }
+.home-writing-links strong { display:block; font-size:15px; line-height:1.6; }
+.home-writing-links small { display:block; color:var(--color-muted); font-size:12px; line-height:1.7; margin-top:3px; }
+.home-writing-links .writing-number { color:var(--color-muted); font-family:var(--font-mono); font-size:12px; }
+.home-writing-links .writing-arrow { margin-left:auto; }
+.home-writing-extra { margin-top:8px; border-top:1px solid var(--color-border); padding-top:10px; }
+.home-writing-extra a { font-size:13px; line-height:1.8; display:inline-block; padding:8px 0; }
+.home-exams { grid-template-columns:1fr; gap:12px; }
+.home-exam-row { display:flex; align-items:center; gap:16px; }
+.home-exam-row > div { flex:1; min-width:0; }
+.home-exam-row p { margin:3px 0 0; }
+.home-exams-extra { margin-top:4px; font-size:13px; }
+.home-support { display:flex; gap:4px 20px; flex-wrap:wrap; padding-top:16px; margin-top:24px; border-top:1px solid var(--color-border); }
+.home-support a { display:inline-flex; align-items:center; min-height:44px; font-size:13px; color:var(--color-muted); }
+.home-footer { padding:20px 22px; border-top:1px solid var(--color-border); color:var(--color-muted); font-size:12px; }
+.home-footer-inner { display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center; gap:6px 16px; }
+.home-footer a { display:inline-flex; min-height:44px; align-items:center; }
+.more-directory { padding:18px 22px 0; }
+.more-directory h2 { font-family:var(--font-display); font-size:21px; margin:0 0 12px; }
+.more-directory h3 { font-size:15px; margin:24px 0 6px; }
+.more-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 20px; }
+.more-links a { padding:13px 0; border-bottom:1px solid var(--color-border); font-size:14px; line-height:1.7; overflow-wrap:anywhere; }
+.home-panel-title { font-family:var(--font-display); font-size:24px; margin:0 0 6px; line-height:1.5; }
+.home-panel-note { font-size:13px; line-height:1.8; color:var(--color-muted); margin:0 0 18px; }
+.skip-home { position:fixed; top:-100px; left:16px; z-index:100; padding:12px; background:var(--color-paper); border:2px solid var(--color-ink); }
+.skip-home:focus { top:12px; }
+@media (min-width:768px) {
+  .home-shell { max-width:1180px; }
+  .home-header { padding:16px 40px; gap:28px; }
+  .home-main { padding:0 40px 36px; }
+  .home-shell .tabbar { position:static; margin-left:auto; width:auto; }
+  .home-shell .tabbar-inner { border:0; background:transparent; padding:0; gap:6px; }
+  .home-shell .tabbar-inner > a { flex:none; flex-direction:row; padding:0 15px; border-radius:8px; height:44px; font-size:14px; }
+  .home-shell .tabbar-inner > a[aria-current='page'] { background:var(--color-paper-2); }
+  .home-shell .tabbar-inner svg { display:none; }
+  .home-header #menu-toggle { margin-left:0; }
+  .home-header #menu-panel { left:auto; width:260px; padding:10px 24px !important; }
+  .home-hero { padding:50px 0 38px; display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:40px; align-items:center; }
+  .home-hero h1 { font-size:62px; }
+  .home-actions { flex-direction:row; align-items:center; margin-top:26px; gap:24px; }
+  .home-actions .home-text-link { justify-content:center; }
+  .home-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .home-card { padding:20px; }
+  .home-writing { display:grid; grid-template-columns:220px minmax(0,1fr); gap:0 26px; padding:32px; margin-top:40px; }
+  .home-writing .home-section-head { margin:0; }
+  .home-writing-links { grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+  .home-writing-links a { display:block; min-height:auto; border-top:0; border-left:1px solid var(--color-border-6); padding:0 0 0 16px; }
+  .home-writing-links .writing-number { display:block; margin-bottom:8px; }
+  .home-writing-links .writing-arrow { display:none; }
+  .home-writing-extra { grid-column:1/-1; margin-top:16px; }
+  .home-exams { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .home-footer { padding:16px 40px; }
+  .home-shell.shell-tabbed { padding-bottom:0; }
+}
+@media (max-width:374px) {
+  .home-main { padding-left:16px; padding-right:16px; }
+  .home-hero h1 { font-size:38px; }
+  .home-card { padding:13px; }
+  .home-card strong { font-size:15px; }
+  .home-card p { font-size:12px; }
+  .home-writing { padding:18px; }
+}
+
+.home-kicker { display:flex; align-items:center; gap:8px; font-size:12px !important; letter-spacing:1px; }
+.home-kicker > span { width:6px; height:6px; border-radius:50%; background:var(--color-brand); }
+.home-intro-copy { max-width:32em; }
+.home-diagnostic { display:block; position:relative; overflow:hidden; margin-top:28px; border:1px solid var(--color-border-6); border-radius:4px; padding:20px 22px; background:var(--color-paper-2); }
+.diagnostic-top { display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative; z-index:1; color:var(--color-muted); font-size:12px; }
+.diagnostic-top > span { color:var(--color-ink); font-size:20px; }
+.diagnostic-number { display:flex; align-items:center; gap:12px; margin:10px 0; position:relative; z-index:1; }
+.diagnostic-number > span:first-child { font-family:var(--font-display); font-size:72px; font-weight:600; letter-spacing:-4px; line-height:1; }
+.diagnostic-number > span:last-child { font-size:11px; line-height:1.8; color:var(--color-muted); }
+.home-diagnostic > strong { display:block; position:relative; z-index:1; font-size:16px; margin-top:18px; }
+.home-diagnostic > p { position:relative; z-index:1; font-size:12px; margin-top:5px; }
+.diagnostic-art { position:absolute; width:180px; height:180px; right:-42px; top:14px; color:var(--color-border-6); pointer-events:none; transform:rotate(-12deg); transition:transform var(--dur-long) var(--ease-out); }
+.home-diagnostic:hover .diagnostic-art { transform:rotate(3deg); }
+.home-diagnostic:hover { border-color:var(--color-muted); }
+.home-note { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 16px; font-size:12px; line-height:1.7; color:var(--color-muted); padding:12px 0; border-top:1px solid var(--color-border); border-bottom:1px solid var(--color-border); }
+.section-dot { color:var(--color-brand); }
+#subject-studio-links { border-top:1px solid var(--color-border-6); border-left:1px solid var(--color-border); }
+.subject-studio { border:0; border-right:1px solid var(--color-border); border-bottom:1px solid var(--color-border); border-radius:0; background:transparent; padding:18px 16px; }
+.subject-studio:hover { background:var(--color-white); }
+.subject-index { display:block; font-family:var(--font-mono); font-size:10px; color:var(--color-muted); margin-bottom:18px; }
+.subject-glyph { position:absolute; top:18px; right:16px; display:block; font-family:var(--font-display); font-size:21px; color:var(--color-muted); line-height:1; opacity:.55; }
+.subject-studio strong { font-family:var(--font-display); font-size:21px; line-height:1.6; }
+.subject-subtitle { display:block; font-size:12px; line-height:1.6; color:var(--color-muted); margin-top:2px; }
+.subject-studio > p { display:none; }
+.subject-studio .home-card-meta { margin-top:20px; font-size:11.5px; }
+.subject-studio .home-card-meta span:last-child { transition:transform var(--dur-short) var(--ease-out); }
+.subject-studio:hover .home-card-meta span:last-child { transform:translateX(4px); }
+.home-writing h2 { font-size:28px; line-height:1.45; }
+.desktop-break { display:none; }
+.home-writing-extra a:hover,.home-support a:hover { color:var(--color-brand); }
+.home-writing-links a:hover strong { color:var(--color-brand); }
+.home-exam-row { border-radius:4px; background:transparent; }
+.exam-symbol { width:42px; height:42px; flex-shrink:0; display:grid; place-items:center; border:1px solid var(--color-border-6); border-radius:50%; font-family:var(--font-display); font-size:16px; }
+.home-exam-row strong { font-size:15px; }
+.home-exam-row p { font-size:12px; }
+.home-footer { margin-top:8px; }
+@media (min-width:768px) {
+  .home-diagnostic { margin:0; padding:24px 26px; min-height:320px; display:flex; flex-direction:column; justify-content:space-between; }
+  .diagnostic-number { margin:26px 0 10px; }
+  .diagnostic-number > span:first-child { font-size:98px; }
+  .diagnostic-art { width:240px; height:240px; right:-62px; top:36px; }
+  .subject-studio { padding:24px; }
+  .subject-studio strong { font-size:25px; }
+  .subject-index { margin-bottom:24px; }
+  .subject-glyph { top:24px; right:24px; font-size:28px; }
+  .subject-subtitle { font-size:13px; }
+  .subject-studio .home-card-meta { font-size:12px; margin-top:28px; }
+  .home-section { padding-top:36px; }
+  .home-section-head { margin-bottom:20px; }
+  .home-section h2 { font-size:28px; }
+  .home-writing h2 { font-size:32px; }
+  .desktop-break { display:block; }
+  .home-writing-links { align-items:center; }
+  .home-writing-links strong { font-size:17px; }
+  .home-writing-links small { margin-top:6px; }
+  .home-writing-links .writing-number { font-size:12px; margin-bottom:14px; }
+}
+@media (min-width:1100px) {
+  .home-header { padding-left:54px; padding-right:54px; }
+  .home-main { padding-left:54px; padding-right:54px; }
+  .home-footer { padding-left:54px; padding-right:54px; }
+  .home-hero { grid-template-columns:minmax(0,1fr) 330px; padding-top:54px; padding-bottom:44px; }
+  .home-hero h1 { font-size:68px; }
+}
+@media (max-width:767px) {
+  .home-diagnostic { display:grid; grid-template-columns:1fr 80px; column-gap:14px; padding:16px 18px; }
+  .diagnostic-top { grid-column:1; font-size:11px; }
+  .diagnostic-top > span { display:none; }
+  .diagnostic-number { grid-column:2; grid-row:1 / 4; display:block; text-align:center; align-self:center; margin:0; }
+  .diagnostic-number > span:first-child { display:block; font-size:42px; letter-spacing:-2px; }
+  .diagnostic-number > span:last-child { display:block; font-size:9px; margin-top:5px; }
+  .diagnostic-number br { display:none; }
+  .home-diagnostic > strong { margin-top:6px; font-size:15px; }
+  .home-diagnostic > p { font-size:11px; }
+  .diagnostic-art { width:120px; height:120px; right:-14px; top:0; opacity:.55; }
+}
 </style>
 </head>
 <body>
-<div class="shell shell-tabbed">
+<a class="skip-home" href="#main-content">跳到主要内容</a>
+<div class="shell shell-tabbed home-shell">
 
-  <!-- 应用栏。标题这一行就是页面的 h1 ——「边读边练」写在栏里、
-       「上海中考边读边练」再写一遍 h1，两行说同一件事，占掉首屏 102px。
-       合成一处，字号从 26px 降到 17px，SEO 要的那句原样留在 h1 里，
-       搜索引擎认的是标签和文字，不是字号。
-       右边原来那颗「练完 N / 44」药丸也撤了：同一个数字在下面的深色卡上
-       写着「已练 N / 44」，首屏没必要出现两次。 -->
-  <header style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 22px 10px;background:rgba(250,249,246,0.97);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--color-rule);">
-    <div style="display:flex;align-items:center;gap:9px;min-width:0;">
-      <div style="flex-shrink:0;width:26px;height:26px;background:var(--color-brand);color:var(--color-paper);font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center;border-radius:7px;">拓</div>
-      <h1 style="margin:0;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:17px;font-weight:900;letter-spacing:0.5px;white-space:nowrap;">上海中考边读边练</h1>
+  <header class="home-header">
+    <a class="home-brand" href="#tab-home"><span class="home-mark" aria-hidden="true">拓</span><span>方拓工作室</span></a>
+  <nav class="tabbar" aria-label="主导航">
+    <div class="tabbar-inner">
+      <a href="#tab-home" id="tabbtn-home" data-tab="home" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10H3Z"></path><path d="M9 20v-7h6v7"></path></svg><span>首页</span></a>
+      <a href="#tab-lianxi" id="tabbtn-lianxi" data-tab="lianxi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5Z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5Z"></path></svg><span>练习</span></a>
+      <a href="#tab-tiku" id="tabbtn-tiku" data-tab="tiku"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"></rect><rect x="13" y="4" width="7" height="7" rx="1.6"></rect><rect x="4" y="13" width="7" height="7" rx="1.6"></rect><rect x="13" y="13" width="7" height="7" rx="1.6"></rect></svg><span>题库</span></a>
+      <a href="#tab-kanban" id="tabbtn-kanban" data-tab="kanban"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11"></path><path d="M10 20V5"></path><path d="M16 20v-6"></path><path d="M22 20H2"></path></svg><span>记录</span></a>
+      <a href="#tab-wode" id="tabbtn-wode" data-tab="wode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg><span>更多</span></a>
     </div>
-    <div style="display:flex;align-items:center;flex-shrink:0;">
-      <button type="button" id="menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="menu-panel" style="display:flex;flex-direction:column;gap:5px;align-items:flex-end;cursor:pointer;padding:8px 0 8px 4px;background:none;border:0;">
-        <div style="width:20px;height:1.5px;background:var(--color-ink);"></div>
-        <div style="width:13px;height:1.5px;background:var(--color-ink);"></div>
-      </button>
-    </div>
-    <nav id="menu-panel" style="display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--color-paper);border-bottom:1px solid var(--color-border);padding:6px 22px 14px;box-shadow:0 12px 24px rgba(38,37,31,0.10);">
-    <a href="/zuowen/" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">作文写作</a>
-    <a href="/zhongkao" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">方法与升学</a>
-    <a href="/blog/" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">全部文章</a>
-    <a href="/thesis" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">论文指导</a>
-    <a href="/website" style="padding:11px 2px;border-bottom:1px solid var(--color-rule);">网站开发</a>
-    <a href="/research" style="padding:11px 2px;">数据调研</a>
+  </nav>
+    <button type="button" id="menu-toggle" aria-label="展开菜单" aria-expanded="false" aria-controls="menu-panel"><span></span><span></span></button>
+    <nav id="menu-panel" aria-label="快捷入口">
+      <a href="#subject-studios">学科学习</a>
+      <a href="#writing">作文写作</a>
+      <a href="#exams">考试备考</a>
+      <a href="/zhongkao">方法与升学</a>
+      <a href="/blog/">全部文章</a>
+      <a href="#wechat">联系方拓</a>
     </nav>
   </header>
 
-  <main>
-  <!-- 四个标签面板。静态 HTML 里四块全铺开、都没有 hidden，关掉 JS 读到的是
-       一张跟改版前一样的长页，标签栏退化成四个锚点链接。JS 起来之后由
-       </main> 后面那段脚本收起其余三块。h1 和整份材料清单都在默认这一块里，
-       收录看到的东西没变。 -->
+  <main id="main-content">
+  <!-- 学习总览与生成区分开，运行 gen_practice.py 时不覆盖入口。 -->
+  <section id="tab-home" class="tabpanel" aria-labelledby="tabbtn-home">
+  <div class="home-main">
+    <div class="home-hero">
+      <div class="home-intro">
+        <p class="home-kicker"><span aria-hidden="true"></span>上海中考边读边练</p>
+        <h1>学懂一课，<br><span>练会一题。</span></h1>
+        <p class="home-intro-copy">语数英物化，讲解和练习放在一起。<br>选一门想学的课，从会做一道题开始。</p>
+        <div class="home-actions">
+          <a class="home-primary" href="#tab-lianxi">开始练习 <span aria-hidden="true">↗</span></a>
+          <a class="home-text-link" href="#tab-kanban">查看学习记录 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <a class="home-diagnostic" href="/math/diagnostic/">
+        <span class="diagnostic-top">不知道从哪里开始？<span aria-hidden="true">↗</span></span>
+        <div class="diagnostic-number"><span>15</span><span>题<br>约 20 分钟</span></div>
+        <strong>先做一份数学诊断</strong>
+        <p>找到薄弱处，再有针对性地练习。</p>
+        <svg class="diagnostic-art" viewBox="0 0 160 160" fill="none" aria-hidden="true"><circle cx="80" cy="80" r="64" stroke="currentColor"/><path d="M16 80h128M80 16v128M35 125l90-90M35 35l90 90" stroke="currentColor"/><circle cx="80" cy="80" r="38" stroke="currentColor"/></svg>
+      </a>
+    </div>
+    <div class="home-note"><span>免费使用 · 无需注册</span><span>学习进度保存在当前设备</span></div>
+
+    <section class="home-section" id="subject-studios" aria-labelledby="subject-studios-title">
+      <div class="home-section-head"><h2 id="subject-studios-title">学科学习<span class="section-dot" aria-hidden="true">.</span></h2><p>八年级起步，逐步巩固中考知识。</p></div>
+      <div id="subject-studio-links" class="home-grid">
+        <a id="shiju-entry" class="home-card subject-studio" href="/yuwen/" data-cta="shiju-studio"><span class="subject-index" aria-hidden="true">01</span><span class="subject-glyph" aria-hidden="true">语</span><strong>语文</strong><span class="subject-subtitle">拾句 · 古诗文默写</span><p>古诗文理解、背诵与默写。</p><span class="home-card-meta"><span>古诗文练习</span><span aria-hidden="true">→</span></span></a>
+        <a class="home-card subject-studio" href="#tab-tiku"><span class="subject-index" aria-hidden="true">02</span><span class="subject-glyph" aria-hidden="true">x²</span><strong>数学</strong><span class="subject-subtitle">诊断 · 专题题库</span><p>先做诊断，再按知识点补习。</p><span class="home-card-meta"><span>诊断与题库</span><span aria-hidden="true">→</span></span></a>
+        <a id="vocab-expedition-entry" class="home-card subject-studio" href="https://letuluvme-hub.github.io/vocab-expedition-wy8/" target="_blank" rel="noopener noreferrer" data-cta="vocab-expedition"><span class="subject-index" aria-hidden="true">03</span><span class="subject-glyph" aria-hidden="true">Aa</span><strong>英语</strong><span class="subject-subtitle">词汇远征 · 拼写闯关</span><p>外研版八上单词，拼写闯关。</p><span class="home-card-meta"><span>新窗口打开</span><span aria-hidden="true">↗</span></span></a>
+        <a id="wuli-entry" class="home-card subject-studio" href="/wuli/" data-cta="physics-studio"><span class="subject-index" aria-hidden="true">04</span><span class="subject-glyph" aria-hidden="true">F</span><strong>物理</strong><span class="subject-subtitle">讲解 · 互动实验</span><p>知识讲解、例题与互动实验。</p><span class="home-card-meta"><span>八年级物理</span><span aria-hidden="true">→</span></span></a>
+        <a id="huaxue-entry" class="home-card subject-studio" href="/huaxue/" data-cta="chemistry-studio"><span class="subject-index" aria-hidden="true">05</span><span class="subject-glyph" aria-hidden="true">H₂O</span><strong>化学</strong><span class="subject-subtitle">专题预习 · 详解练习</span><p>按专题学知识，做题看详解。</p><span class="home-card-meta"><span>中考化学</span><span aria-hidden="true">→</span></span></a>
+        <a class="home-card subject-studio" href="#tab-lianxi"><span class="subject-index" aria-hidden="true">06</span><span class="subject-glyph" aria-hidden="true">练</span><strong>五科练习</strong><span class="subject-subtitle">阅读材料 · 分步例题</span><p>阅读材料、分步例题随时练。</p><span class="home-card-meta"><span>按科目选材料</span><span aria-hidden="true">→</span></span></a>
+      </div>
+    </section>
+
+    <section class="home-section home-writing" id="writing" aria-labelledby="writing-title">
+      <div class="home-section-head"><h2 id="writing-title">把想法<br class="desktop-break">写下来<span class="section-dot" aria-hidden="true">.</span></h2><p>作文写作工具<br>从认题到落笔，一步步来。</p></div>
+      <div class="home-writing-links">
+        <a id="bujuyige-entry" href="/zuowen/" data-cta="bujuyige-guide"><span class="writing-number" aria-hidden="true">01</span><span><strong>先认题</strong><small>题型地图，找准写作方向</small></span><span class="writing-arrow" aria-hidden="true">→</span></a>
+        <a href="/zuowen/bujuyige/"><span class="writing-number" aria-hidden="true">02</span><span><strong>跟着写</strong><small>《不拘一格的美》逐步引导</small></span><span class="writing-arrow" aria-hidden="true">→</span></a>
+        <a href="/zuowen/shouce/"><span class="writing-number" aria-hidden="true">03</span><span><strong>对照检查</strong><small>记叙文写作手册</small></span><span class="writing-arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-writing-extra"><a id="composition-guide-entry" href="https://letuluvme-hub.github.io/composition-topic-guide/" target="_blank" rel="noopener noreferrer" data-cta="composition-guide">还没想好写什么？打开题材向导 <span aria-hidden="true">↗</span> <span class="home-external">· 新窗口</span></a></div>
+    </section>
+
+    <section class="home-section" id="exams" aria-labelledby="exams-title">
+      <div class="home-section-head"><h2 id="exams-title">考试备考<span class="section-dot" aria-hidden="true">.</span></h2><p>职业学习与资格考试。</p></div>
+      <div class="home-grid home-exams">
+        <a class="home-card home-exam-row" href="/ai-trainer/"><span class="exam-symbol" aria-hidden="true">AI</span><div><strong>人工智能训练师</strong><p>三级备考，理论与实操。</p></div><span aria-hidden="true">→</span></a>
+        <a id="home-guide-study-link" class="home-card home-exam-row" href="/daoyou/study/"><span class="exam-symbol" aria-hidden="true">译</span><div><strong>上海英语导游备考</strong><p>按学习章节准备导游考试。</p></div><span aria-hidden="true">→</span></a>
+      </div>
+      <div class="home-exams-extra"><a class="home-text-link" href="/daoyou/">导游证全部资料 <span aria-hidden="true">&nbsp;→</span></a></div>
+    </section>
+    <nav class="home-support" aria-label="学习帮助">
+      <a href="/zhongkao">方法与升学 <span aria-hidden="true">&nbsp;↗</span></a>
+      <a href="#tab-kanban">查看学习记录 <span aria-hidden="true">&nbsp;→</span></a>
+      <a href="/math/review/">重做错题 <span aria-hidden="true">&nbsp;→</span></a>
+    </nav>
+  </div>
+  </section>
 
   <section id="tab-lianxi" class="tabpanel" aria-labelledby="tabbtn-lianxi">
   <div id="lianxi" style="scroll-margin-top:64px;padding:16px 22px 12px;">
-    <p style="margin:0 0 12px;font-size:13px;color:var(--color-muted);line-height:1.7;">语数英物化五科，点开就能做，不用注册也不收费。</p>
-      <!-- subject-studios:start; keep outside the generated practice block -->
-  <section id="subject-studios" aria-labelledby="subject-studios-title" style="margin:0 0 18px;font-family:system-ui,-apple-system,'Microsoft YaHei',sans-serif;">
-    <h2 id="subject-studios-title" style="margin:0 0 10px;font-family:system-ui,-apple-system,'Microsoft YaHei',sans-serif;font-size:15px;line-height:1.6;color:var(--color-ink);">学科学习</h2>
-    <div id="subject-studio-links" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px;">
-      <a id="shiju-entry" class="subject-studio" href="/yuwen/" data-cta="shiju-studio" style="display:block;box-sizing:border-box;min-width:0;padding:15px 17px;border:1px solid var(--color-border-2);border-radius:12px;background:var(--color-white);color:var(--color-ink);text-decoration:none;overflow-wrap:anywhere;">
-        <strong style="display:block;font-size:16px;line-height:1.6;">八年级语文 · 拾句</strong>
-        <span style="display:block;margin-top:4px;font-size:12.5px;line-height:1.8;color:var(--color-muted);">古诗文理解与背诵，逐字默写、错题复习；可加入老师指定的背诵段落。</span>
-        <span style="display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--color-website,#27654f);">开始语文学习 →</span>
-      </a>
-      <a id="bujuyige-entry" class="subject-studio" href="/zuowen/" data-cta="bujuyige-guide" style="display:block;box-sizing:border-box;min-width:0;padding:15px 17px;border:1px solid var(--color-border-2);border-radius:12px;background:var(--color-white);color:var(--color-ink);text-decoration:none;overflow-wrap:anywhere;">
-        <strong style="display:block;font-size:16px;line-height:1.6;">作文 · 写作工具</strong>
-        <span style="display:block;margin-top:4px;font-size:12.5px;line-height:1.8;color:var(--color-muted);">用题型地图认题，用《不拘一格的美》引导页整理素材和句子，写前写后对照记叙文写作手册检查。</span>
-        <span style="display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--color-website,#27654f);">进入写作工具 →</span>
-      </a>
-      <a id="wuli-entry" class="subject-studio" href="/wuli/" data-cta="physics-studio" style="display:block;box-sizing:border-box;min-width:0;padding:15px 17px;border:1px solid var(--color-border-2);border-radius:12px;background:var(--color-white);color:var(--color-ink);text-decoration:none;overflow-wrap:anywhere;">
-        <strong style="display:block;font-size:16px;line-height:1.6;">八年级物理 · 从入门开始</strong>
-        <span style="display:block;margin-top:4px;font-size:12.5px;line-height:1.8;color:var(--color-muted);">20 课讲解、160 道题、6 个互动实验。先读知识，再跟做例题和分层练习，支持错题复习。</span>
-        <span style="display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--color-website,#27654f);">开始物理学习 →</span>
-      </a>
-      <a id="huaxue-entry" class="subject-studio" href="/huaxue/" data-cta="chemistry-studio" style="display:block;box-sizing:border-box;min-width:0;padding:15px 17px;border:1px solid var(--color-border-2);border-radius:12px;background:var(--color-white);color:var(--color-ink);text-decoration:none;overflow-wrap:anywhere;">
-        <strong style="display:block;font-size:16px;line-height:1.6;">上海中考化学学习站</strong>
-        <span style="display:block;margin-top:4px;font-size:12.5px;line-height:1.8;color:var(--color-muted);">适合八年级预习巩固，12 个专题、144 道详解练习，含起点诊断和互动实验。</span>
-        <span style="display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--color-website,#27654f);">开始化学学习 →</span>
-      </a>
-      <a id="vocab-expedition-entry" class="subject-studio" href="https://letuluvme-hub.github.io/vocab-expedition-wy8/" target="_blank" rel="noopener" data-cta="vocab-expedition" style="display:block;box-sizing:border-box;min-width:0;padding:15px 17px;border:1px solid var(--color-border-2);border-radius:12px;background:var(--color-white);color:var(--color-ink);text-decoration:none;overflow-wrap:anywhere;">
-        <strong style="display:block;font-size:16px;line-height:1.6;">八年级英语 · 词汇远征</strong>
-        <span style="display:block;margin-top:4px;font-size:12.5px;line-height:1.8;color:var(--color-muted);">外研版八上 259 条词汇，在拼词闯关中练习单词，也可以加入自己的词表。</span>
-        <span style="display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--color-website,#27654f);">打开词汇远征 ↗ · 新窗口</span>
-      </a>
-      <a id="composition-guide-entry" class="subject-studio" href="https://letuluvme-hub.github.io/composition-topic-guide/" target="_blank" rel="noopener" data-cta="composition-guide" style="display:block;box-sizing:border-box;min-width:0;padding:15px 17px;border:1px solid var(--color-border-2);border-radius:12px;background:var(--color-white);color:var(--color-ink);text-decoration:none;overflow-wrap:anywhere;">
-        <strong style="display:block;font-size:16px;line-height:1.6;">初二作文 · 题材向导</strong>
-        <span style="display:block;margin-top:4px;font-size:12.5px;line-height:1.8;color:var(--color-muted);">已有作文题就从素材里找切口，还没想好题目可以按体裁和情感选题，再进入写作台。</span>
-        <span style="display:block;margin-top:8px;font-size:12.5px;line-height:1.6;color:var(--color-website,#27654f);">打开作文向导 ↗ · 新窗口</span>
-      </a>
-    </div>
-  </section>
-  <!-- subject-studios:end -->
+    <h2 class="home-panel-title">练习材料</h2>
+    <p class="home-panel-note">按科目选一份，先自己做，再展开解析。练习记录保存在这台设备上。</p>
   <!-- practice:start 由 scripts/gen_practice.py 生成，勿手改 -->
     <div style="background:var(--color-ink);border-radius:14px;padding:18px 20px;color:var(--color-paper);position:relative;overflow:hidden;margin-bottom:14px;">
       <div aria-hidden="true" style="position:absolute;right:-18px;bottom:-38px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:120px;font-weight:900;color:rgba(250,249,246,0.05);line-height:1;pointer-events:none;">练</div>
@@ -896,6 +1087,8 @@ table,
 
   <section id="tab-tiku" class="tabpanel" aria-labelledby="tabbtn-tiku">
   <div id="tiku" style="scroll-margin-top:64px;padding:16px 22px 12px;">
+    <h2 class="home-panel-title">数学题库</h2>
+    <p class="home-panel-note">先做诊断找到薄弱处，也可以直接选知识点练习。</p>
   <!-- tiku:start 由 scripts/gen_practice.py 生成，勿手改 -->
     <a href="/math/diagnostic/" style="display:block;background:var(--color-ink);border-radius:14px;padding:16px 18px;color:var(--color-paper);margin-bottom:14px;">
       <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:1px;color:var(--color-muted-3);margin-bottom:6px;">先测一份</div>
@@ -1038,6 +1231,17 @@ table,
   <!-- 我的：改版前散在首页正文里的「怎么用」「参考资料」「我是谁」「一对一辅导」
        和联系区，都收到这一格。首页正文让给做题那条主线，这些东西找得到就行。 -->
   <section id="tab-wode" class="tabpanel" aria-labelledby="tabbtn-wode">
+  <div class="more-directory">
+    <h2>更多内容</h2>
+    <h3>文章与个人项目</h3>
+    <div class="more-links">
+      <a href="/blog/">全部文章</a><a href="/ku/">苦集灭道</a><a href="/glueball/">胶球</a><a href="/cycle/">利率与黄金</a><a href="/chan/">参禅</a><a href="https://cambricon-boll-midline.pages.dev/" target="_blank" rel="noopener noreferrer">布林带警报 ↗ · 新窗口</a>
+    </div>
+    <h3>工作室服务</h3>
+    <div class="more-links"><a href="/tutoring">一对一辅导</a><a href="/thesis">论文指导</a><a href="/website">网站开发</a><a href="/research">数据调研</a></div>
+    <h3>怎么用这个网站</h3>
+  </div>
+
   <div style="padding:16px 22px 0;">
     <div style="border:1px solid var(--color-border-2);background:var(--color-white);border-radius:12px;padding:14px 16px;margin-bottom:14px;">
       <div style="font-family:var(--font-mono);font-size:10.5px;letter-spacing:1px;color:var(--color-muted-3);margin-bottom:8px;">怎么用</div>
@@ -1095,7 +1299,7 @@ table,
   </div>
 
   <div id="wechat" style="scroll-margin-top:64px;background:var(--color-ink);padding:32px 22px;text-align:center;position:relative;overflow:hidden;margin-top:24px;">
-    <div style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:180px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
+    <div aria-hidden="true" style="position:absolute;left:-30px;bottom:-46px;font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:180px;font-weight:900;color:rgba(250,249,246,0.045);line-height:1;">拓</div>
     <div style="position:relative;">
       <div style="font-family:'Noto Serif SC','Songti SC','SimSun',serif;font-size:22px;font-weight:900;color:var(--color-paper);margin-bottom:6px;">卷子拍照发我</div>
       <div style="font-size:13px;color:var(--color-muted-3);margin-bottom:20px;">长按识别二维码 · 备注来意</div>
@@ -1107,50 +1311,8 @@ table,
   </section>
   </main>
 
-  <!-- 底部标签栏。四项都是普通锚点链接，关掉 JS 点了就滚到对应那一块（四块
-       那时全铺在页面上）。JS 起来之后由下面那段脚本接管，改成就地切换，不动
-       地址栏 —— 首页只有 / 这一个地址，标签换了 URL 会给搜索引擎多造四个
-       重复入口。样式在 assets/shell.css 的 .tabbar。 -->
-  <nav class="tabbar" aria-label="主标签">
-    <div class="tabbar-inner">
-      <a href="#tab-lianxi" id="tabbtn-lianxi" data-tab="lianxi" aria-current="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H10a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H5.5A1.5 1.5 0 0 1 4 15.5Z"></path><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H14a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h4.5a1.5 1.5 0 0 0 1.5-1.5Z"></path></svg><span>练习</span></a>
-      <a href="#tab-tiku" id="tabbtn-tiku" data-tab="tiku"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"></rect><rect x="13" y="4" width="7" height="7" rx="1.6"></rect><rect x="4" y="13" width="7" height="7" rx="1.6"></rect><rect x="13" y="13" width="7" height="7" rx="1.6"></rect></svg><span>题库</span></a>
-      <a href="#tab-kanban" id="tabbtn-kanban" data-tab="kanban"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11"></path><path d="M10 20V5"></path><path d="M16 20v-6"></path><path d="M22 20H2"></path></svg><span>看板</span></a>
-      <a href="#tab-wode" id="tabbtn-wode" data-tab="wode"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg><span>我的</span></a>
-    </div>
-  </nav>
-
-  <footer style="padding:22px 22px 34px;background:var(--color-paper-2);">
-    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-bottom:14px;font-size:14px;">
-      <a href="/zhongkao" style="color:var(--color-muted);">方法与升学</a>
-      <a href="/tutoring" style="color:var(--color-muted);">一对一辅导</a>
-      <a href="/blog/" style="color:var(--color-muted);">全部文章</a>
-      <a href="/thesis" style="color:var(--color-muted);">论文指导</a>
-      <a href="/website" style="color:var(--color-muted);">网站开发</a>
-      <a href="/research" style="color:var(--color-muted);">数据调研</a>
-      <a href="/about" style="color:var(--color-muted);">关于我</a>
-    </div>
-    <div style="font-size:12px;color:var(--color-muted-3);">© 2026 方拓个人工作室</div>
-    <!-- 业务之外自己做的几样东西，有科普文也有站。跟业务无关，所以放在版权行下面、
-         比导航再轻一档，字号 11.5px、颜色比 © 那行还淡，hover 才显出来。想找的人
-         找得到，不抢首页的主线。 -->
-    <div style="margin-top:12px;font-size:11.5px;color:#BEB8AA;line-height:2;">
-      <span style="margin-right:5px;">业务之外自己做的</span>
-      <span style="white-space:nowrap;"><a class="aside-link" href="/daoyou/" style="color:var(--color-muted-4);text-decoration:none;border-bottom:1px solid var(--color-border-4);">英语导游证</a><span style="opacity:.5;margin:0 6px;">·</span></span>
-      <span style="white-space:nowrap;"><a id="home-guide-study-link" class="aside-link" href="/daoyou/study/" style="color:var(--color-muted-4);text-decoration:none;border-bottom:1px solid var(--color-border-4);">上海英语导游备考</a><span style="opacity:.5;margin:0 6px;">·</span></span>
-      <span style="white-space:nowrap;"><a class="aside-link" href="/ai-trainer/" style="color:var(--color-muted-4);text-decoration:none;border-bottom:1px solid var(--color-border-4);">人工智能训练师三级备考</a><span style="opacity:.5;margin:0 6px;">·</span></span>
-     
-      <span style="white-space:nowrap;"><a class="aside-link" href="/ku/" style="color:var(--color-muted-4);text-decoration:none;border-bottom:1px solid var(--color-border-4);">苦集灭道</a><span style="opacity:.5;margin:0 6px;">·</span></span>
-     
-      <span style="white-space:nowrap;"><a class="aside-link" href="/glueball/" style="color:var(--color-muted-4);text-decoration:none;border-bottom:1px solid var(--color-border-4);">胶球</a><span style="opacity:.5;margin:0 6px;">·</span></span>
-     
-      <span style="white-space:nowrap;"><a class="aside-link" href="/cycle/" style="color:var(--color-muted-4);text-decoration:none;border-bottom:1px solid var(--color-border-4);">利率与黄金</a><span style="opacity:.5;margin:0 6px;">·</span></span>
-     
-      <!-- 站外的，托管在 Cloudflare Pages 上，所以开新标签页，加 rel 防 opener 反向操作。 -->
-      <span style="white-space:nowrap;"><a class="aside-link" href="https://cambricon-boll-midline.pages.dev/" target="_blank" rel="noopener noreferrer" style="color:var(--color-muted-4);text-decoration:none;border-bottom:1px solid var(--color-border-4);">布林带警报</a><span style="opacity:.5;margin:0 6px;">·</span></span>
-     
-      <a class="aside-link" href="/chan/" style="color:var(--color-muted-4);text-decoration:none;border-bottom:1px solid var(--color-border-4);">参禅</a>
-    </div>
+  <footer class="home-footer">
+    <div class="home-footer-inner"><span>© 2026 方拓个人工作室</span><a href="#wechat">关于与联系 <span aria-hidden="true">&nbsp;→</span></a></div>
   </footer>
 </div>
 
@@ -1164,6 +1326,9 @@ table,
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     toggle.setAttribute('aria-label', open ? '收起菜单' : '展开菜单');
   }
+  panel.addEventListener('click', function (e) {
+    if (e.target.closest('a')) { setMenu(false); }
+  });
   toggle.addEventListener('click', function () {
     setMenu(panel.style.display !== 'flex');
   });
@@ -1207,7 +1372,7 @@ table,
    关掉 JS 也不会露出空槽。完整的看板在 /kanban/。 */
 (function () {
   function read(k, empty) {
-    try { return JSON.parse(localStorage.getItem(k) || empty); } catch (e) { return JSON.parse(empty); }
+    try { var value = JSON.parse(localStorage.getItem(k) || empty); return value && typeof value === 'object' ? value : JSON.parse(empty); } catch (e) { return JSON.parse(empty); }
   }
   var prog = read('ft_progress', '{}');
   var wrong = read('ft_wrongbook', '{}');
@@ -1268,59 +1433,38 @@ table,
 })();
 </script>
 <script>
-/* 首页的四个标签。标签栏、面板、科目药丸、清单折叠都归这一段管。
-
-   为什么不改 URL：首页只有 / 这一个地址。标签若写进 hash 或 pathname，
-   搜索引擎会拿到四个内容大半重复的入口，还会让「分享给同学的链接打开是另
-   一块」。所以点标签只换 DOM，地址栏不动；但从站外带 #lianxi、#cankao、
-   #wechat 进来的旧链接（/zhongkao、/tutoring 和 15 个 /math/ 页都在用）
-   要认，进来时按 hash 把对应那一块打开。 */
+/* 首页总览与学习面板。保留旧锚点；原生 hash 让分享、刷新和后退保持位置。
+   不启用 JS 时所有面板可读，主导航退化为普通锚点。 */
 (function () {
-  var bar = document.querySelector('.tabbar-inner');
-  if (!bar) { return; }
-  var btns = bar.querySelectorAll('[data-tab]');
   var panels = {};
-  Array.prototype.forEach.call(document.querySelectorAll('.tabpanel'), function (p) {
+  document.querySelectorAll('.tabpanel').forEach(function (p) {
     panels[p.id.replace(/^tab-/, '')] = p;
+    p.setAttribute('tabindex', '-1');
   });
-
-  /* 站外锚点落在哪一格。#lianxi 是练习区，#cankao / #wechat 都在「我的」里。 */
-  var ANCHOR = { lianxi: 'lianxi', tiku: 'tiku', kanban: 'kanban', cankao: 'wode', wechat: 'wode' };
-
-  function show(key, scrollTo) {
-    if (!panels[key]) { return; }
-    Array.prototype.forEach.call(document.querySelectorAll('.tabpanel'), function (p) {
-      p.hidden = p !== panels[key];
-    });
-    Array.prototype.forEach.call(btns, function (b) {
-      if (b.getAttribute('data-tab') === key) { b.setAttribute('aria-current', 'true'); }
+  var btns = document.querySelectorAll('.tabbar-inner [data-tab]');
+  var ANCHOR = {home:'home', lianxi:'lianxi', tiku:'tiku', kanban:'kanban', cankao:'wode', wechat:'wode', writing:'home', exams:'home', 'subject-studios':'home'};
+  function fromHash(focus) {
+    var h = location.hash.replace(/^#/, '');
+    var target = document.getElementById(h);
+    var parent = target && target.closest('.tabpanel');
+    var active = document.querySelector('.tabpanel:not([hidden])');
+    var key = h === 'main-content' && active ? active.id.replace(/^tab-/, '') : ANCHOR[h] || (parent ? parent.id.replace(/^tab-/, '') : 'home');
+    if (!panels[key]) { key = 'home'; }
+    Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== key; });
+    btns.forEach(function (b) {
+      if (b.getAttribute('data-tab') === key) { b.setAttribute('aria-current', 'page'); }
       else { b.removeAttribute('aria-current'); }
     });
-    if (scrollTo) {
-      var t = document.getElementById(scrollTo);
-      if (t) { t.scrollIntoView(); return; }
-    }
-    window.scrollTo(0, 0);
+    if (focus) { panels[key].focus({preventScroll:true}); }
+    if (target && target !== panels[key]) { target.scrollIntoView({block:'start'}); }
+    else { window.scrollTo(0, 0); }
   }
-
-  Array.prototype.forEach.call(btns, function (b) {
-    b.addEventListener('click', function (e) {
-      e.preventDefault();
-      show(b.getAttribute('data-tab'));
-    });
+  fromHash(false);
+  window.addEventListener('hashchange', function () { fromHash(true); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); fromHash(true); }
   });
-
-  function fromHash() {
-    var h = (location.hash || '').replace(/^#/, '');
-    if (!h) { return false; }
-    var tab = ANCHOR[h] || (h.indexOf('tab-') === 0 ? h.slice(4) : null);
-    if (!tab || !panels[tab]) { return false; }
-    show(tab, h);
-    return true;
-  }
-
-  if (!fromHash()) { show('lianxi'); }
-  window.addEventListener('hashchange', fromHash);
 })();
 </script>
 <script>
