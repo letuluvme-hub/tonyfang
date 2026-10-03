@@ -281,6 +281,11 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
 @media (max-width:540px){.mark span{display:none}.pc{width:27px;height:27px;font-size:.92rem}}
 @media (max-width:360px){.pc{width:24px;height:24px;font-size:.82rem}}
 @media print{.top,.nav,.actions,.transfer,.toast{display:none!important}body{background:#fff}}
+.writing-links{max-width:1120px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px}
+.writing-links a{display:flex;align-items:center;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.85rem;line-height:1.35;text-decoration:none;white-space:nowrap}
+.writing-links a[aria-current="page"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+@media (max-width:360px){.writing-links{padding-left:14px;padding-right:14px}}
+@media print{.writing-links{display:none}}
 </style>
 </head>
 <body>
@@ -293,6 +298,12 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
     </div>
   </div>
 </header>
+
+<nav class="writing-links" aria-label="作文工具">
+  <a href="/zuowen/">题型地图</a>
+  <a href="/zuowen/bujuyige/" aria-current="page">不拘一格引导</a>
+  <a href="/zuowen/shouce/">写作手册</a>
+</nav>
 
 <main class="stage" id="stage">
 <div class="screens">

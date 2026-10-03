@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171F" media="(prefers-color-scheme: dark)">
+<title>记叙文写作手册 · 四类题型</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F5F6F2;--card:#FFFFFF;--ink:#1E2A45;--muted:#5D6678;--line:#D4DAD4;
+  --grid:#B9D3C6;--grid-strong:#6FA58B;--soft:#E9EEE9;
+  --yellow:#E9B824;--rouge:#B8323F;--green:#2D7560;--on-ink:#FFFFFF;--on-rouge:#FFFFFF;
+  --display:"ZCOOL XiaoWei","Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --body:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}}
+:root[data-theme="dark"]{--bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.85;-webkit-text-size-adjust:100%;
+  background-image:linear-gradient(color-mix(in srgb,var(--grid) 40%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--grid) 40%,transparent) 1px,transparent 1px);
+  background-size:36px 36px;background-position:-1px -1px;background-attachment:fixed}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2,h3,p,ol,ul,table{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;min-height:58px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.05rem;white-space:nowrap;text-decoration:none}
+.mark .cm{width:28px;height:28px;border:1.5px solid var(--grid-strong);display:grid;place-items:center}
+.mark .cm b{font-weight:400;color:var(--rouge);transform:translate(4px,-5px) rotate(-8deg)}
+.chipnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px)}
+.chipnav::-webkit-scrollbar{display:none}
+.chipnav a{font-size:.84rem;text-decoration:none;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
+.chipnav a.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+@media (min-width:1080px){.chipnav{display:none}}
+
+/* layout */
+.layout{max-width:1180px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media (min-width:1080px){.layout{grid-template-columns:220px minmax(0,760px);justify-content:center;gap:56px}}
+.toc{display:none}
+@media (min-width:1080px){.toc{display:block;position:sticky;top:90px;align-self:start;padding-top:48px}}
+.toc p{font-size:.8rem;color:var(--muted);letter-spacing:.08em;margin-bottom:10px}
+.toc ol{list-style:none;padding:0;border-left:1.5px solid var(--grid-strong)}
+.toc a{display:block;padding:5px 0 5px 14px;font-size:.92rem;text-decoration:none;color:var(--muted);line-height:1.5;margin-left:-1.5px;border-left:3px solid transparent}
+.toc a.on{color:var(--ink);border-left-color:var(--rouge);font-weight:600}
+.toc a.sub{padding-left:26px;font-size:.85rem}
+.tools{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+.tools button{border:1.5px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;font-size:.92rem;text-align:left}
+
+/* doc */
+.doc{min-width:0}
+.cover{padding:8vh 0 26px;border-bottom:1.5px solid var(--grid-strong);margin-bottom:8px}
+.row{display:inline-flex;border:1.5px solid var(--grid-strong);background:var(--card);margin-bottom:24px;position:relative}
+.row span{width:clamp(44px,12vw,68px);height:clamp(44px,12vw,68px);display:grid;place-items:center;font-family:var(--display);font-size:clamp(30px,8.4vw,46px);border-right:1px solid var(--grid);line-height:1}
+.row span:last-child{border-right:0}
+.row span.out{color:var(--rouge);transform:translate(26%,-48%) rotate(10deg);border-right:0}
+.cover h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,8vw,52px);line-height:1.25;text-wrap:balance}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:18px;font-size:.95rem}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0}
+
+section{padding-top:44px}
+.num{font-family:var(--display);color:var(--rouge);margin-right:10px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,34px);line-height:1.3;margin-bottom:14px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:26px 0 10px}
+p+p{margin-top:6px}
+.steps{list-style:none;padding:0;counter-reset:st;margin:6px 0}
+.steps li{counter-increment:st;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--grid)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:10px;width:32px;height:32px;border:1.5px solid var(--rouge);color:var(--rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.1rem;line-height:1}
+.steps li span{display:block}
+.steps li span+span{color:var(--muted);font-size:.95rem}
+.box{background:var(--card);border:1.5px solid var(--grid-strong);padding:16px 18px;margin:14px 0}
+.note{border-left:4px solid var(--yellow);background:var(--card);padding:12px 16px;margin:14px 0}
+.note b{display:block;font-size:.85rem;letter-spacing:.1em;color:var(--muted)}
+.method{display:grid;grid-template-columns:48px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--ink);padding:14px 16px;margin:16px 0}
+.seal{width:48px;height:48px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.5rem;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px var(--rouge),inset 0 0 0 4.5px var(--on-rouge)}
+.method b{font-family:var(--display);font-weight:400;font-size:1.2rem;display:block}
+.dont{list-style:none;padding:0;margin:8px 0}
+.dont li{position:relative;padding:6px 0 6px 30px}
+.dont li::before{content:"禁";position:absolute;left:0;top:9px;width:20px;height:20px;background:var(--rouge);color:var(--on-rouge);font-family:var(--display);font-size:.78rem;display:grid;place-items:center;line-height:1}
+.checks{list-style:none;padding:0;counter-reset:ck}
+.checks li{counter-increment:ck;position:relative;padding:8px 0 8px 40px}
+.checks li::before{content:"";position:absolute;left:2px;top:12px;width:22px;height:22px;border:1.5px solid var(--green);border-radius:4px}
+.checks li::after{content:"";position:absolute;left:9px;top:15px;width:7px;height:12px;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:rotate(40deg);opacity:0;transition:opacity .15s}
+.checks li.ok::after{opacity:1}
+.checks li{cursor:pointer;user-select:none}
+.tw{overflow-x:auto;margin:12px 0;border:1.5px solid var(--grid-strong);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.96rem;min-width:520px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--grid)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.85rem;color:var(--muted);background:var(--soft)}
+td.n{font-family:var(--display);font-size:1.1rem;white-space:nowrap}
+td.len{white-space:nowrap;color:var(--muted)}
+tr.key td{background:color-mix(in srgb,var(--rouge) 7%,var(--card))}
+tr.key td.n{color:var(--rouge)}
+.tag{display:inline-block;font-size:.72rem;background:var(--rouge);color:var(--on-rouge);padding:0 6px;margin-left:6px;vertical-align:2px;line-height:1.6}
+.sig{color:var(--rouge);font-weight:600}
+.typehead{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.typehead i{font-style:normal;width:52px;height:52px;border:1.5px solid var(--rouge);color:var(--rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.8rem;flex:0 0 auto}
+.typehead h2{margin:0}
+.flow{font-family:var(--display);color:var(--green);font-size:1.15rem}
+.terms{display:grid;grid-template-columns:auto 1fr;gap:0;border:1.5px solid var(--grid-strong);background:var(--card)}
+.terms dt,.terms dd{padding:10px 14px;border-bottom:1px solid var(--grid);margin:0}
+.terms dt{font-family:var(--display);font-size:1.1rem;white-space:nowrap;border-right:1px solid var(--grid)}
+.terms dt:nth-last-of-type(1),.terms dd:last-child{border-bottom:0}
+.ex{color:var(--muted)}
+.rules{background:var(--soft);border:1.5px dashed var(--grid-strong);padding:16px 18px;margin-top:14px;font-size:.95rem}
+.rules ul{padding-left:1.2em;margin-top:6px}
+footer{max-width:760px;margin:40px auto 0;padding:20px;color:var(--muted);font-size:.85rem;text-align:center}
+@media (max-width:360px){body{font-size:17px}.top-in,.layout{padding-left:14px;padding-right:14px}}
+@media print{.top,.toc,.tools{display:none!important}body{background:#fff;font-size:12pt}section{break-inside:avoid-page}.tw{border:1px solid #999}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="#top"><span class="cm" aria-hidden="true"><b>手</b></span><span>写作手册</span></a>
+    <nav class="chipnav" aria-label="章节" id="chipnav"></nav>
+  </div>
+</header>
+
+<div class="layout" id="top">
+  <aside class="toc" aria-label="目录">
+    <p>目录</p>
+    <ol id="toc"></ol>
+    <div class="tools"><button type="button" id="resetChecks">清空勾选</button><button type="button" onclick="window.print()">打印本手册</button></div>
+  </aside>
+
+  <main class="doc">
+    <div class="cover">
+      <div class="row" aria-hidden="true"><span>写</span><span>作</span><span>手</span><span>册</span><span class="out">？</span></div>
+      <h1>记叙文写作手册：四类作文题型</h1>
+      <dl class="meta">
+        <dt>适用</dt><dd>上海中考记叙文，约 600 字</dd>
+        <dt>写法</dt><dd>按 ASD-STE100 简化技术写作原则编写（见第 12 节）</dd>
+        <dt>用法</dt><dd>写作文之前读。检查项可以点击勾选。</dd>
+      </dl>
+    </div>
+
+    <section id="s1" data-t="总则">
+      <h2><span class="num">1</span>总则</h2>
+      <p>本手册给出记叙文的写作步骤。</p>
+      <p>本手册给出四类作文题型。每类题型的结构不同。</p>
+      <p>写作文之前使用本手册。</p>
+      <p>写你自己经历的事。不要抄别人的文字。</p>
+    </section>
+
+    <section id="s2" data-t="术语">
+      <h2><span class="num">2</span>术语</h2>
+      <p>本手册中，每个术语只有一个意思。</p>
+      <dl class="terms" style="margin-top:12px">
+        <dt>题眼</dt><dd>题目中最重要的词。</dd>
+        <dt>题型</dt><dd>作文题目的类别。本手册有四类。</dd>
+        <dt>四个抽屉</dt><dd>找素材的四个范围：人、物、地方、你自己。</dd>
+        <dt>提纲</dt><dd>文章的四段结构。每段一句话。</dd>
+        <dt>节拍</dt><dd>一段中的一个小部分。每拍只写几个关键词。</dd>
+        <dt>慢镜头</dt><dd>把一个时刻放慢写。把一个动作分成两到三个小动作。</dd>
+        <dt>句子清单</dt><dd>全部节拍的关键词。写作文时，一拍写成一到两句。</dd>
+      </dl>
+    </section>
+
+    <section id="s3" data-t="写前步骤">
+      <h2><span class="num">3</span>写前步骤</h2>
+      <p>用时：15 分钟。</p>
+      <ol class="steps">
+        <li><span>找出题目中的题眼。</span></li>
+        <li><span>判断题型。</span><span>使用表 1。</span></li>
+        <li><span>找一件你经历过的事。</span><span>在四个抽屉里找：人、物、地方、你自己。</span></li>
+        <li><span>写提纲。</span><span>按该题型的四段结构写。</span></li>
+        <li><span>把每段分成 3 到 6 拍。</span><span>每拍只写几个关键词。</span></li>
+        <li><span>从头到尾读一遍提纲。</span><span>按 10.5 做检查。</span></li>
+      </ol>
+      <div class="note"><b>注意</b>题眼说明题目要什么，也说明题目不要什么。</div>
+    </section>
+
+    <section id="s4" data-t="写作步骤">
+      <h2><span class="num">4</span>写作步骤</h2>
+      <ol class="steps">
+        <li><span>先写最重要的一段。</span><span>这一段有慢镜头。</span></li>
+        <li><span>再写其他段。</span></li>
+        <li><span>每段用时约 10 分钟。</span></li>
+        <li><span>全部写完以前，不要修改。</span></li>
+      </ol>
+    </section>
+
+    <section id="s5" data-t="认题型">
+      <h2><span class="num">5</span>认题型</h2>
+      <p>表 1：怎样判断题型</p>
+      <div class="tw"><table>
+        <thead><tr><th>题型</th><th>题目中的信号词</th><th>文章要写出</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1 发现转变型</td><td class="sig">也、原来、其实、没想到、比……更</td><td>你对一样东西有了新看法。</td></tr>
+          <tr><td class="n">2 过程坚持型</td><td class="sig">不止一次、尝试、努力、坚持、终于</td><td>你多次尝试一件难事。</td></tr>
+          <tr><td class="n">3 情感关系型</td><td class="sig">甜、成全、心里话、温暖、相互</td><td>你和一个人之间的感情。</td></tr>
+          <tr><td class="n">4 开端影响型</td><td class="sig">种子、开场、开始、第一次、从此</td><td>一个开始，和它对你的影响。</td></tr>
+        </tbody>
+      </table></div>
+      <p>如果题目中没有信号词，回答这个问题："题目要我写出什么？"</p>
+      <p>如果两类题型都可以，选你的素材更好的那一类。</p>
+    </section>
+
+    <section id="s6" data-t="类型 1 发现转变" class="type">
+      <div class="typehead"><i aria-hidden="true">变</i><h2><span class="num">6</span>类型 1：发现转变型</h2></div>
+      <p class="flow">原来的看法 → 第一眼 → 那一刻 → 新的看法</p>
+      <div class="tw"><table>
+        <thead><tr><th>段</th><th>字数</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1 原来的看法</td><td class="len">100</td><td>你原来的标准。举一个例子。</td></tr>
+          <tr><td class="n">2 第一眼</td><td class="len">150</td><td>这样东西。你不喜欢它的原因。</td></tr>
+          <tr class="key"><td class="n">3 那一刻<span class="tag">慢镜头</span></td><td class="len">250</td><td>一件改变你看法的事。只写一件。</td></tr>
+          <tr><td class="n">4 新的看法</td><td class="len">100</td><td>写"原来……"。写美在哪里。写你现在怎么做。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="method"><div class="seal" aria-hidden="true">抑</div><div><b>主要方法：先抑后扬</b>先把原来的看法写低。这样，转变更有力。</div></div>
+      <ul class="dont">
+        <li>不要写成清单。例如"花的美，山的美"。</li>
+        <li>不要选大家都认为美的东西。</li>
+        <li>不要让转变太快。写出准确的那一刻。</li>
+      </ul>
+    </section>
+
+    <section id="s7" data-t="类型 2 过程坚持" class="type">
+      <div class="typehead"><i aria-hidden="true">进</i><h2><span class="num">7</span>类型 2：过程坚持型</h2></div>
+      <p class="flow">难点 → 第一次 → 关键一次 → 结果</p>
+      <div class="tw"><table>
+        <thead><tr><th>段</th><th>字数</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1 难点</td><td class="len">100</td><td>这件事。最难的部分。</td></tr>
+          <tr><td class="n">2 第一次</td><td class="len">150</td><td>一次失败。写你看到的和感受到的。</td></tr>
+          <tr class="key"><td class="n">3 关键一次<span class="tag">慢镜头</span></td><td class="len">250</td><td>你差点放弃的那一刻。你改变了什么。</td></tr>
+          <tr><td class="n">4 结果</td><td class="len">100</td><td>结果。你现在明白了什么。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="method"><div class="seal" aria-hidden="true">递</div><div><b>主要方法：层层递进</b>每次尝试必须不同。改变方法、心态，或帮你的人。</div></div>
+      <ul class="dont">
+        <li>不要把同样的失败写三遍。</li>
+        <li>不要只写结果。</li>
+        <li>不要用口号结尾。例如"坚持就是胜利"。</li>
+      </ul>
+    </section>
+
+    <section id="s8" data-t="类型 3 情感关系" class="type">
+      <div class="typehead"><i aria-hidden="true">情</i><h2><span class="num">8</span>类型 3：情感关系型</h2></div>
+      <p class="flow">这个人 → 平时 → 那个细节 → 情感</p>
+      <div class="tw"><table>
+        <thead><tr><th>段</th><th>字数</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1 这个人</td><td class="len">100</td><td>用一个场景开头。写出这个人。</td></tr>
+          <tr><td class="n">2 平时</td><td class="len">150</td><td>一个平时的习惯，或你们之间的一个小矛盾。</td></tr>
+          <tr class="key"><td class="n">3 那个细节<span class="tag">慢镜头</span></td><td class="len">250</td><td>这个人的一个动作、一句话或一个眼神。</td></tr>
+          <tr><td class="n">4 情感</td><td class="len">100</td><td>这份感情是什么。用一个动作写出来。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="method"><div class="seal" aria-hidden="true">细</div><div><b>主要方法：以小见大</b>不要写"我很感动"。写一个动作。读者就能感受到。</div></div>
+      <div class="note"><b>注意</b>如果题目中有"相互"，写出两个人的动作。</div>
+      <ul class="dont">
+        <li>不要罗列很多好事。</li>
+        <li>不要过度煽情。</li>
+        <li>不要只写对方的动作。</li>
+      </ul>
+    </section>
+
+    <section id="s9" data-t="类型 4 开端影响" class="type">
+      <div class="typehead"><i aria-hidden="true">始</i><h2><span class="num">9</span>类型 4：开端影响型</h2></div>
+      <p class="flow">现在 → 起点 → 成长 → 继续</p>
+      <div class="tw"><table>
+        <thead><tr><th>段</th><th>字数</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1 现在</td><td class="len">100</td><td>你现在做什么，或喜欢什么。</td></tr>
+          <tr class="key"><td class="n">2 起点<span class="tag">慢镜头</span></td><td class="len">250</td><td>第一件事。在里面放一样东西或一句话。</td></tr>
+          <tr><td class="n">3 成长</td><td class="len">150</td><td>起点之后的一到两件事。</td></tr>
+          <tr><td class="n">4 继续</td><td class="len">100</td><td>让同一样东西或同一句话再出现一次。</td></tr>
+        </tbody>
+      </table></div>
+      <div class="method"><div class="seal" aria-hidden="true">呼</div><div><b>主要方法：倒叙加伏笔</b>从现在写起。回到第一件事。在里面放一样小东西。结尾让它再出现。</div></div>
+      <ul class="dont">
+        <li>不要只写开始。</li>
+        <li>不要跨越太多年。</li>
+        <li>不要只写真的种子。种子是一个象征。</li>
+      </ul>
+    </section>
+
+    <section id="s10" data-t="示例：不拘一格的美">
+      <h2><span class="num">10</span>示例：《不拘一格的美》</h2>
+      <h3 id="s10-1">10.1 找题眼</h3>
+      <p>题眼是"不拘一格"。意思是"不限于一种标准"。</p>
+      <p>题目不要大家都认为美的东西。</p>
+      <p>题目要你原来不喜欢的东西。后来，你发现了它的美。</p>
+      <h3 id="s10-2">10.2 判断题型</h3>
+      <p>本题属于类型 1：发现转变型。</p>
+      <h3 id="s10-3">10.3 步骤</h3>
+      <ol class="steps">
+        <li><span>写下你原来的美的标准。</span><span>例如：整齐、安静、新。</span></li>
+        <li><span>找一样相反的东西。</span><span>在四个抽屉里找。</span></li>
+        <li><span>写你对它的第一看法。</span><span>如果你不喜欢它，就照实写。</span></li>
+        <li><span>找一个改变你看法的时刻。</span><span>只写一件事。</span></li>
+        <li><span>用三句话结尾。</span><span>原来，美不一定是……的。／它的美，藏在……／从那以后，我……</span></li>
+        <li><span>最后一句用上"不拘一格"。</span></li>
+      </ol>
+      <h3 id="s10-4">10.4 第 3 段的节拍（那一刻，250 字）</h3>
+      <div class="tw"><table>
+        <thead><tr><th>拍</th><th>内容</th><th>示例（不是你的故事）</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td>时间和地点</td><td class="ex">星期六，厨房</td></tr>
+          <tr><td class="n">2</td><td>只写一件事</td><td class="ex">外婆把旧碗装进纸箱</td></tr>
+          <tr class="key"><td class="n">3</td><td>慢镜头</td><td class="ex">她拿起一只碗 → 摸缺口 → 停住</td></tr>
+          <tr><td class="n">4</td><td>具体细节</td><td class="ex">缺口被磨得又光又亮</td></tr>
+          <tr><td class="n">5</td><td>一句话</td><td class="ex">"这是你五岁那年摔的。"</td></tr>
+          <tr><td class="n">6</td><td>你的动作</td><td class="ex">我从她手里接过碗</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note"><b>注意</b>示例不是你的故事。只用它看方法。不要照抄。</div>
+      <h3 id="s10-5">10.5 写前检查</h3>
+      <ul class="checks">
+        <li>确认文章只有一个主角。如果开头写了很多样东西，选其中一样写慢镜头。</li>
+        <li>确认第 3 段只有一件事。不要把两件矛盾的事放在一起。</li>
+        <li>确认每个细节都具体。"一种颜色"不具体。写"几乎褪成白色的粉色"。</li>
+        <li>确认读者知道最后一段的"它"指什么。</li>
+      </ul>
+    </section>
+
+    <section id="s11" data-t="写后检查">
+      <h2><span class="num">11</span>写后检查</h2>
+      <ul class="checks">
+        <li>确认文章有一件真实的事。</li>
+        <li>确认文章扣住了题眼。</li>
+        <li>确认文章有一个转变或打动人的时刻。</li>
+      </ul>
+    </section>
+
+    <section id="s12" data-t="本手册的写法">
+      <h2><span class="num">12</span>本手册的写法</h2>
+      <p>本手册参照 ASD-STE100 的原则，用中文编写。</p>
+      <div class="rules">
+        <ul>
+          <li>步骤句不超过 20 字。说明句不超过 30 字。</li>
+          <li>一句只写一个动作。</li>
+          <li>步骤用"做什么"的句式，按顺序编号。</li>
+          <li>每个术语只有一个意思。见第 2 节。</li>
+          <li>不用被动句。</li>
+          <li>注意事项单独标出。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>记叙文写作手册 · 配合"作文题型地图"和各题引导页使用</footer>
+
+<script>
+(() => {
+  'use strict';
+  const secs=[...document.querySelectorAll('main section[id]')];
+  const toc=document.getElementById('toc'), chip=document.getElementById('chipnav');
+  secs.forEach(s=>{
+    const n=s.id.replace('s',''); const t=s.dataset.t;
+    const a=document.createElement('a'); a.href='#'+s.id; a.textContent=n+'  '+t; a.dataset.id=s.id;
+    const li=document.createElement('li'); li.appendChild(a); toc.appendChild(li);
+    const c=document.createElement('a'); c.href='#'+s.id; c.textContent=t; c.dataset.id=s.id; chip.appendChild(c);
+  });
+  const links=[...document.querySelectorAll('[data-id]')];
+  const setOn=id=>{ links.forEach(l=>l.classList.toggle('on',l.dataset.id===id));
+    const c=chip.querySelector(`[data-id="${id}"]`); if(c && chip.scrollWidth>chip.clientWidth){ chip.scrollTo({left:c.offsetLeft-chip.clientWidth/2+c.clientWidth/2,behavior:'smooth'}); } };
+  if ('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{ const vis=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top); if(vis[0]) setOn(vis[0].target.id); },{rootMargin:'-80px 0px -60% 0px'});
+    secs.forEach(s=>io.observe(s));
+  }
+  /* 勾选检查项，记在本机 */
+  const KEY='zuowen_shouce_checks';
+  let st={}; try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){}
+  const items=[...document.querySelectorAll('.checks li')];
+  items.forEach((li,i)=>{
+    li.tabIndex=0; li.setAttribute('role','checkbox');
+    const set=v=>{ li.classList.toggle('ok',v); li.setAttribute('aria-checked',v?'true':'false'); };
+    set(!!st[i]);
+    const tog=()=>{ st[i]=!st[i]; set(st[i]); try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} };
+    li.addEventListener('click',tog);
+    li.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); tog(); } });
+  });
+  document.getElementById('resetChecks').onclick=()=>{ st={}; try{ localStorage.removeItem(KEY); }catch(e){} items.forEach(li=>{ li.classList.remove('ok'); li.setAttribute('aria-checked','false'); }); };
+})();
+</script>
+</body>
+</html>

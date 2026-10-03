@@ -203,6 +203,11 @@ section{padding:56px 0 8px}
 footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
 @media (max-width:360px){body{font-size:17px}.wrap,.top-in{padding-left:14px;padding-right:14px}}
 @media print{.top,.detector,.tabs,.go{display:none!important}body{background:#fff}}
+.writing-links{max-width:1120px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px}
+.writing-links a{display:flex;align-items:center;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.85rem;line-height:1.35;text-decoration:none;white-space:nowrap}
+.writing-links a[aria-current="page"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+@media (max-width:360px){.writing-links{padding-left:14px;padding-right:14px}}
+@media print{.writing-links{display:none}}
 </style>
 </head>
 <body>
@@ -212,6 +217,12 @@ footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-are
     <nav class="jump" aria-label="页面导航"><a href="#flow">五分钟流程</a><a class="keep" href="#detect">认题型</a><a href="#types">四类写法</a><a href="#shared">共用四招</a></nav>
   </div>
 </header>
+
+<nav class="writing-links" aria-label="作文工具">
+  <a href="/zuowen/" aria-current="page">题型地图</a>
+  <a href="/zuowen/bujuyige/">不拘一格引导</a>
+  <a href="/zuowen/shouce/">写作手册</a>
+</nav>
 
 <main class="wrap" id="top">
   <section class="hero" id="hero">
