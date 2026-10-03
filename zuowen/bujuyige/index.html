@@ -77,6 +77,7 @@ h1,h2,h3,p,ol,ul{margin:0}
 .c span{display:block;transition:transform .9s var(--ease)}
 .c.empty{background:repeating-linear-gradient(45deg,transparent 0 6px,color-mix(in srgb,var(--grid) 55%,transparent) 6px 7px)}
 .leap{position:absolute;font-family:var(--display);font-size:calc(var(--cell) * 2.1);line-height:1;color:var(--rouge);left:calc(var(--cell) * 4.78);bottom:calc(var(--cell) * .62);transform:rotate(-7deg);transform-origin:30% 100%;pointer-events:none}
+@media (max-width:340px){.hero{--cell:42px}}
 .hero .c:nth-child(4) span{transform:translate(18%,-62%) rotate(11deg);color:var(--green)}
 .hero .c:nth-child(2) span{transform:rotate(-6deg)}
 .lead{font-family:var(--display);font-size:clamp(24px,6vw,34px);line-height:1.4;margin:18px 0 10px;max-width:15em}
@@ -303,6 +304,7 @@ textarea:focus,.other-in input:focus{outline:none;border-style:solid;border-colo
   <a href="/zuowen/">题型地图</a>
   <a href="/zuowen/bujuyige/" aria-current="page">不拘一格引导</a>
   <a href="/zuowen/shouce/">写作手册</a>
+  <a href="/zuowen/fanwen/">范文逐篇讲</a>
 </nav>
 
 <main class="stage" id="stage">

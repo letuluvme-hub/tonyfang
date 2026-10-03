@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171F" media="(prefers-color-scheme: dark)">
+<title>四类作文范文逐篇讲</title>
+<meta name="description" content="上海中考记叙文四类题型（发现转变、过程坚持、情感关系、开端影响），每类配原创范文和名家片段，逐段旁批，标出慢镜头，附仿写练习。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F5F6F2;--card:#FFFFFF;--ink:#1E2A45;--muted:#5D6678;--line:#D4DAD4;
+  --grid:#B9D3C6;--grid-strong:#6FA58B;--soft:#E9EEE9;
+  --yellow:#E9B824;--rouge:#B8323F;--green:#2D7560;--on-ink:#FFFFFF;--on-rouge:#FFFFFF;
+  --display:"ZCOOL XiaoWei","Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --body:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}}
+:root[data-theme="dark"]{--bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.85;-webkit-text-size-adjust:100%;
+  background-image:linear-gradient(color-mix(in srgb,var(--grid) 40%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--grid) 40%,transparent) 1px,transparent 1px);
+  background-size:36px 36px;background-position:-1px -1px;background-attachment:fixed}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+h1,h2,h3,p,ol,ul,table{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.top-in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;min-height:58px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.05rem;white-space:nowrap;text-decoration:none}
+.mark .cm{width:28px;height:28px;border:1.5px solid var(--grid-strong);display:grid;place-items:center}
+.mark .cm b{font-weight:400;color:var(--rouge);transform:translate(4px,-5px) rotate(-8deg)}
+.chipnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;justify-content:flex-start;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14px)}
+.chipnav::-webkit-scrollbar{display:none}
+.chipnav a{font-size:.84rem;text-decoration:none;color:var(--muted);padding:5px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
+.chipnav a.on{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+@media (min-width:1080px){.chipnav{display:none}}
+
+/* layout */
+.layout{max-width:1180px;margin:0 auto;padding:0 20px 80px;display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media (min-width:1080px){.layout{grid-template-columns:220px minmax(0,760px);justify-content:center;gap:56px}}
+.toc{display:none}
+@media (min-width:1080px){.toc{display:block;position:sticky;top:90px;align-self:start;padding-top:48px}}
+.toc p{font-size:.8rem;color:var(--muted);letter-spacing:.08em;margin-bottom:10px}
+.toc ol{list-style:none;padding:0;border-left:1.5px solid var(--grid-strong)}
+.toc a{display:block;padding:5px 0 5px 14px;font-size:.92rem;text-decoration:none;color:var(--muted);line-height:1.5;margin-left:-1.5px;border-left:3px solid transparent}
+.toc a.on{color:var(--ink);border-left-color:var(--rouge);font-weight:600}
+.toc a.sub{padding-left:26px;font-size:.85rem}
+.tools{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+.tools button{border:1.5px solid var(--ink);background:var(--card);border-radius:10px;padding:8px 12px;min-height:44px;font-size:.92rem;text-align:left}
+
+/* doc */
+.doc{min-width:0}
+.cover{padding:8vh 0 26px;border-bottom:1.5px solid var(--grid-strong);margin-bottom:8px}
+.row{display:inline-flex;border:1.5px solid var(--grid-strong);background:var(--card);margin-bottom:24px;position:relative}
+.row span{width:clamp(44px,12vw,68px);height:clamp(44px,12vw,68px);display:grid;place-items:center;font-family:var(--display);font-size:clamp(30px,8.4vw,46px);border-right:1px solid var(--grid);line-height:1}
+.row span:last-child{border-right:0}
+.row span.out{color:var(--rouge);transform:translate(26%,-48%) rotate(10deg);border-right:0}
+.cover h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,8vw,52px);line-height:1.25;text-wrap:balance}
+.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin-top:18px;font-size:.95rem}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0}
+
+section{padding-top:44px}
+.num{font-family:var(--display);color:var(--rouge);margin-right:10px}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(26px,6vw,34px);line-height:1.3;margin-bottom:14px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:400;font-size:1.3rem;margin:26px 0 10px}
+p+p{margin-top:6px}
+.steps{list-style:none;padding:0;counter-reset:st;margin:6px 0}
+.steps li{counter-increment:st;position:relative;padding:10px 0 10px 48px;border-bottom:1px dashed var(--grid)}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(st);position:absolute;left:0;top:10px;width:32px;height:32px;border:1.5px solid var(--rouge);color:var(--rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.1rem;line-height:1}
+.steps li span{display:block}
+.steps li span+span{color:var(--muted);font-size:.95rem}
+.box{background:var(--card);border:1.5px solid var(--grid-strong);padding:16px 18px;margin:14px 0}
+.note{border-left:4px solid var(--yellow);background:var(--card);padding:12px 16px;margin:14px 0}
+.note b{display:block;font-size:.85rem;letter-spacing:.1em;color:var(--muted)}
+.method{display:grid;grid-template-columns:48px 1fr;gap:14px;background:var(--card);border:1.5px solid var(--ink);padding:14px 16px;margin:16px 0}
+.seal{width:48px;height:48px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.5rem;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px var(--rouge),inset 0 0 0 4.5px var(--on-rouge)}
+.method b{font-family:var(--display);font-weight:400;font-size:1.2rem;display:block}
+.dont{list-style:none;padding:0;margin:8px 0}
+.dont li{position:relative;padding:6px 0 6px 30px}
+.dont li::before{content:"禁";position:absolute;left:0;top:9px;width:20px;height:20px;background:var(--rouge);color:var(--on-rouge);font-family:var(--display);font-size:.78rem;display:grid;place-items:center;line-height:1}
+.checks{list-style:none;padding:0;counter-reset:ck}
+.checks li{counter-increment:ck;position:relative;padding:8px 0 8px 40px}
+.checks li::before{content:"";position:absolute;left:2px;top:12px;width:22px;height:22px;border:1.5px solid var(--green);border-radius:4px}
+.checks li::after{content:"";position:absolute;left:9px;top:15px;width:7px;height:12px;border:solid var(--green);border-width:0 2.5px 2.5px 0;transform:rotate(40deg);opacity:0;transition:opacity .15s}
+.checks li.ok::after{opacity:1}
+.checks li{cursor:pointer;user-select:none}
+.tw{overflow-x:auto;margin:12px 0;border:1.5px solid var(--grid-strong);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.96rem;min-width:520px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--grid)}
+tr:last-child td{border-bottom:0}
+th{font-weight:600;font-size:.85rem;color:var(--muted);background:var(--soft)}
+td.n{font-family:var(--display);font-size:1.1rem;white-space:nowrap}
+td.len{white-space:nowrap;color:var(--muted)}
+tr.key td{background:color-mix(in srgb,var(--rouge) 7%,var(--card))}
+tr.key td.n{color:var(--rouge)}
+.tag{display:inline-block;font-size:.72rem;background:var(--rouge);color:var(--on-rouge);padding:0 6px;margin-left:6px;vertical-align:2px;line-height:1.6}
+.sig{color:var(--rouge);font-weight:600}
+.typehead{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.typehead i{font-style:normal;width:52px;height:52px;border:1.5px solid var(--rouge);color:var(--rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.8rem;flex:0 0 auto}
+.typehead h2{margin:0}
+.flow{font-family:var(--display);color:var(--green);font-size:1.15rem}
+.terms{display:grid;grid-template-columns:auto 1fr;gap:0;border:1.5px solid var(--grid-strong);background:var(--card)}
+.terms dt,.terms dd{padding:10px 14px;border-bottom:1px solid var(--grid);margin:0}
+.terms dt{font-family:var(--display);font-size:1.1rem;white-space:nowrap;border-right:1px solid var(--grid)}
+.terms dt:nth-last-of-type(1),.terms dd:last-child{border-bottom:0}
+.ex{color:var(--muted)}
+.rules{background:var(--soft);border:1.5px dashed var(--grid-strong);padding:16px 18px;margin-top:14px;font-size:.95rem}
+.rules ul{padding-left:1.2em;margin-top:6px}
+footer{max-width:760px;margin:40px auto 0;padding:20px;color:var(--muted);font-size:.85rem;text-align:center}
+@media (max-width:360px){body{font-size:17px}.top-in,.layout{padding-left:14px;padding-right:14px}}
+@media print{.top,.toc,.tools{display:none!important}body{background:#fff;font-size:12pt}section{break-inside:avoid-page}.tw{border:1px solid #999}}
+.writing-links{max-width:1180px;margin:0 auto;padding:12px 20px 0;display:flex;flex-wrap:wrap;gap:8px}
+.writing-links a{display:flex;align-items:center;min-height:44px;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--muted);font-size:.85rem;line-height:1.35;text-decoration:none;white-space:nowrap}
+.writing-links a[aria-current="page"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+@media (max-width:360px){.writing-links{padding-left:14px;padding-right:14px}}
+@media print{.writing-links{display:none}}
+/* 范文逐篇讲 */
+.lead{color:var(--muted);margin-top:6px}
+.piece{background:var(--card);border:1.5px solid var(--grid-strong);padding:22px 20px 20px;margin:26px 0 0}
+.piece.classic{border-color:var(--ink)}
+.kind{font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+.piece h3{font-size:1.6rem;margin:4px 0 10px;line-height:1.35}
+.piece h4{font-family:var(--display);font-weight:400;font-size:1.15rem;margin:20px 0 8px}
+.piece .meta{margin:0 0 14px;font-size:.92rem;line-height:1.7}
+.flowbar{list-style:none;padding:0;margin:4px 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--grid-strong)}
+.flowbar li{padding:6px 4px;text-align:center;font-size:.82rem;line-height:1.4;border-right:1px solid var(--grid);color:var(--muted)}
+.flowbar li:last-child{border-right:0}
+.flowbar li b{display:block;font-weight:400;font-family:var(--display);font-size:1rem;color:var(--ink)}
+.flowbar li.k{background:var(--rouge);color:var(--on-rouge)}
+.flowbar li.k b{color:var(--on-rouge)}
+.para{padding:12px 0;border-top:1px dashed var(--grid)}
+.para .seg{font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.para.k .seg{color:var(--rouge);font-weight:600}
+.para .txt{text-indent:2em;font-size:1.04rem;line-height:2}
+.para.k .txt{background:color-mix(in srgb,var(--rouge) 6%,var(--card));box-shadow:-10px 0 0 color-mix(in srgb,var(--rouge) 6%,var(--card)),10px 0 0 color-mix(in srgb,var(--rouge) 6%,var(--card))}
+.pz{margin-top:8px!important;border-left:4px solid var(--yellow);background:var(--soft);padding:9px 12px;font-size:.93rem;line-height:1.75;color:var(--ink)}
+.pz b,.try b{display:block;font-size:.78rem;letter-spacing:.1em;color:var(--muted);font-weight:600}
+.bare .pz,.bare .beats{display:none}
+.beats{margin:14px 0 4px}
+.beats .bh{font-size:.82rem;color:var(--muted);margin-bottom:6px}
+.beats ol{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center}
+.beats li{font-size:.86rem;line-height:1.4;padding:4px 10px;border:1.5px solid var(--rouge);color:var(--rouge);background:var(--card)}
+.beats li+li::before{content:"→";color:var(--muted);margin:0 6px 0 -2px;position:relative;left:-8px}
+.beats li+li{margin-left:14px}
+.try{border:1.5px dashed var(--green);padding:12px 16px;margin-top:14px}
+.try p{font-size:.95rem}
+.plabel{font-size:.82rem;color:var(--rouge);font-weight:600;margin:14px 0 4px}
+.orig{margin:0;padding:12px 16px;border-left:3px solid var(--ink);background:var(--soft);font-family:var(--display);font-size:1.02rem;line-height:2}
+.orig p{text-indent:2em}
+.orig p+p{margin-top:4px}
+.src{font-size:.8rem;color:var(--muted);margin-top:8px!important}
+.map{display:grid;grid-template-columns:auto 1fr;border:1.5px solid var(--grid-strong);margin:0}
+.map dt,.map dd{margin:0;padding:10px 12px;border-bottom:1px solid var(--grid);font-size:.94rem;line-height:1.75}
+.map dt{font-family:var(--display);white-space:nowrap;border-right:1px solid var(--grid)}
+.map dt.k{color:var(--rouge)}
+.map dt:last-of-type,.map dd:last-of-type{border-bottom:0}
+.howto{list-style:none;padding:0;counter-reset:st;margin:6px 0}
+.toggle{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;border:1.5px solid var(--ink);background:var(--ink);color:var(--on-ink);border-radius:999px;padding:8px 16px;min-height:44px;font-size:.9rem;box-shadow:0 4px 14px rgba(0,0,0,.16)}
+.toggle[aria-pressed="true"]{background:var(--card);color:var(--ink)}
+.toggle[hidden]{display:none}
+.toclist{list-style:none;padding:0;margin:10px 0 0;border:1.5px solid var(--grid-strong);background:var(--card)}
+.toclist li{border-bottom:1px solid var(--grid)}
+.toclist li:last-child{border-bottom:0}
+.toclist a{display:grid;grid-template-columns:36px 1fr;gap:10px;align-items:center;padding:10px 14px;text-decoration:none;min-height:44px}
+.toclist i{font-style:normal;font-family:var(--display);color:var(--rouge);font-size:1.3rem;text-align:center}
+.toclist span{font-size:.95rem;line-height:1.6}
+.toclist small{display:block;color:var(--muted);font-size:.82rem}
+@media (max-width:360px){.piece{padding:18px 14px}.flowbar li{font-size:.74rem;padding:6px 2px}}
+@media print{.toggle{display:none!important}.piece{break-inside:auto}.para{break-inside:avoid}}
+@media (min-width:1080px){.toggle{display:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="#top"><span class="cm" aria-hidden="true"><b>范</b></span><span>范文逐篇讲</span></a>
+    <nav class="chipnav" aria-label="章节" id="chipnav"></nav>
+  </div>
+</header>
+
+<nav class="writing-links" aria-label="作文工具">
+  <a href="/zuowen/">题型地图</a>
+  <a href="/zuowen/bujuyige/">不拘一格引导</a>
+  <a href="/zuowen/shouce/">写作手册</a>
+  <a href="/zuowen/fanwen/" aria-current="page">范文逐篇讲</a>
+</nav>
+
+<div class="layout" id="top">
+  <aside class="toc" aria-label="目录">
+    <p>目录</p>
+    <ol id="toc"></ol>
+    <div class="tools"><button type="button" id="toggleSide" hidden>藏起旁批</button><button type="button" onclick="window.print()">打印这一页</button></div>
+  </aside>
+
+  <main class="doc">
+    <div class="cover">
+      <div class="row" aria-hidden="true"><span>读</span><span>范</span><span>文</span><span class="out">？</span></div>
+      <h1>四类作文，十一篇范文逐篇讲</h1>
+      <dl class="meta">
+        <dt>适用</dt><dd>上海中考记叙文，约 600 字</dd>
+        <dt>内容</dt><dd>八篇原创范文，三段名家片段，每段都有旁批</dd>
+        <dt>用法</dt><dd>先藏起旁批读一遍文章，再打开旁批读第二遍</dd>
+      </dl>
+    </div>
+
+    <section id="s0" data-t="怎么读">
+      <h2><span class="num">0</span>怎么读这一页</h2>
+      <p>每一类先放一段名家片段，再放两篇原创范文。名家片段用来看大作家怎么放慢一个瞬间，原创范文用来照着写，句子都是初中生写得出来的。</p>
+      <ol class="steps">
+        <li><span>先点右下角的“藏起旁批”，只读文章。</span><span>读完用一句话说出它写了一件什么事。说不出来，就再读一遍。</span></li>
+        <li><span>打开旁批，读第二遍。</span><span>对着结构条找出四段。标红的那一段是慢镜头，数一数它放慢了几个动作。</span></li>
+        <li><span>挑一篇，做底下的“仿写一下”。</span><span>只写那一段，两百来字就够，不用写整篇。</span></li>
+      </ol>
+      <div class="note"><b>范文从哪来</b>八篇原创范文是工作室按《写作手册》的四段结构写的，情节虚构，不是哪位同学的考场作文。网上流传的“满分作文”大多查不到出处，也有版权，这里一篇不转。名家片段选的是课本里读得到、作者去世已超过五十年的作品，原文取自维基文库。</div>
+      <ol class="toclist">
+        <li><a href="#s1"><i>变</i><span>发现转变型<small>《阿长与〈山海经〉》·《这里也有乐趣》·《没想到，真没想到》</small></span></a></li>
+        <li><a href="#s2"><i>进</i><span>过程坚持型<small>《不止一次，我努力尝试》·《这事，真带劲》</small></span></a></li>
+        <li><a href="#s3"><i>情</i><span>情感关系型<small>《背影》·《今天，我想说说心里话》·《我们，相互等一等》</small></span></a></li>
+        <li><a href="#s4"><i>始</i><span>开端影响型<small>《藤野先生》·《就这样，埋下一颗种子》·《这不过是个开场》</small></span></a></li>
+      </ol>
+    </section>
+
+<section id="s1" data-t="发现转变型">
+<div class="typehead"><i>变</i><h2>发现转变型</h2></div>
+<p class="flow">原来的看法 → 第一眼 → 那一刻 → 新的看法</p>
+<p class="lead">这一类比的是前后两个看法差多远。原来的看法写得越实，后面的转变越站得住。读下面三篇的时候，盯着它们怎么写那个让人讨厌的阶段。</p>
+<article class="piece classic" id="s1-c" data-t="《阿长与《山海经》》">
+<p class="kind">名家片段 · 鲁迅 · 1926 年，收入《朝花夕拾》</p>
+<h3>《阿长与《山海经》》</h3>
+<p class="plabel">抑 · 原来的看法</p><blockquote class="orig">
+<p>虽然背地里说人长短不是好事情，但倘使要我说句真心话，我可只得说：我实在不大佩服她。最讨厌的是常喜欢切切察察，向人们低声絮说些什么事，还竖起第二个手指，在空中上下摇动，或者点着对手或自己的鼻尖。我的家里一有些小风波，不知怎的我总疑心和这“切切察察”有些关系。又不许我走动，拔一株草，翻一块石头，就说我顽皮，要告诉我的母亲去了。一到夏天，睡觉时她又伸开两脚两手，在床中间摆成一个“大”字，挤得我没有馀地翻身，久睡在一角的席子上，又已经烤得那么热。推她呢，不动；叫她呢，也不闻。</p>
+</blockquote>
+<p class="plabel">扬 · 那一刻和新的看法</p><blockquote class="orig">
+<p>过了十多天，或者一个月罢，我还记得，是她告假回家以后的四五天，她穿着新的蓝布衫回来了，一见面，就将一包书递给我，高兴地说道：</p>
+<p>“哥儿，有画儿的‘三哼经’，我给你买来了！”</p>
+<p>我似乎遇着了一个霹雳，全体都震悚起来；赶紧去接过来，打开纸包，是四本小小的书，略略一翻，人面的兽，九头的蛇，……果然都在内。</p>
+<p>这又使我发生新的敬意了，别人不肯做，或不能做的事，她却能够做成功。她确有伟大的神力。谋害隐鼠的怨恨，从此完全消灭了。</p>
+</blockquote>
+<p class="src">原文据维基文库《阿長與〈山海經〉》，“著”统一改作“着”。鲁迅 1936 年去世，作品已进入公有领域。</p>
+<h4>对着结构条读</h4><dl class="map">
+<dt>原来的看法</dt><dd>鲁迅用了大半篇写长妈妈讨人嫌。切切察察，睡成一个“大”字，元旦逼他说“恭喜恭喜”，还踩死了他的隐鼠。每一件都有动作，“一条臂膊还搁在我的颈子上”这种句子，读的人自己就觉得热。抑写得这么足，后面一扬才有分量。</dd>
+<dt class="k">那一刻</dt><dd>她把书名说错了，说成“三哼经”。这个错很要紧。一个连书名都念不对的人，偏偏买回了家里识字的大人都没给他找的书。一句说错的原话，把人写活了。</dd>
+<dt class="k">慢镜头</dt><dd>“赶紧去接过来，打开纸包，是四本小小的书，略略一翻”。接、打开、翻，三个动作一个接一个，前面再垫一句“遇着了一个霹雳”写身体的反应。整个转变就落在这几秒钟里。</dd>
+<dt>新的看法</dt><dd>他给了转变的理由，“别人不肯做，或不能做的事，她却能够做成功”。考场作文的第四段也要这样，写清楚到底是哪一点让你改了看法。</dd>
+</dl>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>让人物说错一个字、做一件笨手笨脚的事。完美的人写不活，有毛病的人才像真的。</p></div></div>
+<div class="note"><b>注意</b>原文中间还有一次敬意（长毛的故事），后来又淡了，到《山海经》才彻底转过来。六百字的考场作文装不下两次转变，只写一次。</div>
+</article>
+<article class="piece" id="s1-1" data-t="《这里也有乐趣》">
+<p class="kind">原创范文 · 学生视角 · 情节虚构</p>
+<h3>《这里也有乐趣》</h3>
+<dl class="meta"><dt>题眼</dt><dd><span class="sig">也</span>　“也”说明这里原本不被当成有乐趣的地方。写一个你原来嫌弃的地方最合适，写游乐场就扣不住这个字。</dd><dt>素材</dt><dd>四个抽屉里的“地方”</dd><dt>篇幅</dt><dd>约 620 字</dd></dl>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>原来的看法</li><li><b>②</b>第一眼</li><li class="k"><b>③</b>那一刻</li><li><b>④</b>新的看法</li></ol>
+<div class="para">
+<p class="seg">① 原来的看法</p>
+<p class="txt">我喜欢新小区。电梯门一开，走廊是亮的，楼下的草坪有人修剪，大堂的地砖擦得能照出人影。下雨天从车库坐电梯直接到家，鞋底都不会湿。外婆家在一条老弄堂里，我每次去，都要先在弄堂口站一会儿，深吸一口气才往里走。</p>
+<p class="pz"><b>旁批</b>开头一句就亮出原来的标准，亮、整齐、干净。站在弄堂口吸一口气，一个动作就把嫌弃写出来了，不用说“我很讨厌那里”。</p>
+</div>
+<div class="para">
+<p class="seg">② 第一眼</p>
+<p class="txt">那条弄堂窄得两个人对面走来都要侧身。两边的晾衣竿从窗口伸出来，几乎碰到对面的墙，衣服底下滴着水。下过雨，青砖缝里积着水，一脚踩下去溅一裤腿。谁家烧带鱼，整条弄堂都是油烟味；谁家吵架，隔三户都听得清清楚楚。我跟妈妈抱怨过好几次，问外婆为什么不搬。妈妈说外婆住惯了。我心想，住惯了也不能当成好。</p>
+<p class="pz"><b>旁批</b>先抑。窄、滴水、油烟、吵架，全是看得见、闻得到、听得清的东西。注意“窄”这个字，它在第三段要翻过来用。最后一句是小孩子的嘴硬，读着像真话。</p>
+</div>
+<div class="para k">
+<p class="seg">③ 那一刻<span class="tag">慢镜头</span></p>
+<p class="txt">去年七月一个晚上，整条弄堂停电了。屋里闷得像蒸笼，外婆拎了两只小板凳，叫我到门口坐。我刚坐下，对门的张家阿婆也搬了竹椅出来，椅子腿离外婆的凳子只隔一条胳膊。她递过来一把蒲扇，说：「囡囡，扇扇。」接着，隔壁爷爷把收音机搁在窗台上，拧开了评弹。斜对面有人端出一盘切好的西瓜，从这家传到那家，传到我手里还剩两块。没有灯，大家的脸都看不清，说话声在窄窄的弄堂里来回传。外婆跟张家阿婆讲起四十年前谁家小孩掉进过阴沟，好几扇窗户里同时有人笑出声。我摇着蒲扇，忽然想到，两边人家能隔着弄堂递西瓜，正是因为它窄。</p>
+<p class="pz"><b>旁批</b>慢镜头只写一个停电的晚上。东西一样一样递过来，蒲扇、收音机、西瓜，镜头跟着西瓜从这家走到那家，最后落到“我”手里。转变落在最后一句，原来嫌它窄，现在发现乐趣正是从窄里来的。前后看的是同一个特点，这是这篇最值得学的地方。</p>
+</div>
+<div class="para">
+<p class="seg">④ 新的看法</p>
+<p class="txt">原来窄也有窄的乐趣。新小区的走廊再亮，我住了三年，还叫不出对门那家人姓什么。现在去外婆家，我不在弄堂口停了，进门前先跟张家阿婆打声招呼。她总要问我吃过饭没有，我说吃过了，她就笑。上个礼拜落雨，我还帮她把晾在竿子上的被单收了进来，那根竿子就伸在外婆家的窗口前面。</p>
+<p class="pz"><b>旁批</b>第四段三件事都做了。“原来……”说出新看法，拿新小区对比一下，再写现在的做法。结尾停在阿婆笑，没有再总结一句“我爱上了这条弄堂”。</p>
+</div>
+<div class="beats"><p class="bh">慢镜头拆开看</p><ol><li>停电，搬凳子</li><li>阿婆递蒲扇</li><li>收音机放评弹</li><li>西瓜一家家传</li><li>想到“窄”</li></ol></div>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>转变要落在同一个特点上。原来嫌它窄，后来喜欢的也是窄。换成“原来嫌它旧，后来发现它热闹”，读的人会觉得两件事没接上。</p></div></div>
+<div class="try"><b>仿写一下</b><p>想一样你嫌弃过的东西，写出你嫌弃它的那个特点。再想一想，这个特点有没有哪一次反过来帮了你。只写那一次，两百五十字。</p></div>
+</article>
+<article class="piece" id="s1-2" data-t="《没想到，真没想到》">
+<p class="kind">原创范文 · 学生视角 · 情节虚构</p>
+<h3>《没想到，真没想到》</h3>
+<dl class="meta"><dt>题眼</dt><dd><span class="sig">没想到</span>　“没想到”要有一个预先的想法被打破。题目重复了一遍，读的人会期待这个意外够大，所以原来的看法要写得很笃定。</dd><dt>素材</dt><dd>四个抽屉里的“人”</dd><dt>篇幅</dt><dd>约 630 字</dd></dl>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>原来的看法</li><li><b>②</b>第一眼</li><li class="k"><b>③</b>那一刻</li><li><b>④</b>新的看法</li></ol>
+<div class="para">
+<p class="seg">① 原来的看法</p>
+<p class="txt">我以前觉得勇敢的人都很响亮。敢在课上跟老师争一道题，敢从双杠上直接跳下来，被人撞了敢当场顶回去。我们班的阿杰就是这样的人。有一次体育老师说他投篮动作不标准，他把球往地上一拍，说：「那你先投一个给我看看。」全班哄堂大笑，我也跟着叫好，心里挺佩服他。</p>
+<p class="pz"><b>旁批</b>原来的标准一句话说清，再用一个人把它坐实。阿杰在后面不再出场，他只负责在这里当一把尺子。</p>
+</div>
+<div class="para">
+<p class="seg">② 第一眼</p>
+<p class="txt">同桌周远跟阿杰正好相反。他上课从不举手，老师点到他，他站起来先脸红，声音小得前排都要回头。他作业本封皮上的名字也写得小小的，缩在一个角落里。课间有人撞翻他的笔袋，他蹲下去捡，还跟人家说对不起。体育课他最怕八百米，每次都跑最后一个，后面有人喊他“周慢慢”，他也不生气。那时候我觉得，他胆子太小了。</p>
+<p class="pz"><b>旁批</b>四个小场景都在说同一件事，胆小。“撞翻笔袋还说对不起”最有力，因为它和上一段阿杰的“当场顶回去”正好对着。八百米在这里先露个面，第三段就从它写起。</p>
+</div>
+<div class="para k">
+<p class="seg">③ 那一刻<span class="tag">慢镜头</span></p>
+<p class="txt">那次八百米测试，第二圈刚开始，周远就被落下了半圈。别人陆续冲过终点，躺在草地上喘气，跑道上只剩他一个人。全班四十几双眼睛都看着他。体育老师吹了一声哨，喊：「周远，跑不动就走过来，不算你违规。」他没停，朝老师摆了摆手，脚步还是那么慢，一步一步往前挪。他左脚的鞋带散了，拖在地上一甩一甩。我站在终点线旁边，听见后排有人小声说：「走过去算了，又不丢人。」最后一百米，他的脸涨得通红，嘴张着，胳膊几乎甩不动了，脚却一直没停。冲过终点线，他没有躺下，自己走到跑道外面，弯着腰扶住膝盖，吐了。我跑过去递水，他接过去漱了口，抬头第一句话是：「我是不是又最后一个？」</p>
+<p class="pz"><b>旁批</b>镜头一直对着周远，“我”只在最后递了一瓶水。老师给了他一个台阶，他摆手不要，这是第一个意外。最后那句话是第二个意外，他其实很在乎自己是最后一个，在乎还跑完，这才叫勇敢。整段没有一个“勇敢”，也没写“我惊呆了”。</p>
+</div>
+<div class="para">
+<p class="seg">④ 新的看法</p>
+<p class="txt">原来勇敢也可以很安静。被所有人看着，一个人跑完剩下的那一圈，比当场顶嘴难多了。后来体育课再有人喊“周慢慢”，我没有跟着笑。练八百米跑到最后一圈，我会放慢一点，跟他并排跑一段。</p>
+<p class="pz"><b>旁批</b>新的看法拿第一段的标准来对照，响亮对安静。结尾写一个动作，并排跑一段，比喊一句“我要向他学习”实在得多。</p>
+</div>
+<div class="beats"><p class="bh">慢镜头拆开看</p><ol><li>只剩他一个人</li><li>老师喊他停</li><li>他摆手，接着挪</li><li>过线后吐了</li><li>问是不是最后</li></ol></div>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>同一个素材，镜头对着谁决定它是哪一类。这篇镜头对着周远，写的是“我”对他的看法变了，所以是转变型。镜头换到“我”自己身上，写我怎么一次次跑完八百米，就成了过程型。</p></div></div>
+<div class="try"><b>仿写一下</b><p>写一个你曾经看低过的同学或家人。第二段先给他找两个“毛病”，要具体到动作。第三段只写一件让你改主意的事。</p></div>
+</article>
+</section>
+
+<section id="s2" data-t="过程坚持型">
+<div class="typehead"><i>进</i><h2>过程坚持型</h2></div>
+<p class="flow">难点 → 第一次 → 关键一次 → 结果</p>
+<p class="lead">这一类最常见的毛病是把同一个失败写三遍。两篇范文里，每次尝试都换了一样东西，换方法，换心态，或者换了一个帮你的人。读的时候数一数，它们各换了什么。</p>
+<div class="note"><b>为什么没有名家片段</b>这一类在名家散文里少见，篇幅合适又已经进入公有领域的更难找，所以两篇都是原创。</div>
+<article class="piece" id="s2-1" data-t="《不止一次，我努力尝试》">
+<p class="kind">原创范文 · 学生视角 · 情节虚构</p>
+<h3>《不止一次，我努力尝试》</h3>
+<dl class="meta"><dt>题眼</dt><dd><span class="sig">不止一次</span>　“不止一次”要求写出好几次尝试，而且几次要有区别。只写一次成功，或者写三次一模一样的失败，都没扣住。</dd><dt>素材</dt><dd>四个抽屉里的“你自己”</dd><dt>篇幅</dt><dd>约 640 字</dd></dl>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>难点</li><li><b>②</b>第一次</li><li class="k"><b>③</b>关键一次</li><li><b>④</b>结果</li></ol>
+<div class="para">
+<p class="seg">① 难点</p>
+<p class="txt">暑假学游泳，腿和手的动作我三天就会了，卡在换气上。在水里憋着气游，我能游七八米；只要一抬头吸气，身子就往下沉，水立刻往鼻子里灌。同一期的小朋友有的已经能游一个来回，我还扶着浮线在浅水区打转。</p>
+<p class="pz"><b>旁批</b>第一段只做一件事，说清难在哪。学游泳的人很多，难点缩到“换气”，再缩到“一抬头就沉”，越窄越好写。</p>
+</div>
+<div class="para">
+<p class="seg">② 第一次</p>
+<p class="txt">第一次试换气，我学着旁边一个大哥哥，猛地把头抬出水面，张大嘴吸了一口。吸进来的一半是空气，一半是池水，带着漂白粉的味道直冲脑门。我呛得站起来咳，眼泪鼻涕一起往下流，手死死抓着浮线。那一下午我又试了十几次，每次抬头都更用力，沉得也更快。回家路上，我跟妈妈说不学了。妈妈没劝我，只说课是买了十次的，剩下八次你自己看着办。</p>
+<p class="pz"><b>旁批</b>失败写得有味道，漂白粉直冲脑门，鼻涕眼泪，手抓浮线。“每次抬头都更用力，沉得也更快”这一句很重要，它说明用同一个办法再努力也没用，下一段必须换办法。</p>
+</div>
+<div class="para k">
+<p class="seg">③ 关键一次<span class="tag">慢镜头</span></p>
+<p class="txt">第三天，教练没让我游。她让我扶着池边，把脸埋进水里，用鼻子慢慢往外吐气。气泡咕嘟咕嘟从脸边冒上去，吐完了，再把头转向一边，耳朵贴着水面，嘴角刚露出来就吸。我这才知道，我一直憋着一肚子气，抬头的时候还没吐，哪来得及吸。教练站在旁边数：「吐，吐，吐，转，吸。」我扶着池边练了一百多次，松开手游出去，脖子一硬又想抬头，又呛了一小口。教练没说话，只拍了拍池边。我回去又练了二十次，再蹬边出去。划水，吐泡泡，第三下划水的时候，我把头往右一转，水从耳边滑过去，我看见池边一排拖鞋，吸进了满满一口没有漂白粉味的空气。头转回水里，身子没沉。我一口气游到对岸，扶着池壁回头看，二十五米。池水顺着头发往下滴，我站在那里大口喘气。</p>
+<p class="pz"><b>旁批</b>这一次换了两样，换了帮的人（教练），换了方法（先吐再吸，转头不抬头）。慢镜头拆成划水、吐泡泡、转头、看见拖鞋、吸气、转回去。“没有漂白粉味的空气”跟第二段接上，同一个味道，一个是失败的，一个是成功的。最后只报一个数字，二十五米，不加感叹。</p>
+</div>
+<div class="para">
+<p class="seg">④ 结果</p>
+<p class="txt">后来我在深水区也能连着游两百米，换气时水花很小。期中考试前一晚我睡不着，躺在床上心跳得很快。我想起那个池子，就把一口气慢慢吐完，再吸。吐完了，再吸。过了一会儿，我睡着了。</p>
+<p class="pz"><b>旁批</b>结果没有写“坚持就是胜利”。换气的办法被带到了考试前一晚，读的人自己会明白，学会的不只是游泳。“吐完了，再吸”重复一遍，句子也跟着呼吸慢下来。</p>
+</div>
+<div class="beats"><p class="bh">慢镜头拆开看</p><ol><li>扶池边吐气</li><li>松手蹬出去</li><li>第三下划水转头</li><li>看见拖鞋，吸气</li><li>游到对岸</li></ol></div>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>第二段的结尾写清“这个办法为什么不行”，第三段换掉的就是它。这样两次尝试之间有因果，读起来就是一层比一层深，不会像流水账。</p></div></div>
+<div class="try"><b>仿写一下</b><p>想一件你学了好几次才会的事（跳绳、自行车、背一篇古文都行）。先写下每一次你用的是什么办法。几次办法都一样，这个素材就先换掉。</p></div>
+</article>
+<article class="piece" id="s2-2" data-t="《这事，真带劲》">
+<p class="kind">原创范文 · 学生视角 · 情节虚构</p>
+<h3>《这事，真带劲》</h3>
+<dl class="meta"><dt>题眼</dt><dd><span class="sig">带劲</span>　“带劲”是越做越有劲头。光写难还不够，要写出难到最后你反而上瘾了。这个题目也可以写成转变型，这里按过程型写。</dd><dt>素材</dt><dd>四个抽屉里的“你自己”</dd><dt>篇幅</dt><dd>约 650 字</dd></dl>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>难点</li><li><b>②</b>第一次</li><li class="k"><b>③</b>关键一次</li><li><b>④</b>结果</li></ol>
+<div class="para">
+<p class="seg">① 难点</p>
+<p class="txt">初二下学期开始学几何证明，我最怕一种题，图上什么都给了，偏偏少一条线。老师在黑板上随手一画，全班“哦”了一声，我也跟着“哦”，其实没懂。答案里那条虚线总是画得理所当然，可我对着空白的图，怎么也想不到它该从哪里出发。</p>
+<p class="pz"><b>旁批</b>难点写得很准，缺一条辅助线。“答案里那条虚线画得理所当然”，很多人做几何都有这个委屈，读的人马上就懂了。</p>
+</div>
+<div class="para">
+<p class="seg">② 第一次</p>
+<p class="txt">第一次碰到这种题是在周测上。题目要证两条线段相等，我把能想到的定理一条条往上套，全等、中位线、等腰三角形，草稿纸写满了两面，箭头画得像蜘蛛网，最后只写了“证明”两个字。卷子发下来，那道题十二分，我得了两分。回家我翻了答案，连一条线，一下就看懂了。可第二天老师换了一个图，我又卡住。看懂别人画的线，我自己还是画不出来。</p>
+<p class="pz"><b>旁批</b>这一段其实有两次失败，硬套定理是一次，看答案是一次，两次错的地方不一样。第二次失败最有价值，它说出了很多同学的真实处境，看得懂，想不到。</p>
+</div>
+<div class="para k">
+<p class="seg">③ 关键一次<span class="tag">慢镜头</span></p>
+<p class="txt">周末又碰到一道。我盯了二十分钟，想把卷子推开。这时我想起数学老师说过：「图太小，脑子就小。」我拿出一张白纸，把图重新画了一遍，画得有手掌那么大，用尺把每条边量准。已知相等的两条边，我用红笔描了一遍；要证的两条，用蓝笔描。画着画着我发现，红边和蓝边中间正好夹着一个点，是中点。我拿起尺子，笔尖在中点上停了好几秒，手心有点出汗，然后往对面的顶点拉过去。线落下的那一刻，两个三角形一下子从图里浮出来，一红一蓝，像两片能叠在一起的纸。我一个字一个字写证明，写到最后一行，才发现自己一直屏着气。</p>
+<p class="pz"><b>旁批</b>第三次换了方法，把图放大，用两种颜色描。慢镜头放在画线那几秒，笔尖停住、手心出汗、拉过去、三角形浮出来。“像两片能叠在一起的纸”这个比方很贴，全等三角形本来就是能叠在一起的。屏着气是身体的反应，比写“我激动极了”好。</p>
+</div>
+<div class="para">
+<p class="seg">④ 结果</p>
+<p class="txt">那道题我做对了。后来再碰到缺线的题，我不急着套定理，先把图放大重画，用两种颜色把已知和要证的描出来，看中间缺了什么。现在看到图上少一条线，我反而有点高兴。同桌问我怎么想到的，我把那张手掌大的图给他看，他说我这是在画画。我说你也画一张试试。草稿纸用得比以前快，桌角那盒彩笔也已经换过一盒了。</p>
+<p class="pz"><b>旁批</b>“反而有点高兴”扣住了题眼带劲。最后用彩笔换过一盒来收，这是一个能看见的证据，说明后来一直在这样做。</p>
+</div>
+<div class="beats"><p class="bh">慢镜头拆开看</p><ol><li>盯了二十分钟</li><li>把图画大</li><li>红蓝两色描边</li><li>笔尖停在中点</li><li>拉线，三角形浮出来</li></ol></div>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>数学、跳绳、背书这种“小事”都能写成好的过程型作文，关键在第三段那个具体的新办法。写不出新办法，说明这件事你还没真的想过，先想清楚再写。</p></div></div>
+<div class="try"><b>仿写一下</b><p>回想一道你后来做出来的难题，或者一个后来练会的动作。写出你做成的那一次，比前几次多做了哪一个具体动作。只写这个动作，放慢写一百五十字。</p></div>
+</article>
+</section>
+
+<section id="s3" data-t="情感关系型">
+<div class="typehead"><i>情</i><h2>情感关系型</h2></div>
+<p class="flow">这个人 → 平时 → 那个细节 → 情感</p>
+<p class="lead">这一类最难的是不说“感动”。下面三篇里，没有一篇写了“我很感动”，情感都放在一个动作上。读完每一篇，找一找那个动作在哪一句。</p>
+<article class="piece classic" id="s3-c" data-t="《背影》">
+<p class="kind">名家片段 · 朱自清 · 1925 年</p>
+<h3>《背影》</h3>
+<p class="plabel">平时 · 我嫌他迂</p><blockquote class="orig">
+<p>我们过了江，进了车站。我买票，他忙着照看行李。行李太多了，得向脚夫行些小费，才可过去。他便又忙着和他们讲价钱。我那时真是聪明过分，总觉他说话不大漂亮，非自己插嘴不可。但他终于讲定了价钱；就送我上车。他给我拣定了靠车门的一张椅子；我将他给我做的紫毛大衣铺好坐位。他嘱我路上小心，夜里要警醒些，不要受凉。又嘱托茶房好好照应我。我心里暗笑他的迂；他们只认得钱，托他们直是白托！而且我这样大年纪的人，难道还不能料理自己么？唉，我现在想想，那时真是太聪明了！</p>
+</blockquote>
+<p class="plabel">那个细节 · 买橘子</p><blockquote class="orig">
+<p>我说道，“爸爸，你走吧。”他望车外看了看，说，“我买几个橘子去。你就在此地，不要走动。”我看那边月台的栅栏外有几个卖东西的等着顾客。走到那边月台，须穿过铁道，须跳下去又爬上去。父亲是一个胖子，走过去自然要费事些。我本来要去的，他不肯，只好让他去。我看见他戴着黑布小帽，穿着黑布大马褂，深青布棉袍，蹒跚地走到铁道边，慢慢探身下去，尚不大难。可是他穿过铁道，要爬上那边月台，就不容易了。他用两手攀着上面，两脚再向上缩；他肥胖的身子向左微倾，显出努力的样子。这时我看见他的背影，我的泪很快地流下来了。我赶紧拭干了泪，怕他看见，也怕别人看见。</p>
+</blockquote>
+<p class="src">原文据维基文库《背影》，即 1925 年《文学周报》初刊本，个别字与课本不同。朱自清 1948 年去世，作品已进入公有领域。</p>
+<h4>对着结构条读</h4><dl class="map">
+<dt>这个人</dt><dd>全文第一句就是“我最不能忘记的是他的背影”。镜头一开始就定好了，后面所有的事都往这个背影上收。</dd>
+<dt>平时</dt><dd>这里有父子之间的小矛盾，儿子嫌父亲说话不漂亮，暗笑他迂。“那时真是太聪明了”是后来的自己在笑当年的自己。没有这一层嫌弃，后面的眼泪就太容易了。</dd>
+<dt class="k">那个细节</dt><dd>爬月台拆成了三个动作，两手攀着上面，两脚向上缩，身子向左微倾。前面还交代了“父亲是一个胖子”，所以这三个动作看着就吃力。父亲全程只说了一句“我买几个橘子去”。</dd>
+<dt>情感</dt><dd>眼泪流下来，马上“赶紧拭干了泪，怕他看见”。擦眼泪、怕被看见，这个动作比眼泪本身更能说明这对父子平时是怎么相处的。</dd>
+</dl>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>写一个人，把镜头推近到一个姿势或一个身体部位。朱自清只写了背影，没写父亲的脸。你的作文也可以只写一双手、一个弯腰的动作。</p></div></div>
+<div class="note"><b>注意</b>原文里父亲回来时还有一段，“先将橘子散放在地上，自己慢慢爬下，再抱起橘子走”，又是一组慢动作。可以找全文来读，看同一个人做同一件事，去和回写得有什么不一样。</div>
+</article>
+<article class="piece" id="s3-1" data-t="《今天，我想说说心里话》">
+<p class="kind">原创范文 · 学生视角 · 情节虚构</p>
+<h3>《今天，我想说说心里话》</h3>
+<dl class="meta"><dt>题眼</dt><dd><span class="sig">心里话</span>　心里话是平时没说出口的话。要写清楚为什么平时不说，今天又为什么说了。“今天”提示要有一个具体的契机。</dd><dt>素材</dt><dd>四个抽屉里的“人”</dd><dt>篇幅</dt><dd>约 630 字</dd></dl>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>这个人</li><li><b>②</b>平时</li><li class="k"><b>③</b>那个细节</li><li><b>④</b>情感</li></ol>
+<div class="para">
+<p class="seg">① 这个人</p>
+<p class="txt">我家冰箱门上贴满了黄色的便利贴。「汤在锅里，热五分钟。」「今天降温，穿厚外套。」「数学卷子签好了，放你书包里了。」这些都是妈妈写的。便利贴有时贴在冰箱上，有时压在我的水杯底下，字总有点歪，像是站着写的。她是医院的护士，常上夜班，我们一个礼拜见不了几面，说的话还没有冰箱门上的字多。</p>
+<p class="pz"><b>旁批</b>用一个场景开头，冰箱门上的便利贴。三张便利贴的原话一摆，妈妈是什么样的人就出来了，不用再写“我的妈妈很关心我”。</p>
+</div>
+<div class="para">
+<p class="seg">② 平时</p>
+<p class="txt">便利贴我每天都看，可是很少回。有时回一张，也只写“知道了”三个字。她从来没问过我为什么不回，便利贴还是一张一张地贴。有一回她在便利贴上写：「这周末能陪我去趟超市吗？」我那天约了同学打球，随手撕下来扔进了垃圾桶，连“知道了”都没写。周末她一个人去的，回来拎了两大袋东西，在门口换鞋换了很久。我在房间里听见塑料袋窸窸窣窣响了好一阵。</p>
+<p class="pz"><b>旁批</b>平时这一段写出了“我”的不好。母女之间的小矛盾没有吵架，只是一张被扔掉的便利贴。妈妈换鞋换了很久，作者没解释为什么，读的人自己能感觉到她累，也有点失落。</p>
+</div>
+<div class="para k">
+<p class="seg">③ 那个细节<span class="tag">慢镜头</span></p>
+<p class="txt">期中考试那天早上，我起来上学，看见妈妈趴在餐桌上睡着了。她刚下夜班，护士服外面的外套还没脱，头发散下来一绺，压在胳膊底下。手边一叠便利贴，最上面那张只写了半句：「明天考试，别紧张，早饭我」。后面没有了，笔从她手指缝里滑出去，滚到了桌子边上。我站在餐桌边，不敢出声。我把笔捡起来，看着那半句话，不知道她原本想写早饭什么。厨房的锅里放着两个煎好的鸡蛋，已经凉了，蛋白的边煎得焦黄，是我喜欢的样子。我把鸡蛋热了，吃完，轻手轻脚把她身上的外套往上拉了拉。</p>
+<p class="pz"><b>旁批</b>最重要的细节是那半句没写完的话。“早饭我”后面断了，读的人和“我”一样去猜，然后在锅里找到了答案。这一段“我”做了四个动作，捡笔、热鸡蛋、吃完、拉外套，一个字都没提感动。</p>
+</div>
+<div class="para">
+<p class="seg">④ 情感</p>
+<p class="txt">出门之前，我撕下一张便利贴，写了很久。先写了“鸡蛋吃了”，又加上“谢谢妈妈”。写第三句的时候，笔停了好一会儿，我想起被我扔进垃圾桶的那一张，最后写下“下周末我陪你去超市”。我把它贴在那半句话旁边，两张黄纸挨在一起。</p>
+<p class="pz"><b>旁批</b>心里话写在便利贴上，三句话一句比一句难写，“下周末我陪你去超市”回应了第二段那张被扔掉的。最后一个画面是两张纸挨在一起，人没见面，话接上了。</p>
+</div>
+<div class="beats"><p class="bh">慢镜头拆开看</p><ol><li>妈妈趴着睡着</li><li>半句便利贴</li><li>笔滚到桌边</li><li>锅里两个凉鸡蛋</li><li>热了，吃完，拉外套</li></ol></div>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>找一样在你们俩之间传来传去的东西，便利贴、一个保温杯、一条消息都行。用这样东西写平时，也用它写最后的心里话，前后自然连起来。</p></div></div>
+<div class="try"><b>仿写一下</b><p>找一句你一直想对家里人说、没说出口的话。先别写这句话，写一个让你差点说出来的场景，两百五十字。</p></div>
+</article>
+<article class="piece" id="s3-2" data-t="《我们，相互等一等》">
+<p class="kind">原创范文 · 学生视角 · 情节虚构</p>
+<h3>《我们，相互等一等》</h3>
+<dl class="meta"><dt>题眼</dt><dd><span class="sig">相互</span>　“相互”是这一类最容易丢分的题眼。两个人都要有动作，只写外公对我好，或者只写我照顾外公，都是一半。</dd><dt>素材</dt><dd>四个抽屉里的“人”</dd><dt>篇幅</dt><dd>约 620 字</dd></dl>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>这个人</li><li><b>②</b>平时</li><li class="k"><b>③</b>那个细节</li><li><b>④</b>情感</li></ol>
+<div class="para">
+<p class="seg">① 这个人</p>
+<p class="txt">外公举着手机站在阳台上，胳膊伸得老长，眯着眼睛找那个绿色的图标。他要给老家的表舅发一条语音，已经找了五分钟。我在房间里写作业，听见他小声嘀咕：「这个怎么又没了。」</p>
+<p class="pz"><b>旁批</b>场景开头，胳膊伸得老长、眯眼，一个老人看手机的样子一下就立住了。</p>
+</div>
+<div class="para">
+<p class="seg">② 平时</p>
+<p class="txt">我小时候，外公教我下象棋。我一步棋要想很久，手指在棋子上摸来摸去，他从不催，端着茶杯说：「慢慢来，棋又不会跑。」现在轮到我教他用手机，我却没那么好的耐心。按住说话，松手发送，我教了三遍，他手指粗，按着按着就往上滑，一松手，语音又取消了。第四遍的时候，我抢过手机说：「我帮你发吧。」他把手缩了回去，没说话。</p>
+<p class="pz"><b>旁批</b>平时这一段放了两件事，一件是从前他等我，一件是现在我不等他。两件对着放，“相互”的一半就出来了。“他把手缩了回去”是小矛盾的落点，不用写“我伤了他的心”。</p>
+</div>
+<div class="para k">
+<p class="seg">③ 那个细节<span class="tag">慢镜头</span></p>
+<p class="txt">那天晚上，我去外公房间拿充电器，看见床头柜上摊着一个旧练习本。本子上是外公的字，一笔一画，比我作业本的格子还大。前几页记的是别的事，降压药一天吃几粒，楼下菜场几点收摊。翻到后面，才是手机。「第一步，找绿色的，上面有两个白泡泡。」「第二步，按住下面长条，不要松。」「第三步，说完再松手，往上滑是取消，不要滑。」最后一行写着「囡囡教的，记牢」，“记牢”两个字描了两遍。本子里还夹着一支铅笔，笔头削得短短的。我站在床头柜旁边，手里攥着充电线，想起下午他把手缩回去的样子。</p>
+<p class="pz"><b>旁批</b>细节是一个本子。三条笔记都用外公自己的话，“两个白泡泡”是老人眼里的样子。“记牢”描了两遍、铅笔削得短短的，说明他练了很久。最后一句只写“我”想起了什么，不写我有多后悔。</p>
+</div>
+<div class="para">
+<p class="seg">④ 情感</p>
+<p class="txt">第二天，我找了一张硬卡纸，把三步重新抄了一遍，字写得跟外公的一样大，在“往上滑是取消”下面画了一个箭头。外公接过去，戴上老花镜看了很久，说：「你这个比我写得清楚。」他把卡纸压在了床头柜的玻璃板底下。那天他自己发出了第一条语音，四十几秒，一大半是在问表舅“听得到吗”，声音比平时大了一倍。我在旁边等着，没有伸手。</p>
+<p class="pz"><b>旁批</b>这一段补上了“相互”的另一半，他记我的话，我抄他的本子。“没有伸手”对着第二段的“抢过手机”，也对着外公当年那句“慢慢来”，题目里的“等一等”到这里才兑现。</p>
+</div>
+<div class="beats"><p class="bh">慢镜头拆开看</p><ol><li>去拿充电器</li><li>看见旧练习本</li><li>三条笔记</li><li>“记牢”描两遍</li><li>攥着充电线想起</li></ol></div>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>题目有“相互”，提纲的每一段都问一句，这一段里两个人各做了什么。这篇用“从前他等我，现在我等他”把两头接起来。</p></div></div>
+<div class="try"><b>仿写一下</b><p>写一件你教家里长辈做的事，或者长辈教你做的事。先列两栏，左边写他为你做的动作，右边写你为他做的动作，每栏至少两条再动笔。</p></div>
+</article>
+</section>
+
+<section id="s4" data-t="开端影响型">
+<div class="typehead"><i>始</i><h2>开端影响型</h2></div>
+<p class="flow">现在 → 起点 → 成长 → 继续</p>
+<p class="lead">这一类要写一个开始，也要写它后来怎么影响了你。最好用的办法是在起点放一样东西或一句话，结尾让它再出现一次。下面三篇都这样做了，注意它第二次出现时，意思已经变了。</p>
+<article class="piece classic" id="s4-c" data-t="《藤野先生》">
+<p class="kind">名家片段 · 鲁迅 · 1926 年，收入《朝花夕拾》</p>
+<h3>《藤野先生》</h3>
+<p class="plabel">起点 · 放进一样东西</p><blockquote class="orig">
+<p>我交出所抄的讲义去，他收下了，第二三天便还我，并且说，此后每一星期要送给他看一回。我拿下来打开看时，很吃了一惊，同时也感到一种不安和感激。原来我的讲义已经从头到末，都用红笔添改过了，不但增加了许多脱漏的地方，连文法的错误，也都一一订正。这样一直继续到教完了他所担任的功课：骨学、血管学、神经学。</p>
+</blockquote>
+<p class="plabel">继续 · 让它再出现</p><blockquote class="orig">
+<p>他所改正的讲义，我曾经订成三厚本，收藏着的，将作为永久的纪念。不幸七年前迁居的时候，中途毁坏了一口书箱，失去半箱书，恰巧这讲义也遗失在内了。责成运送局去找寻，寂无回信。只有他的照相至今还挂在我北京寓居的东墙上，书桌对面。每当夜间疲倦，正想偷懒时，仰面在灯光中瞥见他黑瘦的面貌，似乎正要说出抑扬顿挫的话来，便使我忽又良心发现，而且增加勇气了，于是点上一枝烟，再继续写些为“正人君子”之流所深恶痛疾的文字。</p>
+</blockquote>
+<p class="src">原文据维基文库《藤野先生》，“著”统一改作“着”。鲁迅 1936 年去世，作品已进入公有领域。</p>
+<h4>对着结构条读</h4><dl class="map">
+<dt class="k">起点</dt><dd>第一次交讲义，拿回来满本红笔。鲁迅写自己“很吃了一惊”，接着把红笔改了什么一条条列出来，脱漏补上了，连文法都改了。一个东西就这样放进了文章里。</dd>
+<dt>成长</dt><dd>中间还有好几件事，改血管图、担心他不敢解剖尸体、问裹脚。每件事都很短，都是藤野先生在认真对待这个学生。</dd>
+<dt>继续</dt><dd>结尾讲义丢了，照片还在。东西换了，作用没变，还是这个人在管着“我”。照片让“我”做了一件具体的事，点上一枝烟，接着写。</dd>
+</dl>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>结尾那样东西再出现时，让它推着“我”做一个动作。写“他的精神一直激励着我”就空了，鲁迅写的是夜里想偷懒的时候抬头看一眼，然后接着写。</p></div></div>
+<div class="note"><b>注意</b>鲁迅是从头顺着写的。六百字的考场作文更适合倒叙，第一段先写现在，阅卷老师一开头就知道这篇写的是影响，不会以为你只写了一件往事。</div>
+</article>
+<article class="piece" id="s4-1" data-t="《就这样，埋下一颗种子》">
+<p class="kind">原创范文 · 学生视角 · 情节虚构</p>
+<h3>《就这样，埋下一颗种子》</h3>
+<dl class="meta"><dt>题眼</dt><dd><span class="sig">种子</span>　种子是象征，指一件后来长出东西的小事。“埋下”说明当时没觉得它有多重要，“就这样”提示要写到后来长出了什么。</dd><dt>素材</dt><dd>四个抽屉里的“人”</dd><dt>篇幅</dt><dd>约 630 字</dd></dl>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>现在</li><li class="k"><b>②</b>起点</li><li><b>③</b>成长</li><li><b>④</b>继续</li></ol>
+<div class="para">
+<p class="seg">① 现在</p>
+<p class="txt">我有一个蓝皮小本子，专门抄我自己写的句子。每写完一篇作文，我先不急着交，从头读一遍，找出全文最像我自己说的那一句，用铅笔圈起来，抄进本子里。到今天，本子已经用了大半。</p>
+<p class="pz"><b>旁批</b>倒叙，先写现在。一个本子、一个习惯，写得很具体。读的人会好奇，什么叫“最像我自己说的那一句”，下一段就回答这个问题。</p>
+</div>
+<div class="para k">
+<p class="seg">② 起点<span class="tag">慢镜头</span></p>
+<p class="txt">这个习惯是从四年级开始的。那时候我写作文最爱抄好词好句，“春风拂面”“心潮澎湃”，一篇里能塞七八个。那次写《我的外婆》，写到一半实在凑不出好词，我就照实写了一句：「外婆剥毛豆不看手，眼睛一直盯着电视，毛豆壳却一个也没掉到地上。」本子发下来，我先看分数，是个良。翻到第二页，那一句下面画了一道红色的波浪线，旁边一行小字：「这一句是你自己的。」我把那行字看了好几遍，还是不太懂。前面那些“心潮澎湃”都没画线，偏偏画了这句最普通的。我拿着本子去问老师，她指着毛豆那一行说：「这句话别人写不出来，只有看过你外婆剥毛豆的人才写得出。」</p>
+<p class="pz"><b>旁批</b>起点放了一句话，“这一句是你自己的”。慢镜头放在发本子那一刻，先看分数，再翻页，看到红线，看了好几遍还不懂，拿去问。老师的解释用了外婆的毛豆，答得很具体。这一段给了全文的“种子”，也是这一页想教给你的东西。</p>
+</div>
+<div class="para">
+<p class="seg">③ 成长</p>
+<p class="txt">从那以后，我写作文时会多停一下，想想我到底看见了什么。我开始留意爸爸系领带时先咬住下嘴唇，楼下修车师傅把螺丝帽含在嘴里。有一次写运动会，我又顺手写了“赛场上人山人海”，写完觉得不对劲，划掉了，改成“看台上有个阿姨举着锅盖当锣敲”。也有写不出来的时候，交上去的作文满是套话，发回来没有一道红线，我就知道，这一篇里没有我自己的句子。</p>
+<p class="pz"><b>旁批</b>成长写了一正一反两件事，改掉一句套话，交了一篇没有红线的作文。写成长不必全是进步，有退回去的时候，读着更真。</p>
+</div>
+<div class="para">
+<p class="seg">④ 继续</p>
+<p class="txt">上个月，表妹拿着作文来问我怎么写。我读了一遍，在她写妈妈“把我的校服叠成方块，袖子塞进领口”那句下面画了一道波浪线，旁边写上：“这一句是你自己的。”她问我什么意思，我说你先别管，以后就懂了。她撇撇嘴，把作文本合上，过了一会儿又翻开，看了一眼那道线。</p>
+<p class="pz"><b>旁批</b>那句话第二次出现，换成“我”写给别人。种子长出来了，还传了下去。“你先别管，以后就懂了”接着第二段“我”当年也没看懂，前后对上，不用再加一句总结。</p>
+</div>
+<div class="beats"><p class="bh">慢镜头拆开看</p><ol><li>先看分数，是良</li><li>翻到第二页</li><li>看到红色波浪线</li><li>看了好几遍不懂</li><li>拿去问老师</li></ol></div>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>伏笔可以是一句话。起点让别人说给你听，结尾让你说给另一个人听，说话的人换了，这句话的分量就变了。</p></div></div>
+<div class="try"><b>仿写一下</b><p>翻一翻你以前的作文本，找一条老师写过的评语，或者家里人说过、你一直记得的一句话。写出你第一次听到它的场景，把说话人的动作也写上。</p></div>
+</article>
+<article class="piece" id="s4-2" data-t="《这不过是个开场》">
+<p class="kind">原创范文 · 学生视角 · 情节虚构</p>
+<h3>《这不过是个开场》</h3>
+<dl class="meta"><dt>题眼</dt><dd><span class="sig">开场</span>　“开场”说明后面还有戏。只写第一次怎么样，就漏掉了题目的后半截，后面的发展和现在的样子都要写到。“不过是”带一点轻松，写的人现在回头看，当年那件大事其实只是开头。</dd><dt>素材</dt><dd>四个抽屉里的“东西”</dd><dt>篇幅</dt><dd>约 640 字</dd></dl>
+<ol class="flowbar" aria-label="结构条"><li><b>①</b>现在</li><li class="k"><b>②</b>起点</li><li><b>③</b>成长</li><li><b>④</b>继续</li></ol>
+<div class="para">
+<p class="seg">① 现在</p>
+<p class="txt">我们家出门，路线归我管。坐几号线，在哪里换乘，从几号口出来离目的地最近，爸爸妈妈都来问我。去年春游，班主任也让我画了全班的集合路线。暑假去杭州，从高铁站到西湖边怎么走，也是我查的。爷爷去医院复诊，路线是我画好打印出来，贴在他家门背后的。</p>
+<p class="pz"><b>旁批</b>倒叙，先写现在。“路线归我管”一句话交代人物现在的样子，再用春游补一个家以外的证据。</p>
+</div>
+<div class="para k">
+<p class="seg">② 起点<span class="tag">慢镜头</span></p>
+<p class="txt">这件事开始于我十岁那年暑假。外婆让我自己坐地铁去她家，妈妈不放心，外婆在电话里说：「让她来，我给她画张图。」第二天，邻居捎来一张纸，是从香烟壳子上拆下来的，里面白的那一层。上面用圆珠笔画着三条线，交叉的地方画了个圈，写着“人民广场，下车，跟着红颜色的牌子走”。每一站的名字都写了，有两个字写错了，外婆在旁边打个叉又重写。最下面一行是“出来往左，看到修鞋摊就到了，外婆在路口等你”。我把这张纸折成四折攥在手心里，一路上展开了五六次。到人民广场，我真找到了红颜色的牌子。从地铁口出来往左走，修鞋摊还没看见，我先看见了外婆。她站在路口，手里也拿着一张一模一样的图。</p>
+<p class="pz"><b>旁批</b>起点放了一样东西，烟壳纸地图。写错字打叉重写，说明外婆画得很认真，也说明她不常写字。“一路上展开了五六次”写出了十岁孩子的紧张。最后一个意外，外婆手里也有一张，原来她也怕孩子走丢。</p>
+</div>
+<div class="para">
+<p class="seg">③ 成长</p>
+<p class="txt">后来我又一个人去了两次。第二次没看那张图，它一直折着放在书包夹层里。第三次在人民广场碰上换乘通道封闭，我跟着指示牌绕了一大圈，自己找到了站台。再后来去少年宫、图书馆，或者去爸爸单位找他，我都先在手机上查好线路，在本子上画一遍再出门。</p>
+<p class="pz"><b>旁批</b>成长只写了一两件事，而且每件都比上一件难一点，看图、不看图、遇到意外自己解决。“在本子上画一遍”说明那张图的影响还在。</p>
+</div>
+<div class="para">
+<p class="seg">④ 继续</p>
+<p class="txt">今年我们家搬到了浦东，外婆第一次要一个人来新家，她说不用我们去接。我找了一张纸，画了三条线，在换乘的地方画了一个圈，写上“出来往右，看到便利店就到了，我在路口等你”。字我写得很大，外婆眼睛不好了。画完，我又照着画了一张一模一样的，放进自己口袋里。</p>
+<p class="pz"><b>旁批</b>地图第二次出现，这回是“我”画给外婆。最后一句“我在路口等你”对着当年那句“外婆在路口等你”，人换了位置。“外婆眼睛不好了”轻轻带过，人在长大，人也在变老，不用多说。</p>
+</div>
+<div class="beats"><p class="bh">慢镜头拆开看</p><ol><li>烟壳纸地图</li><li>折四折攥着</li><li>展开五六次</li><li>找到红牌子</li><li>外婆手里也有一张</li></ol></div>
+<div class="method"><span class="seal" aria-hidden="true">学</span><div><b>能学走的一招</b><p>开端影响型的起点段最长，因为它是慢镜头所在的那一段。这一点跟其他三类不同，列提纲时别把字数放错地方。</p></div></div>
+<div class="try"><b>仿写一下</b><p>写你第一次独自做的一件事。想一想，那一天有没有一样东西（一张纸、一把钥匙、一句交代）一直跟着你。把它放进起点段，再想想它能不能在结尾换个样子出现。</p></div>
+</article>
+</section>
+
+    <section id="s5" data-t="陪读">
+      <h2><span class="num">5</span>家长陪着读</h2>
+      <ol class="steps">
+        <li><span>一周读两篇就够。</span><span>一篇名家片段，一篇原创范文。名家片段读出声，原创范文让孩子自己默读。</span></li>
+        <li><span>读完别问“你学到了什么”。</span><span>问慢镜头那一段写了几个动作，让孩子用手指在文章上点出来。</span></li>
+        <li><span>仿写只写一段。</span><span>写完圈出里面的“我很感动”“我明白了”，每一处换成当时手在干什么、眼睛看着哪里。</span></li>
+        <li><span>四类都读过一篇，回到题型地图。</span><span>拿一道真题，走一遍五分钟流程，看能不能认出它属于哪一类。</span></li>
+      </ol>
+      <p style="margin-top:14px">认题型和列提纲的步骤在 <a href="/zuowen/">题型地图</a> 和 <a href="/zuowen/shouce/">写作手册</a> 里。</p>
+    </section>
+  </main>
+</div>
+<footer>范文逐篇讲 · 配合“题型地图”和“写作手册”使用</footer>
+<button type="button" class="toggle" id="toggleSide2" aria-pressed="false" hidden>藏起旁批</button>
+
+<script>
+(() => {
+  'use strict';
+  const secs=[...document.querySelectorAll('main section[id]')];
+  const toc=document.getElementById('toc'), chip=document.getElementById('chipnav');
+  secs.forEach(s=>{
+    const t=s.dataset.t;
+    const a=document.createElement('a'); a.href='#'+s.id; a.textContent=t; a.dataset.id=s.id;
+    const li=document.createElement('li'); li.appendChild(a); toc.appendChild(li);
+    s.querySelectorAll('article[id]').forEach(p=>{
+      const b=document.createElement('a'); b.href='#'+p.id; b.textContent=p.dataset.t; b.className='sub';
+      const l2=document.createElement('li'); l2.appendChild(b); toc.appendChild(l2);
+    });
+    const c=document.createElement('a'); c.href='#'+s.id; c.textContent=t; c.dataset.id=s.id; chip.appendChild(c);
+  });
+  const links=[...document.querySelectorAll('[data-id]')];
+  const setOn=id=>{ links.forEach(l=>l.classList.toggle('on',l.dataset.id===id));
+    const c=chip.querySelector(`[data-id="${id}"]`); if(c && chip.scrollWidth>chip.clientWidth){ chip.scrollTo({left:c.offsetLeft-chip.clientWidth/2+c.clientWidth/2,behavior:'smooth'}); } };
+  if ('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>{ const vis=es.filter(e=>e.isIntersecting).sort((a,b)=>a.boundingClientRect.top-b.boundingClientRect.top); if(vis[0]) setOn(vis[0].target.id); },{rootMargin:'-80px 0px -60% 0px'});
+    secs.forEach(s=>io.observe(s));
+  }
+  /* 藏起 / 显示旁批，记在本机 */
+  const KEY='zuowen_fanwen_bare';
+  const btns=[document.getElementById('toggleSide'),document.getElementById('toggleSide2')];
+  const apply=on=>{ document.body.classList.toggle('bare',on);
+    btns.forEach(b=>{ b.hidden=false; b.textContent=on?'显示旁批':'藏起旁批'; b.setAttribute('aria-pressed',on?'true':'false'); }); };
+  let bare=false; try{ bare=localStorage.getItem(KEY)==='1'; }catch(e){}
+  apply(bare);
+  btns.forEach(b=>b.addEventListener('click',()=>{ bare=!bare; apply(bare); try{ localStorage.setItem(KEY,bare?'1':'0'); }catch(e){} }));
+})();
+</script>
+</body>
+</html>

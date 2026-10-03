@@ -183,6 +183,7 @@ section{padding:56px 0 8px}
 .go b{font-family:var(--display);font-weight:400;font-size:1.2rem}
 .go span{font-size:1.4rem}
 .go.soon{background:var(--soft);color:var(--muted);border:1.5px dashed var(--grid-strong)}
+.go.fw{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);margin-top:10px}
 
 /* shared */
 .four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -222,6 +223,7 @@ footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-are
   <a href="/zuowen/" aria-current="page">题型地图</a>
   <a href="/zuowen/bujuyige/">不拘一格引导</a>
   <a href="/zuowen/shouce/">写作手册</a>
+  <a href="/zuowen/fanwen/">范文逐篇讲</a>
 </nav>
 
 <main class="wrap" id="top">
@@ -321,7 +323,7 @@ footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-are
       pits:['写成"有……的美，有……的美"的清单','写大家公认的美或乐趣','转变太突然，没写清是哪一刻变的'],
       endings:['原来……','我这才发现……','从那以后，我……'],
       titles:['不拘一格的美','比看上去更有意思','这里也有乐趣','没想到，真没想到','会心之乐'],
-      guide:{href:'bujuyige/',label:'去练《不拘一格的美》'} },
+      guide:{href:'bujuyige/',label:'去练《不拘一格的美》'}, fanwen:'fanwen/#s1' },
     grow:{ seal:'进', name:'过程坚持型', core:'难在哪 → 几次尝试 → 转折 → 收获',
       signals:['不止一次','尝试','努力','坚持','不容易','终于','带劲','挑战','克服','学会'],
       sigText:'不止一次、尝试、努力、坚持、不容易、终于、带劲',
@@ -339,7 +341,7 @@ footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-are
       pits:['只写结果，不写过程','几次尝试写得一模一样','结尾空喊"坚持就是胜利"'],
       endings:['我终于明白……','我收获的不只是……，还有……'],
       titles:['不止一次，我努力尝试','真的不容易','这事，真带劲'],
-      guide:null },
+      guide:null, fanwen:'fanwen/#s2' },
     love:{ seal:'情', name:'情感关系型', core:'一件小事 → 一个细节 → 一份情',
       signals:['甜','美滋滋','成全','心里话','温暖','相互','陪伴','感谢','读懂','你','我们','亲情','友情'],
       sigText:'甜、美滋滋、成全、心里话、温暖、相互，指向人和人',
@@ -357,7 +359,7 @@ footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-are
       pits:['罗列好几件事，写成"他对我真好"的清单','过度煽情，动不动"泪流满面"','只写对方付出，没有你们之间的来往'],
       endings:['那份……一直留在我心里','这就是我们之间的……'],
       titles:['相互成全','有一种甜','心里美滋滋的','今天，我想说说心里话'],
-      guide:null },
+      guide:null, fanwen:'fanwen/#s3' },
     seed:{ seal:'始', name:'开端影响型', core:'现在的我 → 回到起点 → 慢慢长大 → 还在继续',
       signals:['种子','开场','开始','第一次','从此','就这样','起点','出发','启蒙'],
       sigText:'种子、开场、开始、第一次、从此、就这样',
@@ -375,7 +377,7 @@ footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-are
       pits:['只写开始，不写后来的影响','时间跨度太大，写成回忆录','"种子"只写成真的植物，没有象征意义'],
       endings:['就这样……直到今天……','这只是开始'],
       titles:['就这样，埋下一颗种子','这不过是个开场','我也是个取水人'],
-      guide:null }
+      guide:null, fanwen:'fanwen/#s4' }
   };
   const ORDER = ['find','grow','love','seed'];
   /* 真题的人工判定（含可两写的题） */
@@ -442,6 +444,7 @@ footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-are
     if (t.guide){ go=el('a','go'); go.href=t.guide.href; go.append(el('b',null,t.guide.label), el('span',null,'→')); }
     else { go=el('div','go soon'); go.append(el('b',null,'这一类的引导页，下一篇题目来了再做'), el('span',null,'…')); }
     R.append(mv, vs, dr, pt, en, tt, go);
+    if (t.fanwen){ const fw=el('a','go fw'); fw.href=t.fanwen; fw.append(el('b',null,'读这一类的范文，逐段有旁批'), el('span',null,'→')); R.append(fw); }
     p.append(L,R);
     if(!reduce){ p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); }
   }
