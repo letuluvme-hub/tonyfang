@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F6F2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12171F" media="(prefers-color-scheme: dark)">
+<title>作文四类题型 · 引导梳理</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#F5F6F2;--card:#FFFFFF;--ink:#1E2A45;--muted:#5D6678;--line:#D4DAD4;
+  --grid:#B9D3C6;--grid-strong:#6FA58B;--soft:#E9EEE9;
+  --yellow:#E9B824;--rouge:#B8323F;--green:#2D7560;--on-ink:#FFFFFF;--on-rouge:#FFFFFF;
+  --display:"ZCOOL XiaoWei","Songti SC","STSong","Noto Serif SC","SimSun",serif;
+  --body:system-ui,-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --cell:clamp(52px,15vw,92px);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}}
+:root[data-theme="dark"]{--bg:#12171F;--card:#1B222D;--ink:#E8ECF2;--muted:#A2ABBA;--line:#2E3745;--grid:#24342F;--grid-strong:#4C7A66;--soft:#222A35;--rouge:#D9505D;--green:#6DBA9F;--on-ink:#12171F;}
+html{scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background-color:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.75;-webkit-text-size-adjust:100%;
+  background-image:linear-gradient(color-mix(in srgb,var(--grid) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--grid) 45%,transparent) 1px,transparent 1px);
+  background-size:36px 36px;background-position:-1px -1px;background-attachment:fixed}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,h3,p,ol,ul{margin:0}
+.hero h1,.h2,.tname{text-wrap:balance}
+@media (min-width:900px){.panel>div:first-child{position:sticky;top:84px}}
+.seg .num{display:none;font-family:var(--display);font-size:1.3rem;line-height:1}
+@media (max-width:520px){.seg b{display:none}.seg .num{display:block}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* top */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);margin-top:calc(-1 * env(safe-area-inset-top,0px))}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-size:1.05rem;white-space:nowrap;text-decoration:none}
+.mark .cm{width:28px;height:28px;border:1.5px solid var(--grid-strong);display:grid;place-items:center}
+.mark .cm b{font-weight:400;color:var(--rouge);transform:translate(4px,-5px) rotate(-8deg)}
+.jump{display:flex;gap:6px}
+.jump a{font-size:.85rem;text-decoration:none;color:var(--muted);padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);white-space:nowrap}
+@media (max-width:520px){.jump a:not(.keep){display:none}}
+
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px 100px}
+section{padding:56px 0 8px}
+.kicker{font-size:.85rem;color:var(--rouge);letter-spacing:.08em;margin-bottom:6px}
+.h2{font-family:var(--display);font-weight:400;font-size:clamp(30px,7vw,46px);line-height:1.25;margin-bottom:10px}
+.sub{color:var(--muted);max-width:34em;margin-bottom:24px}
+
+/* hero */
+.hero{padding:7vh 0 20px}
+.hero-row{display:flex;border:1.5px solid var(--grid-strong);background:var(--card);width:max-content;position:relative;margin:calc(var(--cell) * .3) 0 28px}
+.hero-row::before,.hero-row::after{content:"";position:absolute;left:-1.5px;right:-1.5px;height:calc(var(--cell) * .16);border:1.5px solid var(--grid-strong);border-left:0;border-right:0}
+.hero-row::before{bottom:100%}.hero-row::after{top:100%;border-top:0}
+.hc{width:var(--cell);height:var(--cell);border-right:1px solid var(--grid);display:grid;place-items:center;font-family:var(--display);font-size:calc(var(--cell) * .62);line-height:1;position:relative;background:none;border-top:0;border-bottom:0;border-left:0;padding:0;color:var(--ink)}
+.hc:last-child{border-right:0}
+.hc span{display:block;transition:transform .5s var(--ease),color .3s}
+.hc:nth-child(1) span{transform:rotate(-6deg)}
+.hc:nth-child(2) span{transform:translateY(-8%)}
+.hc:nth-child(3) span{transform:rotate(5deg);color:var(--rouge)}
+.hc:nth-child(4) span{transform:translate(6%,4%)}
+.hc.q{color:var(--rouge)}
+.hc.q span{transform:translate(22%,-58%) rotate(12deg);font-size:1.25em}
+.hc:hover span,.hc:focus-visible span{transform:translateY(-14%) rotate(-4deg)}
+@media (prefers-reduced-motion:no-preference){.hero.play .hc span{animation:drop .7s var(--ease) both}.hero.play .hc:nth-child(2) span{animation-delay:.08s}.hero.play .hc:nth-child(3) span{animation-delay:.16s}.hero.play .hc:nth-child(4) span{animation-delay:.24s}.hero.play .hc.q span{animation:jump 1s .5s var(--ease) both}
+@keyframes drop{from{opacity:0;transform:translateY(-40%)}}
+@keyframes jump{0%{transform:none;opacity:0}60%{transform:translate(28%,-80%) rotate(18deg);opacity:1}100%{transform:translate(22%,-58%) rotate(12deg)}}}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,8.6vw,64px);line-height:1.2;max-width:12em}
+.hero p{color:var(--muted);margin-top:12px;max-width:30em}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:.95rem}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{font-style:normal;width:26px;height:26px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display);font-size:.95rem;transform:rotate(-4deg)}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1.5px solid var(--grid-strong);background:var(--card)}
+.fs{padding:16px 12px 14px;border-right:1px solid var(--grid);position:relative;min-height:150px}
+.fs:last-child{border-right:0}
+.fs .n{font-family:var(--display);font-size:2.2rem;line-height:1;color:var(--rouge)}
+.fs b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem;margin:8px 0 2px}
+.fs p{font-size:.88rem;color:var(--muted);line-height:1.6}
+.fs.after{background:var(--soft)}
+@media (max-width:820px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.fs{border-bottom:1px solid var(--grid);min-height:0}.fs:nth-child(2n){border-right:0}.fs:nth-last-child(-n+2){border-bottom:0}}
+
+/* detector */
+.detector{background:var(--card);border:1.5px solid var(--ink);padding:20px}
+.det-in{display:flex;gap:10px}
+.det-in input{flex:1;min-width:0;border:1.5px dashed var(--grid-strong);border-radius:12px;background:var(--bg);padding:12px 14px;font-size:1.05rem}
+.det-in input:focus{outline:none;border-style:solid;border-color:var(--ink)}
+.btn{border:1.5px solid var(--ink);border-radius:12px;padding:10px 20px;min-height:52px;font-size:1rem;background:var(--card);white-space:nowrap}
+.btn.primary{background:var(--ink);color:var(--on-ink)}
+.gl{font-size:.9rem;color:var(--muted);margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;min-height:44px;font-size:.95rem;line-height:1.35;transition:background .18s,border-color .18s,color .18s}
+.chip:hover{border-color:var(--grid-strong)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.chip small{color:var(--muted);margin-left:4px;font-size:.78rem}
+.chip[aria-pressed="true"] small{color:inherit;opacity:.7}
+.verdict{margin-top:18px;padding:16px 0 18px;border-top:1.5px dashed var(--grid-strong);border-bottom:1.5px dashed var(--grid-strong)}
+.vt{font-family:var(--display);font-size:clamp(26px,6vw,36px);line-height:1.35;word-break:break-all}
+.vt mark{background:none;color:var(--rouge);border-bottom:3px solid var(--rouge)}
+.vr{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.vtype{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--rouge);padding:6px 14px 6px 6px;background:var(--card);min-height:46px}
+.vtype i{font-style:normal;width:32px;height:32px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display)}
+.vnote{font-size:.95rem;color:var(--muted);margin-top:10px}
+.ask4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.ask4 button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:56px;line-height:1.5;display:flex;gap:10px;align-items:center}
+.ask4 button i{font-style:normal;flex:0 0 30px;height:30px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display)}
+@media (max-width:520px){.ask4{grid-template-columns:1fr}.det-in{flex-direction:column}}
+
+/* types */
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--grid-strong);background:var(--card);margin-bottom:28px}
+.tab{border:0;border-right:1px solid var(--grid);background:none;padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:96px;position:relative}
+.tab:last-child{border-right:0}
+.tab i{font-style:normal;font-family:var(--display);font-size:2rem;line-height:1;width:52px;height:52px;display:grid;place-items:center;border:1.5px solid var(--rouge);color:var(--rouge);transition:background .2s,color .2s,transform .3s var(--ease)}
+.tab span{font-size:.9rem}
+.tab[aria-selected="true"] i{background:var(--rouge);color:var(--on-rouge);transform:rotate(-5deg)}
+.tab[aria-selected="true"]::after{content:"";position:absolute;left:18%;right:18%;bottom:6px;height:3px;background:var(--yellow)}
+@media (max-width:420px){.tab span{font-size:.8rem}.tab i{width:44px;height:44px;font-size:1.7rem}}
+
+.panel{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media (min-width:900px){.panel{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:start}}
+.panel.swap{animation:swap .4s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){.panel.swap{animation:none}}
+.tname{font-weight:400;font-family:var(--display);font-size:clamp(30px,7vw,44px);line-height:1.2}
+.tcore{font-family:var(--display);font-size:1.2rem;color:var(--green);margin:6px 0 10px}
+.tsig{font-size:.95rem;color:var(--muted)}
+.tsig b{color:var(--ink);font-weight:600}
+
+/* structure bar */
+.bar{display:flex;border:1.5px solid var(--grid-strong);background:var(--card);margin:22px 0 6px;height:64px}
+.seg{border:0;border-right:1px solid var(--grid);background:none;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:4px 10px;min-width:0;position:relative;text-align:left;transition:background .2s}
+.seg:last-child{border-right:0}
+.seg b{font-family:var(--display);font-weight:400;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.seg small{font-size:.75rem;color:var(--muted)}
+.seg.key{background:color-mix(in srgb,var(--rouge) 10%,var(--card));box-shadow:inset 0 0 0 2px var(--rouge)}
+.seg.key::before{content:"慢镜头";position:absolute;top:-12px;right:6px;font-size:.7rem;background:var(--rouge);color:var(--on-rouge);padding:0 6px;line-height:1.6}
+.seg[aria-pressed="true"]{background:color-mix(in srgb,var(--yellow) 26%,var(--card))}
+.barnote{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.paras{list-style:none;padding:0;border:1.5px solid var(--grid-strong);background:var(--card)}
+.paras li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:14px 16px;border-bottom:1px solid var(--grid);transition:background .25s}
+.paras li:last-child{border-bottom:0}
+.paras li.hl{background:color-mix(in srgb,var(--yellow) 18%,var(--card))}
+.paras .pn{font-family:var(--display);font-size:1.6rem;line-height:1.2;color:var(--muted)}
+.paras li.key .pn{color:var(--rouge)}
+.paras h4{margin:0;font-family:var(--display);font-weight:400;font-size:1.15rem;display:flex;justify-content:space-between;gap:10px}
+.paras h4 small{font-family:var(--body);font-size:.8rem;color:var(--muted)}
+.paras p{font-size:.95rem}
+.paras .q2{color:var(--green);font-size:.92rem;margin-top:4px}
+.paras .q2::before{content:"问自己：";color:var(--muted)}
+
+.card{background:var(--card);border:1.5px solid var(--line);padding:16px 18px;margin-bottom:16px}
+.card h4{margin:0 0 8px;font-size:.85rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.move{display:grid;grid-template-columns:52px 1fr;gap:14px;border-color:var(--ink)}
+.seal{width:52px;height:52px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;transform:rotate(-4deg);box-shadow:inset 0 0 0 3px var(--rouge),inset 0 0 0 4.5px var(--on-rouge)}
+.move b{font-family:var(--display);font-weight:400;font-size:1.25rem;display:block;line-height:1.4}
+.move p{font-size:.95rem}
+.vs{display:grid;gap:10px}
+.vs div{padding:10px 12px 10px 44px;position:relative;font-size:.96rem;line-height:1.65}
+.vs .bad{background:color-mix(in srgb,var(--rouge) 7%,var(--card));color:var(--muted)}
+.vs .good{background:color-mix(in srgb,var(--green) 9%,var(--card))}
+.vs div::before{position:absolute;left:12px;top:10px;width:22px;height:22px;display:grid;place-items:center;font-size:.8rem;color:#fff;font-family:var(--display)}
+.vs .bad::before{content:"偏";background:var(--rouge)}
+.vs .good::before{content:"好";background:var(--green)}
+.vs .why{padding:0;font-size:.88rem;color:var(--muted)}
+.vs .why::before{display:none}
+.pit{list-style:none;padding:0}
+.pit li{padding:5px 0 5px 22px;position:relative;font-size:.95rem}
+.pit li::before{content:"";position:absolute;left:4px;top:15px;width:9px;height:2px;background:var(--rouge);transform:rotate(45deg);box-shadow:0 0 0 0 var(--rouge)}
+.pit li::after{content:"";position:absolute;left:4px;top:15px;width:9px;height:2px;background:var(--rouge);transform:rotate(-45deg)}
+.endings .chip{border-style:dashed;cursor:default}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--on-ink);padding:16px 18px;text-decoration:none;min-height:64px}
+.go b{font-family:var(--display);font-weight:400;font-size:1.2rem}
+.go span{font-size:1.4rem}
+.go.soon{background:var(--soft);color:var(--muted);border:1.5px dashed var(--grid-strong)}
+
+/* shared */
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:820px){.four{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.four{grid-template-columns:1fr}}
+.four div{background:var(--card);border:1.5px solid var(--line);padding:16px;position:relative}
+.four i{font-style:normal;width:36px;height:36px;background:var(--rouge);color:var(--on-rouge);display:grid;place-items:center;font-family:var(--display);font-size:1.15rem;transform:rotate(-4deg);margin-bottom:10px}
+.four b{font-family:var(--display);font-weight:400;font-size:1.2rem;display:block}
+.four p{font-size:.92rem;color:var(--muted)}
+.diff{margin-top:18px;border:1.5px solid var(--grid-strong);background:var(--card);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.diff div{padding:14px;border-right:1px solid var(--grid);text-align:center}
+.diff div:last-child{border-right:0}
+.diff span{display:block;font-size:.85rem;color:var(--muted)}
+.diff b{font-family:var(--display);font-weight:400;font-size:1.6rem;color:var(--rouge)}
+.mix{background:var(--card);border-left:4px solid var(--yellow);padding:16px 18px;margin-top:18px}
+.mix b{font-weight:600}
+
+footer{max-width:1120px;margin:0 auto;padding:30px 20px calc(30px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media (max-width:360px){body{font-size:17px}.wrap,.top-in{padding-left:14px;padding-right:14px}}
+@media print{.top,.detector,.tabs,.go{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="mark" href="#top"><span class="cm" aria-hidden="true"><b>文</b></span><span>作文题型地图</span></a>
+    <nav class="jump" aria-label="页面导航"><a href="#flow">五分钟流程</a><a class="keep" href="#detect">认题型</a><a href="#types">四类写法</a><a href="#shared">共用四招</a></nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+  <section class="hero" id="hero">
+    <div class="hero-row" role="group" aria-label="四类题型">
+      <button class="hc" data-go="find" aria-label="发现转变型"><span>变</span></button>
+      <button class="hc" data-go="grow" aria-label="过程坚持型"><span>进</span></button>
+      <button class="hc" data-go="love" aria-label="情感关系型"><span>情</span></button>
+      <button class="hc" data-go="seed" aria-label="开端影响型"><span>始</span></button>
+      <button class="hc q" data-go="detect" aria-label="认一道新题"><span>？</span></button>
+    </div>
+    <h1>拿到题目，先认它是哪一类。</h1>
+    <p>上海的作文题看着千变万化，大多落在四类里。认对了类型，结构就有了，剩下的只是找素材。</p>
+    <div class="legend"><span><i>变</i>发现转变型</span><span><i>进</i>过程坚持型</span><span><i>情</i>情感关系型</span><span><i>始</i>开端影响型</span></div>
+  </section>
+
+  <section id="flow" aria-labelledby="hf">
+    <p class="kicker">每道题都这样走</p>
+    <h2 class="h2" id="hf">拿到新题的五分钟</h2>
+    <p class="sub">前五步列提纲，最后一步在写完以后做。</p>
+    <div class="flow">
+      <div class="fs"><div class="n">1</div><b>圈题眼</b><p>找出最要紧的一个词，问它排除了什么。</p></div>
+      <div class="fs"><div class="n">2</div><b>认题型</b><p>看信号词，判断是四类里的哪一类。</p></div>
+      <div class="fs"><div class="n">3</div><b>找素材</b><p>人、东西、地方、自己，四个抽屉翻一遍，避开用过的。</p></div>
+      <div class="fs"><div class="n">4</div><b>列提纲</b><p>套这一类的四段结构，每段先写一句话。</p></div>
+      <div class="fs"><div class="n">5</div><b>定镜头</b><p>选好全文最重要的那个瞬间，写哪个细节。</p></div>
+      <div class="fs after"><div class="n">6</div><b>交前三查</b><p>具体的事？扣住题眼？有打动人的瞬间？</p></div>
+    </div>
+  </section>
+
+  <section id="detect" aria-labelledby="hd">
+    <p class="kicker">第 2 步练习</p>
+    <h2 class="h2" id="hd">这道题，属于哪一类？</h2>
+    <p class="sub">输入老师布置的题目，或者点一道真题。红色下划线就是信号词。</p>
+    <div class="detector">
+      <div class="det-in">
+        <label class="sr" for="titleIn">作文题目</label>
+        <input id="titleIn" type="text" placeholder="比如：那一次，我读懂了你" autocomplete="off" enterkeyhint="go">
+        <button class="btn primary" type="button" id="detBtn">认一认</button>
+      </div>
+      <div class="verdict" id="verdict" hidden aria-live="polite"></div>
+      <p class="gl">上海中考和校内真题</p>
+      <div class="chips" id="samples"></div>
+    </div>
+  </section>
+
+  <section id="types" aria-labelledby="ht">
+    <p class="kicker">四类写法</p>
+    <h2 class="h2" id="ht">每一类，怎么写</h2>
+    <p class="sub">点一个类型。结构条里标红的那一段，就是要用慢镜头写的地方。</p>
+    <div class="tabs" role="tablist" aria-label="题型" id="tabs"></div>
+    <div class="panel" id="panel" role="tabpanel"></div>
+  </section>
+
+  <section id="shared" aria-labelledby="hs">
+    <p class="kicker">哪一类都要用</p>
+    <h2 class="h2" id="hs">共用的四招</h2>
+    <div class="four">
+      <div><i>眼</i><b>圈题眼</b><p>先弄懂题目最要紧的词要什么、不要什么，再动笔。</p></div>
+      <div><i>屉</i><b>四个抽屉</b><p>人、东西、地方、自己里找素材；想不出来就把常见答案反过来。</p></div>
+      <div><i>慢</i><b>慢镜头</b><p>每篇至少一个放慢写的瞬间。一个真实细节，胜过十个形容词。</p></div>
+      <div><i>查</i><b>交前三查</b><p>有没有具体的事？扣没扣题眼？有没有打动人的瞬间？</p></div>
+    </div>
+    <p class="sub" style="margin:24px 0 10px">四类真正不同的，只有中间那一段靠什么撑起来：</p>
+    <div class="diff">
+      <div><b>转变</b><span>发现型</span></div>
+      <div><b>递进</b><span>过程型</span></div>
+      <div><b>细节</b><span>情感型</span></div>
+      <div><b>呼应</b><span>开端型</span></div>
+    </div>
+    <div class="mix"><b>一道题能按两类写怎么办？</b> 比如"真的不容易"，可以写自己咬牙做成一件事（过程型），也可以写体会到别人的辛苦（情感型）。选哪种，看你手里哪个素材更真实、细节更多。</div>
+  </section>
+</main>
+<footer>作文题型地图 · 配合各题引导页使用</footer>
+
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const TYPES = {
+    find:{ seal:'变', name:'发现转变型', core:'原来以为 → 那一刻 → 才发现',
+      signals:['不拘一格','原来','其实','没想到','也','比','更','不一样','发现','看上去','乐趣','会心'],
+      sigText:'也、原来、其实、没想到、比……更、不一样',
+      paras:[
+        {h:'原来以为',len:100,what:'写你原来对它的看法，给文章立一个靶子。',ask:'你原来觉得它怎么样？为什么？'},
+        {h:'第一眼',len:150,what:'写它的样子，和你当时的看不上。',ask:'它哪里不合你心里的标准？'},
+        {h:'那一刻',len:250,key:true,what:'一个让你改变看法的瞬间，放慢写。',ask:'那一刻你看到、听到了什么？'},
+        {h:'才发现',len:100,what:'看法变了；它好在哪里；从此你怎样。',ask:'现在你怎么看它？'}
+      ],
+      move:['立','立靶子 + 先抑后扬','开头先写原来的想法，后面才有东西推翻。前面压得越低，转变越有力。'],
+      drawers:['被忽略的人','用旧的东西','不起眼的地方','把常见答案反过来'],
+      bad:'美有很多种：有花的美，有山的美，还有人的美……',
+      good:'那只碗缺了个口，外婆用了十几年，缺口早被磨得光滑。',
+      why:'列清单没有一件具体的事；一个具体的旧物，才写得出"不一样"。',
+      pits:['写成"有……的美，有……的美"的清单','写大家公认的美或乐趣','转变太突然，没写清是哪一刻变的'],
+      endings:['原来……','我这才发现……','从那以后，我……'],
+      titles:['不拘一格的美','比看上去更有意思','这里也有乐趣','没想到，真没想到','会心之乐'],
+      guide:{href:'bujuyige/',label:'去练《不拘一格的美》'} },
+    grow:{ seal:'进', name:'过程坚持型', core:'难在哪 → 几次尝试 → 转折 → 收获',
+      signals:['不止一次','尝试','努力','坚持','不容易','终于','带劲','挑战','克服','学会'],
+      sigText:'不止一次、尝试、努力、坚持、不容易、终于、带劲',
+      paras:[
+        {h:'难在哪',len:100,what:'写你想做成什么，以及它到底难在哪。',ask:'最难的是哪一点？'},
+        {h:'第一次',len:150,what:'写一次具体的失败，失败时的样子和心情。',ask:'失败那一刻，你在想什么？'},
+        {h:'关键那次',len:250,key:true,what:'最想放弃时发生了什么，你换了什么办法。',ask:'这一次和前几次，哪里不一样？'},
+        {h:'收获',len:100,what:'做成了什么，更重要的是明白了什么。',ask:'除了结果，你还得到了什么？'}
+      ],
+      move:['递','层层递进','每次尝试都要有变化：方法变了、心态变了，或者有人帮了一把。三次一样的失败就成了流水账。'],
+      drawers:['学一项技能','一道难题','一次比赛或运动会','第一次独立做的家务'],
+      bad:'我试了一次，失败了；又试了一次，又失败了；第三次终于成功了。',
+      good:'第三次，我不再盯着水面，而是数着自己的呼吸——一、二、三，身体竟然浮了起来。',
+      why:'重复的失败没有信息量；写出"这次哪里变了"，过程才有起伏。',
+      pits:['只写结果，不写过程','几次尝试写得一模一样','结尾空喊"坚持就是胜利"'],
+      endings:['我终于明白……','我收获的不只是……，还有……'],
+      titles:['不止一次，我努力尝试','真的不容易','这事，真带劲'],
+      guide:null },
+    love:{ seal:'情', name:'情感关系型', core:'一件小事 → 一个细节 → 一份情',
+      signals:['甜','美滋滋','成全','心里话','温暖','相互','陪伴','感谢','读懂','你','我们','亲情','友情'],
+      sigText:'甜、美滋滋、成全、心里话、温暖、相互，指向人和人',
+      paras:[
+        {h:'引出人',len:100,what:'用一个场景开头，带出这个人和你们的关系。',ask:'他平时在你生活里是什么样子？'},
+        {h:'平时',len:150,what:'写平时的相处，可以有小摩擦、小误会。',ask:'你们之间有过什么不愉快吗？'},
+        {h:'那个细节',len:250,key:true,what:'一件事里的一个动作、一句原话、一个眼神。',ask:'哪个细节让你心里一动？'},
+        {h:'情感落点',len:100,what:'这份感情是什么，它留在了哪里。',ask:'现在想起他，你心里是什么感觉？'}
+      ],
+      move:['细','以小见大，细节传情','不写"我很感动"，写一个动作、一句原话，让读者自己感动。两个人都要有动作，"相互"类题尤其要写双方。'],
+      drawers:['家人','朋友','老师或邻居','吵架后和好','一句没说出口的话'],
+      bad:'妈妈对我很好，她给我做饭、送我上学、陪我写作业，我很感动。',
+      good:'我背单词背到一半，她悄悄把台灯往我这边挪了挪，自己坐回了暗处。',
+      why:'罗列好几件事等于什么都没写；一个动作，比"我很感动"有力得多。',
+      pits:['罗列好几件事，写成"他对我真好"的清单','过度煽情，动不动"泪流满面"','只写对方付出，没有你们之间的来往'],
+      endings:['那份……一直留在我心里','这就是我们之间的……'],
+      titles:['相互成全','有一种甜','心里美滋滋的','今天，我想说说心里话'],
+      guide:null },
+    seed:{ seal:'始', name:'开端影响型', core:'现在的我 → 回到起点 → 慢慢长大 → 还在继续',
+      signals:['种子','开场','开始','第一次','从此','就这样','起点','出发','启蒙'],
+      sigText:'种子、开场、开始、第一次、从此、就这样',
+      paras:[
+        {h:'现在的我',len:100,what:'倒叙，从现在写起：你现在喜欢什么、在做什么。',ask:'它现在在你生活里是什么样子？'},
+        {h:'起点',len:250,key:true,what:'回到最开始那件事，放慢写，埋一个小物件或一句话。',ask:'最开始是哪一天、哪件事、哪句话？'},
+        {h:'慢慢长大',len:150,what:'写一两个后来的片段，看它怎么在你身上长大。',ask:'后来发生了什么，让它越来越重要？'},
+        {h:'还在继续',len:100,what:'呼应起点埋下的东西，它还在继续。',ask:'起点那样东西，现在在哪里？'}
+      ],
+      move:['呼','倒叙 + 埋伏笔','从现在写回起点。起点处埋一个小物件或一句话，结尾再让它出现一次。'],
+      drawers:['一个爱好的起点','一句改变我的话','第一次参加某件事','一本书'],
+      bad:'从那以后我爱上了画画，现在我画得越来越好了。',
+      good:'那张被老师贴在墙角的画，纸边已经卷起来了。我现在的画本里，第一页还夹着它的照片。',
+      why:'空说"越来越好"没有画面；一个贯穿前后的物件，就是伏笔和呼应。',
+      pits:['只写开始，不写后来的影响','时间跨度太大，写成回忆录','"种子"只写成真的植物，没有象征意义'],
+      endings:['就这样……直到今天……','这只是开始'],
+      titles:['就这样，埋下一颗种子','这不过是个开场','我也是个取水人'],
+      guide:null }
+  };
+  const ORDER = ['find','grow','love','seed'];
+  /* 真题的人工判定（含可两写的题） */
+  const KNOWN = {
+    '不拘一格的美':['find'],'比看上去更有意思':['find'],'这里也有乐趣':['find'],'没想到，真没想到':['find'],'会心之乐':['find','love'],
+    '不止一次，我努力尝试':['grow'],'真的不容易':['grow','love'],'这事，真带劲':['grow'],
+    '相互成全':['love'],'有一种甜':['love'],'心里美滋滋的':['love'],'今天，我想说说心里话':['love'],
+    '就这样，埋下一颗种子':['seed'],'这不过是个开场':['seed'],'我也是个取水人':['find','seed']
+  };
+  const YEAR = {'相互成全':2025,'我也是个取水人':2024,'会心之乐':2023,'这不过是个开场':2022,'比看上去更有意思':2021,'有一种甜':2020,'这事，真带劲':2019,'真的不容易':2018,'就这样，埋下一颗种子':2017,'没想到，真没想到':2016,'不止一次，我努力尝试':2015,'这里也有乐趣':2014,'今天，我想说说心里话':2013,'心里美滋滋的':2012};
+  const ASK4 = [['find','写一个发现，或者看法的变化'],['grow','写一件事从难到成的过程'],['love','写一个人，或者一份感情'],['seed','写一个开始，和它后来的影响']];
+
+  let cur = 'find';
+  try { const t=localStorage.getItem('zuowen_hub_type'); if (TYPES[t]) cur=t; } catch(e){}
+
+  /* ---------- tabs & panel ---------- */
+  function buildTabs(){
+    const box=$('tabs'); box.innerHTML='';
+    ORDER.forEach(k=>{
+      const t=TYPES[k]; const b=document.createElement('button');
+      b.className='tab'; b.type='button'; b.setAttribute('role','tab'); b.id='tab-'+k;
+      b.setAttribute('aria-selected', k===cur?'true':'false'); b.tabIndex = k===cur?0:-1;
+      b.innerHTML='<i aria-hidden="true"></i><span></span>'; b.querySelector('i').textContent=t.seal; b.querySelector('span').textContent=t.name;
+      b.onclick=()=>select(k,true);
+      b.onkeydown=e=>{ const i=ORDER.indexOf(k); if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); const n=ORDER[(i+(e.key==='ArrowRight'?1:3))%4]; select(n,true); $('tab-'+n).focus(); } };
+      box.appendChild(b);
+    });
+  }
+  const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
+  function buildPanel(){
+    const t=TYPES[cur], p=$('panel'); p.innerHTML=''; p.setAttribute('aria-labelledby','tab-'+cur);
+    const L=el('div'), R=el('div');
+    L.append(el('h3','tname',t.name), el('p','tcore',t.core));
+    const sig=el('p','tsig'); sig.append('信号词：'); sig.append(el('b',null,t.sigText)); L.appendChild(sig);
+    const total=t.paras.reduce((a,x)=>a+x.len,0);
+    const bar=el('div','bar'); bar.setAttribute('role','group'); bar.setAttribute('aria-label','四段结构，按字数比例');
+    const list=el('ol','paras');
+    t.paras.forEach((x,i)=>{
+      const s=el('button','seg'+(x.key?' key':'')); s.type='button'; s.style.flex=String(x.len);
+      s.append(el('span','num',String(i+1)), el('b',null,x.h), el('small',null,x.len+' 字')); s.setAttribute('aria-label',`第 ${i+1} 段 ${x.h}，${x.len} 字`); s.setAttribute('aria-pressed','false');
+      const li=el('li', x.key?'key':''); li.id=`p-${cur}-${i}`;
+      const n=el('span','pn',String(i+1)); n.setAttribute('aria-hidden','true');
+      const body=el('div'); const h=el('h4'); h.append(el('span',null,x.h), el('small',null,'约 '+x.len+' 字'+(x.key?' · 慢镜头':'')));
+      body.append(h, el('p',null,x.what), el('p','q2',x.ask)); li.append(n,body); list.appendChild(li);
+      s.onclick=()=>{ bar.querySelectorAll('.seg').forEach(z=>z.setAttribute('aria-pressed','false')); s.setAttribute('aria-pressed','true');
+        list.querySelectorAll('li').forEach(z=>z.classList.remove('hl')); li.classList.add('hl'); li.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'}); };
+      bar.appendChild(s);
+    });
+    L.append(bar, el('p','barnote',`全文约 ${total} 字，格子宽窄就是字数多少。点一格，看这一段写什么。`), list);
+
+    const mv=el('div','card move'); const seal=el('div','seal',t.move[0]); seal.setAttribute('aria-hidden','true');
+    const mvb=el('div'); mvb.append(el('h4',null,'这一类的关键招'), el('b',null,t.move[1]), el('p',null,t.move[2])); mv.append(seal,mvb);
+    const vs=el('div','card'); vs.appendChild(el('h4',null,'同一个意思，两种写法'));
+    const vsb=el('div','vs'); vsb.append(el('div','bad',t.bad), el('div','good',t.good), el('div','why',t.why)); vs.appendChild(vsb);
+    const dr=el('div','card'); dr.appendChild(el('h4',null,'去哪个抽屉找素材'));
+    const dc=el('div','chips'); t.drawers.forEach(d=>dc.appendChild(el('span','chip',d))); dr.appendChild(dc);
+    const pt=el('div','card'); pt.appendChild(el('h4',null,'容易写偏'));
+    const pl=el('ul','pit'); t.pits.forEach(x=>pl.appendChild(el('li',null,x))); pt.appendChild(pl);
+    const en=el('div','card endings'); en.appendChild(el('h4',null,'结尾可以这样起句'));
+    const ec=el('div','chips'); t.endings.forEach(x=>ec.appendChild(el('span','chip',x))); en.appendChild(ec);
+    const tt=el('div','card'); tt.appendChild(el('h4',null,'练手真题（点一下认一认）'));
+    const tc=el('div','chips'); t.titles.forEach(x=>{ const b=el('button','chip',x); b.type='button'; b.onclick=()=>{ $('titleIn').value=x; detect(x); $('detect').scrollIntoView({behavior:reduce?'auto':'smooth'}); }; tc.appendChild(b); }); tt.appendChild(tc);
+    let go;
+    if (t.guide){ go=el('a','go'); go.href=t.guide.href; go.append(el('b',null,t.guide.label), el('span',null,'→')); }
+    else { go=el('div','go soon'); go.append(el('b',null,'这一类的引导页，下一篇题目来了再做'), el('span',null,'…')); }
+    R.append(mv, vs, dr, pt, en, tt, go);
+    p.append(L,R);
+    if(!reduce){ p.classList.remove('swap'); void p.offsetWidth; p.classList.add('swap'); }
+  }
+  function select(k, focusTabs){
+    cur=k; try{ localStorage.setItem('zuowen_hub_type',k); }catch(e){}
+    buildTabs(); buildPanel();
+  }
+
+  /* ---------- detector ---------- */
+  function score(title){
+    const norm=title.replace(/\s/g,'');
+    if (KNOWN[norm]) return KNOWN[norm];
+    const sc=ORDER.map(k=>[k, TYPES[k].signals.filter(w=>norm.includes(w)).reduce((a,w)=>a+w.length,0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+    if (!sc.length) return [];
+    return sc.filter(x=>x[1]>=sc[0][1]*0.6).slice(0,2).map(x=>x[0]);
+  }
+  function highlight(title, types){
+    const words=[...new Set(types.flatMap(k=>TYPES[k].signals))].filter(w=>title.includes(w)).sort((a,b)=>b.length-a.length);
+    const marks=new Array(title.length).fill(false);
+    words.forEach(w=>{ let i=title.indexOf(w); while(i>-1){ for(let j=i;j<i+w.length;j++) marks[j]=true; i=title.indexOf(w,i+w.length);} });
+    const frag=document.createDocumentFragment(); let buf='', on=false;
+    const flush=()=>{ if(!buf) return; frag.appendChild(on?el('mark',null,buf):document.createTextNode(buf)); buf=''; };
+    [...title].forEach((ch,i)=>{ if(marks[i]!==on){ flush(); on=marks[i]; } buf+=ch; }); flush();
+    return frag;
+  }
+  function typeBadge(k){
+    const b=el('button','vtype'); b.type='button';
+    const i=el('i',null,TYPES[k].seal); i.setAttribute('aria-hidden','true');
+    b.append(i, el('span',null,TYPES[k].name+'  看写法 →'));
+    b.onclick=()=>{ select(k); $('types').scrollIntoView({behavior:reduce?'auto':'smooth'}); };
+    return b;
+  }
+  function detect(raw){
+    const title=(raw||'').trim(); const v=$('verdict');
+    document.querySelectorAll('#samples .chip').forEach(c=>c.setAttribute('aria-pressed', c.dataset.t===title?'true':'false'));
+    if(!title){ v.hidden=true; return; }
+    v.hidden=false; v.innerHTML='';
+    const types=score(title);
+    const t=el('p','vt'); t.append('《', highlight(title,types), '》'); v.appendChild(t);
+    if (types.length){
+      const r=el('div','vr'); types.forEach(k=>r.appendChild(typeBadge(k))); v.appendChild(r);
+      const hit=[...new Set(types.flatMap(k=>TYPES[k].signals))].filter(w=>title.includes(w));
+      const basis = hit.length ? `信号词：${hit.map(w=>'"'+w+'"').join('、')}。` : '这是历年真题，按出题意图归类。';
+      v.appendChild(el('p','vnote', basis + (types.length>1 ? '这道题两种写法都行，看你手里哪个素材更真实、细节更多。' : '拿不准时，用四个问题再确认一次。')));
+      if (types.length===1) addAsk4(v, true);
+      select(types[0]);
+    } else {
+      v.appendChild(el('p','vnote','没认出信号词。问问自己：这道题主要是让你……'));
+      addAsk4(v, false);
+    }
+  }
+  function addAsk4(v, small){
+    const g=el('div','ask4'); if(small) g.style.marginTop='8px';
+    ASK4.forEach(([k,txt])=>{ const b=el('button'); b.type='button'; const i=el('i',null,TYPES[k].seal); i.setAttribute('aria-hidden','true'); b.append(i, el('span',null,txt));
+      b.onclick=()=>{ select(k); $('types').scrollIntoView({behavior:reduce?'auto':'smooth'}); }; g.appendChild(b); });
+    if (small){ const d=el('details'); const s=el('summary',null,'拿不准？用四个问题确认'); s.style.cssText='cursor:pointer;color:var(--muted);font-size:.9rem;margin-top:8px;min-height:40px;display:flex;align-items:center'; d.append(s,g); v.appendChild(d); }
+    else v.appendChild(g);
+  }
+  function buildSamples(){
+    const box=$('samples');
+    const list=['不拘一格的美', ...Object.keys(YEAR)];
+    list.forEach(x=>{ const b=el('button','chip'); b.type='button'; b.dataset.t=x; b.setAttribute('aria-pressed','false'); b.append(x); if(YEAR[x]) b.appendChild(el('small',null,String(YEAR[x]))); else b.appendChild(el('small',null,'校内')); b.onclick=()=>{ $('titleIn').value=x; detect(x); }; box.appendChild(b); });
+  }
+  $('detBtn').onclick=()=>detect($('titleIn').value);
+  $('titleIn').addEventListener('keydown',e=>{ if(e.key==='Enter') detect(e.target.value); });
+
+  /* hero cells */
+  document.querySelectorAll('.hc').forEach(b=>b.onclick=()=>{
+    const g=b.dataset.go;
+    if (g==='detect'){ $('detect').scrollIntoView({behavior:reduce?'auto':'smooth'}); setTimeout(()=>$('titleIn').focus({preventScroll:true}),reduce?0:450); }
+    else { select(g); $('types').scrollIntoView({behavior:reduce?'auto':'smooth'}); }
+  });
+  $('hero').classList.add('play');
+
+  buildSamples(); select(cur);
+})();
+</script>
+</body>
+</html>
