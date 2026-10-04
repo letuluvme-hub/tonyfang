@@ -363,15 +363,18 @@
    "scroll_50": 7,
    "scroll_90": 6,
    "wechat_view": 1
+  },
+  "2026-10-04": {
+   "pv": 11
   }
  },
  "devices": {
-  "d": 309,
+  "d": 320,
   "m": 166
  },
- "lastPoll": 1791038993,
+ "lastPoll": 1791116479,
  "pages": {
-  "/": 285,
+  "/": 286,
   "/about": 5,
   "/blog/": 20,
   "/blog/chemistry-practice-basics": 1,
@@ -397,7 +400,7 @@
   "/blog/shanghai-bada-jingang": 4,
   "/blog/shanghai-fenxiao-wuhu": 2,
   "/blog/shanghai-sixiao-overview": 9,
-  "/blog/shanghai-zhongkao-2026-zhenti": 13,
+  "/blog/shanghai-zhongkao-2026-zhenti": 16,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -408,15 +411,16 @@
   "/blog/xiaohongshu-data-cleaning": 1,
   "/blog/xiaohongshu-data-collection": 2,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 26,
+  "/blog/zhongkao-2026-chemistry-questions": 28,
   "/blog/zhongkao-2026-chinese-review": 3,
   "/blog/zhongkao-2026-crosssubject-questions": 36,
   "/blog/zhongkao-2026-english-review": 5,
-  "/blog/zhongkao-2026-math-questions": 14,
-  "/blog/zhongkao-2026-math-review": 10,
-  "/blog/zhongkao-2026-physics-questions": 12,
+  "/blog/zhongkao-2026-math-questions": 16,
+  "/blog/zhongkao-2026-math-review": 11,
+  "/blog/zhongkao-2026-physics-questions": 13,
   "/blog/zhongkao-2026-science-questions": 2,
   "/blog/zhongkao-2026-science-review": 3,
+  "/blog/zhongkao-chinese-reading": 1,
   "/blog/zhongkao-chinese-zuowen": 1,
   "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 1,
@@ -475,11 +479,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "lCxQDewna0Zz"
+  "FIdSfpM4cLai"
  ],
  "sources": {
   "ai:ChatGPT": 3,
-  "direct": 490,
+  "direct": 501,
   "internal": 168,
   "search:Bing": 38,
   "search:Google": 1,
@@ -492,7 +496,7 @@
   "blog_click": 45,
   "cta_click": 8,
   "problem_check": 1,
-  "pv": 741,
+  "pv": 752,
   "scroll_50": 161,
   "scroll_90": 100,
   "service_click": 14,
@@ -502,10 +506,10 @@
   "wechat_view": 110,
   "word_tap": 3
  },
- "updatedAt": "2026-10-04 13:59",
+ "updatedAt": "2026-10-04 20:27",
  "visits": {
-  "new": 348,
-  "ret": 127,
-  "total": 475
+  "new": 358,
+  "ret": 128,
+  "total": 486
  }
 }
