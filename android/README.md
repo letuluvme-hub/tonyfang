@@ -1,6 +1,6 @@
 # 方拓工作室 Android 壳
 
-WebView 套壳，首页 https://fangtuo.top/ ，单词远征（letuluvme-hub.github.io）也在 App 内打开，
+WebView 套壳，首页 https://fangtuo.top/ ，词汇远征（letuluvme-hub.github.io）也在 App 内打开，
 其余外链交给系统浏览器。
 
 壳里补上的几样 WebView 默认不通的东西：
