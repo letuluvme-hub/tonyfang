@@ -1,0 +1,10 @@
+# Cloudflare Pages 跳转规则。只能跳到外站，不能反代外站内容。
+# 用 302：目标以后要是搬到 fangtuo.top 自己名下，改这里就生效；301 会被浏览器永久缓存。
+
+# 词汇远征的短地址，几个都指向同一处，方便口头报、写在海报上
+/vocab     https://letuluvme-hub.github.io/vocab-expedition-wy8/  302
+/vocab/*   https://letuluvme-hub.github.io/vocab-expedition-wy8/  302
+/danci     https://letuluvme-hub.github.io/vocab-expedition-wy8/  302
+/danci/*   https://letuluvme-hub.github.io/vocab-expedition-wy8/  302
+/words     https://letuluvme-hub.github.io/vocab-expedition-wy8/  302
+/words/*   https://letuluvme-hub.github.io/vocab-expedition-wy8/  302

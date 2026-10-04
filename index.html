@@ -603,7 +603,14 @@ table,
   .home-diagnostic > strong { margin-top:6px; font-size:15px; }
   .home-diagnostic > p { font-size:11px; }
   .diagnostic-art { width:120px; height:120px; right:-14px; top:0; opacity:.55; }
+  .vocab-go { grid-column:1; }
 }
+/* 首屏主推卡（词汇远征）：比原来的诊断卡多一圈品牌色和一行行动按钮 */
+#vocab-hero { border-color:var(--color-brand); background:var(--color-white); }
+#vocab-hero:hover { border-color:var(--color-ink); }
+#vocab-hero .diagnostic-top { color:var(--color-brand); font-weight:700; }
+.vocab-go { display:inline-flex; align-items:center; gap:8px; position:relative; z-index:1; margin-top:12px; padding:8px 14px; border-radius:999px; background:var(--color-brand); color:var(--color-paper); font-size:13px; font-weight:700; justify-self:start; align-self:start; width:max-content; }
+#vocab-hero:hover .vocab-go { background:var(--color-ink); }
 </style>
 </head>
 <body>
@@ -643,15 +650,18 @@ table,
         <p class="home-intro-copy">语数英物化，讲解和练习放在一起。<br>选一门想学的课，从会做一道题开始。</p>
         <div class="home-actions">
           <a class="home-primary" href="#tab-lianxi">开始练习 <span aria-hidden="true">↗</span></a>
-          <a class="home-text-link" href="#tab-kanban">查看学习记录 <span aria-hidden="true">→</span></a>
+          <a class="home-text-link" href="/math/diagnostic/">先做一份数学诊断 <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <a class="home-diagnostic" href="/math/diagnostic/">
-        <span class="diagnostic-top">不知道从哪里开始？<span aria-hidden="true">↗</span></span>
-        <div class="diagnostic-number"><span>15</span><span>题<br>约 20 分钟</span></div>
-        <strong>先做一份数学诊断</strong>
-        <p>找到薄弱处，再有针对性地练习。</p>
-        <svg class="diagnostic-art" viewBox="0 0 160 160" fill="none" aria-hidden="true"><circle cx="80" cy="80" r="64" stroke="currentColor"/><path d="M16 80h128M80 16v128M35 125l90-90M35 35l90 90" stroke="currentColor"/><circle cx="80" cy="80" r="38" stroke="currentColor"/></svg>
+      <!-- 首屏大卡 2026-10-04 起主推词汇远征，原来是数学诊断（诊断挪到左边的文字链接）。
+           沿用 .home-diagnostic 的版式，类名没改。 -->
+      <a id="vocab-hero" class="home-diagnostic" href="https://letuluvme-hub.github.io/vocab-expedition-wy8/" target="_blank" rel="noopener noreferrer" data-cta="vocab-hero">
+        <span class="diagnostic-top">英语单词 · 外研版八上<span aria-hidden="true">↗</span></span>
+        <div class="diagnostic-number"><span>259</span><span>个单词<br>6 个单元</span></div>
+        <strong>词汇远征，拼写闯关</strong>
+        <p>按单元一关关往下打，闯关靠的就是拼写，每个词都能听读音。</p>
+        <span class="vocab-go">去闯关 <span aria-hidden="true">↗</span></span>
+        <svg class="diagnostic-art" viewBox="0 0 160 160" fill="none" aria-hidden="true"><path d="M24 136c18-30 52-14 62-40s-26-36-8-58 44-6 58-22" stroke="currentColor" stroke-dasharray="4 5"/><circle cx="24" cy="136" r="7" stroke="currentColor"/><circle cx="86" cy="96" r="7" stroke="currentColor"/><circle cx="78" cy="38" r="7" stroke="currentColor"/><path d="M128 8l8 8-8 8-8-8z" stroke="currentColor"/></svg>
       </a>
     </div>
     <div class="home-note"><span>免费使用 · 无需注册</span><span>学习进度保存在当前设备</span></div>
@@ -659,9 +669,9 @@ table,
     <section class="home-section" id="subject-studios" aria-labelledby="subject-studios-title">
       <div class="home-section-head"><h2 id="subject-studios-title">学科学习<span class="section-dot" aria-hidden="true">.</span></h2><p>八年级起步，逐步巩固中考知识。</p></div>
       <div id="subject-studio-links" class="home-grid">
-        <a id="shiju-entry" class="home-card subject-studio" href="/yuwen/" data-cta="shiju-studio"><span class="subject-index" aria-hidden="true">01</span><span class="subject-glyph" aria-hidden="true">语</span><strong>语文</strong><span class="subject-subtitle">拾句 · 古诗文默写</span><p>古诗文理解、背诵与默写。</p><span class="home-card-meta"><span>古诗文练习</span><span aria-hidden="true">→</span></span></a>
-        <a class="home-card subject-studio" href="#tab-tiku"><span class="subject-index" aria-hidden="true">02</span><span class="subject-glyph" aria-hidden="true">x²</span><strong>数学</strong><span class="subject-subtitle">诊断 · 专题题库</span><p>先做诊断，再按知识点补习。</p><span class="home-card-meta"><span>诊断与题库</span><span aria-hidden="true">→</span></span></a>
-        <a id="vocab-expedition-entry" class="home-card subject-studio" href="https://letuluvme-hub.github.io/vocab-expedition-wy8/" target="_blank" rel="noopener noreferrer" data-cta="vocab-expedition"><span class="subject-index" aria-hidden="true">03</span><span class="subject-glyph" aria-hidden="true">Aa</span><strong>英语</strong><span class="subject-subtitle">词汇远征 · 拼写闯关</span><p>外研版八上单词，拼写闯关。</p><span class="home-card-meta"><span>新窗口打开</span><span aria-hidden="true">↗</span></span></a>
+        <a id="vocab-expedition-entry" class="home-card subject-studio" href="https://letuluvme-hub.github.io/vocab-expedition-wy8/" target="_blank" rel="noopener noreferrer" data-cta="vocab-expedition"><span class="subject-index" aria-hidden="true">01</span><span class="subject-glyph" aria-hidden="true">Aa</span><strong>英语</strong><span class="subject-subtitle">词汇远征 · 拼写闯关</span><p>外研版八上单词，拼写闯关。</p><span class="home-card-meta"><span>新窗口打开</span><span aria-hidden="true">↗</span></span></a>
+        <a id="shiju-entry" class="home-card subject-studio" href="/yuwen/" data-cta="shiju-studio"><span class="subject-index" aria-hidden="true">02</span><span class="subject-glyph" aria-hidden="true">语</span><strong>语文</strong><span class="subject-subtitle">拾句 · 古诗文默写</span><p>古诗文理解、背诵与默写。</p><span class="home-card-meta"><span>古诗文练习</span><span aria-hidden="true">→</span></span></a>
+        <a class="home-card subject-studio" href="#tab-tiku"><span class="subject-index" aria-hidden="true">03</span><span class="subject-glyph" aria-hidden="true">x²</span><strong>数学</strong><span class="subject-subtitle">诊断 · 专题题库</span><p>先做诊断，再按知识点补习。</p><span class="home-card-meta"><span>诊断与题库</span><span aria-hidden="true">→</span></span></a>
         <a id="wuli-entry" class="home-card subject-studio" href="/wuli/" data-cta="physics-studio"><span class="subject-index" aria-hidden="true">04</span><span class="subject-glyph" aria-hidden="true">F</span><strong>物理</strong><span class="subject-subtitle">讲解 · 互动实验</span><p>知识讲解、例题与互动实验。</p><span class="home-card-meta"><span>八年级物理</span><span aria-hidden="true">→</span></span></a>
         <a id="huaxue-entry" class="home-card subject-studio" href="/huaxue/" data-cta="chemistry-studio"><span class="subject-index" aria-hidden="true">05</span><span class="subject-glyph" aria-hidden="true">H₂O</span><strong>化学</strong><span class="subject-subtitle">专题预习 · 详解练习</span><p>按专题学知识，做题看详解。</p><span class="home-card-meta"><span>中考化学</span><span aria-hidden="true">→</span></span></a>
         <a class="home-card subject-studio" href="#tab-lianxi"><span class="subject-index" aria-hidden="true">06</span><span class="subject-glyph" aria-hidden="true">练</span><strong>五科练习</strong><span class="subject-subtitle">阅读材料 · 分步例题</span><p>阅读材料、分步例题随时练。</p><span class="home-card-meta"><span>按科目选材料</span><span aria-hidden="true">→</span></span></a>
