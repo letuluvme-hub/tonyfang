@@ -61,3 +61,16 @@
 
 /.github/*
   X-Robots-Tag: noindex, nofollow
+
+# 安卓 App 安装包。文件名固定，每次发版直接覆盖；
+# 显式给类型和 attachment，个别手机浏览器不认 .apk 会当成文本打开。
+/app/fangtuo.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="fangtuo.apk"
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+
+# android/ 是 App 的源码工程，不是网站内容
+/android/*
+  X-Robots-Tag: noindex, nofollow
