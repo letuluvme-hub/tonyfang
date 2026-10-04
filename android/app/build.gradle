@@ -1,0 +1,51 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "top.fangtuo.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "top.fangtuo.app"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // 签名信息从环境变量读，keystore 不进仓库。没配就只能打 debug 包
+    def ks = System.getenv("FANGTUO_KEYSTORE")
+    signingConfigs {
+        if (ks) {
+            release {
+                storeFile file(ks)
+                storePassword System.getenv("FANGTUO_KEYSTORE_PASSWORD")
+                keyAlias System.getenv("FANGTUO_KEY_ALIAS") ?: "fangtuo"
+                keyPassword System.getenv("FANGTUO_KEY_PASSWORD") ?: System.getenv("FANGTUO_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            if (ks) signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+}
+
+dependencies {
+    implementation "androidx.webkit:webkit:1.12.1"
+}
