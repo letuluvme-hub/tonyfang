@@ -1,6 +1,6 @@
 {
  "ai": {
-  "ChatGPT": 3
+  "ChatGPT": 4
  },
  "days": {
   "2026-07-20": {
@@ -374,15 +374,21 @@
    "tts_play": 1,
    "wechat_open": 1,
    "wechat_view": 2
+  },
+  "2026-10-05": {
+   "ai_pv": 1,
+   "article_read": 1,
+   "pv": 9,
+   "scroll_50": 2
   }
  },
  "devices": {
   "d": 325,
-  "m": 176
+  "m": 181
  },
- "lastPoll": 1791127629,
+ "lastPoll": 1791172367,
  "pages": {
-  "/": 307,
+  "/": 315,
   "/about": 5,
   "/blog/": 21,
   "/blog/chemistry-practice-basics": 1,
@@ -424,7 +430,7 @@
   "/blog/zhongkao-2026-chinese-review": 3,
   "/blog/zhongkao-2026-crosssubject-questions": 36,
   "/blog/zhongkao-2026-english-review": 5,
-  "/blog/zhongkao-2026-math-questions": 17,
+  "/blog/zhongkao-2026-math-questions": 18,
   "/blog/zhongkao-2026-math-review": 11,
   "/blog/zhongkao-2026-physics-questions": 13,
   "/blog/zhongkao-2026-science-questions": 2,
@@ -488,12 +494,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "S8AipW75cbBf",
-  "ktihQjnHwEBi"
+  "4LswEBjJqTJH"
  ],
  "sources": {
-  "ai:ChatGPT": 3,
-  "direct": 527,
+  "ai:ChatGPT": 4,
+  "direct": 535,
   "internal": 169,
   "search:Bing": 39,
   "search:Google": 1,
@@ -502,12 +507,12 @@
  },
  "totals": {
   "answer_reveal": 8,
-  "article_read": 42,
+  "article_read": 43,
   "blog_click": 45,
   "cta_click": 10,
   "problem_check": 1,
-  "pv": 780,
-  "scroll_50": 165,
+  "pv": 789,
+  "scroll_50": 167,
   "scroll_90": 104,
   "service_click": 14,
   "share_click": 1,
@@ -518,10 +523,10 @@
   "wechat_view": 112,
   "word_tap": 3
  },
- "updatedAt": "2026-10-05 05:33",
+ "updatedAt": "2026-10-05 13:48",
  "visits": {
-  "new": 368,
-  "ret": 133,
-  "total": 501
+  "new": 369,
+  "ret": 137,
+  "total": 506
  }
 }
