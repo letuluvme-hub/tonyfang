@@ -378,17 +378,24 @@
   "2026-10-05": {
    "ai_pv": 1,
    "article_read": 1,
-   "pv": 9,
-   "scroll_50": 2
+   "cta_click": 31,
+   "problem_check": 1,
+   "pv": 44,
+   "scroll_50": 10,
+   "scroll_90": 3,
+   "service_click": 1,
+   "tel_click": 1,
+   "wechat_open": 1,
+   "wechat_view": 3
   }
  },
  "devices": {
-  "d": 325,
-  "m": 181
+  "d": 329,
+  "m": 188
  },
- "lastPoll": 1791172367,
+ "lastPoll": 1791209161,
  "pages": {
-  "/": 315,
+  "/": 344,
   "/about": 5,
   "/blog/": 21,
   "/blog/chemistry-practice-basics": 1,
@@ -405,7 +412,7 @@
   "/blog/math-practice-polynomials": 1,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
-  "/blog/math-practice-similarity": 4,
+  "/blog/math-practice-similarity": 5,
   "/blog/math-practice-statistics": 2,
   "/blog/math-practice-transformations": 1,
   "/blog/math-practice-trigonometry": 1,
@@ -415,7 +422,7 @@
   "/blog/shanghai-bada-jingang": 4,
   "/blog/shanghai-fenxiao-wuhu": 2,
   "/blog/shanghai-sixiao-overview": 10,
-  "/blog/shanghai-zhongkao-2026-zhenti": 17,
+  "/blog/shanghai-zhongkao-2026-zhenti": 18,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -428,7 +435,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 29,
   "/blog/zhongkao-2026-chinese-review": 3,
-  "/blog/zhongkao-2026-crosssubject-questions": 36,
+  "/blog/zhongkao-2026-crosssubject-questions": 37,
   "/blog/zhongkao-2026-english-review": 5,
   "/blog/zhongkao-2026-math-questions": 18,
   "/blog/zhongkao-2026-math-review": 11,
@@ -447,7 +454,7 @@
   "/daoyou/shanghai/": 1,
   "/daoyou/tongji/": 1,
   "/daoyou/zhengce/": 3,
-  "/lianxi/": 3,
+  "/lianxi/": 4,
   "/lianxi/chem-formula-calculation": 2,
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 1,
@@ -463,7 +470,7 @@
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 7,
   "/lianxi/math-statistics": 1,
-  "/lianxi/math-trig-ratio": 1,
+  "/lianxi/math-trig-ratio": 2,
   "/lianxi/phy-dynamic-circuit": 2,
   "/lianxi/phy-heat-capacity": 3,
   "/lianxi/phy-sound-mirror": 3,
@@ -480,27 +487,29 @@
   "/math/trigonometry/": 1,
   "/research": 22,
   "/thesis": 35,
-  "/tutoring": 42,
+  "/tutoring": 43,
   "/website": 29,
   "/zhongkao": 8
  },
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 32,
-  "fangtuo.top": 169,
+  "cn.bing.com": 33,
+  "fangtuo.top": 172,
+  "letuluvme-hub.github.io": 10,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "4LswEBjJqTJH"
+  "H1eycuE8LrqX"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 535,
-  "internal": 169,
-  "search:Bing": 39,
+  "direct": 556,
+  "internal": 172,
+  "ref:letuluvme-hub.github.io": 10,
+  "search:Bing": 40,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
@@ -509,24 +518,24 @@
   "answer_reveal": 8,
   "article_read": 43,
   "blog_click": 45,
-  "cta_click": 10,
-  "problem_check": 1,
-  "pv": 789,
-  "scroll_50": 167,
-  "scroll_90": 104,
-  "service_click": 14,
+  "cta_click": 41,
+  "problem_check": 2,
+  "pv": 824,
+  "scroll_50": 175,
+  "scroll_90": 107,
+  "service_click": 15,
   "share_click": 1,
-  "tel_click": 2,
+  "tel_click": 3,
   "tts_play": 6,
   "wechat_copy": 1,
-  "wechat_open": 1,
-  "wechat_view": 112,
+  "wechat_open": 2,
+  "wechat_view": 115,
   "word_tap": 3
  },
- "updatedAt": "2026-10-05 13:48",
+ "updatedAt": "2026-10-05 22:49",
  "visits": {
-  "new": 369,
-  "ret": 137,
-  "total": 506
+  "new": 373,
+  "ret": 144,
+  "total": 517
  }
 }
