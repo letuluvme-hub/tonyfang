@@ -377,23 +377,23 @@
   },
   "2026-10-05": {
    "ai_pv": 1,
-   "article_read": 1,
+   "article_read": 2,
    "cta_click": 31,
    "problem_check": 1,
-   "pv": 44,
-   "scroll_50": 10,
+   "pv": 45,
+   "scroll_50": 11,
    "scroll_90": 3,
    "service_click": 1,
    "tel_click": 1,
    "wechat_open": 1,
-   "wechat_view": 3
+   "wechat_view": 4
   }
  },
  "devices": {
-  "d": 329,
+  "d": 330,
   "m": 188
  },
- "lastPoll": 1791209161,
+ "lastPoll": 1791212874,
  "pages": {
   "/": 344,
   "/about": 5,
@@ -438,7 +438,7 @@
   "/blog/zhongkao-2026-crosssubject-questions": 37,
   "/blog/zhongkao-2026-english-review": 5,
   "/blog/zhongkao-2026-math-questions": 18,
-  "/blog/zhongkao-2026-math-review": 11,
+  "/blog/zhongkao-2026-math-review": 12,
   "/blog/zhongkao-2026-physics-questions": 13,
   "/blog/zhongkao-2026-science-questions": 2,
   "/blog/zhongkao-2026-science-review": 3,
@@ -494,7 +494,7 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 33,
+  "cn.bing.com": 34,
   "fangtuo.top": 172,
   "letuluvme-hub.github.io": 10,
   "weixin110.qq.com": 7,
@@ -502,26 +502,28 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "H1eycuE8LrqX"
+  "GI2KBtSHfhqB",
+  "Lb0S1mwslJs3",
+  "so7Uvr7lYobT"
  ],
  "sources": {
   "ai:ChatGPT": 4,
   "direct": 556,
   "internal": 172,
   "ref:letuluvme-hub.github.io": 10,
-  "search:Bing": 40,
+  "search:Bing": 41,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 8,
-  "article_read": 43,
+  "article_read": 44,
   "blog_click": 45,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 824,
-  "scroll_50": 175,
+  "pv": 825,
+  "scroll_50": 176,
   "scroll_90": 107,
   "service_click": 15,
   "share_click": 1,
@@ -529,13 +531,13 @@
   "tts_play": 6,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 115,
+  "wechat_view": 116,
   "word_tap": 3
  },
- "updatedAt": "2026-10-05 22:49",
+ "updatedAt": "2026-10-06 08:06",
  "visits": {
-  "new": 373,
+  "new": 374,
   "ret": 144,
-  "total": 517
+  "total": 518
  }
 }
