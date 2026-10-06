@@ -387,15 +387,20 @@
    "tel_click": 1,
    "wechat_open": 1,
    "wechat_view": 4
+  },
+  "2026-10-06": {
+   "pv": 1,
+   "scroll_50": 1,
+   "scroll_90": 1
   }
  },
  "devices": {
-  "d": 330,
+  "d": 331,
   "m": 188
  },
- "lastPoll": 1791212874,
+ "lastPoll": 1791255578,
  "pages": {
-  "/": 344,
+  "/": 345,
   "/about": 5,
   "/blog/": 21,
   "/blog/chemistry-practice-basics": 1,
@@ -502,13 +507,12 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "GI2KBtSHfhqB",
-  "Lb0S1mwslJs3",
-  "so7Uvr7lYobT"
+  "BbVQrYihv0tN",
+  "N9z5XGJxeNjF"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 556,
+  "direct": 557,
   "internal": 172,
   "ref:letuluvme-hub.github.io": 10,
   "search:Bing": 41,
@@ -522,9 +526,9 @@
   "blog_click": 45,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 825,
-  "scroll_50": 176,
-  "scroll_90": 107,
+  "pv": 826,
+  "scroll_50": 177,
+  "scroll_90": 108,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -534,10 +538,10 @@
   "wechat_view": 116,
   "word_tap": 3
  },
- "updatedAt": "2026-10-06 08:06",
+ "updatedAt": "2026-10-06 14:27",
  "visits": {
   "new": 374,
-  "ret": 144,
-  "total": 518
+  "ret": 145,
+  "total": 519
  }
 }
