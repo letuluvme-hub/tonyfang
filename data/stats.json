@@ -394,17 +394,20 @@
    "scroll_90": 1
   },
   "2026-10-07": {
-   "pv": 2,
-   "scroll_50": 1
+   "article_read": 1,
+   "pv": 4,
+   "scroll_50": 3,
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 333,
+  "d": 334,
   "m": 190
  },
- "lastPoll": 1791379627,
+ "lastPoll": 1791380466,
  "pages": {
-  "/": 347,
+  "/": 348,
   "/about": 5,
   "/blog/": 21,
   "/blog/chemistry-practice-basics": 1,
@@ -430,7 +433,7 @@
   "/blog/physics-practice-sound-light-heat": 1,
   "/blog/shanghai-bada-jingang": 4,
   "/blog/shanghai-fenxiao-wuhu": 2,
-  "/blog/shanghai-sixiao-overview": 10,
+  "/blog/shanghai-sixiao-overview": 11,
   "/blog/shanghai-zhongkao-2026-zhenti": 18,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
@@ -504,48 +507,49 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 35,
+  "cn.bing.com": 36,
   "fangtuo.top": 172,
-  "letuluvme-hub.github.io": 10,
+  "letuluvme-hub.github.io": 11,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "yz3zblVmMiYP"
+  "Dkz8pBZRvQ7b",
+  "JEmLic5iX97i"
  ],
  "sources": {
   "ai:ChatGPT": 4,
   "direct": 560,
   "internal": 172,
-  "ref:letuluvme-hub.github.io": 10,
-  "search:Bing": 42,
+  "ref:letuluvme-hub.github.io": 11,
+  "search:Bing": 43,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 8,
-  "article_read": 44,
+  "article_read": 45,
   "blog_click": 45,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 830,
-  "scroll_50": 178,
-  "scroll_90": 108,
+  "pv": 832,
+  "scroll_50": 180,
+  "scroll_90": 109,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
   "tts_play": 6,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 116,
+  "wechat_view": 117,
   "word_tap": 3
  },
- "updatedAt": "2026-10-07 21:31",
+ "updatedAt": "2026-10-08 07:08",
  "visits": {
-  "new": 376,
+  "new": 377,
   "ret": 147,
-  "total": 523
+  "total": 524
  }
 }
