@@ -401,16 +401,20 @@
    "wechat_view": 1
   },
   "2026-10-08": {
-   "pv": 19
+   "pv": 20
+  },
+  "2026-10-09": {
+   "pv": 3,
+   "scroll_50": 2
   }
  },
  "devices": {
-  "d": 346,
+  "d": 347,
   "m": 191
  },
- "lastPoll": 1791436058,
+ "lastPoll": 1791498561,
  "pages": {
-  "/": 351,
+  "/": 354,
   "/about": 6,
   "/app/": 1,
   "/blog/": 22,
@@ -488,7 +492,7 @@
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 2,
   "/lianxi/phy-dynamic-circuit": 2,
-  "/lianxi/phy-heat-capacity": 3,
+  "/lianxi/phy-heat-capacity": 4,
   "/lianxi/phy-sound-mirror": 3,
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
@@ -513,19 +517,19 @@
   "chatgpt.com": 3,
   "cn.bing.com": 37,
   "fangtuo.top": 172,
-  "letuluvme-hub.github.io": 11,
+  "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "VQgOGD3eE7RW"
+  "5OYYHl0ual5m"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 578,
+  "direct": 580,
   "internal": 172,
-  "ref:letuluvme-hub.github.io": 11,
+  "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 44,
   "search:Google": 1,
   "social:微信": 29,
@@ -537,8 +541,8 @@
   "blog_click": 45,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 851,
-  "scroll_50": 180,
+  "pv": 855,
+  "scroll_50": 182,
   "scroll_90": 109,
   "service_click": 15,
   "share_click": 1,
@@ -549,10 +553,10 @@
   "wechat_view": 117,
   "word_tap": 3
  },
- "updatedAt": "2026-10-08 21:37",
+ "updatedAt": "2026-10-09 07:24",
  "visits": {
-  "new": 389,
+  "new": 390,
   "ret": 148,
-  "total": 537
+  "total": 538
  }
 }
