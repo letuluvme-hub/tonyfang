@@ -404,20 +404,24 @@
    "pv": 20
   },
   "2026-10-09": {
-   "pv": 3,
-   "scroll_50": 2
+   "article_read": 2,
+   "blog_click": 2,
+   "pv": 6,
+   "scroll_50": 4,
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
   "d": 347,
   "m": 191
  },
- "lastPoll": 1791498561,
+ "lastPoll": 1791533283,
  "pages": {
   "/": 354,
   "/about": 6,
   "/app/": 1,
-  "/blog/": 22,
+  "/blog/": 23,
   "/blog/chemistry-practice-basics": 1,
   "/blog/english-reading-practice-1": 1,
   "/blog/english-reading-practice-2": 3,
@@ -462,6 +466,7 @@
   "/blog/zhongkao-2026-physics-questions": 13,
   "/blog/zhongkao-2026-science-questions": 2,
   "/blog/zhongkao-2026-science-review": 3,
+  "/blog/zhongkao-chemistry-concepts": 1,
   "/blog/zhongkao-chinese-reading": 1,
   "/blog/zhongkao-chinese-zuowen": 1,
   "/blog/zhongkao-english-study-method": 1,
@@ -508,7 +513,7 @@
   "/math/trigonometry/": 1,
   "/research": 23,
   "/thesis": 36,
-  "/tutoring": 44,
+  "/tutoring": 45,
   "/website": 30,
   "/zhongkao": 9
  },
@@ -516,19 +521,19 @@
   "bing.com": 5,
   "chatgpt.com": 3,
   "cn.bing.com": 37,
-  "fangtuo.top": 172,
+  "fangtuo.top": 175,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "5OYYHl0ual5m"
+  "6z0fN2yZPu7a"
  ],
  "sources": {
   "ai:ChatGPT": 4,
   "direct": 580,
-  "internal": 172,
+  "internal": 175,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 44,
   "search:Google": 1,
@@ -537,23 +542,23 @@
  },
  "totals": {
   "answer_reveal": 8,
-  "article_read": 45,
-  "blog_click": 45,
+  "article_read": 47,
+  "blog_click": 47,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 855,
-  "scroll_50": 182,
-  "scroll_90": 109,
+  "pv": 858,
+  "scroll_50": 184,
+  "scroll_90": 110,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
   "tts_play": 6,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 117,
+  "wechat_view": 118,
   "word_tap": 3
  },
- "updatedAt": "2026-10-09 14:15",
+ "updatedAt": "2026-10-09 21:23",
  "visits": {
   "new": 390,
   "ret": 148,
