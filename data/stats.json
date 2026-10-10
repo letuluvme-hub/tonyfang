@@ -413,13 +413,16 @@
   },
   "2026-10-10": {
    "pv": 1
+  },
+  "2026-10-11": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 350,
+  "d": 351,
   "m": 191
  },
- "lastPoll": 1791607984,
+ "lastPoll": 1791650782,
  "pages": {
   "/": 355,
   "/about": 6,
@@ -507,6 +510,7 @@
   "/lianxi/zuowen-dierci": 3,
   "/math/": 6,
   "/math/diagnostic/": 1,
+  "/math/equation-applications": 1,
   "/math/functions/": 2,
   "/math/radicals/": 3,
   "/math/review/": 1,
@@ -531,11 +535,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "7j6SWxTVy1p4"
+  "SJ1dYJA6ItOC"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 582,
+  "direct": 583,
   "internal": 175,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 45,
@@ -549,7 +553,7 @@
   "blog_click": 47,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 861,
+  "pv": 862,
   "scroll_50": 186,
   "scroll_90": 111,
   "service_click": 15,
@@ -561,10 +565,10 @@
   "wechat_view": 119,
   "word_tap": 3
  },
- "updatedAt": "2026-10-10 20:38",
+ "updatedAt": "2026-10-11 05:49",
  "visits": {
-  "new": 393,
+  "new": 394,
   "ret": 148,
-  "total": 541
+  "total": 542
  }
 }
