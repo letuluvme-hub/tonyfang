@@ -7,8 +7,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <title>Erlang C 坐席计算器 · 方拓</title>
-<meta name="description" content="按进线量、平均处理时长和服务水平目标，用 Erlang C 公式算出一个时段要排多少坐席。支持排班损耗、占用率上限，也能整天按时段批量算。">
-<meta name="keywords" content="Erlang C,Erlang C 计算器,坐席计算,客服排班,呼叫中心人力测算,服务水平,ASA,占用率,排班损耗,WFM">
+<meta name="description" content="按进线量、平均处理时长和服务水平目标，用 Erlang C 公式算出一个时段要排多少坐席。电话和在线客服都能算，在线客服可以填每人同时接几个会话。支持排班损耗、占用率上限，也能整天按时段批量算。">
+<meta name="keywords" content="Erlang C,Erlang C 计算器,坐席计算,客服排班,在线客服并发,呼叫中心人力测算,服务水平,ASA,占用率,排班损耗,WFM">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fangtuo.top/erlang-c/">
 <meta property="og:type" content="website">
@@ -66,7 +66,7 @@ textarea{font-family:var(--mono);font-size:.875rem;line-height:1.6;resize:vertic
 .stats dt{font-size:.75rem;color:var(--muted)}
 .stats dd{margin:0;font-size:1.125rem;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
 .note{margin-top:14px;font-size:.8125rem;line-height:1.6;color:var(--warn);background:var(--warn-soft);padding:8px 10px;border-radius:3px}
-.note[hidden]{display:none}
+[hidden]{display:none!important}
 .tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:4px}
 table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
 th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -75,6 +75,11 @@ thead th{background:var(--soft);color:var(--ink);font-weight:600;font-size:.8125
 tbody tr:last-child td{border-bottom:0}
 tr.pick td{background:var(--blue-soft);color:var(--ink);font-weight:650}
 tr.miss td{color:var(--muted)}
+.solo .cc{display:none}
+.presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
+.chip{font:inherit;font-size:.8125rem;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 12px}
+.chip:hover{border-color:var(--blue);color:var(--blue)}
+.chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:600}
 tfoot td{font-weight:650;color:var(--ink);background:var(--soft);border-top:1px solid var(--line);border-bottom:0}
 .caption{font-size:.8125rem;color:var(--muted);margin-top:8px}
 .batch{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start}
@@ -103,16 +108,21 @@ footer a{color:var(--muted)}
   <div class="wrap hero">
     <p class="eyebrow">客服排班工具</p>
     <h1>Erlang C 坐席计算器</h1>
-    <p class="lead">填一个时段的进线量、平均处理时长和服务水平目标，算出这个时段至少要多少人在线接线，再按排班损耗折成要排的人数。数字只在你的浏览器里算，不上传。</p>
+    <p class="lead">填一个时段的进线量、平均处理时长和服务水平目标，算出这个时段至少要多少人在线接线，再按排班损耗折成要排的人数。电话和在线客服都能算，在线客服可以填每人同时接几个会话。数字只在你的浏览器里算，不上传。</p>
   </div>
 
   <section class="wrap" aria-label="单个时段">
     <div class="calc">
       <form class="panel" id="form" novalidate>
+        <div class="presets" role="group" aria-label="按渠道填常见值">
+          <span>按渠道填常见值</span>
+          <button class="chip" type="button" data-preset="phone">电话</button>
+          <button class="chip" type="button" data-preset="chat">在线客服</button>
+        </div>
         <div class="fields">
           <div class="field">
             <label for="calls">进线量</label>
-            <div class="inline"><input id="calls" name="calls" type="number" inputmode="decimal" min="0" step="any" value="200"><span>通</span></div>
+            <div class="inline"><input id="calls" name="calls" type="number" inputmode="decimal" min="0" step="any" value="200"><span id="u-calls">通</span></div>
           </div>
           <div class="field">
             <label for="interval">时段长度</label>
@@ -121,7 +131,12 @@ footer a{color:var(--muted)}
           <div class="field full">
             <label for="aht">平均处理时长 AHT</label>
             <div class="inline"><input id="aht" name="aht" type="number" inputmode="decimal" min="1" step="any" value="240"><span>秒</span></div>
-            <p class="hint">通话时长加话后处理，按秒填</p>
+            <p class="hint">电话填通话加话后处理。在线客服填一个会话从接起到结束的平均时长，要用同样并发下的实测值</p>
+          </div>
+          <div class="field full">
+            <label for="c">每人同时接待</label>
+            <div class="inline"><input id="c" name="c" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"><span>个</span></div>
+            <p class="hint">电话填 1。在线客服填系统给每人分配的会话上限，比如 5</p>
           </div>
           <div class="field">
             <label for="sl">服务水平目标</label>
@@ -150,10 +165,12 @@ footer a{color:var(--muted)}
         <dl class="stats">
           <div><dt>预计服务水平</dt><dd id="r-sl">84.9%</dd></div>
           <div><dt>平均应答速度 ASA</dt><dd id="r-asa">10.6 秒</dd></div>
-          <div><dt>坐席占用率</dt><dd id="r-occ">83.3%</dd></div>
+          <div><dt id="r-occ-label">坐席占用率</dt><dd id="r-occ">83.3%</dd></div>
           <div><dt>需要排队的概率</dt><dd id="r-pw">23.6%</dd></div>
           <div><dt>话务量</dt><dd id="r-a">26.67 Erl</dd></div>
           <div><dt>立即接起的比例</dt><dd id="r-imm">76.4%</dd></div>
+          <div id="r-slots-box" hidden><dt>会话位合计</dt><dd id="r-slots"></dd></div>
+          <div id="r-conc-box" hidden><dt>人均同时在接</dt><dd id="r-conc"></dd></div>
         </dl>
         <p class="note" id="r-note" hidden></p>
       </div>
@@ -161,8 +178,8 @@ footer a{color:var(--muted)}
 
     <h3 style="font-size:1rem;margin:28px 0 10px">人数加减几个，指标怎么变</h3>
     <div class="tablebox">
-      <table>
-        <thead><tr><th scope="col">在线人数</th><th scope="col">服务水平</th><th scope="col">ASA</th><th scope="col">占用率</th><th scope="col">排队概率</th></tr></thead>
+      <table id="r-tablebox" class="solo">
+        <thead><tr><th scope="col">在线人数</th><th scope="col">服务水平</th><th scope="col">ASA</th><th scope="col">占用率</th><th scope="col">排队概率</th><th scope="col" class="cc">人均在接</th></tr></thead>
         <tbody id="r-table">
           <tr class="miss"><td>27</td><td>10.0%</td><td>666.2 秒</td><td>98.8%</td><td>92.5%</td></tr>
           <tr class="miss"><td>28</td><td>35.0%</td><td>130.7 秒</td><td>95.2%</td><td>72.6%</td></tr>
@@ -182,7 +199,7 @@ footer a{color:var(--muted)}
 
   <section class="wrap" id="batch" aria-labelledby="batch-title">
     <h2 id="batch-title">按时段批量算</h2>
-    <p class="lead" style="margin:0 0 16px">把一整天的进线预测贴进来，一行一个时段。AHT、目标、损耗和占用率上限沿用上面填的值，时段长度也一样。</p>
+    <p class="lead" style="margin:0 0 16px">把一整天的进线预测贴进来，一行一个时段。AHT、目标、并发、损耗和占用率上限沿用上面填的值，时段长度也一样。</p>
     <div class="batch">
       <div>
         <label for="batch-in" style="display:block;font-size:.875rem;font-weight:600;color:var(--ink);margin-bottom:6px">每行写时段和进线量</label>
@@ -221,14 +238,20 @@ footer a{color:var(--muted)}
   <section class="wrap prose" id="how" aria-labelledby="how-title">
     <h2 id="how-title">怎么算的</h2>
     <p>先把进线量换成话务量。200 通电话、每通 240 秒，落在 30 分钟里，就是 200 × 240 ÷ 1800 ≈ 26.67 Erl，意思是这半小时平均有 26.67 个人同时在通话或做话后处理。在线人数必须多于这个数，少于它队列只会越排越长。</p>
-    <p>有了话务量 A 和在线人数 N，Erlang C 给出来电需要排队的概率 P<sub>w</sub>。服务水平和 ASA 都从它推出来。</p>
+    <p>有了话务量 A 和位子总数 s，Erlang C 给出来电需要排队的概率 P<sub>w</sub>，服务水平和 ASA 都从它推出来。电话一个人占一个位子，在线客服一个人能同时接几个会话就算几个位子。</p>
 <pre>A    = 进线量 × AHT ÷ 时段秒数
-P_w  = Erlang C(N, A)
-服务水平 = 1 − P_w × e^(−(N − A) × T ÷ AHT)
-ASA  = P_w × AHT ÷ (N − A)
-占用率 = A ÷ N
-排班人数 = N ÷ (1 − 排班损耗)</pre>
-    <p>计算器从 A 往上一个一个加人，第一个让服务水平达到目标、占用率也不超上限的 N 就是推荐人数。P<sub>w</sub> 用 Erlang B 的递推算，坐席上千也不会溢出。</p>
+s    = 在线人数 × 每人同时接待数（电话为 1）
+P_w  = Erlang C(s, A)
+服务水平 = 1 − P_w × e^(−(s − A) × T ÷ AHT)
+ASA  = P_w × AHT ÷ (s − A)
+占用率 = A ÷ s
+排班人数 = 在线人数 ÷ (1 − 排班损耗)</pre>
+    <p>计算器从最少的人数往上一个一个加，第一个让服务水平达到目标、占用率也不超上限的人数就是推荐人数。P<sub>w</sub> 用 Erlang B 的递推算，坐席上千也不会溢出。</p>
+
+    <h3>在线客服的并发怎么算</h3>
+    <p>每人同时接待填 5，计算器就把每个坐席当成 5 个会话位。新会话只有在所有人的 5 个位都占满时才排队，这跟在线客服系统的派单方式一致。位子数确定后按 5 个一组折回人数，所以推荐人数总是整人。</p>
+    <p>会话时长要填这个并发下实测的平均值。同一个人手上挂 5 个会话，每个会话都比只挂 2 个时拖得久。把上限从 3 调到 5 却沿用调整前的会话时长，算出来的人会偏少，高峰时排队比预期长。拿不准的话，先用现在的上限和现在的时长算，再把时长加两三成看看人数变多少。</p>
+    <p>结果里的人均同时在接是话务量除以在线人数，表示平均每人手上挂着几个会话。它贴近上限时坐席很吃力，回复变慢，会话时长又会跟着变长，这时最好多留一两个人。</p>
 
     <h3>这个公式偏保守</h3>
     <p>Erlang C 假设客户会一直等下去，没人挂断。现实里等久了有人放弃，放弃的电话不再占坐席，所以真实需要的人数会比算出来的少一点。放弃率高的热线，算出来的数可以当上限看。</p>
@@ -250,7 +273,11 @@ ASA  = P_w × AHT ÷ (N − A)
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var FIELDS = ["calls", "interval", "aht", "sl", "t", "shrink", "occ"];
+  var FIELDS = ["calls", "interval", "aht", "c", "sl", "t", "shrink", "occ"];
+  var PRESETS = {
+    phone: { c: 1, aht: 240, t: 20 },
+    chat: { c: 5, aht: 600, t: 30 }
+  };
 
   // Erlang C 排队概率。走 Erlang B 递推，避免 A^N / N! 在 N 大时溢出
   function erlangC(n, a) {
@@ -260,22 +287,26 @@ ASA  = P_w × AHT ÷ (N − A)
     return n * b / (n - a * (1 - b));
   }
 
+  // n 是在线人数，每人 p.c 个会话位，Erlang C 按位子总数 s 算
   function metrics(n, a, p) {
-    var pw = erlangC(n, a);
-    var ok = n > a;
+    var s = n * p.c;
+    var pw = erlangC(s, a);
+    var ok = s > a;
     return {
       n: n,
+      s: s,
       pw: pw,
-      sl: ok ? 1 - pw * Math.exp(-(n - a) * p.t / p.aht) : 0,
-      asa: ok ? pw * p.aht / (n - a) : Infinity,
-      occ: n > 0 ? Math.min(a / n, 1) : 0
+      sl: ok ? 1 - pw * Math.exp(-(s - a) * p.t / p.aht) : 0,
+      asa: ok ? pw * p.aht / (s - a) : Infinity,
+      occ: s > 0 ? Math.min(a / s, 1) : 0,
+      conc: n > 0 ? a / n : 0
     };
   }
 
   function solve(p) {
     var a = p.calls * p.aht / (p.interval * 60);
-    if (!(a > 0)) return { a: 0, best: { n: 0, pw: 0, sl: 1, asa: 0, occ: 0 }, bound: "none" };
-    var n = Math.max(1, Math.floor(a) + 1);
+    if (!(a > 0)) return { a: 0, best: { n: 0, s: 0, pw: 0, sl: 1, asa: 0, occ: 0, conc: 0 }, bound: "none" };
+    var n = Math.max(1, Math.floor(a / p.c) + 1);
     var limit = n + 100000;
     var m = metrics(n, a, p);
     var slN = null;
@@ -294,13 +325,14 @@ ASA  = P_w × AHT ÷ (N − A)
     if (!(v.calls >= 0)) bad.push("进线量");
     if (!(v.interval > 0)) bad.push("时段长度");
     if (!(v.aht > 0)) bad.push("AHT");
+    if (!(Number.isInteger(v.c) && v.c >= 1 && v.c <= 50)) bad.push("每人同时接待（1 到 50 的整数）");
     if (!(v.sl > 0 && v.sl < 100)) bad.push("服务水平目标（要在 0 到 100 之间）");
     if (!(v.t >= 0)) bad.push("接起秒数");
     if (!(v.shrink >= 0 && v.shrink < 100)) bad.push("排班损耗（要小于 100）");
     if (!(v.occ > 0 && v.occ <= 100)) bad.push("占用率上限");
     return {
       bad: bad,
-      p: { calls: v.calls, interval: v.interval, aht: v.aht, sl: v.sl / 100, t: v.t, shrink: v.shrink / 100, occ: v.occ / 100 }
+      p: { calls: v.calls, interval: v.interval, aht: v.aht, c: v.c, sl: v.sl / 100, t: v.t, shrink: v.shrink / 100, occ: v.occ / 100 }
     };
   }
 
@@ -325,6 +357,17 @@ ASA  = P_w × AHT ÷ (N − A)
     $("r-pw").textContent = pct(m.pw);
     $("r-a").textContent = s.a.toFixed(2) + " Erl";
     $("r-imm").textContent = pct(1 - m.pw);
+    var multi = p.c > 1;
+    $("u-calls").textContent = multi ? "个会话" : "通";
+    $("r-occ-label").textContent = multi ? "会话位占用率" : "坐席占用率";
+    $("r-slots-box").hidden = $("r-conc-box").hidden = !multi;
+    $("r-slots").textContent = m.s + " 个";
+    $("r-conc").textContent = m.conc.toFixed(2) + " 个";
+    $("r-tablebox").className = multi ? "" : "solo";
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      var q = PRESETS[b.getAttribute("data-preset")];
+      b.setAttribute("aria-pressed", String(p.c === q.c && p.aht === q.aht && p.t === q.t));
+    });
 
     if (s.bound === "occ") {
       note.textContent = "服务水平在更少的人数时就达标了，是占用率上限把人数抬到了 " + m.n + " 人。想看只按服务水平算的结果，把占用率上限改成 100。";
@@ -335,15 +378,16 @@ ASA  = P_w × AHT ÷ (N − A)
 
     var rows = [];
     if (m.n > 0) {
-      var lo = Math.max(Math.floor(s.a) + 1, m.n - 5);
+      var lo = Math.max(Math.floor(s.a / p.c) + 1, m.n - 5);
       for (var n = lo; n <= m.n + 4; n++) {
         var x = metrics(n, s.a, p);
         var cls = n === m.n ? "pick" : (x.sl < p.sl || x.occ > p.occ + 1e-12 ? "miss" : "");
         rows.push("<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + n + "</td><td>" + pct(x.sl) +
-          "</td><td>" + sec(x.asa) + "</td><td>" + pct(x.occ) + "</td><td>" + pct(x.pw) + "</td></tr>");
+          "</td><td>" + sec(x.asa) + "</td><td>" + pct(x.occ) + "</td><td>" + pct(x.pw) +
+          '</td><td class="cc">' + x.conc.toFixed(2) + "</td></tr>");
       }
     } else {
-      rows.push('<tr><td colspan="5" style="text-align:left">进线量为 0，不需要排人。</td></tr>');
+      rows.push('<tr><td colspan="6" style="text-align:left">进线量为 0，不需要排人。</td></tr>');
     }
     $("r-table").innerHTML = rows.join("");
 
@@ -378,7 +422,7 @@ ASA  = P_w × AHT ÷ (N − A)
       if (!(calls >= 0)) { skipped++; return; }
       idx++;
       var label = parts.length > 1 ? parts.slice(0, -1).join(" ") : String(idx);
-      var s = solve({ calls: calls, interval: p.interval, aht: p.aht, sl: p.sl, t: p.t, shrink: p.shrink, occ: p.occ });
+      var s = solve({ calls: calls, interval: p.interval, aht: p.aht, c: p.c, sl: p.sl, t: p.t, shrink: p.shrink, occ: p.occ });
       var n = s.best.n, sc = sched(n, p.shrink);
       sumN += n; sumS += sc; sumCalls += calls;
       if (n > peak) { peak = n; peakAt = label; }
@@ -407,6 +451,13 @@ ASA  = P_w × AHT ÷ (N − A)
   FIELDS.forEach(function (f) { $(f).addEventListener("input", render); });
   $("form").addEventListener("submit", function (e) { e.preventDefault(); });
   $("batch-go").addEventListener("click", runBatch);
+  document.querySelectorAll("[data-preset]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var q = PRESETS[b.getAttribute("data-preset")];
+      Object.keys(q).forEach(function (k) { $(k).value = q[k]; });
+      render();
+    });
+  });
   render();
   runBatch();
 })();
