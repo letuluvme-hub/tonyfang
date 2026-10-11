@@ -62,6 +62,7 @@ OWN_STYLESHEET = (
     "huaxue/",
     "ai-trainer/",
     "cv/",
+    "erlang-c/",        # Erlang C 坐席计算器，跟 cv/ 同一套配色
 )
 
 # 原来外链的桌面样式表，规则已并入 base.css

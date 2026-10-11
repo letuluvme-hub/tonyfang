@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<title>Erlang C 坐席计算器 · 方拓</title>
+<meta name="description" content="按进线量、平均处理时长和服务水平目标，用 Erlang C 公式算出一个时段要排多少坐席。支持排班损耗、占用率上限，也能整天按时段批量算。">
+<meta name="keywords" content="Erlang C,Erlang C 计算器,坐席计算,客服排班,呼叫中心人力测算,服务水平,ASA,占用率,排班损耗,WFM">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://fangtuo.top/erlang-c/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Erlang C 坐席计算器">
+<meta property="og:description" content="填进线量、AHT 和 80/20 这类目标，算出这个时段要多少人在线。">
+<meta property="og:url" content="https://fangtuo.top/erlang-c/">
+<meta property="og:site_name" content="方拓个人工作室">
+<meta property="og:locale" content="zh_CN">
+<meta name="author" content="方拓">
+<meta name="theme-color" content="#14243a">
+<meta name="format-detection" content="telephone=no">
+<style>
+:root{--ink:#14243a;--text:#354359;--muted:#5d6b82;--line:#dce3ec;--paper:#fff;--soft:#f4f6fa;--blue:#2456dc;--blue-soft:#e8efff;--warn:#9a4a10;--warn-soft:#fdf1e6;--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ebf3;--text:#c3ccd9;--muted:#93a0b4;--line:#2c3746;--paper:#0f1722;--soft:#172130;--blue:#7fa6ff;--blue-soft:#1c2a45;--warn:#f0b27a;--warn-soft:#2e2216}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{color:var(--ink);line-height:1.35}
+.wrap{width:min(960px,calc(100% - 32px));margin-inline:auto}
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;font-size:.875rem}
+.top a{color:var(--ink);text-decoration:none;font-weight:600}
+.top nav{display:flex;gap:18px}
+.top nav a{color:var(--muted);font-weight:500}
+.top nav a:hover,.top a:hover{color:var(--blue)}
+.hero{padding:40px 0 24px}
+.eyebrow{font-size:.8125rem;color:var(--blue);font-weight:600;letter-spacing:.06em;margin-bottom:10px}
+h1{font-size:clamp(1.75rem,4.5vw,2.5rem);font-weight:700;letter-spacing:-.02em}
+.lead{margin-top:12px;max-width:640px;color:var(--muted)}
+section{padding:24px 0}
+h2{font-size:1.25rem;font-weight:680;margin-bottom:14px}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{border:1px solid var(--line);border-radius:4px;padding:20px;background:var(--paper)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:.875rem;font-weight:600;color:var(--ink)}
+.field .hint{font-size:.75rem;color:var(--muted);line-height:1.5}
+.inline{display:flex;align-items:center;gap:6px}
+.inline span{font-size:.875rem;color:var(--muted);white-space:nowrap}
+input,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 10px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+input:hover,textarea:hover{border-color:var(--muted)}
+textarea{font-family:var(--mono);font-size:.875rem;line-height:1.6;resize:vertical;min-height:180px}
+.result{background:var(--soft);border-color:transparent}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big strong{font-size:3.25rem;line-height:1.1;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.big span{color:var(--muted);font-size:.9375rem}
+.sched{margin-top:4px;font-size:.9375rem;color:var(--text)}
+.sched b{color:var(--ink);font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--line)}
+.stats div{min-width:0}
+.stats dt{font-size:.75rem;color:var(--muted)}
+.stats dd{margin:0;font-size:1.125rem;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
+.note{margin-top:14px;font-size:.8125rem;line-height:1.6;color:var(--warn);background:var(--warn-soft);padding:8px 10px;border-radius:3px}
+.note[hidden]{display:none}
+.tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--soft);color:var(--ink);font-weight:600;font-size:.8125rem}
+tbody tr:last-child td{border-bottom:0}
+tr.pick td{background:var(--blue-soft);color:var(--ink);font-weight:650}
+tr.miss td{color:var(--muted)}
+tfoot td{font-weight:650;color:var(--ink);background:var(--soft);border-top:1px solid var(--line);border-bottom:0}
+.caption{font-size:.8125rem;color:var(--muted);margin-top:8px}
+.batch{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start}
+.btn{font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:3px;padding:8px 16px;margin-top:10px}
+.btn:hover{opacity:.88}
+.prose p{max-width:680px;margin-bottom:12px}
+.prose h3{font-size:1rem;margin:20px 0 8px}
+pre{font-family:var(--mono);font-size:.8125rem;line-height:1.7;background:var(--soft);color:var(--ink);padding:12px 14px;border-radius:4px;overflow-x:auto;margin:0 0 12px}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 32px;font-size:.8125rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+@media(max-width:760px){.calc,.batch{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}}
+@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.big strong{font-size:2.75rem}.top nav{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="/">方拓工作室</a>
+    <nav aria-label="页面导航"><a href="#batch">按时段批量算</a><a href="#how">怎么算的</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <p class="eyebrow">客服排班工具</p>
+    <h1>Erlang C 坐席计算器</h1>
+    <p class="lead">填一个时段的进线量、平均处理时长和服务水平目标，算出这个时段至少要多少人在线接线，再按排班损耗折成要排的人数。数字只在你的浏览器里算，不上传。</p>
+  </div>
+
+  <section class="wrap" aria-label="单个时段">
+    <div class="calc">
+      <form class="panel" id="form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="calls">进线量</label>
+            <div class="inline"><input id="calls" name="calls" type="number" inputmode="decimal" min="0" step="any" value="200"><span>通</span></div>
+          </div>
+          <div class="field">
+            <label for="interval">时段长度</label>
+            <div class="inline"><input id="interval" name="interval" type="number" inputmode="numeric" min="1" step="1" value="30"><span>分钟</span></div>
+          </div>
+          <div class="field full">
+            <label for="aht">平均处理时长 AHT</label>
+            <div class="inline"><input id="aht" name="aht" type="number" inputmode="decimal" min="1" step="any" value="240"><span>秒</span></div>
+            <p class="hint">通话时长加话后处理，按秒填</p>
+          </div>
+          <div class="field">
+            <label for="sl">服务水平目标</label>
+            <div class="inline"><input id="sl" name="sl" type="number" inputmode="decimal" min="1" max="99.9" step="any" value="80"><span>%</span></div>
+          </div>
+          <div class="field">
+            <label for="t">在多少秒内接起</label>
+            <div class="inline"><input id="t" name="t" type="number" inputmode="numeric" min="0" step="1" value="20"><span>秒</span></div>
+          </div>
+          <div class="field">
+            <label for="shrink">排班损耗</label>
+            <div class="inline"><input id="shrink" name="shrink" type="number" inputmode="decimal" min="0" max="90" step="any" value="30"><span>%</span></div>
+            <p class="hint">休息、培训、开会、请假占掉的比例</p>
+          </div>
+          <div class="field">
+            <label for="occ">占用率上限</label>
+            <div class="inline"><input id="occ" name="occ" type="number" inputmode="decimal" min="1" max="100" step="any" value="90"><span>%</span></div>
+            <p class="hint">填 100 就是不设上限</p>
+          </div>
+        </div>
+      </form>
+
+      <div class="panel result" aria-live="polite">
+        <div class="big"><strong id="r-n">32</strong><span>人在线</span></div>
+        <p class="sched">折算排班损耗后要排 <b id="r-sched">46</b> 人</p>
+        <dl class="stats">
+          <div><dt>预计服务水平</dt><dd id="r-sl">84.9%</dd></div>
+          <div><dt>平均应答速度 ASA</dt><dd id="r-asa">10.6 秒</dd></div>
+          <div><dt>坐席占用率</dt><dd id="r-occ">83.3%</dd></div>
+          <div><dt>需要排队的概率</dt><dd id="r-pw">23.6%</dd></div>
+          <div><dt>话务量</dt><dd id="r-a">26.67 Erl</dd></div>
+          <div><dt>立即接起的比例</dt><dd id="r-imm">76.4%</dd></div>
+        </dl>
+        <p class="note" id="r-note" hidden></p>
+      </div>
+    </div>
+
+    <h3 style="font-size:1rem;margin:28px 0 10px">人数加减几个，指标怎么变</h3>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th scope="col">在线人数</th><th scope="col">服务水平</th><th scope="col">ASA</th><th scope="col">占用率</th><th scope="col">排队概率</th></tr></thead>
+        <tbody id="r-table">
+          <tr class="miss"><td>27</td><td>10.0%</td><td>666.2 秒</td><td>98.8%</td><td>92.5%</td></tr>
+          <tr class="miss"><td>28</td><td>35.0%</td><td>130.7 秒</td><td>95.2%</td><td>72.6%</td></tr>
+          <tr class="miss"><td>29</td><td>53.8%</td><td>57.8 秒</td><td>92.0%</td><td>56.2%</td></tr>
+          <tr class="miss"><td>30</td><td>67.6%</td><td>30.8 秒</td><td>88.9%</td><td>42.8%</td></tr>
+          <tr class="miss"><td>31</td><td>77.7%</td><td>17.8 秒</td><td>86.0%</td><td>32.1%</td></tr>
+          <tr class="pick"><td>32</td><td>84.9%</td><td>10.6 秒</td><td>83.3%</td><td>23.6%</td></tr>
+          <tr><td>33</td><td>89.9%</td><td>6.5 秒</td><td>80.8%</td><td>17.1%</td></tr>
+          <tr><td>34</td><td>93.4%</td><td>4.0 秒</td><td>78.4%</td><td>12.2%</td></tr>
+          <tr><td>35</td><td>95.8%</td><td>2.4 秒</td><td>76.2%</td><td>8.5%</td></tr>
+          <tr><td>36</td><td>97.3%</td><td>1.5 秒</td><td>74.1%</td><td>5.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="caption" id="r-caption">蓝底那一行是推荐人数。灰字的几行服务水平不达标。</p>
+  </section>
+
+  <section class="wrap" id="batch" aria-labelledby="batch-title">
+    <h2 id="batch-title">按时段批量算</h2>
+    <p class="lead" style="margin:0 0 16px">把一整天的进线预测贴进来，一行一个时段。AHT、目标、损耗和占用率上限沿用上面填的值，时段长度也一样。</p>
+    <div class="batch">
+      <div>
+        <label for="batch-in" style="display:block;font-size:.875rem;font-weight:600;color:var(--ink);margin-bottom:6px">每行写时段和进线量</label>
+        <textarea id="batch-in" spellcheck="false">09:00 120
+09:30 180
+10:00 240
+10:30 260
+11:00 230
+11:30 170
+12:00 110
+12:30 100
+13:00 150
+13:30 210
+14:00 250
+14:30 240
+15:00 220
+15:30 200
+16:00 170
+16:30 130</textarea>
+        <p class="caption">只写数字也行，时段会按 1、2、3 编号。可以直接从表格里复制两列粘过来。</p>
+        <button class="btn" type="button" id="batch-go">算这一天</button>
+      </div>
+      <div>
+        <div class="tablebox">
+          <table>
+            <thead><tr><th scope="col">时段</th><th scope="col">进线</th><th scope="col">话务量</th><th scope="col">在线</th><th scope="col">排班</th><th scope="col">服务水平</th></tr></thead>
+            <tbody id="batch-out"><tr><td colspan="6" style="text-align:left;color:var(--muted)">开着 JavaScript 才能批量算。</td></tr></tbody>
+            <tfoot id="batch-foot"></tfoot>
+          </table>
+        </div>
+        <p class="caption" id="batch-caption"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap prose" id="how" aria-labelledby="how-title">
+    <h2 id="how-title">怎么算的</h2>
+    <p>先把进线量换成话务量。200 通电话、每通 240 秒，落在 30 分钟里，就是 200 × 240 ÷ 1800 ≈ 26.67 Erl，意思是这半小时平均有 26.67 个人同时在通话或做话后处理。在线人数必须多于这个数，少于它队列只会越排越长。</p>
+    <p>有了话务量 A 和在线人数 N，Erlang C 给出来电需要排队的概率 P<sub>w</sub>。服务水平和 ASA 都从它推出来。</p>
+<pre>A    = 进线量 × AHT ÷ 时段秒数
+P_w  = Erlang C(N, A)
+服务水平 = 1 − P_w × e^(−(N − A) × T ÷ AHT)
+ASA  = P_w × AHT ÷ (N − A)
+占用率 = A ÷ N
+排班人数 = N ÷ (1 − 排班损耗)</pre>
+    <p>计算器从 A 往上一个一个加人，第一个让服务水平达到目标、占用率也不超上限的 N 就是推荐人数。P<sub>w</sub> 用 Erlang B 的递推算，坐席上千也不会溢出。</p>
+
+    <h3>这个公式偏保守</h3>
+    <p>Erlang C 假设客户会一直等下去，没人挂断。现实里等久了有人放弃，放弃的电话不再占坐席，所以真实需要的人数会比算出来的少一点。放弃率高的热线，算出来的数可以当上限看。</p>
+    <p>它也假设这个时段里的来电是随机均匀到达的。整点集中涌进来的场景，比如系统故障后的投诉潮，实际排队会比算出来的长，时段切细一点会好些。</p>
+
+    <h3>排班损耗怎么填</h3>
+    <p>损耗是排了班却不在线接线的时间占比，休息、吃饭、培训、开会、辅导、请假都算。国内呼叫中心常见在 25% 到 35% 之间。在线 32 人、损耗 30%，就是 32 ÷ 0.7 ≈ 45.7，向上取整排 46 人。</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>方拓 · Erlang C 坐席计算器</span>
+    <span><a href="/">回首页</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var FIELDS = ["calls", "interval", "aht", "sl", "t", "shrink", "occ"];
+
+  // Erlang C 排队概率。走 Erlang B 递推，避免 A^N / N! 在 N 大时溢出
+  function erlangC(n, a) {
+    if (n <= a) return 1;
+    var b = 1;
+    for (var k = 1; k <= n; k++) b = a * b / (k + a * b);
+    return n * b / (n - a * (1 - b));
+  }
+
+  function metrics(n, a, p) {
+    var pw = erlangC(n, a);
+    var ok = n > a;
+    return {
+      n: n,
+      pw: pw,
+      sl: ok ? 1 - pw * Math.exp(-(n - a) * p.t / p.aht) : 0,
+      asa: ok ? pw * p.aht / (n - a) : Infinity,
+      occ: n > 0 ? Math.min(a / n, 1) : 0
+    };
+  }
+
+  function solve(p) {
+    var a = p.calls * p.aht / (p.interval * 60);
+    if (!(a > 0)) return { a: 0, best: { n: 0, pw: 0, sl: 1, asa: 0, occ: 0 }, bound: "none" };
+    var n = Math.max(1, Math.floor(a) + 1);
+    var limit = n + 100000;
+    var m = metrics(n, a, p);
+    var slN = null;
+    for (; n < limit; n++) {
+      m = metrics(n, a, p);
+      if (slN === null && m.sl >= p.sl) slN = n;
+      if (m.sl >= p.sl && m.occ <= p.occ + 1e-12) break;
+    }
+    return { a: a, best: m, bound: slN !== null && slN < m.n ? "occ" : "sl" };
+  }
+
+  function read() {
+    var v = {};
+    FIELDS.forEach(function (f) { v[f] = parseFloat($(f).value); });
+    var bad = [];
+    if (!(v.calls >= 0)) bad.push("进线量");
+    if (!(v.interval > 0)) bad.push("时段长度");
+    if (!(v.aht > 0)) bad.push("AHT");
+    if (!(v.sl > 0 && v.sl < 100)) bad.push("服务水平目标（要在 0 到 100 之间）");
+    if (!(v.t >= 0)) bad.push("接起秒数");
+    if (!(v.shrink >= 0 && v.shrink < 100)) bad.push("排班损耗（要小于 100）");
+    if (!(v.occ > 0 && v.occ <= 100)) bad.push("占用率上限");
+    return {
+      bad: bad,
+      p: { calls: v.calls, interval: v.interval, aht: v.aht, sl: v.sl / 100, t: v.t, shrink: v.shrink / 100, occ: v.occ / 100 }
+    };
+  }
+
+  function pct(x) { return (x * 100).toFixed(1) + "%"; }
+  function sec(x) { return isFinite(x) ? x.toFixed(1) + " 秒" : "∞"; }
+  function sched(n, s) { return Math.ceil(n / (1 - s) - 1e-9); }
+
+  function render() {
+    var r = read();
+    var note = $("r-note");
+    if (r.bad.length) {
+      note.textContent = "这几项填得不对，先改一下。" + r.bad.join("、");
+      note.hidden = false;
+      return;
+    }
+    var p = r.p, s = solve(p), m = s.best;
+    $("r-n").textContent = m.n;
+    $("r-sched").textContent = sched(m.n, p.shrink);
+    $("r-sl").textContent = pct(m.sl);
+    $("r-asa").textContent = sec(m.asa);
+    $("r-occ").textContent = pct(m.occ);
+    $("r-pw").textContent = pct(m.pw);
+    $("r-a").textContent = s.a.toFixed(2) + " Erl";
+    $("r-imm").textContent = pct(1 - m.pw);
+
+    if (s.bound === "occ") {
+      note.textContent = "服务水平在更少的人数时就达标了，是占用率上限把人数抬到了 " + m.n + " 人。想看只按服务水平算的结果，把占用率上限改成 100。";
+      note.hidden = false;
+    } else {
+      note.hidden = true;
+    }
+
+    var rows = [];
+    if (m.n > 0) {
+      var lo = Math.max(Math.floor(s.a) + 1, m.n - 5);
+      for (var n = lo; n <= m.n + 4; n++) {
+        var x = metrics(n, s.a, p);
+        var cls = n === m.n ? "pick" : (x.sl < p.sl || x.occ > p.occ + 1e-12 ? "miss" : "");
+        rows.push("<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + n + "</td><td>" + pct(x.sl) +
+          "</td><td>" + sec(x.asa) + "</td><td>" + pct(x.occ) + "</td><td>" + pct(x.pw) + "</td></tr>");
+      }
+    } else {
+      rows.push('<tr><td colspan="5" style="text-align:left">进线量为 0，不需要排人。</td></tr>');
+    }
+    $("r-table").innerHTML = rows.join("");
+
+    try {
+      var q = new URLSearchParams();
+      FIELDS.forEach(function (f) { q.set(f, $(f).value); });
+      history.replaceState(null, "", "?" + q.toString() + location.hash);
+    } catch (e) {}
+
+    if (batchDone) runBatch();
+  }
+
+  var batchDone = false;
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function runBatch() {
+    var r = read();
+    var out = $("batch-out"), foot = $("batch-foot"), cap = $("batch-caption");
+    if (r.bad.length) {
+      out.innerHTML = '<tr><td colspan="6" style="text-align:left">上面的参数有误，先改好再算。</td></tr>';
+      foot.innerHTML = ""; cap.textContent = "";
+      return;
+    }
+    var p = r.p;
+    var lines = $("batch-in").value.split(/\r?\n/);
+    var rows = [], peak = 0, peakAt = "", sumN = 0, sumS = 0, sumCalls = 0, skipped = 0, idx = 0;
+    lines.forEach(function (line) {
+      line = line.trim();
+      if (!line) return;
+      var parts = line.split(/[\s,，\t]+/);
+      var calls = parseFloat(parts[parts.length - 1].replace(/,/g, ""));
+      if (!(calls >= 0)) { skipped++; return; }
+      idx++;
+      var label = parts.length > 1 ? parts.slice(0, -1).join(" ") : String(idx);
+      var s = solve({ calls: calls, interval: p.interval, aht: p.aht, sl: p.sl, t: p.t, shrink: p.shrink, occ: p.occ });
+      var n = s.best.n, sc = sched(n, p.shrink);
+      sumN += n; sumS += sc; sumCalls += calls;
+      if (n > peak) { peak = n; peakAt = label; }
+      rows.push("<tr><td>" + esc(label) + "</td><td>" + calls + "</td><td>" + s.a.toFixed(2) + "</td><td>" + n +
+        "</td><td>" + sc + "</td><td>" + pct(s.best.sl) + "</td></tr>");
+    });
+    if (!rows.length) {
+      out.innerHTML = '<tr><td colspan="6" style="text-align:left">没读到数字。每行最后一个数当进线量。</td></tr>';
+      foot.innerHTML = ""; cap.textContent = "";
+      return;
+    }
+    out.innerHTML = rows.join("");
+    var hours = sumN * p.interval / 60;
+    foot.innerHTML = "<tr><td>合计</td><td>" + sumCalls + "</td><td></td><td>" + sumN + "</td><td>" + sumS + "</td><td></td></tr>";
+    cap.textContent = "共 " + idx + " 个时段，峰值在 " + peakAt + "，要 " + peak + " 人在线。在线合计 " +
+      hours.toFixed(1) + " 人时，折算损耗后约 " + (hours / (1 - p.shrink)).toFixed(1) + " 个排班人时。" +
+      (skipped ? "有 " + skipped + " 行没读出数字，已跳过。" : "");
+    batchDone = true;
+  }
+
+  try {
+    var q = new URLSearchParams(location.search);
+    FIELDS.forEach(function (f) { if (q.has(f)) $(f).value = q.get(f); });
+  } catch (e) {}
+
+  FIELDS.forEach(function (f) { $(f).addEventListener("input", render); });
+  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("batch-go").addEventListener("click", runBatch);
+  render();
+  runBatch();
+})();
+</script>
+</body>
+</html>
