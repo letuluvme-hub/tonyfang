@@ -6,14 +6,14 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<title>Erlang C 坐席计算器 · 方拓</title>
-<meta name="description" content="按进线量、平均处理时长和服务水平目标，用 Erlang C 公式算出一个时段要排多少坐席。电话和在线客服都能算，在线客服可以填每人同时接几个会话。支持排班损耗、占用率上限，也能整天按时段批量算。">
-<meta name="keywords" content="Erlang C,Erlang C 计算器,坐席计算,客服排班,在线客服并发,呼叫中心人力测算,服务水平,ASA,占用率,排班损耗,WFM">
+<title>客服运营计算器 · Erlang C 排班与质检抽样 · 方拓</title>
+<meta name="description" content="客服现场常用的两类计算放在一页。用 Erlang C 按进线量、AHT 和服务水平目标算一个时段要多少坐席，支持在线客服并发和整天按时段批量算；质检抽样算要抽多少条，以及抽完之后问题率的置信区间。">
+<meta name="keywords" content="Erlang C,Erlang C 计算器,坐席计算,客服排班,在线客服并发,呼叫中心人力测算,服务水平,ASA,占用率,排班损耗,WFM,质检抽样,样本量,置信区间,质检合格率">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fangtuo.top/erlang-c/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Erlang C 坐席计算器">
-<meta property="og:description" content="填进线量、AHT 和 80/20 这类目标，算出这个时段要多少人在线。">
+<meta property="og:title" content="客服运营计算器">
+<meta property="og:description" content="Erlang C 算坐席，质检抽样算样本量和置信区间。">
 <meta property="og:url" content="https://fangtuo.top/erlang-c/">
 <meta property="og:site_name" content="方拓个人工作室">
 <meta property="og:locale" content="zh_CN">
@@ -21,30 +21,46 @@
 <meta name="theme-color" content="#14243a">
 <meta name="format-detection" content="telephone=no">
 <style>
-:root{--ink:#14243a;--text:#354359;--muted:#5d6b82;--line:#dce3ec;--paper:#fff;--soft:#f4f6fa;--blue:#2456dc;--blue-soft:#e8efff;--warn:#9a4a10;--warn-soft:#fdf1e6;--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media(prefers-color-scheme:dark){:root{--ink:#e6ebf3;--text:#c3ccd9;--muted:#93a0b4;--line:#2c3746;--paper:#0f1722;--soft:#172130;--blue:#7fa6ff;--blue-soft:#1c2a45;--warn:#f0b27a;--warn-soft:#2e2216}}
+:root{--ink:#14243a;--text:#354359;--muted:#5d6b82;--line:#dce3ec;--paper:#fff;--soft:#f4f6fa;--blue:#2456dc;--blue-soft:#e8efff;--warn:#9a4a10;--warn-soft:#fdf1e6;--good:#1d6b3a;--good-soft:#e7f5ec;--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--ink:#e6ebf3;--text:#c3ccd9;--muted:#93a0b4;--line:#2c3746;--paper:#0f1722;--soft:#172130;--blue:#7fa6ff;--blue-soft:#1c2a45;--warn:#f0b27a;--warn-soft:#2e2216;--good:#86d6a2;--good-soft:#15291d}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:64px}
 body{margin:0;background:var(--paper);color:var(--text);font-family:var(--font);font-size:1rem;line-height:1.75;-webkit-font-smoothing:antialiased}
 a{color:var(--blue)}
-a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 h1,h2,h3{color:var(--ink);line-height:1.35}
+[hidden]{display:none!important}
 .wrap{width:min(960px,calc(100% - 32px));margin-inline:auto}
-.top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;font-size:.875rem}
-.top a{color:var(--ink);text-decoration:none;font-weight:600}
-.top nav{display:flex;gap:18px}
-.top nav a{color:var(--muted);font-weight:500}
-.top nav a:hover,.top a:hover{color:var(--blue)}
-.hero{padding:40px 0 24px}
+
+.top{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;font-size:.875rem}
+.top .home{color:var(--ink);text-decoration:none;font-weight:600;white-space:nowrap}
+.top nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.top nav::-webkit-scrollbar{display:none}
+.top nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{color:var(--blue);background:var(--soft)}
+
+.hero{padding:36px 0 8px}
 .eyebrow{font-size:.8125rem;color:var(--blue);font-weight:600;letter-spacing:.06em;margin-bottom:10px}
 h1{font-size:clamp(1.75rem,4.5vw,2.5rem);font-weight:700;letter-spacing:-.02em}
 .lead{margin-top:12px;max-width:640px;color:var(--muted)}
-section{padding:24px 0}
-h2{font-size:1.25rem;font-weight:680;margin-bottom:14px}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.toc a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:12px 14px;color:var(--text)}
+.toc a:hover{border-color:var(--blue)}
+.toc b{display:block;color:var(--ink);font-size:.9375rem}
+.toc span{display:block;font-size:.8125rem;color:var(--muted);line-height:1.55;margin-top:2px}
+
+.tool{padding:40px 0 8px;border-top:1px solid var(--line);margin-top:32px}
+.tool-head{margin-bottom:18px}
+.tool-no{font-family:var(--mono);font-size:.75rem;color:var(--blue);letter-spacing:.08em}
+h2{font-size:1.375rem;font-weight:700;margin-top:2px}
+.tool-head p{color:var(--muted);margin-top:6px;max-width:640px}
+h3{font-size:1rem;font-weight:650}
+
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .panel{border:1px solid var(--line);border-radius:4px;padding:20px;background:var(--paper)}
+.panel>h3{margin-bottom:14px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field.full{grid-column:1/-1}
@@ -52,9 +68,10 @@ h2{font-size:1.25rem;font-weight:680;margin-bottom:14px}
 .field .hint{font-size:.75rem;color:var(--muted);line-height:1.5}
 .inline{display:flex;align-items:center;gap:6px}
 .inline span{font-size:.875rem;color:var(--muted);white-space:nowrap}
-input,textarea{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 10px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
-input:hover,textarea:hover{border-color:var(--muted)}
+input,textarea,select{font:inherit;font-size:1rem;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:8px 10px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+input:hover,textarea:hover,select:hover{border-color:var(--muted)}
 textarea{font-family:var(--mono);font-size:.875rem;line-height:1.6;resize:vertical;min-height:180px}
+
 .result{background:var(--soft);border-color:transparent}
 .big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .big strong{font-size:3.25rem;line-height:1.1;color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
@@ -66,7 +83,11 @@ textarea{font-family:var(--mono);font-size:.875rem;line-height:1.6;resize:vertic
 .stats dt{font-size:.75rem;color:var(--muted)}
 .stats dd{margin:0;font-size:1.125rem;font-weight:650;color:var(--ink);font-variant-numeric:tabular-nums}
 .note{margin-top:14px;font-size:.8125rem;line-height:1.6;color:var(--warn);background:var(--warn-soft);padding:8px 10px;border-radius:3px}
-[hidden]{display:none!important}
+.verdict{margin-top:14px;font-size:.875rem;line-height:1.6;padding:8px 10px;border-radius:3px;background:var(--paper);color:var(--text);border:1px solid var(--line)}
+.verdict.ok{background:var(--good-soft);color:var(--good);border-color:transparent}
+.verdict.no{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.stale .big strong,.stale .stats dd,.stale .sched b{opacity:.35}
+
 .tablebox{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:4px}
 table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
 th,td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
@@ -76,46 +97,71 @@ tbody tr:last-child td{border-bottom:0}
 tr.pick td{background:var(--blue-soft);color:var(--ink);font-weight:650}
 tr.miss td{color:var(--muted)}
 .solo .cc{display:none}
+.sub{margin:28px 0 10px}
+.caption{font-size:.8125rem;color:var(--muted);margin-top:8px}
+
 .presets{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line);font-size:.8125rem;color:var(--muted)}
 .chip{font:inherit;font-size:.8125rem;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 12px}
 .chip:hover{border-color:var(--blue);color:var(--blue)}
 .chip[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:600}
-tfoot td{font-weight:650;color:var(--ink);background:var(--soft);border-top:1px solid var(--line);border-bottom:0}
-.caption{font-size:.8125rem;color:var(--muted);margin-top:8px}
+
 .batch{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:24px;align-items:start}
+.batch .stats{margin:0 0 14px;padding:14px 16px;border:0;border-radius:4px;background:var(--soft);grid-template-columns:repeat(3,minmax(0,1fr))}
 .btn{font:inherit;font-size:.875rem;font-weight:600;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:3px;padding:8px 16px;margin-top:10px}
 .btn:hover{opacity:.88}
-.prose p{max-width:680px;margin-bottom:12px}
-.prose h3{font-size:1rem;margin:20px 0 8px}
+.qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.qa .result{margin-top:16px}
+.qa .big strong{font-size:2.5rem}
+
+.how details{border-top:1px solid var(--line)}
+.how details:last-of-type{border-bottom:1px solid var(--line)}
+.how summary{cursor:pointer;padding:14px 0;font-weight:650;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:12px}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";color:var(--muted);font-weight:400}
+.how details[open] summary::after{content:"−"}
+.how .body{padding:0 0 16px}
+.how p{max-width:680px;margin-bottom:12px}
 pre{font-family:var(--mono);font-size:.8125rem;line-height:1.7;background:var(--soft);color:var(--ink);padding:12px 14px;border-radius:4px;overflow-x:auto;margin:0 0 12px}
-footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 32px;font-size:.8125rem;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);margin-top:40px;padding:20px 0 32px;font-size:.8125rem;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:var(--muted)}
-@media(max-width:760px){.calc,.batch{grid-template-columns:minmax(0,1fr)}.hero{padding-top:28px}}
-@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.big strong{font-size:2.75rem}.top nav{gap:12px}}
+@media(max-width:760px){.calc,.batch,.qa{grid-template-columns:minmax(0,1fr)}.hero{padding-top:24px}.toc{grid-template-columns:minmax(0,1fr)}.tool{padding-top:32px;margin-top:24px}}
+@media(max-width:520px){.top .home{display:none}.top .wrap{justify-content:flex-start}.top nav a{padding:6px 8px}}
+@media(max-width:420px){.fields{grid-template-columns:minmax(0,1fr)}.panel{padding:16px}.big strong{font-size:2.75rem}.batch .stats{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a href="/">方拓工作室</a>
-    <nav aria-label="页面导航"><a href="#batch">按时段批量算</a><a href="#how">怎么算的</a></nav>
+    <a class="home" href="/">方拓工作室</a>
+    <nav aria-label="工具导航"><a href="#staffing">排班人数</a><a href="#batch">全天排班</a><a href="#qa">质检抽样</a><a href="#how">公式与假设</a></nav>
   </div>
 </header>
 
 <main>
   <div class="wrap hero">
-    <p class="eyebrow">客服排班工具</p>
-    <h1>Erlang C 坐席计算器</h1>
-    <p class="lead">填一个时段的进线量、平均处理时长和服务水平目标，算出这个时段至少要多少人在线接线，再按排班损耗折成要排的人数。电话和在线客服都能算，在线客服可以填每人同时接几个会话。数字只在你的浏览器里算，不上传。</p>
+    <p class="eyebrow">客服运营工具</p>
+    <h1>客服运营计算器</h1>
+    <p class="lead">排班要多少人、质检要抽多少条，这两件事每周都要算。这一页把它们放在一起，数字只在你的浏览器里算，不上传。</p>
+    <div class="toc">
+      <a href="#staffing"><b>排班人数</b><span>一个时段的进线量换成在线人数和要排的人数，电话和在线客服都能算</span></a>
+      <a href="#batch"><b>全天排班</b><span>贴一整天的进线预测，逐个时段出人数，汇总成人时和班次</span></a>
+      <a href="#qa"><b>质检抽样</b><span>算要抽多少条，抽完再看问题率的区间和达不达标</span></a>
+    </div>
   </div>
 
-  <section class="wrap" aria-label="单个时段">
+  <section class="wrap tool" id="staffing" aria-labelledby="staffing-title">
+    <div class="tool-head">
+      <p class="tool-no">01 · ERLANG C</p>
+      <h2 id="staffing-title">排班人数</h2>
+      <p>填一个时段的进线量、平均处理时长和服务水平目标，算出这个时段至少要多少人在线，再按排班损耗折成要排的人数。</p>
+    </div>
     <div class="calc">
       <form class="panel" id="form" novalidate>
-        <div class="presets" role="group" aria-label="按渠道填常见值">
-          <span>按渠道填常见值</span>
+        <div class="presets" role="group" aria-label="按渠道填示例值">
+          <span>按渠道填示例值</span>
           <button class="chip" type="button" data-preset="phone">电话</button>
           <button class="chip" type="button" data-preset="chat">在线客服</button>
         </div>
@@ -145,6 +191,7 @@ footer a{color:var(--muted)}
           <div class="field">
             <label for="t">在多少秒内接起</label>
             <div class="inline"><input id="t" name="t" type="number" inputmode="numeric" min="0" step="1" value="20"><span>秒</span></div>
+            <p class="hint">在线客服按首次回复算</p>
           </div>
           <div class="field">
             <label for="shrink">排班损耗</label>
@@ -159,7 +206,7 @@ footer a{color:var(--muted)}
         </div>
       </form>
 
-      <div class="panel result" aria-live="polite">
+      <div class="panel result" id="r-panel" aria-live="polite">
         <div class="big"><strong id="r-n">32</strong><span>人在线</span></div>
         <p class="sched">折算排班损耗后要排 <b id="r-sched">46</b> 人</p>
         <dl class="stats">
@@ -176,7 +223,7 @@ footer a{color:var(--muted)}
       </div>
     </div>
 
-    <h3 style="font-size:1rem;margin:28px 0 10px">人数加减几个，指标怎么变</h3>
+    <h3 class="sub">人数加减几个，指标怎么变</h3>
     <div class="tablebox">
       <table id="r-tablebox" class="solo">
         <thead><tr><th scope="col">在线人数</th><th scope="col">服务水平</th><th scope="col">ASA</th><th scope="col">占用率</th><th scope="col">排队概率</th><th scope="col" class="cc">人均在接</th></tr></thead>
@@ -194,12 +241,15 @@ footer a{color:var(--muted)}
         </tbody>
       </table>
     </div>
-    <p class="caption" id="r-caption">蓝底那一行是推荐人数。灰字的几行服务水平不达标。</p>
+    <p class="caption">蓝底那一行是推荐人数。灰字的几行服务水平不达标，或者占用率超了上限。</p>
   </section>
 
-  <section class="wrap" id="batch" aria-labelledby="batch-title">
-    <h2 id="batch-title">按时段批量算</h2>
-    <p class="lead" style="margin:0 0 16px">把一整天的进线预测贴进来，一行一个时段。AHT、目标、并发、损耗和占用率上限沿用上面填的值，时段长度也一样。</p>
+  <section class="wrap tool" id="batch" aria-labelledby="batch-title">
+    <div class="tool-head">
+      <p class="tool-no">02 · 全天</p>
+      <h2 id="batch-title">全天排班</h2>
+      <p>把一整天的进线预测贴进来，一行一个时段。AHT、目标、并发、损耗和占用率上限沿用上一节填的值，时段长度也一样。</p>
+    </div>
     <div class="batch">
       <div>
         <label for="batch-in" style="display:block;font-size:.875rem;font-weight:600;color:var(--ink);margin-bottom:6px">每行写时段和进线量</label>
@@ -220,14 +270,25 @@ footer a{color:var(--muted)}
 16:00 170
 16:30 130</textarea>
         <p class="caption">只写数字也行，时段会按 1、2、3 编号。可以直接从表格里复制两列粘过来。</p>
+        <div class="field" style="margin-top:12px">
+          <label for="shift">每个班次多长</label>
+          <div class="inline"><input id="shift" type="number" inputmode="decimal" min="1" max="24" step="any" value="8"><span>小时</span></div>
+        </div>
         <button class="btn" type="button" id="batch-go">算这一天</button>
       </div>
       <div>
+        <dl class="stats" id="batch-sum" hidden>
+          <div><dt>峰值在线</dt><dd id="b-peak"></dd></div>
+          <div><dt>在线人时</dt><dd id="b-hours"></dd></div>
+          <div><dt>排班人时</dt><dd id="b-shours"></dd></div>
+          <div><dt>进线合计</dt><dd id="b-calls"></dd></div>
+          <div><dt>峰值时段</dt><dd id="b-peakat"></dd></div>
+          <div><dt>约合班次</dt><dd id="b-shifts"></dd></div>
+        </dl>
         <div class="tablebox">
           <table>
             <thead><tr><th scope="col">时段</th><th scope="col">进线</th><th scope="col">话务量</th><th scope="col">在线</th><th scope="col">排班</th><th scope="col">服务水平</th></tr></thead>
             <tbody id="batch-out"><tr><td colspan="6" style="text-align:left;color:var(--muted)">开着 JavaScript 才能批量算。</td></tr></tbody>
-            <tfoot id="batch-foot"></tfoot>
           </table>
         </div>
         <p class="caption" id="batch-caption"></p>
@@ -235,10 +296,102 @@ footer a{color:var(--muted)}
     </div>
   </section>
 
-  <section class="wrap prose" id="how" aria-labelledby="how-title">
-    <h2 id="how-title">怎么算的</h2>
-    <p>先把进线量换成话务量。200 通电话、每通 240 秒，落在 30 分钟里，就是 200 × 240 ÷ 1800 ≈ 26.67 Erl，意思是这半小时平均有 26.67 个人同时在通话或做话后处理。在线人数必须多于这个数，少于它队列只会越排越长。</p>
-    <p>有了话务量 A 和位子总数 s，Erlang C 给出来电需要排队的概率 P<sub>w</sub>，服务水平和 ASA 都从它推出来。电话一个人占一个位子，在线客服一个人能同时接几个会话就算几个位子。</p>
+  <section class="wrap tool" id="qa" aria-labelledby="qa-title">
+    <div class="tool-head">
+      <p class="tool-no">03 · 质检</p>
+      <h2 id="qa-title">质检抽样</h2>
+      <p>抽之前先算抽多少条才够说明问题。抽完再拿结果算真实问题率大概在哪个范围，跟合格线比能不能下结论。</p>
+    </div>
+    <div class="qa">
+      <form class="panel" id="qa-size" novalidate>
+        <h3>要抽多少条</h3>
+        <div class="fields">
+          <div class="field full">
+            <label for="qn">这一期的总量</label>
+            <div class="inline"><input id="qn" type="number" inputmode="numeric" min="0" step="1" value="20000"><span>条</span></div>
+            <p class="hint">这段时间的通话或会话总数。不知道就留空，按总量很大算</p>
+          </div>
+          <div class="field">
+            <label for="qp">预估问题率</label>
+            <div class="inline"><input id="qp" type="number" inputmode="decimal" min="0.1" max="99.9" step="any" value="10"><span>%</span></div>
+            <p class="hint">用上一期的数。没有参考就填 50，抽得最多也最稳</p>
+          </div>
+          <div class="field">
+            <label for="qe">允许误差</label>
+            <div class="inline"><span>±</span><input id="qe" type="number" inputmode="decimal" min="0.1" max="50" step="any" value="3"><span>个百分点</span></div>
+          </div>
+          <div class="field full">
+            <label for="qz">置信度</label>
+            <select id="qz"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select>
+          </div>
+        </div>
+        <div class="panel result" id="qs-panel" aria-live="polite">
+          <div class="big"><strong id="qs-n">377</strong><span>条</span></div>
+          <p class="sched" id="qs-line">占总量的 1.9%。抽到的问题率跟真实值相差不超过 3 个百分点，有 95% 的把握。</p>
+          <p class="note" id="qs-note" hidden></p>
+        </div>
+        <h3 class="sub" style="font-size:.875rem">误差放宽或收紧时</h3>
+        <div class="tablebox">
+          <table>
+            <thead><tr><th scope="col">允许误差</th><th scope="col">要抽</th><th scope="col">占总量</th></tr></thead>
+            <tbody id="qs-table">
+              <tr><td>±1 个百分点</td><td>2948 条</td><td>14.7%</td></tr>
+              <tr><td>±2 个百分点</td><td>829 条</td><td>4.1%</td></tr>
+              <tr class="pick"><td>±3 个百分点</td><td>377 条</td><td>1.9%</td></tr>
+              <tr><td>±5 个百分点</td><td>138 条</td><td>0.7%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </form>
+
+      <form class="panel" id="qa-ci" novalidate>
+        <h3>抽完怎么看</h3>
+        <div class="fields">
+          <div class="field">
+            <label for="cn">抽了多少条</label>
+            <div class="inline"><input id="cn" type="number" inputmode="numeric" min="1" step="1" value="200"><span>条</span></div>
+          </div>
+          <div class="field">
+            <label for="cx">其中有问题</label>
+            <div class="inline"><input id="cx" type="number" inputmode="numeric" min="0" step="1" value="14"><span>条</span></div>
+          </div>
+          <div class="field">
+            <label for="cz">置信度</label>
+            <select id="cz"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select>
+          </div>
+          <div class="field">
+            <label for="ct">合格率目标</label>
+            <div class="inline"><input id="ct" type="number" inputmode="decimal" min="0" max="100" step="any" value="90"><span>%</span></div>
+            <p class="hint">留空就不做判断</p>
+          </div>
+        </div>
+        <div class="panel result" id="ci-panel" aria-live="polite">
+          <div class="big"><strong id="ci-p">93.0%</strong><span>样本合格率</span></div>
+          <p class="sched" id="ci-line">真实合格率有 95% 的把握落在 <b>88.6%</b> 到 <b>95.8%</b> 之间。</p>
+          <dl class="stats">
+            <div><dt>问题率</dt><dd id="ci-q">7.0%</dd></div>
+            <div><dt>问题率区间</dt><dd id="ci-qr">4.2% 到 11.4%</dd></div>
+          </dl>
+          <p class="verdict" id="ci-verdict">目标 90% 落在区间里面，这批样本还说不准达没达标。</p>
+          <p class="note" id="ci-note" hidden></p>
+        </div>
+      </form>
+    </div>
+    <p class="caption">按坐席看合格率时样本通常很小。一个人一个月抽 5 条，5 条全对，问题率的 95% 区间上限还有 43%，拿这几条给坐席排名，名次大多是运气。</p>
+  </section>
+
+  <section class="wrap tool how" id="how" aria-labelledby="how-title">
+    <div class="tool-head">
+      <p class="tool-no">04 · 说明</p>
+      <h2 id="how-title">公式与假设</h2>
+      <p>点开看每个数是怎么来的，以及什么情况下它会偏。</p>
+    </div>
+
+    <details>
+      <summary>Erlang C 怎么算人数</summary>
+      <div class="body">
+        <p>先把进线量换成话务量。200 通电话、每通 240 秒，落在 30 分钟里，就是 200 × 240 ÷ 1800 ≈ 26.67 Erl，意思是这半小时平均有 26.67 个人同时在通话或做话后处理。位子数必须多于这个数，少于它队列只会越排越长。</p>
+        <p>有了话务量 A 和位子总数 s，Erlang C 给出来电需要排队的概率 P<sub>w</sub>，服务水平和 ASA 都从它推出来。电话一个人占一个位子，在线客服一个人能同时接几个会话就算几个位子。</p>
 <pre>A    = 进线量 × AHT ÷ 时段秒数
 s    = 在线人数 × 每人同时接待数（电话为 1）
 P_w  = Erlang C(s, A)
@@ -246,25 +399,54 @@ P_w  = Erlang C(s, A)
 ASA  = P_w × AHT ÷ (s − A)
 占用率 = A ÷ s
 排班人数 = 在线人数 ÷ (1 − 排班损耗)</pre>
-    <p>计算器从最少的人数往上一个一个加，第一个让服务水平达到目标、占用率也不超上限的人数就是推荐人数。P<sub>w</sub> 用 Erlang B 的递推算，坐席上千也不会溢出。</p>
+        <p>计算器从最少的人数往上一个一个加，第一个让服务水平达到目标、占用率也不超上限的人数就是推荐人数。P<sub>w</sub> 用 Erlang B 的递推算，坐席上千也不会溢出。这套算法拿排队仿真核对过，四组参数下排队概率、服务水平和 ASA 都跟公式对得上。</p>
+      </div>
+    </details>
 
-    <h3>在线客服的并发怎么算</h3>
-    <p>每人同时接待填 5，计算器就把每个坐席当成 5 个会话位。新会话只有在所有人的 5 个位都占满时才排队，这跟在线客服系统的派单方式一致。位子数确定后按 5 个一组折回人数，所以推荐人数总是整人。</p>
-    <p>会话时长要填这个并发下实测的平均值。同一个人手上挂 5 个会话，每个会话都比只挂 2 个时拖得久。把上限从 3 调到 5 却沿用调整前的会话时长，算出来的人会偏少，高峰时排队比预期长。拿不准的话，先用现在的上限和现在的时长算，再把时长加两三成看看人数变多少。</p>
-    <p>结果里的人均同时在接是话务量除以在线人数，表示平均每人手上挂着几个会话。它贴近上限时坐席很吃力，回复变慢，会话时长又会跟着变长，这时最好多留一两个人。</p>
+    <details>
+      <summary>在线客服的并发</summary>
+      <div class="body">
+        <p>每人同时接待填 5，计算器就把每个坐席当成 5 个会话位。新会话只有在所有人的 5 个位都占满时才排队，这跟在线客服系统的派单方式一致。位子数确定后按 5 个一组折回人数，所以推荐人数总是整人。</p>
+        <p>会话时长要填这个并发下实测的平均值。同一个人手上挂 5 个会话，每个会话都比只挂 2 个时拖得久。把上限从 3 调到 5 却沿用调整前的会话时长，算出来的人会偏少，高峰时排队比预期长。拿不准的话，先用现在的上限和现在的时长算，再把时长加两三成看看人数变多少。</p>
+        <p>结果里的人均同时在接是话务量除以在线人数，表示平均每人手上挂着几个会话。它贴近上限时坐席很吃力，回复变慢，会话时长又会跟着变长，这时最好多留一两个人。</p>
+      </div>
+    </details>
 
-    <h3>这个公式偏保守</h3>
-    <p>Erlang C 假设客户会一直等下去，没人挂断。现实里等久了有人放弃，放弃的电话不再占坐席，所以真实需要的人数会比算出来的少一点。放弃率高的热线，算出来的数可以当上限看。</p>
-    <p>它也假设这个时段里的来电是随机均匀到达的。整点集中涌进来的场景，比如系统故障后的投诉潮，实际排队会比算出来的长，时段切细一点会好些。</p>
+    <details>
+      <summary>什么时候算出来的人数会偏</summary>
+      <div class="body">
+        <p>Erlang C 假设客户会一直等下去，没人挂断。现实里等久了有人放弃，放弃的电话不再占坐席，所以真实需要的人数会比算出来的少一点。放弃率高的热线，算出来的数可以当上限看。在线客服的客户更容易中途走掉，这一条在线上更明显。</p>
+        <p>它也假设这个时段里的来电是随机均匀到达的。整点集中涌进来的场景，比如系统故障后的投诉潮，实际排队会比算出来的长，时段切细一点会好些。</p>
+      </div>
+    </details>
 
-    <h3>排班损耗怎么填</h3>
-    <p>损耗是排了班却不在线接线的时间占比，休息、吃饭、培训、开会、辅导、请假都算。国内呼叫中心常见在 25% 到 35% 之间。在线 32 人、损耗 30%，就是 32 ÷ 0.7 ≈ 45.7，向上取整排 46 人。</p>
+    <details>
+      <summary>排班损耗和班次</summary>
+      <div class="body">
+        <p>损耗是排了班却不在线接线的时间占比，休息、吃饭、培训、开会、辅导、请假都算。最好用自己中心过去几周的数据算，拿排班总工时减去实际在线接待的工时，再除以排班总工时。在线 32 人、损耗 30%，就是 32 ÷ 0.7 ≈ 45.7，向上取整排 46 人。</p>
+        <p>全天排班里的约合班次是排班人时除以班次时长，是一个理想下限。真实排班要把班次拼进进线曲线，早晚两头和午间低谷总会有人闲着，实际要的班次会比它多。</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>质检样本量和置信区间</summary>
+      <div class="body">
+        <p>样本量按估计比例的公式算，总量有限时再做一次修正。z 是置信度对应的系数，90%、95%、99% 分别是 1.645、1.96、2.576。预估问题率越接近 50% 要抽得越多，所以没有参考时填 50 最稳。</p>
+<pre>n₀ = z² × p × (1 − p) ÷ E²
+n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
+        <p>抽完之后的区间用威尔逊区间。课本上常见的 p ± z√(p(1−p)/n) 在样本少或问题率接近 0 时会出毛病，全对时区间宽度直接变成零。威尔逊区间没有这个问题，抽 5 条全对也能给出一个合理的上限。</p>
+<pre>中心 = (p̂ + z² ÷ 2n) ÷ (1 + z² ÷ n)
+半宽 = z × √(p̂(1 − p̂) ÷ n + z² ÷ 4n²) ÷ (1 + z² ÷ n)</pre>
+        <p>这两个公式也拿仿真核对过。按算出的条数抽，样本问题率落在误差范围内的比例在 93% 到 95% 之间。区间盖住真实问题率的比例在 92% 到 96% 之间，样本越小越容易偏离 95% 一点。</p>
+        <p>前提是随机抽。只挑长通话或者投诉单来听，样本再多也代表不了整体。想分开看某一类，就把它当成单独的一期，各自算样本量。</p>
+      </div>
+    </details>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>方拓 · Erlang C 坐席计算器</span>
+    <span>方拓 · 客服运营计算器</span>
     <span><a href="/">回首页</a></span>
   </div>
 </footer>
@@ -274,10 +456,30 @@ ASA  = P_w × AHT ÷ (s − A)
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var FIELDS = ["calls", "interval", "aht", "c", "sl", "t", "shrink", "occ"];
+  var QA_FIELDS = ["qn", "qp", "qe", "qz", "cn", "cx", "cz", "ct"];
   var PRESETS = {
     phone: { c: 1, aht: 240, t: 20 },
     chat: { c: 5, aht: 600, t: 30 }
   };
+  var Z = { 90: 1.6448536, 95: 1.959964, 99: 2.5758293 };
+
+  function pct(x) { return (x * 100).toFixed(1) + "%"; }
+  function sec(x) { return isFinite(x) ? x.toFixed(1) + " 秒" : "∞"; }
+  function sched(n, s) { return Math.ceil(n / (1 - s) - 1e-9); }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // 置信度下拉框。URL 里带了不认识的值时下拉框会变空，退回 95%
+  function conf(id) { if (!Z[$(id).value]) $(id).value = "95"; return $(id).value; }
+  function num(id) { var v = $(id).value.trim(); return v === "" ? NaN : parseFloat(v); }
+
+  function syncUrl() {
+    try {
+      var q = new URLSearchParams();
+      FIELDS.concat(QA_FIELDS).forEach(function (f) { q.set(f, $(f).value); });
+      history.replaceState(null, "", "?" + q.toString() + location.hash);
+    } catch (e) {}
+  }
+
+  /* ---------- 01 排班人数 ---------- */
 
   // Erlang C 排队概率。走 Erlang B 递推，避免 A^N / N! 在 N 大时溢出
   function erlangC(n, a) {
@@ -320,7 +522,7 @@ ASA  = P_w × AHT ÷ (s − A)
 
   function read() {
     var v = {};
-    FIELDS.forEach(function (f) { v[f] = parseFloat($(f).value); });
+    FIELDS.forEach(function (f) { v[f] = num(f); });
     var bad = [];
     if (!(v.calls >= 0)) bad.push("进线量");
     if (!(v.interval > 0)) bad.push("时段长度");
@@ -336,18 +538,18 @@ ASA  = P_w × AHT ÷ (s − A)
     };
   }
 
-  function pct(x) { return (x * 100).toFixed(1) + "%"; }
-  function sec(x) { return isFinite(x) ? x.toFixed(1) + " 秒" : "∞"; }
-  function sched(n, s) { return Math.ceil(n / (1 - s) - 1e-9); }
-
   function render() {
     var r = read();
-    var note = $("r-note");
+    var note = $("r-note"), panel = $("r-panel");
+    syncUrl();
     if (r.bad.length) {
       note.textContent = "这几项填得不对，先改一下。" + r.bad.join("、");
       note.hidden = false;
+      panel.classList.add("stale");
+      if (batchDone) runBatch();
       return;
     }
+    panel.classList.remove("stale");
     var p = r.p, s = solve(p), m = s.best;
     $("r-n").textContent = m.n;
     $("r-sched").textContent = sched(m.n, p.shrink);
@@ -391,29 +593,26 @@ ASA  = P_w × AHT ÷ (s − A)
     }
     $("r-table").innerHTML = rows.join("");
 
-    try {
-      var q = new URLSearchParams();
-      FIELDS.forEach(function (f) { q.set(f, $(f).value); });
-      history.replaceState(null, "", "?" + q.toString() + location.hash);
-    } catch (e) {}
-
     if (batchDone) runBatch();
   }
 
+  /* ---------- 02 全天排班 ---------- */
+
   var batchDone = false;
-  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function runBatch() {
     var r = read();
-    var out = $("batch-out"), foot = $("batch-foot"), cap = $("batch-caption");
-    if (r.bad.length) {
-      out.innerHTML = '<tr><td colspan="6" style="text-align:left">上面的参数有误，先改好再算。</td></tr>';
-      foot.innerHTML = ""; cap.textContent = "";
+    var out = $("batch-out"), cap = $("batch-caption"), sum = $("batch-sum");
+    var shift = num("shift");
+    if (r.bad.length || !(shift > 0 && shift <= 24)) {
+      out.innerHTML = '<tr><td colspan="6" style="text-align:left">' +
+        (r.bad.length ? "上一节的参数有误，先改好再算。" : "班次时长要在 0 到 24 小时之间。") + "</td></tr>";
+      sum.hidden = true; cap.textContent = "";
       return;
     }
     var p = r.p;
     var lines = $("batch-in").value.split(/\r?\n/);
-    var rows = [], peak = 0, peakAt = "", sumN = 0, sumS = 0, sumCalls = 0, skipped = 0, idx = 0;
+    var rows = [], peak = 0, peakAt = "", sumN = 0, sumCalls = 0, skipped = 0, idx = 0;
     lines.forEach(function (line) {
       line = line.trim();
       if (!line) return;
@@ -423,34 +622,130 @@ ASA  = P_w × AHT ÷ (s − A)
       idx++;
       var label = parts.length > 1 ? parts.slice(0, -1).join(" ") : String(idx);
       var s = solve({ calls: calls, interval: p.interval, aht: p.aht, c: p.c, sl: p.sl, t: p.t, shrink: p.shrink, occ: p.occ });
-      var n = s.best.n, sc = sched(n, p.shrink);
-      sumN += n; sumS += sc; sumCalls += calls;
+      var n = s.best.n;
+      sumN += n; sumCalls += calls;
       if (n > peak) { peak = n; peakAt = label; }
       rows.push("<tr><td>" + esc(label) + "</td><td>" + calls + "</td><td>" + s.a.toFixed(2) + "</td><td>" + n +
-        "</td><td>" + sc + "</td><td>" + pct(s.best.sl) + "</td></tr>");
+        "</td><td>" + sched(n, p.shrink) + "</td><td>" + pct(s.best.sl) + "</td></tr>");
     });
+    batchDone = true;
     if (!rows.length) {
       out.innerHTML = '<tr><td colspan="6" style="text-align:left">没读到数字。每行最后一个数当进线量。</td></tr>';
-      foot.innerHTML = ""; cap.textContent = "";
+      sum.hidden = true; cap.textContent = "";
       return;
     }
     out.innerHTML = rows.join("");
+    // 在线人数按时段各算各的，不能跨时段相加成人数，只能折成人时
     var hours = sumN * p.interval / 60;
-    foot.innerHTML = "<tr><td>合计</td><td>" + sumCalls + "</td><td></td><td>" + sumN + "</td><td>" + sumS + "</td><td></td></tr>";
-    cap.textContent = "共 " + idx + " 个时段，峰值在 " + peakAt + "，要 " + peak + " 人在线。在线合计 " +
-      hours.toFixed(1) + " 人时，折算损耗后约 " + (hours / (1 - p.shrink)).toFixed(1) + " 个排班人时。" +
+    var shours = hours / (1 - p.shrink);
+    $("b-peak").textContent = peak + " 人";
+    $("b-peakat").textContent = peakAt;
+    $("b-calls").textContent = sumCalls;
+    $("b-hours").textContent = hours.toFixed(1);
+    $("b-shours").textContent = shours.toFixed(1);
+    $("b-shifts").textContent = Math.ceil(shours / shift - 1e-9) + " 个";
+    sum.hidden = false;
+    cap.textContent = "共 " + idx + " 个时段。表里的在线和排班是每个时段各自要的人数，不能上下相加，汇总看人时。" +
+      "约合班次按每班 " + shift + " 小时折算，是理想下限。" +
       (skipped ? "有 " + skipped + " 行没读出数字，已跳过。" : "");
-    batchDone = true;
   }
+
+  /* ---------- 03 质检抽样 ---------- */
+
+  function sampleSize(N, p, E, z) {
+    var n0 = z * z * p * (1 - p) / (E * E);
+    return Math.ceil((N > 0 ? n0 / (1 + (n0 - 1) / N) : n0) - 1e-9);
+  }
+
+  function wilson(n, x, z) {
+    var ph = x / n, z2 = z * z, d = 1 + z2 / n;
+    var c = (ph + z2 / (2 * n)) / d;
+    var h = z * Math.sqrt(ph * (1 - ph) / n + z2 / (4 * n * n)) / d;
+    return [Math.max(0, c - h), Math.min(1, c + h)];
+  }
+
+  function renderSize() {
+    var N = num("qn"), p = num("qp"), E = num("qe"), zl = conf("qz"), z = Z[zl];
+    var note = $("qs-note"), panel = $("qs-panel");
+    var bad = [];
+    if ($("qn").value.trim() !== "" && !(N >= 1)) bad.push("总量");
+    if (!(p > 0 && p < 100)) bad.push("预估问题率（0 到 100 之间）");
+    if (!(E > 0 && E < 100)) bad.push("允许误差");
+    if (bad.length) {
+      note.textContent = "这几项填得不对，先改一下。" + bad.join("、");
+      note.hidden = false; panel.classList.add("stale");
+      return;
+    }
+    note.hidden = true; panel.classList.remove("stale");
+    var finite = N >= 1;
+    var n = sampleSize(finite ? N : 0, p / 100, E / 100, z);
+    if (finite && n > N) n = N;
+    $("qs-n").textContent = n;
+    $("qs-line").textContent = (finite ? "占总量的 " + pct(n / N) + "。" : "") +
+      "抽到的问题率跟真实值相差不超过 " + E + " 个百分点，有 " + zl + "% 的把握。";
+    var opts = [1, 2, 3, 5];
+    if (opts.indexOf(E) < 0) { opts.push(E); opts.sort(function (a, b) { return a - b; }); }
+    $("qs-table").innerHTML = opts.map(function (e) {
+      var k = sampleSize(finite ? N : 0, p / 100, e / 100, z);
+      if (finite && k > N) k = N;
+      return "<tr" + (e === E ? ' class="pick"' : "") + "><td>±" + e + " 个百分点</td><td>" + k + " 条</td><td>" +
+        (finite ? pct(k / N) : "总量未填") + "</td></tr>";
+    }).join("");
+  }
+
+  function renderCI() {
+    var n = num("cn"), x = num("cx"), zl = conf("cz"), z = Z[zl], t = num("ct");
+    var note = $("ci-note"), panel = $("ci-panel"), verdict = $("ci-verdict");
+    var bad = [];
+    if (!(Number.isInteger(n) && n >= 1)) bad.push("抽了多少条（正整数）");
+    if (!(Number.isInteger(x) && x >= 0 && x <= n)) bad.push("有问题的条数（不能多于抽的条数）");
+    var hasT = $("ct").value.trim() !== "";
+    if (hasT && !(t >= 0 && t <= 100)) bad.push("合格率目标");
+    if (bad.length) {
+      note.textContent = "这几项填得不对，先改一下。" + bad.join("、");
+      note.hidden = false; panel.classList.add("stale"); verdict.hidden = true;
+      return;
+    }
+    note.hidden = true; panel.classList.remove("stale");
+    var ci = wilson(n, x, z), qLo = ci[0], qHi = ci[1];
+    var gLo = 1 - qHi, gHi = 1 - qLo;
+    $("ci-p").textContent = pct(1 - x / n);
+    $("ci-q").textContent = pct(x / n);
+    $("ci-qr").textContent = pct(qLo) + " 到 " + pct(qHi);
+    $("ci-line").innerHTML = x === 0
+      ? "一条问题都没抽到，也只能说真实问题率有 " + zl + "% 的把握低于 <b>" + pct(qHi) + "</b>。"
+      : "真实合格率有 " + zl + "% 的把握落在 <b>" + pct(gLo) + "</b> 到 <b>" + pct(gHi) + "</b> 之间。";
+    if (!hasT) { verdict.hidden = true; return; }
+    verdict.hidden = false;
+    var tt = t / 100;
+    if (gLo >= tt) {
+      verdict.className = "verdict ok";
+      verdict.textContent = "区间下限 " + pct(gLo) + " 也在目标 " + t + "% 以上，可以说达标了。";
+    } else if (gHi < tt) {
+      verdict.className = "verdict no";
+      verdict.textContent = "区间上限 " + pct(gHi) + " 都不到目标 " + t + "%，可以说没达标。";
+    } else {
+      verdict.className = "verdict";
+      verdict.textContent = "目标 " + t + "% 落在区间里面，这批样本还说不准达没达标，要多抽一些再看。";
+    }
+  }
+
+  function renderQA() { renderSize(); renderCI(); syncUrl(); }
+
+  /* ---------- 启动 ---------- */
 
   try {
     var q = new URLSearchParams(location.search);
-    FIELDS.forEach(function (f) { if (q.has(f)) $(f).value = q.get(f); });
+    FIELDS.concat(QA_FIELDS).forEach(function (f) { if (q.has(f)) $(f).value = q.get(f); });
   } catch (e) {}
 
   FIELDS.forEach(function (f) { $(f).addEventListener("input", render); });
-  $("form").addEventListener("submit", function (e) { e.preventDefault(); });
+  QA_FIELDS.forEach(function (f) { $(f).addEventListener("input", renderQA); $(f).addEventListener("change", renderQA); });
+  ["form", "qa-size", "qa-ci"].forEach(function (id) {
+    $(id).addEventListener("submit", function (e) { e.preventDefault(); });
+  });
   $("batch-go").addEventListener("click", runBatch);
+  $("shift").addEventListener("input", function () { if (batchDone) runBatch(); });
   document.querySelectorAll("[data-preset]").forEach(function (b) {
     b.addEventListener("click", function () {
       var q = PRESETS[b.getAttribute("data-preset")];
@@ -460,6 +755,7 @@ ASA  = P_w × AHT ÷ (s − A)
   });
   render();
   runBatch();
+  renderQA();
 })();
 </script>
 </body>
