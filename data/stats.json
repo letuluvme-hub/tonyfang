@@ -433,15 +433,18 @@
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
+  },
+  "2026-10-14": {
+   "pv": 2
   }
  },
  "devices": {
-  "d": 363,
+  "d": 365,
   "m": 193
  },
- "lastPoll": 1791894284,
+ "lastPoll": 1791944129,
  "pages": {
-  "/": 361,
+  "/": 362,
   "/about": 6,
   "/app/": 1,
   "/blog/": 23,
@@ -484,7 +487,7 @@
   "/blog/zhongkao-2026-chinese-review": 4,
   "/blog/zhongkao-2026-crosssubject-questions": 38,
   "/blog/zhongkao-2026-english-review": 5,
-  "/blog/zhongkao-2026-math-questions": 22,
+  "/blog/zhongkao-2026-math-questions": 23,
   "/blog/zhongkao-2026-math-review": 12,
   "/blog/zhongkao-2026-physics-questions": 14,
   "/blog/zhongkao-2026-science-questions": 2,
@@ -552,11 +555,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "GsZug0qu8Cjj"
+  "KFrsbR4xThIs"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 594,
+  "direct": 596,
   "internal": 177,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 48,
@@ -570,7 +573,7 @@
   "blog_click": 47,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 878,
+  "pv": 880,
   "scroll_50": 189,
   "scroll_90": 114,
   "service_click": 15,
@@ -582,10 +585,10 @@
   "wechat_view": 122,
   "word_tap": 3
  },
- "updatedAt": "2026-10-14 06:50",
+ "updatedAt": "2026-10-14 12:59",
  "visits": {
-  "new": 406,
+  "new": 408,
   "ret": 150,
-  "total": 556
+  "total": 558
  }
 }
