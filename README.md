@@ -73,7 +73,7 @@
 | `ku/index.html` | 苦集灭道科普页，独立子域名 https://ku.fangtuo.top/ ，与工作室业务无关，不进导航也不进 sitemap |
 | `glueball/index.html` | 胶球科普页 https://fangtuo.top/glueball/ ，讲 BESIII 确认的 X(2370)。同样与工作室业务无关，不进导航也不进 sitemap，只作为可以转发的单页 |
 | `cycle/index.html` | 利率 · 泡沫 · 黄金科普页 https://fangtuo.top/cycle/ ，讲加息杀泡沫的两条管道、黄金跟随的实际利率、四个阶段各自的赢家。同上，不进导航也不进 sitemap |
-| `erlang-c/index.html` | 客服运营计算器 https://fangtuo.top/erlang-c/ ，四节：Erlang C 排班人数（支持在线客服并发）、全天按时段批量排班、质检抽样（样本量与威尔逊区间、合格率判断）、公式与假设。纯前端计算，参数写进 URL 可分享。自带样式，登记在 `gen_css.py` 的 `OWN_STYLESHEET`。首页「更多」有入口，不进导航和 sitemap |
+| `erlang-c/index.html` | 客服运营计算器 https://fangtuo.top/erlang-c/ ，四节：排班人数（Erlang C 或考虑放弃的 Erlang A，支持在线客服并发）、全天按时段批量排班、质检抽样（样本量与威尔逊区间、合格率判断）、公式与假设。纯前端计算，参数写进 URL 可分享。自带样式，登记在 `gen_css.py` 的 `OWN_STYLESHEET`。首页「更多」有入口，不进导航和 sitemap |
 
 ### 三个中考页面的分工：首页练、zhongkao 读、tutoring 谈（2026-08-10 定）
 

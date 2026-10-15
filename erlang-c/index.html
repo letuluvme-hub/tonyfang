@@ -7,13 +7,13 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <title>客服运营计算器 · Erlang C 排班与质检抽样 · 方拓</title>
-<meta name="description" content="客服现场常用的两类计算放在一页。用 Erlang C 按进线量、AHT 和服务水平目标算一个时段要多少坐席，支持在线客服并发和整天按时段批量算；质检抽样算要抽多少条，以及抽完之后问题率的置信区间。">
-<meta name="keywords" content="Erlang C,Erlang C 计算器,坐席计算,客服排班,在线客服并发,呼叫中心人力测算,服务水平,ASA,占用率,排班损耗,WFM,质检抽样,样本量,置信区间,质检合格率">
+<meta name="description" content="客服现场常用的两类计算放在一页。用 Erlang C 或考虑放弃的 Erlang A，按进线量、AHT 和服务水平目标算一个时段要多少坐席，支持在线客服并发和整天按时段批量算；质检抽样算要抽多少条，以及抽完之后问题率的置信区间。">
+<meta name="keywords" content="Erlang C,Erlang A,放弃率,Erlang C 计算器,坐席计算,客服排班,在线客服并发,呼叫中心人力测算,服务水平,ASA,占用率,排班损耗,WFM,质检抽样,样本量,置信区间,质检合格率">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fangtuo.top/erlang-c/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="客服运营计算器">
-<meta property="og:description" content="Erlang C 算坐席，质检抽样算样本量和置信区间。">
+<meta property="og:description" content="Erlang C / Erlang A 算坐席，质检抽样算样本量和置信区间。">
 <meta property="og:url" content="https://fangtuo.top/erlang-c/">
 <meta property="og:site_name" content="方拓个人工作室">
 <meta property="og:locale" content="zh_CN">
@@ -96,7 +96,19 @@ thead th{background:var(--soft);color:var(--ink);font-weight:600;font-size:.8125
 tbody tr:last-child td{border-bottom:0}
 tr.pick td{background:var(--blue-soft);color:var(--ink);font-weight:650}
 tr.miss td{color:var(--muted)}
-.solo .cc{display:none}
+.solo .cc,.noea .ea{display:none}
+.fit{font-size:.875rem;color:var(--text);background:var(--soft);border-left:3px solid var(--blue);padding:8px 12px;margin-top:12px;max-width:680px;border-radius:0 3px 3px 0}
+.fit b{color:var(--ink)}
+.guide{margin-top:24px}
+.guide h2{font-size:1.0625rem;margin-bottom:10px}
+.guide td{white-space:normal;text-align:left;vertical-align:top;line-height:1.6}
+.guide td:last-child{color:var(--ink);font-weight:600;min-width:8em}
+.card-fit{font-size:.8125rem;color:var(--muted);margin:-8px 0 14px;line-height:1.6}
+.est{margin-top:6px;font-size:.8125rem}
+.est summary{cursor:pointer;color:var(--blue)}
+.est .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.est .row input{width:5.5em}
+.est .btn{margin-top:0;padding:6px 12px}
 .sub{margin:28px 0 10px}
 .caption{font-size:.8125rem;color:var(--muted);margin-top:8px}
 
@@ -150,13 +162,31 @@ footer a{color:var(--muted)}
       <a href="#batch"><b>全天排班</b><span>贴一整天的进线预测，逐个时段出人数，汇总成人时和班次</span></a>
       <a href="#qa"><b>质检抽样</b><span>算要抽多少条，抽完再看问题率的区间和达不达标</span></a>
     </div>
+    <div class="guide">
+      <h2>什么情况用哪个</h2>
+      <div class="tablebox">
+        <table>
+          <thead><tr><th scope="col">你手上的情况</th><th scope="col">用这个</th></tr></thead>
+          <tbody>
+            <tr><td>电话热线，客户很少挂断，或者想按最坏情况留足人手</td><td>排班人数 · Erlang C</td></tr>
+            <tr><td>放弃率不低，或者在线客服的客户等一会儿就走</td><td>排班人数 · Erlang A</td></tr>
+            <tr><td>在线客服一个人同时接几个会话</td><td>两个模型都能用，每人同时接待填并发数</td></tr>
+            <tr><td>要排一整天的班，估总人时和班次</td><td>全天排班</td></tr>
+            <tr><td>月初定这个月质检抽多少条</td><td>质检抽样 · 要抽多少条</td></tr>
+            <tr><td>抽完了，要判断合格率达没达标</td><td>质检抽样 · 抽完怎么看</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="caption">拿不准用 C 还是 A，就两个都算一遍。差得不多按 C 排，多出来的人算余量。差得多说明放弃对人数影响很大，按 A 排，同时盯住放弃率。</p>
+    </div>
   </div>
 
   <section class="wrap tool" id="staffing" aria-labelledby="staffing-title">
     <div class="tool-head">
-      <p class="tool-no">01 · ERLANG C</p>
+      <p class="tool-no">01 · ERLANG C / A</p>
       <h2 id="staffing-title">排班人数</h2>
       <p>填一个时段的进线量、平均处理时长和服务水平目标，算出这个时段至少要多少人在线，再按排班损耗折成要排的人数。</p>
+      <p class="fit"><b>适合</b>开新线、调整服务水平目标、算一个高峰时段要临时加几个人。<b>Erlang C</b> 不算放弃，结果偏多，适合放弃很少的电话线或者想留余量的时候。<b>Erlang A</b> 把中途挂断的客户算进去，适合放弃率不低的热线和在线客服，要多填一个平均耐心和一个放弃率上限。</p>
     </div>
     <div class="calc">
       <form class="panel" id="form" novalidate>
@@ -164,6 +194,12 @@ footer a{color:var(--muted)}
           <span>按渠道填示例值</span>
           <button class="chip" type="button" data-preset="phone">电话</button>
           <button class="chip" type="button" data-preset="chat">在线客服</button>
+        </div>
+        <div class="presets" role="group" aria-label="选择模型">
+          <span>模型</span>
+          <button class="chip" type="button" data-model="c" aria-pressed="true">Erlang C 不算放弃</button>
+          <button class="chip" type="button" data-model="a" aria-pressed="false">Erlang A 算放弃</button>
+          <input type="hidden" id="model" value="c">
         </div>
         <div class="fields">
           <div class="field">
@@ -183,6 +219,27 @@ footer a{color:var(--muted)}
             <label for="c">每人同时接待</label>
             <div class="inline"><input id="c" name="c" type="number" inputmode="numeric" min="1" max="50" step="1" value="1"><span>个</span></div>
             <p class="hint">电话填 1。在线客服填系统给每人分配的会话上限，比如 5</p>
+          </div>
+          <div class="field" id="pat-field" hidden>
+            <label for="pat">客户平均耐心</label>
+            <div class="inline"><input id="pat" name="pat" type="number" inputmode="decimal" min="1" step="any" value="120"><span>秒</span></div>
+            <p class="hint">排队的客户平均等多久会挂断</p>
+            <details class="est">
+              <summary>用历史数据估</summary>
+              <div class="row">
+                <label for="est-w">平均排队</label><input id="est-w" type="number" inputmode="decimal" min="0" step="any" value="12"><span>秒</span>
+              </div>
+              <div class="row">
+                <label for="est-a">放弃率</label><input id="est-a" type="number" inputmode="decimal" min="0.1" max="99" step="any" value="6"><span>%</span>
+                <button class="btn" type="button" id="est-go">填进去</button>
+              </div>
+              <p class="hint" style="margin-top:6px">平均排队按全部进线算，直接接起的算 0 秒，中途挂断的算到挂断为止</p>
+            </details>
+          </div>
+          <div class="field" id="abmax-field" hidden>
+            <label for="abmax">放弃率上限</label>
+            <div class="inline"><input id="abmax" name="abmax" type="number" inputmode="decimal" min="0.1" max="100" step="any" value="5"><span>%</span></div>
+            <p class="hint">只看服务水平的话，耐心短时会推荐一个放弃很多的人数，所以要加这条</p>
           </div>
           <div class="field">
             <label for="sl">服务水平目标</label>
@@ -218,15 +275,18 @@ footer a{color:var(--muted)}
           <div><dt>立即接起的比例</dt><dd id="r-imm">76.4%</dd></div>
           <div id="r-slots-box" hidden><dt>会话位合计</dt><dd id="r-slots"></dd></div>
           <div id="r-conc-box" hidden><dt>人均同时在接</dt><dd id="r-conc"></dd></div>
+          <div id="r-pab-box" hidden><dt>放弃率</dt><dd id="r-pab"></dd></div>
+          <div id="r-wall-box" hidden><dt>平均排队（含放弃）</dt><dd id="r-wall"></dd></div>
         </dl>
+        <p class="caption" id="r-def" hidden>Erlang A 的服务水平是 T 秒内接起的来电占全部进线的比例，放弃的算没接到。ASA 只算接起的来电。</p>
         <p class="note" id="r-note" hidden></p>
       </div>
     </div>
 
     <h3 class="sub">人数加减几个，指标怎么变</h3>
     <div class="tablebox">
-      <table id="r-tablebox" class="solo">
-        <thead><tr><th scope="col">在线人数</th><th scope="col">服务水平</th><th scope="col">ASA</th><th scope="col">占用率</th><th scope="col">排队概率</th><th scope="col" class="cc">人均在接</th></tr></thead>
+      <table id="r-tablebox" class="solo noea">
+        <thead><tr><th scope="col">在线人数</th><th scope="col">服务水平</th><th scope="col">ASA</th><th scope="col">占用率</th><th scope="col">排队概率</th><th scope="col" class="ea">放弃率</th><th scope="col" class="cc">人均在接</th></tr></thead>
         <tbody id="r-table">
           <tr class="miss"><td>27</td><td>10.0%</td><td>666.2 秒</td><td>98.8%</td><td>92.5%</td></tr>
           <tr class="miss"><td>28</td><td>35.0%</td><td>130.7 秒</td><td>95.2%</td><td>72.6%</td></tr>
@@ -241,14 +301,15 @@ footer a{color:var(--muted)}
         </tbody>
       </table>
     </div>
-    <p class="caption">蓝底那一行是推荐人数。灰字的几行服务水平不达标，或者占用率超了上限。</p>
+    <p class="caption">蓝底那一行是推荐人数。灰字的几行服务水平不达标，或者放弃率、占用率超了上限。</p>
   </section>
 
   <section class="wrap tool" id="batch" aria-labelledby="batch-title">
     <div class="tool-head">
       <p class="tool-no">02 · 全天</p>
       <h2 id="batch-title">全天排班</h2>
-      <p>把一整天的进线预测贴进来，一行一个时段。AHT、目标、并发、损耗和占用率上限沿用上一节填的值，时段长度也一样。</p>
+      <p>把一整天的进线预测贴进来，一行一个时段。模型、AHT、目标、并发、损耗和各项上限沿用上一节填的值，时段长度也一样。</p>
+      <p class="fit"><b>适合</b>做日排班或周排班之前估总人力，看高峰在哪、一天要多少人时。它给的是每个时段要几个人，把人拼进具体班次还要靠排班表。</p>
     </div>
     <div class="batch">
       <div>
@@ -286,9 +347,9 @@ footer a{color:var(--muted)}
           <div><dt>约合班次</dt><dd id="b-shifts"></dd></div>
         </dl>
         <div class="tablebox">
-          <table>
-            <thead><tr><th scope="col">时段</th><th scope="col">进线</th><th scope="col">话务量</th><th scope="col">在线</th><th scope="col">排班</th><th scope="col">服务水平</th></tr></thead>
-            <tbody id="batch-out"><tr><td colspan="6" style="text-align:left;color:var(--muted)">开着 JavaScript 才能批量算。</td></tr></tbody>
+          <table id="batch-table" class="noea">
+            <thead><tr><th scope="col">时段</th><th scope="col">进线</th><th scope="col">话务量</th><th scope="col">在线</th><th scope="col">排班</th><th scope="col">服务水平</th><th scope="col" class="ea">放弃率</th></tr></thead>
+            <tbody id="batch-out"><tr><td colspan="7" style="text-align:left;color:var(--muted)">开着 JavaScript 才能批量算。</td></tr></tbody>
           </table>
         </div>
         <p class="caption" id="batch-caption"></p>
@@ -305,6 +366,7 @@ footer a{color:var(--muted)}
     <div class="qa">
       <form class="panel" id="qa-size" novalidate>
         <h3>要抽多少条</h3>
+        <p class="card-fit">适合月初定抽检量，或者检查现在的抽检比例够不够。按整个团队估问题率时用它，按单个坐席估样本通常不够。</p>
         <div class="fields">
           <div class="field full">
             <label for="qn">这一期的总量</label>
@@ -346,6 +408,7 @@ footer a{color:var(--muted)}
 
       <form class="panel" id="qa-ci" novalidate>
         <h3>抽完怎么看</h3>
+        <p class="card-fit">适合月底出质检结果时判断达没达标，也适合看两个月的合格率差别是不是噪音。样本越少，越要看区间，别只看那一个百分比。</p>
         <div class="fields">
           <div class="field">
             <label for="cn">抽了多少条</label>
@@ -404,6 +467,17 @@ ASA  = P_w × AHT ÷ (s − A)
     </details>
 
     <details>
+      <summary>Erlang A 怎么把放弃算进去</summary>
+      <div class="body">
+        <p>Erlang A 在 Erlang C 的基础上多了一个假设，排队的客户各有各的耐心，等的时间超过耐心就挂断。耐心按指数分布处理，只需要一个平均值。挂断的客户不再占线，后面的人等得更短，所以同样的服务水平目标，A 通常比 C 少要几个人。</p>
+        <p>服务水平按 T 秒内接起的来电占全部进线算，放弃的一律算没接到。只看这一条会出问题。客户耐心很短时，很多人没排几秒就挂了，剩下的人很快被接起，服务水平照样达标，放弃率却高得没法接受。拿 200 通、AHT 240 秒、80/20 试，平均耐心 5 秒时 24 个人就够 80%，放弃率接近 20%。所以 A 模式要同时满足放弃率上限，推荐人数取三条约束都满足的最小值。</p>
+        <p>平均耐心可以从历史数据反推，约等于平均排队时长除以放弃率。平均排队要按全部进线算，直接接起的算 0 秒，中途挂断的算到挂断为止。系统报表里的平均等待如果只算接起的来电，会把耐心估小。平均排队 12 秒、放弃率 6%，平均耐心约 200 秒。</p>
+        <p>计算上把排队过程写成生灭过程求稳态分布，放弃率和 ASA 由递推精确算出，T 秒内接起的概率用均匀化方法算，没有用近似公式。拿带放弃的排队仿真核对过六组参数，包括来电超过坐席能力的过载情况，放弃率、服务水平、ASA 和排队概率都对得上。平均耐心设得很长时，结果和 Erlang C 一致。</p>
+        <p>指数耐心是一种简化。真实的挂断常常集中在刚进队列和听到排队提示音之后。算出来的放弃率跟实际差得多，就回头调平均耐心，直到对上近几周的数据。</p>
+      </div>
+    </details>
+
+    <details>
       <summary>在线客服的并发</summary>
       <div class="body">
         <p>每人同时接待填 5，计算器就把每个坐席当成 5 个会话位。新会话只有在所有人的 5 个位都占满时才排队，这跟在线客服系统的派单方式一致。位子数确定后按 5 个一组折回人数，所以推荐人数总是整人。</p>
@@ -415,8 +489,8 @@ ASA  = P_w × AHT ÷ (s − A)
     <details>
       <summary>什么时候算出来的人数会偏</summary>
       <div class="body">
-        <p>Erlang C 假设客户会一直等下去，没人挂断。现实里等久了有人放弃，放弃的电话不再占坐席，所以真实需要的人数会比算出来的少一点。放弃率高的热线，算出来的数可以当上限看。在线客服的客户更容易中途走掉，这一条在线上更明显。</p>
-        <p>它也假设这个时段里的来电是随机均匀到达的。整点集中涌进来的场景，比如系统故障后的投诉潮，实际排队会比算出来的长，时段切细一点会好些。</p>
+        <p>Erlang C 假设客户会一直等下去，没人挂断。现实里等久了有人放弃，放弃的电话不再占坐席，所以真实需要的人数会比 C 算出来的少一点。放弃率高的热线和在线客服，换成 Erlang A 更接近实际。</p>
+        <p>两个模型都假设这个时段里的来电是随机均匀到达的。整点集中涌进来的场景，比如系统故障后的投诉潮，实际排队会比算出来的长，时段切细一点会好些。</p>
       </div>
     </details>
 
@@ -455,7 +529,7 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
-  var FIELDS = ["calls", "interval", "aht", "c", "sl", "t", "shrink", "occ"];
+  var FIELDS = ["calls", "interval", "aht", "c", "sl", "t", "shrink", "occ", "model", "pat", "abmax"];
   var QA_FIELDS = ["qn", "qp", "qe", "qz", "cn", "cx", "cz", "ct"];
   var PRESETS = {
     phone: { c: 1, aht: 240, t: 20 },
@@ -489,9 +563,62 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
     return n * b / (n - a * (1 - b));
   }
 
-  // n 是在线人数，每人 p.c 个会话位，Erlang C 按位子总数 s 算
+  // Erlang A（M/M/s+M）。s 个位子，进线率 lam，单位子服务率 mu，排队客户放弃率 th = 1 / 平均耐心
+  // 生灭过程求稳态分布，再按被标记的那位来电往前挪的过程算放弃、ASA 和 T 秒内接起的概率
+  function erlangA(s, lam, mu, th, T) {
+    var logp = [0], maxL = 0, k, d, l;
+    for (k = 1; k <= s + 20000; k++) {
+      d = Math.min(k, s) * mu + Math.max(k - s, 0) * th;
+      l = logp[k - 1] + Math.log(lam / d);
+      logp.push(l);
+      if (l > maxL) maxL = l;
+      if (k > s && lam < d && l < maxL - 46) break;
+    }
+    var K = logp.length, p = new Array(K), z = 0;
+    for (k = 0; k < K; k++) { p[k] = Math.exp(logp[k] - maxL); z += p[k]; }
+    var below = 0, pw = 0, eq = 0;
+    for (k = 0; k < K; k++) {
+      p[k] /= z;
+      if (k < s) below += p[k]; else { pw += p[k]; eq += (k - s) * p[k]; }
+    }
+    var J = K - 1 - s, served = below, waitServed = 0, P = 1, g = 0, i, a, r;
+    var A = new Array(J + 1), R = new Array(J + 1);
+    for (i = 0; i <= J; i++) {
+      a = s * mu + i * th; r = a + th; A[i] = a; R[i] = r;
+      g = (a / r) * (P / r + g);           // E[等待 × 1{接起}]，从前面还有 i 人的位置出发
+      P = (a / r) * P;                     // 最终被接起的概率
+      served += p[s + i] * P;
+      waitServed += p[s + i] * g;
+    }
+    // T 秒内接起：均匀化。v[i] 是排在第 i 位、还在等的概率质量
+    var sl = below;
+    if (T > 0 && J >= 0) {
+      var Lam = R[J], L = Lam * T, v = new Array(J + 1), got = 0, acc = 0, cum = 0, lw = -L, nmax = Math.ceil(L + 12 * Math.sqrt(L) + 60);
+      for (i = 0; i <= J; i++) v[i] = p[s + i];
+      for (var n = 0; n <= nmax; n++) {
+        if (n > 0) lw += Math.log(L / n);
+        var w = Math.exp(lw);
+        acc += w * got; cum += w;
+        if (cum > 1 - 1e-12 && n > L) break;
+        got += v[0] * A[0] / Lam;
+        for (i = 0; i <= J; i++) v[i] = v[i] * (1 - R[i] / Lam) + (i < J ? v[i + 1] * A[i + 1] / Lam : 0);
+      }
+      sl += acc;
+    }
+    return { pw: pw, pab: 1 - served, served: served, asa: served > 0 ? waitServed / served : 0, sl: sl, waitAll: eq / lam, carried: lam * served / mu };
+  }
+
+  // n 是在线人数，每人 p.c 个会话位，按位子总数 s 算
   function metrics(n, a, p) {
     var s = n * p.c;
+    if (p.model === "a") {
+      var r = erlangA(s, a / p.aht, 1 / p.aht, 1 / p.pat, p.t);
+      return {
+        n: n, s: s, pw: r.pw, sl: r.sl, asa: r.asa, pab: r.pab, wall: r.waitAll,
+        occ: s > 0 ? Math.min(r.carried / s, 1) : 0,
+        conc: n > 0 ? r.carried / n : 0
+      };
+    }
     var pw = erlangC(s, a);
     var ok = s > a;
     return {
@@ -501,13 +628,32 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
       sl: ok ? 1 - pw * Math.exp(-(s - a) * p.t / p.aht) : 0,
       asa: ok ? pw * p.aht / (s - a) : Infinity,
       occ: s > 0 ? Math.min(a / s, 1) : 0,
-      conc: n > 0 ? a / n : 0
+      conc: n > 0 ? a / n : 0,
+      pab: 0,
+      wall: ok ? pw * p.aht / (s - a) : Infinity
     };
+  }
+
+  // 三条约束：服务水平达标、占用率不超上限、Erlang A 下放弃率不超上限
+  function fails(m, p) {
+    var f = [];
+    if (m.sl < p.sl) f.push("sl");
+    if (m.occ > p.occ + 1e-12) f.push("occ");
+    if (p.model === "a" && m.pab > p.abmax + 1e-12) f.push("ab");
+    return f;
   }
 
   function solve(p) {
     var a = p.calls * p.aht / (p.interval * 60);
-    if (!(a > 0)) return { a: 0, best: { n: 0, s: 0, pw: 0, sl: 1, asa: 0, occ: 0, conc: 0 }, bound: "none" };
+    if (!(a > 0)) return { a: 0, best: { n: 0, s: 0, pw: 0, sl: 1, asa: 0, occ: 0, conc: 0, pab: 0, wall: 0 }, bound: [] };
+    if (p.model === "a") {
+      // Erlang A 没有稳定性下限，人数从 1 起都能算。三个指标都随人数单调，二分找最小的满足者
+      var hi = Math.max(1, Math.ceil(a / p.c)), lo = 0;
+      while (fails(metrics(hi, a, p), p).length) { lo = hi; hi *= 2; if (hi > 1e6) break; }
+      while (hi - lo > 1) { var mid = (lo + hi) >> 1; if (fails(metrics(mid, a, p), p).length) lo = mid; else hi = mid; }
+      var best = metrics(hi, a, p);
+      return { a: a, best: best, bound: hi > 1 ? fails(metrics(hi - 1, a, p), p) : [] };
+    }
     var n = Math.max(1, Math.floor(a / p.c) + 1);
     var limit = n + 100000;
     var m = metrics(n, a, p);
@@ -517,12 +663,13 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
       if (slN === null && m.sl >= p.sl) slN = n;
       if (m.sl >= p.sl && m.occ <= p.occ + 1e-12) break;
     }
-    return { a: a, best: m, bound: slN !== null && slN < m.n ? "occ" : "sl" };
+    return { a: a, best: m, bound: slN !== null && slN < m.n ? ["occ"] : ["sl"] };
   }
 
   function read() {
     var v = {};
     FIELDS.forEach(function (f) { v[f] = num(f); });
+    v.model = $("model").value === "a" ? "a" : "c";
     var bad = [];
     if (!(v.calls >= 0)) bad.push("进线量");
     if (!(v.interval > 0)) bad.push("时段长度");
@@ -532,13 +679,28 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
     if (!(v.t >= 0)) bad.push("接起秒数");
     if (!(v.shrink >= 0 && v.shrink < 100)) bad.push("排班损耗（要小于 100）");
     if (!(v.occ > 0 && v.occ <= 100)) bad.push("占用率上限");
+    if (v.model === "a") {
+      if (!(v.pat >= 1 && v.pat <= 86400)) bad.push("客户平均耐心（1 秒以上）");
+      if (!(v.abmax > 0 && v.abmax <= 100)) bad.push("放弃率上限");
+    }
     return {
       bad: bad,
-      p: { calls: v.calls, interval: v.interval, aht: v.aht, c: v.c, sl: v.sl / 100, t: v.t, shrink: v.shrink / 100, occ: v.occ / 100 }
+      p: { calls: v.calls, interval: v.interval, aht: v.aht, c: v.c, sl: v.sl / 100, t: v.t, shrink: v.shrink / 100, occ: v.occ / 100,
+           model: v.model, pat: v.pat, abmax: v.abmax / 100 }
     };
   }
 
+  function syncModel() {
+    var isA = $("model").value === "a";
+    $("pat-field").hidden = $("abmax-field").hidden = !isA;
+    document.querySelectorAll("[data-model]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-model") === $("model").value));
+    });
+  }
+
   function render() {
+    if ($("model").value !== "a") $("model").value = "c";
+    syncModel();
     var r = read();
     var note = $("r-note"), panel = $("r-panel");
     syncUrl();
@@ -565,14 +727,24 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
     $("r-slots-box").hidden = $("r-conc-box").hidden = !multi;
     $("r-slots").textContent = m.s + " 个";
     $("r-conc").textContent = m.conc.toFixed(2) + " 个";
-    $("r-tablebox").className = multi ? "" : "solo";
+    var isA = p.model === "a";
+    $("r-tablebox").className = (multi ? "" : "solo ") + (isA ? "" : "noea");
+    $("batch-table").className = isA ? "" : "noea";
+    $("r-pab-box").hidden = $("r-wall-box").hidden = $("r-def").hidden = !isA;
+    $("r-pab").textContent = pct(m.pab);
+    $("r-wall").textContent = sec(m.wall);
     document.querySelectorAll("[data-preset]").forEach(function (b) {
       var q = PRESETS[b.getAttribute("data-preset")];
       b.setAttribute("aria-pressed", String(p.c === q.c && p.aht === q.aht && p.t === q.t));
     });
 
-    if (s.bound === "occ") {
-      note.textContent = "服务水平在更少的人数时就达标了，是占用率上限把人数抬到了 " + m.n + " 人。想看只按服务水平算的结果，把占用率上限改成 100。";
+    var why = [];
+    if (s.bound.indexOf("sl") < 0) {
+      if (s.bound.indexOf("ab") >= 0) why.push("放弃率上限");
+      if (s.bound.indexOf("occ") >= 0) why.push("占用率上限");
+    }
+    if (why.length) {
+      note.textContent = "服务水平在更少的人数时就达标了，是" + why.join("和") + "把人数抬到了 " + m.n + " 人。";
       note.hidden = false;
     } else {
       note.hidden = true;
@@ -580,16 +752,16 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
 
     var rows = [];
     if (m.n > 0) {
-      var lo = Math.max(Math.floor(s.a / p.c) + 1, m.n - 5);
+      var lo = isA ? Math.max(1, m.n - 5) : Math.max(Math.floor(s.a / p.c) + 1, m.n - 5);
       for (var n = lo; n <= m.n + 4; n++) {
         var x = metrics(n, s.a, p);
-        var cls = n === m.n ? "pick" : (x.sl < p.sl || x.occ > p.occ + 1e-12 ? "miss" : "");
+        var cls = n === m.n ? "pick" : (fails(x, p).length ? "miss" : "");
         rows.push("<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + n + "</td><td>" + pct(x.sl) +
           "</td><td>" + sec(x.asa) + "</td><td>" + pct(x.occ) + "</td><td>" + pct(x.pw) +
-          '</td><td class="cc">' + x.conc.toFixed(2) + "</td></tr>");
+          '</td><td class="ea">' + pct(x.pab) + '</td><td class="cc">' + x.conc.toFixed(2) + "</td></tr>");
       }
     } else {
-      rows.push('<tr><td colspan="6" style="text-align:left">进线量为 0，不需要排人。</td></tr>');
+      rows.push('<tr><td colspan="7" style="text-align:left">进线量为 0，不需要排人。</td></tr>');
     }
     $("r-table").innerHTML = rows.join("");
 
@@ -605,7 +777,7 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
     var out = $("batch-out"), cap = $("batch-caption"), sum = $("batch-sum");
     var shift = num("shift");
     if (r.bad.length || !(shift > 0 && shift <= 24)) {
-      out.innerHTML = '<tr><td colspan="6" style="text-align:left">' +
+      out.innerHTML = '<tr><td colspan="7" style="text-align:left">' +
         (r.bad.length ? "上一节的参数有误，先改好再算。" : "班次时长要在 0 到 24 小时之间。") + "</td></tr>";
       sum.hidden = true; cap.textContent = "";
       return;
@@ -621,16 +793,17 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
       if (!(calls >= 0)) { skipped++; return; }
       idx++;
       var label = parts.length > 1 ? parts.slice(0, -1).join(" ") : String(idx);
-      var s = solve({ calls: calls, interval: p.interval, aht: p.aht, c: p.c, sl: p.sl, t: p.t, shrink: p.shrink, occ: p.occ });
+      var s = solve({ calls: calls, interval: p.interval, aht: p.aht, c: p.c, sl: p.sl, t: p.t, shrink: p.shrink, occ: p.occ,
+                      model: p.model, pat: p.pat, abmax: p.abmax });
       var n = s.best.n;
       sumN += n; sumCalls += calls;
       if (n > peak) { peak = n; peakAt = label; }
       rows.push("<tr><td>" + esc(label) + "</td><td>" + calls + "</td><td>" + s.a.toFixed(2) + "</td><td>" + n +
-        "</td><td>" + sched(n, p.shrink) + "</td><td>" + pct(s.best.sl) + "</td></tr>");
+        "</td><td>" + sched(n, p.shrink) + "</td><td>" + pct(s.best.sl) + '</td><td class="ea">' + pct(s.best.pab) + "</td></tr>");
     });
     batchDone = true;
     if (!rows.length) {
-      out.innerHTML = '<tr><td colspan="6" style="text-align:left">没读到数字。每行最后一个数当进线量。</td></tr>';
+      out.innerHTML = '<tr><td colspan="7" style="text-align:left">没读到数字。每行最后一个数当进线量。</td></tr>';
       sum.hidden = true; cap.textContent = "";
       return;
     }
@@ -745,6 +918,15 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
     $(id).addEventListener("submit", function (e) { e.preventDefault(); });
   });
   $("batch-go").addEventListener("click", runBatch);
+  document.querySelectorAll("[data-model]").forEach(function (b) {
+    b.addEventListener("click", function () { $("model").value = b.getAttribute("data-model"); render(); });
+  });
+  $("est-go").addEventListener("click", function () {
+    var w = num("est-w"), ab = num("est-a");
+    if (!(w > 0 && ab > 0 && ab < 100)) return;
+    $("pat").value = Math.round(w / (ab / 100));
+    render();
+  });
   $("shift").addEventListener("input", function () { if (batchDone) runBatch(); });
   document.querySelectorAll("[data-preset]").forEach(function (b) {
     b.addEventListener("click", function () {
