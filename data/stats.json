@@ -440,14 +440,14 @@
    "scroll_50": 1
   },
   "2026-10-15": {
-   "pv": 4
+   "pv": 5
   }
  },
  "devices": {
-  "d": 370,
+  "d": 371,
   "m": 194
  },
- "lastPoll": 1792035809,
+ "lastPoll": 1792069213,
  "pages": {
   "/": 363,
   "/about": 6,
@@ -511,7 +511,7 @@
   "/daoyou/tongji/": 1,
   "/daoyou/zhengce/": 3,
   "/lianxi/": 5,
-  "/lianxi/chem-formula-calculation": 2,
+  "/lianxi/chem-formula-calculation": 3,
   "/lianxi/chem-gas-preparation": 1,
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 1,
@@ -561,11 +561,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "itlQDiqq6vz4"
+  "H6JdSZH9Zq2u"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 601,
+  "direct": 602,
   "internal": 177,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 49,
@@ -579,7 +579,7 @@
   "blog_click": 47,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 886,
+  "pv": 887,
   "scroll_50": 190,
   "scroll_90": 114,
   "service_click": 15,
@@ -591,10 +591,10 @@
   "wechat_view": 122,
   "word_tap": 3
  },
- "updatedAt": "2026-10-15 19:37",
+ "updatedAt": "2026-10-16 01:06",
  "visits": {
-  "new": 413,
+  "new": 414,
   "ret": 151,
-  "total": 564
+  "total": 565
  }
 }
