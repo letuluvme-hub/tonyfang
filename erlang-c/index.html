@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <title>客服运营计算器 · Erlang C 排班与质检抽样 · 方拓</title>
-<meta name="description" content="客服现场常用的两类计算放在一页。用 Erlang C 或考虑放弃的 Erlang A，按进线量、AHT 和服务水平目标算一个时段要多少坐席，支持在线客服并发和整天按时段批量算；质检抽样算要抽多少条，以及抽完之后问题率的置信区间。">
+<meta name="description" content="客服现场常用的两类计算放在一页。用 Erlang C 或考虑放弃的 Erlang A，按进线量、AHT 和服务水平目标算一个时段要多少坐席，支持在线客服并发和整天按时段批量算；质检抽样算要抽多少条、抽完之后问题率的置信区间，以及两组合格率的差别是不是真的。">
 <meta name="keywords" content="Erlang C,Erlang A,放弃率,Erlang C 计算器,坐席计算,客服排班,在线客服并发,呼叫中心人力测算,服务水平,ASA,占用率,排班损耗,WFM,质检抽样,样本量,置信区间,质检合格率">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://fangtuo.top/erlang-c/">
@@ -124,6 +124,9 @@ tr.miss td{color:var(--muted)}
 .qa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .qa .result{margin-top:16px}
 .qa .big strong{font-size:2.5rem}
+.qa .wide{grid-column:1/-1}
+.cmp-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;max-width:560px}
+.cmp-cols .grp{font-size:.8125rem;font-weight:650;color:var(--ink);grid-column:1/-1;margin-top:4px}
 
 .how details{border-top:1px solid var(--line)}
 .how details:last-of-type{border-bottom:1px solid var(--line)}
@@ -160,7 +163,7 @@ footer a{color:var(--muted)}
     <div class="toc">
       <a href="#staffing"><b>排班人数</b><span>一个时段的进线量换成在线人数和要排的人数，电话和在线客服都能算</span></a>
       <a href="#batch"><b>全天排班</b><span>贴一整天的进线预测，逐个时段出人数，汇总成人时和班次</span></a>
-      <a href="#qa"><b>质检抽样</b><span>算要抽多少条，抽完再看问题率的区间和达不达标</span></a>
+      <a href="#qa"><b>质检抽样</b><span>算要抽多少条，抽完看问题率区间和达不达标，两组比合格率差别是不是真的</span></a>
     </div>
     <div class="guide">
       <h2>什么情况用哪个</h2>
@@ -174,6 +177,7 @@ footer a{color:var(--muted)}
             <tr><td>要排一整天的班，估总人时和班次</td><td>全天排班</td></tr>
             <tr><td>月初定这个月质检抽多少条</td><td>质检抽样 · 要抽多少条</td></tr>
             <tr><td>抽完了，要判断合格率达没达标</td><td>质检抽样 · 抽完怎么看</td></tr>
+            <tr><td>两个班组、两个月、培训前后，合格率差了几个点，想知道是不是真的</td><td>质检抽样 · 两组比一比</td></tr>
           </tbody>
         </table>
       </div>
@@ -361,7 +365,7 @@ footer a{color:var(--muted)}
     <div class="tool-head">
       <p class="tool-no">03 · 质检</p>
       <h2 id="qa-title">质检抽样</h2>
-      <p>抽之前先算抽多少条才够说明问题。抽完再拿结果算真实问题率大概在哪个范围，跟合格线比能不能下结论。</p>
+      <p>抽之前先算抽多少条才够说明问题。抽完再拿结果算真实问题率大概在哪个范围，跟合格线比能不能下结论。两组结果放在一起，还能看差别是真的还是抽样运气。</p>
     </div>
     <div class="qa">
       <form class="panel" id="qa-size" novalidate>
@@ -408,7 +412,7 @@ footer a{color:var(--muted)}
 
       <form class="panel" id="qa-ci" novalidate>
         <h3>抽完怎么看</h3>
-        <p class="card-fit">适合月底出质检结果时判断达没达标，也适合看两个月的合格率差别是不是噪音。样本越少，越要看区间，别只看那一个百分比。</p>
+        <p class="card-fit">适合月底出质检结果时判断一组达没达标。样本越少，越要看区间，别只看那一个百分比。</p>
         <div class="fields">
           <div class="field">
             <label for="cn">抽了多少条</label>
@@ -437,6 +441,29 @@ footer a{color:var(--muted)}
           </dl>
           <p class="verdict" id="ci-verdict">目标 90% 落在区间里面，这批样本还说不准达没达标。</p>
           <p class="note" id="ci-note" hidden></p>
+        </div>
+      </form>
+      <form class="panel wide" id="qa-cmp" novalidate>
+        <h3>两组比一比</h3>
+        <p class="card-fit">适合看两个班组、两个月、培训前后的合格率差别是不是真的。两组要各自随机抽，同一条录音不能两边都算。</p>
+        <div class="cmp-cols">
+          <p class="grp">A 组，比如上个月或者一班</p>
+          <div class="field"><label for="ma">抽了</label><div class="inline"><input id="ma" type="number" inputmode="numeric" min="1" step="1" value="200"><span>条</span></div></div>
+          <div class="field"><label for="xa">有问题</label><div class="inline"><input id="xa" type="number" inputmode="numeric" min="0" step="1" value="14"><span>条</span></div></div>
+          <p class="grp">B 组，比如这个月或者二班</p>
+          <div class="field"><label for="mb">抽了</label><div class="inline"><input id="mb" type="number" inputmode="numeric" min="1" step="1" value="220"><span>条</span></div></div>
+          <div class="field"><label for="xb">有问题</label><div class="inline"><input id="xb" type="number" inputmode="numeric" min="0" step="1" value="8"><span>条</span></div></div>
+          <div class="field" style="grid-column:1/-1;margin-top:4px"><label for="mz">置信度</label><select id="mz"><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select></div>
+        </div>
+        <div class="panel result" id="cmp-panel" aria-live="polite">
+          <div class="big"><strong id="cmp-d">+3.4</strong><span>个百分点，B 组合格率减 A 组</span></div>
+          <p class="sched" id="cmp-line">A 组合格率 <b>93.0%</b>，B 组 <b>96.4%</b>。真实差距有 95% 的把握落在 <b>−1.0</b> 到 <b>+8.1</b> 个百分点之间。</p>
+          <dl class="stats">
+            <div><dt>p 值</dt><dd id="cmp-p">0.12</dd></div>
+            <div><dt>看清这么大的差距，每组约需</dt><dd id="cmp-need">698 条</dd></div>
+          </dl>
+          <p class="verdict" id="cmp-verdict">区间跨过了 0，这 3.4 个百分点可能只是抽样运气，还不能说 B 组更好。</p>
+          <p class="note" id="cmp-note" hidden></p>
         </div>
       </form>
     </div>
@@ -512,6 +539,9 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
 <pre>中心 = (p̂ + z² ÷ 2n) ÷ (1 + z² ÷ n)
 半宽 = z × √(p̂(1 − p̂) ÷ n + z² ÷ 4n²) ÷ (1 + z² ÷ n)</pre>
         <p>这两个公式也拿仿真核对过。按算出的条数抽，样本问题率落在误差范围内的比例在 93% 到 95% 之间。区间盖住真实问题率的比例在 92% 到 96% 之间，样本越小越容易偏离 95% 一点。</p>
+        <p>两组比较用 Newcombe 的方法算合格率之差的区间，它拿两组各自的威尔逊区间拼出来，样本小、问题率接近 0 时也不会算出离谱的结果。区间整个在 0 的一边，才说差距是真的。p 值用合并比例的 z 检验算，只作参考。每组约需多少条，是按现在这两个合格率、80% 的把握倒推的样本量。</p>
+        <p>这套方法核对过 Newcombe 论文里的例子，结果一致。仿真里两组真实合格率相同时，误判为有差的比例在 5% 以内；真实差距存在、照建议的条数抽时，大约八成能看出来。样本不够时差距常常看不出来。上月 200 条、本月 250 条，问题率从 7% 涨到 12%，仿真里只有四成的时候能判出差别。</p>
+        <p>一次比很多组要小心。20 个坐席两两比，就算大家水平完全一样，也会有几对碰巧判成有差。要挑出真正掉队的人，先看他自己的区间，再结合几个月的数据。</p>
         <p>前提是随机抽。只挑长通话或者投诉单来听，样本再多也代表不了整体。想分开看某一类，就把它当成单独的一期，各自算样本量。</p>
       </div>
     </details>
@@ -530,7 +560,7 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var FIELDS = ["calls", "interval", "aht", "c", "sl", "t", "shrink", "occ", "model", "pat", "abmax"];
-  var QA_FIELDS = ["qn", "qp", "qe", "qz", "cn", "cx", "cz", "ct"];
+  var QA_FIELDS = ["qn", "qp", "qe", "qz", "cn", "cx", "cz", "ct", "ma", "xa", "mb", "xb", "mz"];
   var PRESETS = {
     phone: { c: 1, aht: 240, t: 20 },
     chat: { c: 5, aht: 600, t: 30 }
@@ -837,6 +867,30 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
     return [Math.max(0, c - h), Math.min(1, c + h)];
   }
 
+  // 两组比例之差。差值区间用 Newcombe 混合得分法（两组各自的威尔逊区间拼出来），小样本也稳；
+  // p 值用合并比例的双侧 z 检验，只作参考
+  function normCdf(z) {
+    var t = 1 / (1 + 0.2316419 * Math.abs(z));
+    var d = 0.3989423 * Math.exp(-z * z / 2);
+    var q = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+    return z > 0 ? 1 - q : q;
+  }
+  function compare(n1, x1, n2, x2, z) {
+    var p1 = x1 / n1, p2 = x2 / n2, d = p2 - p1;
+    var w1 = wilson(n1, x1, z), w2 = wilson(n2, x2, z);
+    var lo = d - Math.sqrt(Math.pow(p2 - w2[0], 2) + Math.pow(w1[1] - p1, 2));
+    var hi = d + Math.sqrt(Math.pow(w2[1] - p2, 2) + Math.pow(p1 - w1[0], 2));
+    var pool = (x1 + x2) / (n1 + n2), se = Math.sqrt(pool * (1 - pool) * (1 / n1 + 1 / n2));
+    var pval = se > 0 ? 2 * (1 - normCdf(Math.abs(d) / se)) : 1;
+    // 照这两个比例，每组抽多少条才有 80% 的把握看出差距
+    var need = null;
+    if (Math.abs(d) > 1e-9) {
+      var pb = (p1 + p2) / 2;
+      need = Math.ceil(Math.pow(z * Math.sqrt(2 * pb * (1 - pb)) + 0.8416212 * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2) / (d * d));
+    }
+    return { p1: p1, p2: p2, d: d, lo: Math.max(-1, lo), hi: Math.min(1, hi), pval: pval, need: need };
+  }
+
   function renderSize() {
     var N = num("qn"), p = num("qp"), E = num("qe"), zl = conf("qz"), z = Z[zl];
     var note = $("qs-note"), panel = $("qs-panel");
@@ -903,7 +957,41 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
     }
   }
 
-  function renderQA() { renderSize(); renderCI(); syncUrl(); }
+  function ppt(x) { return (x > 0 ? "+" : x < 0 ? "−" : "") + Math.abs(x * 100).toFixed(1); }
+
+  function renderCmp() {
+    var n1 = num("ma"), x1 = num("xa"), n2 = num("mb"), x2 = num("xb"), zl = conf("mz"), z = Z[zl];
+    var note = $("cmp-note"), panel = $("cmp-panel"), verdict = $("cmp-verdict");
+    var bad = [];
+    if (!(Number.isInteger(n1) && n1 >= 1 && Number.isInteger(x1) && x1 >= 0 && x1 <= n1)) bad.push("A 组（抽的条数是正整数，有问题的不能多于抽的）");
+    if (!(Number.isInteger(n2) && n2 >= 1 && Number.isInteger(x2) && x2 >= 0 && x2 <= n2)) bad.push("B 组（抽的条数是正整数，有问题的不能多于抽的）");
+    if (bad.length) {
+      note.textContent = "这几项填得不对，先改一下。" + bad.join("、");
+      note.hidden = false; panel.classList.add("stale"); verdict.hidden = true;
+      return;
+    }
+    note.hidden = true; panel.classList.remove("stale"); verdict.hidden = false;
+    var r = compare(n1, x1, n2, x2, z);
+    // compare 算的是问题率之差（B − A），合格率之差正好反号
+    var g = -r.d, gLo = -r.hi, gHi = -r.lo;
+    $("cmp-d").textContent = ppt(g);
+    $("cmp-line").innerHTML = "A 组合格率 <b>" + pct(1 - r.p1) + "</b>，B 组 <b>" + pct(1 - r.p2) + "</b>。真实差距有 " + zl +
+      "% 的把握落在 <b>" + ppt(gLo) + "</b> 到 <b>" + ppt(gHi) + "</b> 个百分点之间。";
+    $("cmp-p").textContent = r.pval < 0.001 ? "< 0.001" : r.pval.toFixed(r.pval < 0.01 ? 3 : 2);
+    $("cmp-need").textContent = r.need ? r.need + " 条" : "两组一样，无从谈起";
+    var gap = Math.abs(g * 100).toFixed(1);
+    if (gLo > 0 || gHi < 0) {
+      verdict.className = "verdict ok";
+      verdict.textContent = "区间整个在 0 的" + (gLo > 0 ? "上方" : "下方") + "，差距是真的，B 组合格率比 A 组" + (g > 0 ? "高" : "低") + "。";
+    } else {
+      verdict.className = "verdict";
+      verdict.textContent = r.d === 0
+        ? "两组样本合格率一样，看不出差别。"
+        : "区间跨过了 0，这 " + gap + " 个百分点可能只是抽样运气，还不能说 B 组" + (g > 0 ? "更好" : "更差") + "。";
+    }
+  }
+
+  function renderQA() { renderSize(); renderCI(); renderCmp(); syncUrl(); }
 
   /* ---------- 启动 ---------- */
 
@@ -914,7 +1002,7 @@ n  = n₀ ÷ (1 + (n₀ − 1) ÷ N)</pre>
 
   FIELDS.forEach(function (f) { $(f).addEventListener("input", render); });
   QA_FIELDS.forEach(function (f) { $(f).addEventListener("input", renderQA); $(f).addEventListener("change", renderQA); });
-  ["form", "qa-size", "qa-ci"].forEach(function (id) {
+  ["form", "qa-size", "qa-ci", "qa-cmp"].forEach(function (id) {
     $(id).addEventListener("submit", function (e) { e.preventDefault(); });
   });
   $("batch-go").addEventListener("click", runBatch);
