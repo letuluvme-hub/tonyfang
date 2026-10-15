@@ -438,13 +438,16 @@
    "article_read": 1,
    "pv": 4,
    "scroll_50": 1
+  },
+  "2026-10-15": {
+   "pv": 4
   }
  },
  "devices": {
-  "d": 366,
+  "d": 370,
   "m": 194
  },
- "lastPoll": 1791970213,
+ "lastPoll": 1792035809,
  "pages": {
   "/": 363,
   "/about": 6,
@@ -464,7 +467,7 @@
   "/blog/math-practice-polynomials": 2,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
-  "/blog/math-practice-similarity": 6,
+  "/blog/math-practice-similarity": 7,
   "/blog/math-practice-statistics": 3,
   "/blog/math-practice-transformations": 2,
   "/blog/math-practice-trigonometry": 2,
@@ -474,7 +477,7 @@
   "/blog/shanghai-bada-jingang": 4,
   "/blog/shanghai-fenxiao-wuhu": 2,
   "/blog/shanghai-sixiao-overview": 14,
-  "/blog/shanghai-zhongkao-2026-zhenti": 19,
+  "/blog/shanghai-zhongkao-2026-zhenti": 20,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -487,7 +490,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 31,
   "/blog/zhongkao-2026-chinese-review": 4,
-  "/blog/zhongkao-2026-crosssubject-questions": 38,
+  "/blog/zhongkao-2026-crosssubject-questions": 39,
   "/blog/zhongkao-2026-english-review": 5,
   "/blog/zhongkao-2026-math-questions": 23,
   "/blog/zhongkao-2026-math-review": 12,
@@ -509,6 +512,7 @@
   "/daoyou/zhengce/": 3,
   "/lianxi/": 5,
   "/lianxi/chem-formula-calculation": 2,
+  "/lianxi/chem-gas-preparation": 1,
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 1,
   "/lianxi/en-ai-homework": 1,
@@ -557,11 +561,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "30ZI9FbrCyRf"
+  "itlQDiqq6vz4"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 597,
+  "direct": 601,
   "internal": 177,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 49,
@@ -575,7 +579,7 @@
   "blog_click": 47,
   "cta_click": 41,
   "problem_check": 2,
-  "pv": 882,
+  "pv": 886,
   "scroll_50": 190,
   "scroll_90": 114,
   "service_click": 15,
@@ -587,10 +591,10 @@
   "wechat_view": 122,
   "word_tap": 3
  },
- "updatedAt": "2026-10-15 05:45",
+ "updatedAt": "2026-10-15 12:48",
  "visits": {
-  "new": 409,
+  "new": 413,
   "ret": 151,
-  "total": 560
+  "total": 564
  }
 }
