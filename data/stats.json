@@ -441,18 +441,26 @@
   },
   "2026-10-15": {
    "pv": 5
+  },
+  "2026-10-16": {
+   "blog_click": 1,
+   "cta_click": 1,
+   "pv": 6,
+   "scroll_50": 5,
+   "scroll_90": 4,
+   "wechat_view": 1
   }
  },
  "devices": {
   "d": 371,
-  "m": 194
+  "m": 195
  },
- "lastPoll": 1792069213,
+ "lastPoll": 1792121701,
  "pages": {
-  "/": 363,
+  "/": 367,
   "/about": 6,
   "/app/": 1,
-  "/blog/": 23,
+  "/blog/": 24,
   "/blog/chemistry-practice-basics": 1,
   "/blog/english-reading-practice-1": 1,
   "/blog/english-reading-practice-2": 3,
@@ -548,25 +556,26 @@
   "/thesis": 36,
   "/tutoring": 45,
   "/website": 30,
-  "/zhongkao": 9
+  "/zhongkao": 10
  },
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
   "cn.bing.com": 42,
-  "fangtuo.top": 177,
+  "fangtuo.top": 179,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "H6JdSZH9Zq2u"
+  "0dbTwu6BFxf2",
+  "ulP3rimAai4h"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 602,
-  "internal": 177,
+  "direct": 606,
+  "internal": 179,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 49,
   "search:Google": 1,
@@ -576,25 +585,25 @@
  "totals": {
   "answer_reveal": 8,
   "article_read": 51,
-  "blog_click": 47,
-  "cta_click": 41,
+  "blog_click": 48,
+  "cta_click": 42,
   "problem_check": 2,
-  "pv": 887,
-  "scroll_50": 190,
-  "scroll_90": 114,
+  "pv": 893,
+  "scroll_50": 195,
+  "scroll_90": 118,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
   "tts_play": 6,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 122,
+  "wechat_view": 123,
   "word_tap": 3
  },
- "updatedAt": "2026-10-16 05:28",
+ "updatedAt": "2026-10-16 12:38",
  "visits": {
   "new": 414,
-  "ret": 151,
-  "total": 565
+  "ret": 152,
+  "total": 566
  }
 }
