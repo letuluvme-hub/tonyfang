@@ -458,19 +458,19 @@
    "wechat_view": 1
   },
   "2026-10-18": {
-   "pv": 3
+   "pv": 6
   }
  },
  "devices": {
-  "d": 375,
-  "m": 195
+  "d": 377,
+  "m": 196
  },
- "lastPoll": 1792310300,
+ "lastPoll": 1792331438,
  "pages": {
-  "/": 367,
+  "/": 369,
   "/about": 6,
   "/app/": 1,
-  "/blog/": 24,
+  "/blog/": 25,
   "/blog/chemistry-practice-basics": 1,
   "/blog/english-reading-practice-1": 1,
   "/blog/english-reading-practice-2": 3,
@@ -579,11 +579,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "RNoTQS1lv0bU"
+  "WzsdyHXh3OWS"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 608,
+  "direct": 611,
   "internal": 179,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 51,
@@ -597,7 +597,7 @@
   "blog_click": 48,
   "cta_click": 42,
   "problem_check": 2,
-  "pv": 897,
+  "pv": 900,
   "scroll_50": 196,
   "scroll_90": 119,
   "service_click": 15,
@@ -609,10 +609,10 @@
   "wechat_view": 124,
   "word_tap": 3
  },
- "updatedAt": "2026-10-18 19:15",
+ "updatedAt": "2026-10-18 23:55",
  "visits": {
-  "new": 418,
+  "new": 421,
   "ret": 152,
-  "total": 570
+  "total": 573
  }
 }
