@@ -465,17 +465,17 @@
   },
   "2026-10-20": {
    "problem_check": 1,
-   "pv": 3,
+   "pv": 4,
    "scroll_50": 2,
    "scroll_90": 2,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 380,
+  "d": 381,
   "m": 197
  },
- "lastPoll": 1792479997,
+ "lastPoll": 1792502383,
  "pages": {
   "/": 372,
   "/about": 6,
@@ -569,7 +569,7 @@
   "/math/radicals/": 3,
   "/math/review/": 1,
   "/math/similarity": 1,
-  "/math/similarity/": 3,
+  "/math/similarity/": 4,
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
   "/research": 23,
@@ -589,11 +589,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "jU2B2fnHxqu1"
+  "oCLgosGG1vcU"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 615,
+  "direct": 616,
   "internal": 180,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 51,
@@ -607,7 +607,7 @@
   "blog_click": 48,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 905,
+  "pv": 906,
   "scroll_50": 198,
   "scroll_90": 121,
   "service_click": 15,
@@ -619,10 +619,10 @@
   "wechat_view": 125,
   "word_tap": 3
  },
- "updatedAt": "2026-10-20 19:45",
+ "updatedAt": "2026-10-21 01:14",
  "visits": {
-  "new": 424,
+  "new": 425,
   "ret": 153,
-  "total": 577
+  "total": 578
  }
 }
