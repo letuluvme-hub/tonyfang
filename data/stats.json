@@ -464,16 +464,18 @@
    "pv": 2
   },
   "2026-10-20": {
-   "pv": 1,
-   "scroll_50": 1,
-   "scroll_90": 1
+   "problem_check": 1,
+   "pv": 3,
+   "scroll_50": 2,
+   "scroll_90": 2,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 379,
+  "d": 380,
   "m": 197
  },
- "lastPoll": 1792438471,
+ "lastPoll": 1792479997,
  "pages": {
   "/": 372,
   "/about": 6,
@@ -551,7 +553,7 @@
   "/lianxi/math-congruent-tri": 6,
   "/lianxi/math-quadratic-max": 6,
   "/lianxi/math-radicals": 1,
-  "/lianxi/math-similar-triangles": 7,
+  "/lianxi/math-similar-triangles": 8,
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 2,
   "/lianxi/phy-dynamic-circuit": 2,
@@ -567,7 +569,7 @@
   "/math/radicals/": 3,
   "/math/review/": 1,
   "/math/similarity": 1,
-  "/math/similarity/": 2,
+  "/math/similarity/": 3,
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
   "/research": 23,
@@ -580,19 +582,19 @@
   "bing.com": 5,
   "chatgpt.com": 3,
   "cn.bing.com": 44,
-  "fangtuo.top": 179,
+  "fangtuo.top": 180,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
   "www.bing.com": 2,
   "www.google.com": 1
  },
  "seenIds": [
-  "k5aVQjLYTnbJ"
+  "jU2B2fnHxqu1"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 614,
-  "internal": 179,
+  "direct": 615,
+  "internal": 180,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 51,
   "search:Google": 1,
@@ -604,23 +606,23 @@
   "article_read": 52,
   "blog_click": 48,
   "cta_click": 42,
-  "problem_check": 2,
-  "pv": 903,
-  "scroll_50": 197,
-  "scroll_90": 120,
+  "problem_check": 3,
+  "pv": 905,
+  "scroll_50": 198,
+  "scroll_90": 121,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
   "tts_play": 6,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 124,
+  "wechat_view": 125,
   "word_tap": 3
  },
- "updatedAt": "2026-10-20 12:57",
+ "updatedAt": "2026-10-20 19:45",
  "visits": {
-  "new": 423,
+  "new": 424,
   "ret": 153,
-  "total": 576
+  "total": 577
  }
 }
