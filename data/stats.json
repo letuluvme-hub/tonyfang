@@ -473,7 +473,7 @@
   "2026-10-22": {
    "article_read": 3,
    "blog_click": 3,
-   "pv": 8,
+   "pv": 9,
    "scroll_50": 4,
    "scroll_90": 1,
    "wechat_view": 2
@@ -481,9 +481,9 @@
  },
  "devices": {
   "d": 386,
-  "m": 197
+  "m": 198
  },
- "lastPoll": 1792656720,
+ "lastPoll": 1792676276,
  "pages": {
   "/": 373,
   "/about": 6,
@@ -559,7 +559,7 @@
   "/lianxi/en-short-video": 2,
   "/lianxi/math-circle-tangent": 6,
   "/lianxi/math-congruent-tri": 6,
-  "/lianxi/math-quadratic-max": 6,
+  "/lianxi/math-quadratic-max": 7,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 8,
   "/lianxi/math-statistics": 1,
@@ -589,7 +589,7 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 45,
+  "cn.bing.com": 46,
   "fangtuo.top": 183,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
@@ -597,14 +597,14 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "jwXMDy9jGLK6"
+  "uQhkof3h6P1g"
  ],
  "sources": {
   "ai:ChatGPT": 4,
   "direct": 620,
   "internal": 183,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 52,
+  "search:Bing": 53,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
@@ -615,7 +615,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 914,
+  "pv": 915,
   "scroll_50": 202,
   "scroll_90": 122,
   "service_click": 15,
@@ -627,10 +627,10 @@
   "wechat_view": 127,
   "word_tap": 3
  },
- "updatedAt": "2026-10-22 19:59",
+ "updatedAt": "2026-10-23 01:15",
  "visits": {
-  "new": 430,
+  "new": 431,
   "ret": 153,
-  "total": 583
+  "total": 584
  }
 }
