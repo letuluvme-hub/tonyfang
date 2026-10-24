@@ -490,13 +490,16 @@
    "scroll_50": 2,
    "scroll_90": 2,
    "wechat_view": 1
+  },
+  "2026-10-25": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 393,
+  "d": 394,
   "m": 198
  },
- "lastPoll": 1792840779,
+ "lastPoll": 1792861658,
  "pages": {
   "/": 373,
   "/about": 7,
@@ -579,7 +582,7 @@
   "/lianxi/math-trig-ratio": 2,
   "/lianxi/phy-dynamic-circuit": 2,
   "/lianxi/phy-heat-capacity": 6,
-  "/lianxi/phy-sound-mirror": 3,
+  "/lianxi/phy-sound-mirror": 4,
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 3,
@@ -611,13 +614,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "YKzfEErrEZpQ",
-  "nmZ2yeAVBdO1",
-  "p7ApzAANhIly"
+  "uiJWWV9veIaO"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 623,
+  "direct": 624,
   "internal": 183,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 57,
@@ -631,7 +632,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 922,
+  "pv": 923,
   "scroll_50": 205,
   "scroll_90": 125,
   "service_click": 15,
@@ -643,10 +644,10 @@
   "wechat_view": 128,
   "word_tap": 3
  },
- "updatedAt": "2026-10-25 00:01",
+ "updatedAt": "2026-10-25 04:54",
  "visits": {
-  "new": 438,
+  "new": 439,
   "ret": 153,
-  "total": 591
+  "total": 592
  }
 }
