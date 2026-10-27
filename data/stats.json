@@ -502,18 +502,18 @@
    "wechat_view": 1
   },
   "2026-10-27": {
-   "article_read": 1,
-   "pv": 4,
-   "scroll_50": 2,
-   "scroll_90": 1,
-   "wechat_view": 1
+   "article_read": 2,
+   "pv": 6,
+   "scroll_50": 3,
+   "scroll_90": 2,
+   "wechat_view": 2
   }
  },
  "devices": {
   "d": 399,
-  "m": 199
+  "m": 200
  },
- "lastPoll": 1793086464,
+ "lastPoll": 1793104131,
  "pages": {
   "/": 375,
   "/about": 7,
@@ -529,7 +529,7 @@
   "/blog/math-practice-algebra": 1,
   "/blog/math-practice-equation-applications": 2,
   "/blog/math-practice-functions": 1,
-  "/blog/math-practice-geometry": 4,
+  "/blog/math-practice-geometry": 6,
   "/blog/math-practice-polynomials": 2,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
@@ -620,7 +620,7 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 52,
+  "cn.bing.com": 54,
   "fangtuo.top": 183,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
@@ -628,40 +628,41 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "iXvya0B6BMpS"
+  "5RbqGoO0bp7Z",
+  "dEicswQWh173"
  ],
  "sources": {
   "ai:ChatGPT": 4,
   "direct": 627,
   "internal": 183,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 62,
+  "search:Bing": 64,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 8,
-  "article_read": 60,
+  "article_read": 61,
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 931,
-  "scroll_50": 208,
-  "scroll_90": 127,
+  "pv": 933,
+  "scroll_50": 209,
+  "scroll_90": 128,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
   "tts_play": 6,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 130,
+  "wechat_view": 131,
   "word_tap": 3
  },
- "updatedAt": "2026-10-27 20:20",
+ "updatedAt": "2026-10-28 02:04",
  "visits": {
-  "new": 445,
+  "new": 446,
   "ret": 153,
-  "total": 598
+  "total": 599
  }
 }
