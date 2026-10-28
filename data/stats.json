@@ -3,10 +3,6 @@
   "ChatGPT": 4
  },
  "days": {
-  "2026-07-20": {
-   "pv": 5,
-   "wechat_view": 1
-  },
   "2026-07-21": {
    "pv": 19,
    "wechat_view": 3
@@ -507,13 +503,16 @@
    "scroll_50": 3,
    "scroll_90": 2,
    "wechat_view": 2
+  },
+  "2026-10-28": {
+   "pv": 2
   }
  },
  "devices": {
-  "d": 399,
+  "d": 401,
   "m": 200
  },
- "lastPoll": 1793104131,
+ "lastPoll": 1793164795,
  "pages": {
   "/": 375,
   "/about": 7,
@@ -559,7 +558,7 @@
   "/blog/zhongkao-2026-crosssubject-questions": 42,
   "/blog/zhongkao-2026-english-review": 5,
   "/blog/zhongkao-2026-math-questions": 28,
-  "/blog/zhongkao-2026-math-review": 13,
+  "/blog/zhongkao-2026-math-review": 14,
   "/blog/zhongkao-2026-physics-questions": 16,
   "/blog/zhongkao-2026-science-questions": 2,
   "/blog/zhongkao-2026-science-review": 3,
@@ -588,7 +587,7 @@
   "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
   "/lianxi/math-circle-tangent": 6,
-  "/lianxi/math-congruent-tri": 6,
+  "/lianxi/math-congruent-tri": 7,
   "/lianxi/math-quadratic-max": 7,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 8,
@@ -628,12 +627,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "5RbqGoO0bp7Z",
-  "dEicswQWh173"
+  "xnP8HeLEc6Uu"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 627,
+  "direct": 629,
   "internal": 183,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 64,
@@ -647,7 +645,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 933,
+  "pv": 935,
   "scroll_50": 209,
   "scroll_90": 128,
   "service_click": 15,
@@ -659,10 +657,10 @@
   "wechat_view": 131,
   "word_tap": 3
  },
- "updatedAt": "2026-10-28 06:19",
+ "updatedAt": "2026-10-28 13:50",
  "visits": {
-  "new": 446,
+  "new": 448,
   "ret": 153,
-  "total": 599
+  "total": 601
  }
 }
