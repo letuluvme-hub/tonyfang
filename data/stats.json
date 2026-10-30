@@ -3,10 +3,6 @@
   "ChatGPT": 4
  },
  "days": {
-  "2026-07-22": {
-   "pv": 39,
-   "wechat_view": 13
-  },
   "2026-07-23": {
    "pv": 27
   },
@@ -505,15 +501,21 @@
   },
   "2026-10-29": {
    "pv": 4
+  },
+  "2026-10-30": {
+   "pv": 4,
+   "scroll_50": 2,
+   "scroll_90": 2,
+   "wechat_view": 1
   }
  },
  "devices": {
   "d": 406,
-  "m": 201
+  "m": 202
  },
- "lastPoll": 1793272057,
+ "lastPoll": 1793320514,
  "pages": {
-  "/": 379,
+  "/": 382,
   "/about": 7,
   "/app/": 1,
   "/blog/": 25,
@@ -603,6 +605,7 @@
   "/math/equation-applications": 1,
   "/math/functions/": 2,
   "/math/radicals/": 3,
+  "/math/real-numbers/": 1,
   "/math/review/": 1,
   "/math/similarity": 1,
   "/math/similarity/": 4,
@@ -619,19 +622,19 @@
   "bing.com": 5,
   "chatgpt.com": 3,
   "cn.bing.com": 56,
-  "fangtuo.top": 183,
+  "fangtuo.top": 184,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
   "www.bing.com": 5,
   "www.google.com": 1
  },
  "seenIds": [
-  "YtBUkZQyLXlB"
+  "CnDoIxkyFSwX"
  ],
  "sources": {
   "ai:ChatGPT": 4,
-  "direct": 633,
-  "internal": 183,
+  "direct": 636,
+  "internal": 184,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 66,
   "search:Google": 1,
@@ -644,22 +647,22 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 941,
-  "scroll_50": 209,
-  "scroll_90": 128,
+  "pv": 945,
+  "scroll_50": 211,
+  "scroll_90": 130,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
   "tts_play": 6,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 131,
+  "wechat_view": 132,
   "word_tap": 3
  },
- "updatedAt": "2026-10-30 06:49",
+ "updatedAt": "2026-10-30 13:55",
  "visits": {
   "new": 453,
-  "ret": 154,
-  "total": 607
+  "ret": 155,
+  "total": 608
  }
 }
