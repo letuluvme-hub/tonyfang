@@ -511,14 +511,14 @@
    "wechat_view": 1
   },
   "2026-11-01": {
-   "pv": 2
+   "pv": 3
   }
  },
  "devices": {
-  "d": 414,
+  "d": 415,
   "m": 203
  },
- "lastPoll": 1793462718,
+ "lastPoll": 1793520289,
  "pages": {
   "/": 385,
   "/about": 7,
@@ -573,6 +573,7 @@
   "/blog/zhongkao-chinese-zuowen": 1,
   "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 2,
+  "/blog/zhongkao-review-plan": 1,
   "/daoyou/": 15,
   "/daoyou/english/": 1,
   "/daoyou/english/jade-temple/": 1,
@@ -634,11 +635,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "AMxs4woVuW1C"
+  "wa1UV0HGJ3UB"
  ],
  "sources": {
   "ai:ChatGPT": 5,
-  "direct": 645,
+  "direct": 646,
   "internal": 184,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 66,
@@ -652,7 +653,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 955,
+  "pv": 956,
   "scroll_50": 213,
   "scroll_90": 131,
   "service_click": 15,
@@ -664,10 +665,10 @@
   "wechat_view": 133,
   "word_tap": 3
  },
- "updatedAt": "2026-11-01 14:16",
+ "updatedAt": "2026-11-01 21:32",
  "visits": {
-  "new": 460,
+  "new": 461,
   "ret": 157,
-  "total": 617
+  "total": 618
  }
 }
