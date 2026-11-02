@@ -510,18 +510,20 @@
    "pv": 10
   },
   "2026-11-02": {
+   "answer_reveal": 1,
    "article_read": 1,
-   "pv": 2,
-   "scroll_50": 2,
+   "pv": 5,
+   "scroll_50": 4,
    "scroll_90": 1,
+   "variant_open": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 424,
+  "d": 425,
   "m": 203
  },
- "lastPoll": 1793587465,
+ "lastPoll": 1793604861,
  "pages": {
   "/": 387,
   "/about": 7,
@@ -585,7 +587,7 @@
   "/daoyou/shanghai/": 1,
   "/daoyou/tongji/": 1,
   "/daoyou/zhengce/": 3,
-  "/lianxi/": 5,
+  "/lianxi/": 6,
   "/lianxi/chem-formula-calculation": 4,
   "/lianxi/chem-gas-preparation": 1,
   "/lianxi/chem-mass-conservation": 1,
@@ -596,8 +598,8 @@
   "/lianxi/en-esports-captain": 8,
   "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
-  "/lianxi/math-circle-tangent": 6,
-  "/lianxi/math-congruent-tri": 7,
+  "/lianxi/math-circle-tangent": 7,
+  "/lianxi/math-congruent-tri": 8,
   "/lianxi/math-quadratic-max": 7,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 8,
@@ -630,49 +632,49 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 58,
-  "fangtuo.top": 184,
+  "cn.bing.com": 59,
+  "fangtuo.top": 186,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
   "www.bing.com": 5,
   "www.google.com": 1
  },
  "seenIds": [
-  "FIgga9gIlutY",
-  "TY00kxw8dhOM"
+  "73pkuInj7J5Q"
  ],
  "sources": {
   "ai:ChatGPT": 5,
   "direct": 653,
-  "internal": 184,
+  "internal": 186,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 68,
+  "search:Bing": 69,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
-  "answer_reveal": 8,
+  "answer_reveal": 9,
   "article_read": 64,
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 965,
-  "scroll_50": 215,
+  "pv": 968,
+  "scroll_50": 217,
   "scroll_90": 132,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
   "tts_play": 6,
+  "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
   "wechat_view": 134,
   "word_tap": 3
  },
- "updatedAt": "2026-11-02 14:17",
+ "updatedAt": "2026-11-03 00:06",
  "visits": {
-  "new": 470,
+  "new": 471,
   "ret": 157,
-  "total": 627
+  "total": 628
  }
 }
