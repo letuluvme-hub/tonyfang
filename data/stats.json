@@ -3,9 +3,6 @@
   "ChatGPT": 5
  },
  "days": {
-  "2026-07-26": {
-   "pv": 1
-  },
   "2026-07-28": {
    "pv": 3,
    "wechat_view": 1
@@ -517,13 +514,16 @@
    "scroll_90": 1,
    "variant_open": 1,
    "wechat_view": 1
+  },
+  "2026-11-03": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 425,
+  "d": 426,
   "m": 203
  },
- "lastPoll": 1793604861,
+ "lastPoll": 1793648166,
  "pages": {
   "/": 387,
   "/about": 7,
@@ -599,7 +599,7 @@
   "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
   "/lianxi/math-circle-tangent": 7,
-  "/lianxi/math-congruent-tri": 8,
+  "/lianxi/math-congruent-tri": 9,
   "/lianxi/math-quadratic-max": 7,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 8,
@@ -640,11 +640,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "73pkuInj7J5Q"
+  "cBdUdpKTIMtY"
  ],
  "sources": {
   "ai:ChatGPT": 5,
-  "direct": 653,
+  "direct": 654,
   "internal": 186,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 69,
@@ -658,7 +658,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 968,
+  "pv": 969,
   "scroll_50": 217,
   "scroll_90": 132,
   "service_click": 15,
@@ -671,10 +671,10 @@
   "wechat_view": 134,
   "word_tap": 3
  },
- "updatedAt": "2026-11-03 00:06",
+ "updatedAt": "2026-11-03 09:02",
  "visits": {
-  "new": 471,
+  "new": 472,
   "ret": 157,
-  "total": 628
+  "total": 629
  }
 }
