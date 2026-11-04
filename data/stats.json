@@ -520,15 +520,15 @@
    "wechat_view": 4
   },
   "2026-11-04": {
-   "pv": 1,
+   "pv": 2,
    "scroll_50": 1
   }
  },
  "devices": {
-  "d": 432,
+  "d": 433,
   "m": 203
  },
- "lastPoll": 1793771064,
+ "lastPoll": 1793789880,
  "pages": {
   "/": 387,
   "/about": 7,
@@ -558,7 +558,7 @@
   "/blog/shanghai-bada-jingang": 4,
   "/blog/shanghai-fenxiao-wuhu": 2,
   "/blog/shanghai-sixiao-overview": 18,
-  "/blog/shanghai-zhongkao-2026-zhenti": 20,
+  "/blog/shanghai-zhongkao-2026-zhenti": 21,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -637,7 +637,7 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 62,
+  "cn.bing.com": 63,
   "fangtuo.top": 186,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
@@ -645,15 +645,14 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "7zp6rhyxjRuF",
-  "grlOjkPOdePx"
+  "PBAJYS1BfdeS"
  ],
  "sources": {
   "ai:ChatGPT": 8,
   "direct": 654,
   "internal": 186,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 72,
+  "search:Bing": 73,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
@@ -664,7 +663,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 975,
+  "pv": 976,
   "scroll_50": 222,
   "scroll_90": 136,
   "service_click": 15,
@@ -677,10 +676,10 @@
   "wechat_view": 138,
   "word_tap": 3
  },
- "updatedAt": "2026-11-04 14:34",
+ "updatedAt": "2026-11-05 03:49",
  "visits": {
-  "new": 475,
+  "new": 476,
   "ret": 160,
-  "total": 635
+  "total": 636
  }
 }
