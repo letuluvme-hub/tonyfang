@@ -3,15 +3,6 @@
   "ChatGPT": 8
  },
  "days": {
-  "2026-08-03": {
-   "article_read": 3,
-   "blog_click": 5,
-   "cta_click": 4,
-   "pv": 13,
-   "service_click": 4,
-   "wechat_copy": 1,
-   "wechat_view": 10
-  },
   "2026-08-05": {
    "pv": 2
   },
@@ -526,13 +517,16 @@
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
+  },
+  "2026-11-07": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 438,
+  "d": 439,
   "m": 204
  },
- "lastPoll": 1793974188,
+ "lastPoll": 1794037791,
  "pages": {
   "/": 391,
   "/about": 7,
@@ -615,7 +609,7 @@
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 2,
   "/lianxi/phy-dynamic-circuit": 2,
-  "/lianxi/phy-heat-capacity": 6,
+  "/lianxi/phy-heat-capacity": 7,
   "/lianxi/phy-sound-mirror": 4,
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
@@ -641,7 +635,7 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 64,
+  "cn.bing.com": 65,
   "fangtuo.top": 186,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
@@ -649,14 +643,14 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "Rg8wAxHKOQmu"
+  "hRXrJJiPvap9"
  ],
  "sources": {
   "ai:ChatGPT": 8,
   "direct": 659,
   "internal": 186,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 75,
+  "search:Bing": 76,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
@@ -667,7 +661,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 983,
+  "pv": 984,
   "scroll_50": 223,
   "scroll_90": 137,
   "service_click": 15,
@@ -680,10 +674,10 @@
   "wechat_view": 139,
   "word_tap": 3
  },
- "updatedAt": "2026-11-07 14:06",
+ "updatedAt": "2026-11-07 21:11",
  "visits": {
-  "new": 481,
+  "new": 482,
   "ret": 161,
-  "total": 642
+  "total": 643
  }
 }
