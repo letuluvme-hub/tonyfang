@@ -3,16 +3,6 @@
   "ChatGPT": 9
  },
  "days": {
-  "2026-08-06": {
-   "article_read": 9,
-   "blog_click": 17,
-   "pv": 38,
-   "scroll_50": 21,
-   "scroll_90": 8,
-   "service_click": 3,
-   "share_click": 1,
-   "wechat_view": 14
-  },
   "2026-08-07": {
    "article_read": 8,
    "blog_click": 16,
@@ -520,16 +510,21 @@
   },
   "2026-11-08": {
    "ai_pv": 1,
-   "pv": 5,
-   "scroll_50": 3,
-   "scroll_90": 1
+   "article_read": 1,
+   "pv": 6,
+   "scroll_50": 4,
+   "scroll_90": 1,
+   "wechat_view": 1
+  },
+  "2026-11-09": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 440,
+  "d": 442,
   "m": 206
  },
- "lastPoll": 1794144297,
+ "lastPoll": 1794166528,
  "pages": {
   "/": 393,
   "/about": 7,
@@ -572,7 +567,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 37,
   "/blog/zhongkao-2026-chinese-review": 4,
-  "/blog/zhongkao-2026-crosssubject-questions": 48,
+  "/blog/zhongkao-2026-crosssubject-questions": 50,
   "/blog/zhongkao-2026-english-review": 5,
   "/blog/zhongkao-2026-math-questions": 30,
   "/blog/zhongkao-2026-math-review": 18,
@@ -639,7 +634,7 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 66,
+  "cn.bing.com": 67,
   "fangtuo.top": 187,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
@@ -647,26 +642,26 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "3siIhAbNqCMv"
+  "jeUU8N0tSVYy"
  ],
  "sources": {
   "ai:ChatGPT": 9,
-  "direct": 661,
+  "direct": 662,
   "internal": 187,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 77,
+  "search:Bing": 78,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 9,
-  "article_read": 67,
+  "article_read": 68,
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 989,
-  "scroll_50": 226,
+  "pv": 991,
+  "scroll_50": 227,
   "scroll_90": 138,
   "service_click": 15,
   "share_click": 1,
@@ -675,13 +670,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 139,
+  "wechat_view": 140,
   "word_tap": 3
  },
- "updatedAt": "2026-11-08 21:32",
+ "updatedAt": "2026-11-09 06:12",
  "visits": {
-  "new": 485,
+  "new": 487,
   "ret": 161,
-  "total": 646
+  "total": 648
  }
 }
