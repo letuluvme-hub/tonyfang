@@ -1,11 +1,8 @@
 {
  "ai": {
-  "ChatGPT": 8
+  "ChatGPT": 9
  },
  "days": {
-  "2026-08-05": {
-   "pv": 2
-  },
   "2026-08-06": {
    "article_read": 9,
    "blog_click": 17,
@@ -520,17 +517,23 @@
   },
   "2026-11-07": {
    "pv": 1
+  },
+  "2026-11-08": {
+   "ai_pv": 1,
+   "pv": 5,
+   "scroll_50": 3,
+   "scroll_90": 1
   }
  },
  "devices": {
-  "d": 439,
-  "m": 204
+  "d": 440,
+  "m": 206
  },
- "lastPoll": 1794037791,
+ "lastPoll": 1794144297,
  "pages": {
-  "/": 391,
+  "/": 393,
   "/about": 7,
-  "/app/": 1,
+  "/app/": 2,
   "/blog/": 26,
   "/blog/chemistry-practice-basics": 1,
   "/blog/english-reading-practice-1": 1,
@@ -569,7 +572,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 37,
   "/blog/zhongkao-2026-chinese-review": 4,
-  "/blog/zhongkao-2026-crosssubject-questions": 47,
+  "/blog/zhongkao-2026-crosssubject-questions": 48,
   "/blog/zhongkao-2026-english-review": 5,
   "/blog/zhongkao-2026-math-questions": 30,
   "/blog/zhongkao-2026-math-review": 18,
@@ -618,6 +621,7 @@
   "/math/diagnostic/": 1,
   "/math/equation-applications": 1,
   "/math/functions/": 2,
+  "/math/quadratic/": 1,
   "/math/radicals/": 3,
   "/math/real-numbers/": 1,
   "/math/review/": 1,
@@ -635,22 +639,22 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 65,
-  "fangtuo.top": 186,
+  "cn.bing.com": 66,
+  "fangtuo.top": 187,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
   "www.bing.com": 6,
   "www.google.com": 1
  },
  "seenIds": [
-  "hRXrJJiPvap9"
+  "3siIhAbNqCMv"
  ],
  "sources": {
-  "ai:ChatGPT": 8,
-  "direct": 659,
-  "internal": 186,
+  "ai:ChatGPT": 9,
+  "direct": 661,
+  "internal": 187,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 76,
+  "search:Bing": 77,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
@@ -661,9 +665,9 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 984,
-  "scroll_50": 223,
-  "scroll_90": 137,
+  "pv": 989,
+  "scroll_50": 226,
+  "scroll_90": 138,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -674,10 +678,10 @@
   "wechat_view": 139,
   "word_tap": 3
  },
- "updatedAt": "2026-11-08 14:11",
+ "updatedAt": "2026-11-08 21:32",
  "visits": {
-  "new": 482,
+  "new": 485,
   "ret": 161,
-  "total": 643
+  "total": 646
  }
 }
