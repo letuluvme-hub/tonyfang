@@ -3,9 +3,6 @@
   "ChatGPT": 9
  },
  "days": {
-  "2026-08-09": {
-   "pv": 4
-  },
   "2026-08-10": {
    "blog_click": 1,
    "cta_click": 1,
@@ -517,15 +514,18 @@
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
+  },
+  "2026-11-12": {
+   "pv": 3
   }
  },
  "devices": {
-  "d": 450,
+  "d": 453,
   "m": 206
  },
- "lastPoll": 1794386010,
+ "lastPoll": 1794466026,
  "pages": {
-  "/": 393,
+  "/": 395,
   "/about": 7,
   "/app/": 2,
   "/blog/": 26,
@@ -629,7 +629,7 @@
   "/thesis": 36,
   "/tutoring": 46,
   "/website": 30,
-  "/zhongkao": 11
+  "/zhongkao": 12
  },
  "referrers": {
   "bing.com": 5,
@@ -642,13 +642,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "UgA65upbpRmC",
-  "gKfaGuT2tG8W",
-  "kH9I7aUVVmng"
+  "IoI5fhKFO6Se"
  ],
  "sources": {
   "ai:ChatGPT": 9,
-  "direct": 668,
+  "direct": 671,
   "internal": 187,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 80,
@@ -662,7 +660,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 999,
+  "pv": 1002,
   "scroll_50": 230,
   "scroll_90": 141,
   "service_click": 15,
@@ -675,10 +673,10 @@
   "wechat_view": 143,
   "word_tap": 3
  },
- "updatedAt": "2026-11-12 03:40",
+ "updatedAt": "2026-11-12 15:19",
  "visits": {
-  "new": 495,
+  "new": 498,
   "ret": 161,
-  "total": 656
+  "total": 659
  }
 }
