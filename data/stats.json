@@ -3,15 +3,6 @@
   "ChatGPT": 9
  },
  "days": {
-  "2026-08-10": {
-   "blog_click": 1,
-   "cta_click": 1,
-   "pv": 28,
-   "scroll_50": 9,
-   "scroll_90": 6,
-   "service_click": 3,
-   "wechat_view": 6
-  },
   "2026-08-11": {
    "answer_reveal": 1,
    "pv": 7,
@@ -517,15 +508,18 @@
   },
   "2026-11-12": {
    "pv": 3
+  },
+  "2026-11-13": {
+   "pv": 1
   }
  },
  "devices": {
-  "d": 453,
+  "d": 454,
   "m": 206
  },
- "lastPoll": 1794466026,
+ "lastPoll": 1794501775,
  "pages": {
-  "/": 395,
+  "/": 396,
   "/about": 7,
   "/app/": 2,
   "/blog/": 26,
@@ -642,11 +636,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "IoI5fhKFO6Se"
+  "Li6652wUrEPE"
  ],
  "sources": {
   "ai:ChatGPT": 9,
-  "direct": 671,
+  "direct": 672,
   "internal": 187,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 80,
@@ -660,7 +654,7 @@
   "blog_click": 51,
   "cta_click": 42,
   "problem_check": 3,
-  "pv": 1002,
+  "pv": 1003,
   "scroll_50": 230,
   "scroll_90": 141,
   "service_click": 15,
@@ -673,10 +667,10 @@
   "wechat_view": 143,
   "word_tap": 3
  },
- "updatedAt": "2026-11-12 15:19",
+ "updatedAt": "2026-11-13 03:59",
  "visits": {
-  "new": 498,
+  "new": 499,
   "ret": 161,
-  "total": 659
+  "total": 660
  }
 }
