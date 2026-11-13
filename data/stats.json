@@ -510,21 +510,26 @@
    "pv": 3
   },
   "2026-11-13": {
-   "pv": 1
+   "article_read": 2,
+   "cta_click": 1,
+   "pv": 8,
+   "scroll_50": 4,
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 454,
-  "m": 206
+  "d": 457,
+  "m": 208
  },
- "lastPoll": 1794501775,
+ "lastPoll": 1794580547,
  "pages": {
-  "/": 396,
+  "/": 399,
   "/about": 7,
   "/app/": 2,
   "/blog/": 26,
   "/blog/chemistry-practice-basics": 1,
-  "/blog/english-reading-practice-1": 1,
+  "/blog/english-reading-practice-1": 2,
   "/blog/english-reading-practice-2": 3,
   "/blog/english-vocab-forgetting": 2,
   "/blog/grade9-chemistry-prep": 2,
@@ -533,7 +538,7 @@
   "/blog/math-practice-algebra": 1,
   "/blog/math-practice-equation-applications": 2,
   "/blog/math-practice-functions": 1,
-  "/blog/math-practice-geometry": 6,
+  "/blog/math-practice-geometry": 7,
   "/blog/math-practice-polynomials": 2,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
@@ -563,7 +568,7 @@
   "/blog/zhongkao-2026-crosssubject-questions": 52,
   "/blog/zhongkao-2026-english-review": 5,
   "/blog/zhongkao-2026-math-questions": 31,
-  "/blog/zhongkao-2026-math-review": 18,
+  "/blog/zhongkao-2026-math-review": 19,
   "/blog/zhongkao-2026-physics-questions": 16,
   "/blog/zhongkao-2026-science-questions": 2,
   "/blog/zhongkao-2026-science-review": 3,
@@ -593,6 +598,7 @@
   "/lianxi/en-esports-captain": 8,
   "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
+  "/lianxi/en-sleep-brain": 1,
   "/lianxi/math-circle-tangent": 8,
   "/lianxi/math-congruent-tri": 10,
   "/lianxi/math-quadratic-max": 7,
@@ -628,7 +634,7 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 68,
+  "cn.bing.com": 70,
   "fangtuo.top": 187,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 7,
@@ -636,27 +642,27 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "Li6652wUrEPE"
+  "Q1Z8FyxvROjX"
  ],
  "sources": {
   "ai:ChatGPT": 9,
-  "direct": 672,
+  "direct": 677,
   "internal": 187,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 80,
+  "search:Bing": 82,
   "search:Google": 1,
   "social:微信": 29,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 9,
-  "article_read": 70,
+  "article_read": 72,
   "blog_click": 51,
-  "cta_click": 42,
+  "cta_click": 43,
   "problem_check": 3,
-  "pv": 1003,
-  "scroll_50": 230,
-  "scroll_90": 141,
+  "pv": 1010,
+  "scroll_50": 234,
+  "scroll_90": 142,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -664,13 +670,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 143,
+  "wechat_view": 144,
   "word_tap": 3
  },
- "updatedAt": "2026-11-13 14:52",
+ "updatedAt": "2026-11-14 03:48",
  "visits": {
-  "new": 499,
-  "ret": 161,
-  "total": 660
+  "new": 503,
+  "ret": 162,
+  "total": 665
  }
 }
