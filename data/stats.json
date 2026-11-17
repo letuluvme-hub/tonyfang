@@ -516,17 +516,17 @@
   },
   "2026-11-17": {
    "article_read": 1,
-   "pv": 1,
+   "pv": 2,
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 485,
+  "d": 486,
   "m": 212
  },
- "lastPoll": 1794844884,
+ "lastPoll": 1794884054,
  "pages": {
   "/": 414,
   "/about": 7,
@@ -609,7 +609,7 @@
   "/lianxi/en-sleep-brain": 2,
   "/lianxi/math-circle-tangent": 8,
   "/lianxi/math-congruent-tri": 10,
-  "/lianxi/math-quadratic-max": 8,
+  "/lianxi/math-quadratic-max": 9,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 8,
   "/lianxi/math-statistics": 1,
@@ -651,14 +651,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "1vvoAjWOZixk",
-  "I3Kj42vri1sm",
-  "nuSBQe2vVMte",
-  "uSL8OZ1rRvHD"
+  "ubbcPSGIvNpC"
  ],
  "sources": {
   "ai:ChatGPT": 10,
-  "direct": 717,
+  "direct": 718,
   "internal": 187,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 85,
@@ -672,7 +669,7 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1054,
+  "pv": 1055,
   "scroll_50": 239,
   "scroll_90": 147,
   "service_click": 15,
@@ -685,10 +682,10 @@
   "wechat_view": 146,
   "word_tap": 3
  },
- "updatedAt": "2026-11-17 06:12",
+ "updatedAt": "2026-11-17 16:01",
  "visits": {
-  "new": 531,
+  "new": 532,
   "ret": 166,
-  "total": 697
+  "total": 698
  }
 }
