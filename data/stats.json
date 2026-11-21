@@ -3,9 +3,6 @@
   "ChatGPT": 10
  },
  "days": {
-  "2026-08-19": {
-   "pv": 4
-  },
   "2026-08-20": {
    "blog_click": 1,
    "pv": 18,
@@ -520,16 +517,23 @@
    "wechat_view": 2
   },
   "2026-11-21": {
-   "pv": 1
+   "article_read": 2,
+   "pv": 9,
+   "scroll_50": 8,
+   "scroll_90": 8,
+   "wechat_view": 5
+  },
+  "2026-11-22": {
+   "pv": 3
   }
  },
  "devices": {
-  "d": 524,
-  "m": 214
+  "d": 533,
+  "m": 215
  },
- "lastPoll": 1795196763,
+ "lastPoll": 1795282250,
  "pages": {
-  "/": 427,
+  "/": 429,
   "/about": 7,
   "/app/": 2,
   "/blog/": 30,
@@ -581,16 +585,20 @@
   "/blog/zhongkao-2026-science-questions": 4,
   "/blog/zhongkao-2026-science-review": 3,
   "/blog/zhongkao-chemistry-concepts": 1,
-  "/blog/zhongkao-chinese-reading": 1,
+  "/blog/zhongkao-chinese-reading": 2,
   "/blog/zhongkao-chinese-wenyanwen": 2,
   "/blog/zhongkao-chinese-zuowen": 1,
   "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 3,
   "/blog/zhongkao-english-writing": 1,
+  "/blog/zhongkao-math-hard-problems": 1,
   "/blog/zhongkao-review-plan": 2,
   "/daoyou/": 16,
   "/daoyou/english/": 1,
+  "/daoyou/english/bund/": 1,
+  "/daoyou/english/gaikuang/city/": 1,
   "/daoyou/english/jade-temple/": 1,
+  "/daoyou/english/jingan/": 1,
   "/daoyou/jichu/": 2,
   "/daoyou/oral/": 4,
   "/daoyou/shanghai/": 1,
@@ -605,13 +613,13 @@
   "/lianxi/en-brain-freeze": 2,
   "/lianxi/en-color-blind": 1,
   "/lianxi/en-dream-forget": 1,
-  "/lianxi/en-esports-captain": 10,
+  "/lianxi/en-esports-captain": 11,
   "/lianxi/en-pizza-math": 4,
   "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
-  "/lianxi/en-sleep-brain": 2,
+  "/lianxi/en-sleep-brain": 3,
   "/lianxi/math-circle-tangent": 8,
-  "/lianxi/math-congruent-tri": 10,
+  "/lianxi/math-congruent-tri": 11,
   "/lianxi/math-quadratic-max": 9,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 8,
@@ -624,7 +632,7 @@
   "/lianxi/wenyan-yangzhen": 2,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 3,
-  "/math/": 6,
+  "/math/": 7,
   "/math/diagnostic/": 1,
   "/math/equation-applications": 1,
   "/math/functions/": 2,
@@ -654,11 +662,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "GMJuQ4TZuhIC"
+  "lwwsmsPe7lcj"
  ],
  "sources": {
   "ai:ChatGPT": 10,
-  "direct": 762,
+  "direct": 773,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 87,
@@ -668,13 +676,13 @@
  },
  "totals": {
   "answer_reveal": 9,
-  "article_read": 87,
+  "article_read": 89,
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1103,
-  "scroll_50": 271,
-  "scroll_90": 177,
+  "pv": 1114,
+  "scroll_50": 279,
+  "scroll_90": 185,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -682,13 +690,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 168,
+  "wechat_view": 173,
   "word_tap": 3
  },
- "updatedAt": "2026-11-21 15:18",
+ "updatedAt": "2026-11-22 03:22",
  "visits": {
-  "new": 570,
-  "ret": 168,
-  "total": 738
+  "new": 579,
+  "ret": 169,
+  "total": 748
  }
 }
