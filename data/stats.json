@@ -523,19 +523,19 @@
    "wechat_view": 1
   },
   "2026-11-24": {
-   "pv": 2,
+   "pv": 4,
    "scroll_50": 2,
    "scroll_90": 2,
    "wechat_view": 2
   }
  },
  "devices": {
-  "d": 549,
-  "m": 215
+  "d": 550,
+  "m": 216
  },
- "lastPoll": 1795452467,
+ "lastPoll": 1795491347,
  "pages": {
-  "/": 430,
+  "/": 431,
   "/about": 7,
   "/app/": 2,
   "/blog/": 30,
@@ -552,7 +552,7 @@
   "/blog/math-practice-algebra": 1,
   "/blog/math-practice-equation-applications": 2,
   "/blog/math-practice-functions": 1,
-  "/blog/math-practice-geometry": 9,
+  "/blog/math-practice-geometry": 10,
   "/blog/math-practice-polynomials": 2,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
@@ -667,13 +667,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "NMPGiDMMJzcm",
-  "NyZZkAYFc7Ok",
-  "jQkwgJOmd7qH"
+  "MabE4tb8JUfS"
  ],
  "sources": {
   "ai:ChatGPT": 10,
-  "direct": 787,
+  "direct": 789,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 91,
@@ -687,7 +685,7 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1132,
+  "pv": 1134,
   "scroll_50": 290,
   "scroll_90": 196,
   "service_click": 15,
@@ -700,10 +698,10 @@
   "wechat_view": 178,
   "word_tap": 3
  },
- "updatedAt": "2026-11-24 07:58",
+ "updatedAt": "2026-11-24 17:59",
  "visits": {
-  "new": 595,
+  "new": 597,
   "ret": 169,
-  "total": 764
+  "total": 766
  }
 }
