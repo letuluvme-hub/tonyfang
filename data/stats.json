@@ -524,17 +524,17 @@
   },
   "2026-11-27": {
    "article_read": 1,
-   "pv": 1,
+   "pv": 5,
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 570,
+  "d": 574,
   "m": 216
  },
- "lastPoll": 1795726343,
+ "lastPoll": 1795767609,
  "pages": {
   "/": 434,
   "/about": 7,
@@ -553,7 +553,7 @@
   "/blog/math-practice-algebra": 1,
   "/blog/math-practice-equation-applications": 2,
   "/blog/math-practice-functions": 1,
-  "/blog/math-practice-geometry": 10,
+  "/blog/math-practice-geometry": 11,
   "/blog/math-practice-polynomials": 2,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
@@ -567,7 +567,7 @@
   "/blog/shanghai-bada-jingang": 4,
   "/blog/shanghai-fenxiao-wuhu": 2,
   "/blog/shanghai-sixiao-overview": 24,
-  "/blog/shanghai-zhongkao-2026-zhenti": 21,
+  "/blog/shanghai-zhongkao-2026-zhenti": 22,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -626,9 +626,9 @@
   "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
   "/lianxi/en-sleep-brain": 5,
-  "/lianxi/math-circle-tangent": 8,
+  "/lianxi/math-circle-tangent": 9,
   "/lianxi/math-congruent-tri": 11,
-  "/lianxi/math-quadratic-max": 9,
+  "/lianxi/math-quadratic-max": 10,
   "/lianxi/math-radicals": 1,
   "/lianxi/math-similar-triangles": 9,
   "/lianxi/math-statistics": 1,
@@ -670,12 +670,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "G1lGVvdWxhrL",
-  "NmyLhBJ7fsCn"
+  "LuTJbwgLjhIH"
  ],
  "sources": {
   "ai:ChatGPT": 10,
-  "direct": 809,
+  "direct": 813,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 94,
@@ -689,7 +688,7 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1157,
+  "pv": 1161,
   "scroll_50": 308,
   "scroll_90": 213,
   "service_click": 15,
@@ -702,10 +701,10 @@
   "wechat_view": 189,
   "word_tap": 3
  },
- "updatedAt": "2026-11-27 05:39",
+ "updatedAt": "2026-11-27 16:43",
  "visits": {
-  "new": 617,
+  "new": 621,
   "ret": 169,
-  "total": 786
+  "total": 790
  }
 }
