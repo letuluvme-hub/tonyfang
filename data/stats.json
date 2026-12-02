@@ -529,17 +529,17 @@
   },
   "2026-12-01": {
    "article_read": 1,
-   "pv": 2,
-   "scroll_50": 1,
-   "scroll_90": 1,
-   "wechat_view": 1
+   "pv": 3,
+   "scroll_50": 2,
+   "scroll_90": 2,
+   "wechat_view": 2
   }
  },
  "devices": {
   "d": 593,
-  "m": 216
+  "m": 217
  },
- "lastPoll": 1796072366,
+ "lastPoll": 1796140031,
  "pages": {
   "/": 435,
   "/about": 7,
@@ -637,7 +637,7 @@
   "/lianxi/math-congruent-tri": 11,
   "/lianxi/math-quadratic-max": 10,
   "/lianxi/math-radicals": 1,
-  "/lianxi/math-similar-triangles": 9,
+  "/lianxi/math-similar-triangles": 10,
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 2,
   "/lianxi/phy-dynamic-circuit": 2,
@@ -677,11 +677,12 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "vBUcqOB8SsjV"
+  "CSrpHMKTmcp8",
+  "pd3cmDhLIAM2"
  ],
  "sources": {
   "ai:ChatGPT": 11,
-  "direct": 831,
+  "direct": 832,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 96,
@@ -695,9 +696,9 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1182,
-  "scroll_50": 322,
-  "scroll_90": 226,
+  "pv": 1183,
+  "scroll_50": 323,
+  "scroll_90": 227,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -705,13 +706,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 197,
+  "wechat_view": 198,
   "word_tap": 3
  },
- "updatedAt": "2026-12-01 10:23",
+ "updatedAt": "2026-12-02 10:49",
  "visits": {
-  "new": 640,
+  "new": 641,
   "ret": 169,
-  "total": 809
+  "total": 810
  }
 }
