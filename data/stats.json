@@ -531,16 +531,19 @@
    "scroll_50": 1
   },
   "2026-12-05": {
-   "pv": 1
+   "pv": 4,
+   "scroll_50": 2,
+   "scroll_90": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 598,
+  "d": 601,
   "m": 220
  },
- "lastPoll": 1796410899,
+ "lastPoll": 1796441496,
  "pages": {
-  "/": 439,
+  "/": 440,
   "/about": 7,
   "/app/": 2,
   "/blog/": 34,
@@ -582,7 +585,7 @@
   "/blog/xiaohongshu-data-cleaning": 1,
   "/blog/xiaohongshu-data-collection": 3,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 39,
+  "/blog/zhongkao-2026-chemistry-questions": 40,
   "/blog/zhongkao-2026-chinese-review": 4,
   "/blog/zhongkao-2026-crosssubject-questions": 53,
   "/blog/zhongkao-2026-english-review": 5,
@@ -627,7 +630,7 @@
   "/lianxi/en-brain-freeze": 2,
   "/lianxi/en-color-blind": 1,
   "/lianxi/en-dream-forget": 1,
-  "/lianxi/en-esports-captain": 13,
+  "/lianxi/en-esports-captain": 14,
   "/lianxi/en-pizza-math": 7,
   "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
@@ -672,18 +675,18 @@
   "fangtuo.top": 188,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 8,
-  "www.bing.com": 8,
+  "www.bing.com": 9,
   "www.google.com": 1
  },
  "seenIds": [
-  "5INmX72QRmF0"
+  "ljehIsmDl5eD"
  ],
  "sources": {
   "ai:ChatGPT": 11,
-  "direct": 840,
+  "direct": 842,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 96,
+  "search:Bing": 97,
   "search:Google": 1,
   "social:微信": 30,
   "social:抖音": 12
@@ -694,9 +697,9 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1191,
-  "scroll_50": 325,
-  "scroll_90": 228,
+  "pv": 1194,
+  "scroll_50": 327,
+  "scroll_90": 229,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -704,13 +707,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 199,
+  "wechat_view": 200,
   "word_tap": 3
  },
- "updatedAt": "2026-12-05 04:56",
+ "updatedAt": "2026-12-05 15:56",
  "visits": {
-  "new": 648,
+  "new": 651,
   "ret": 170,
-  "total": 818
+  "total": 821
  }
 }
