@@ -3,15 +3,6 @@
   "ChatGPT": 11
  },
  "days": {
-  "2026-09-01": {
-   "article_read": 1,
-   "pv": 10,
-   "scroll_50": 3,
-   "scroll_90": 2,
-   "tts_play": 2,
-   "wechat_view": 1,
-   "word_tap": 1
-  },
   "2026-09-02": {
    "article_read": 1,
    "pv": 11,
@@ -531,21 +522,25 @@
    "scroll_50": 1
   },
   "2026-12-05": {
-   "pv": 4,
-   "scroll_50": 2,
-   "scroll_90": 1,
+   "pv": 8,
+   "scroll_50": 4,
+   "scroll_90": 4,
+   "wechat_view": 4
+  },
+  "2026-12-06": {
+   "pv": 8,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 601,
+  "d": 613,
   "m": 220
  },
- "lastPoll": 1796441496,
+ "lastPoll": 1796496798,
  "pages": {
-  "/": 440,
+  "/": 442,
   "/about": 7,
-  "/app/": 2,
+  "/app/": 3,
   "/blog/": 34,
   "/blog/chemistry-practice-basics": 1,
   "/blog/english-essay-practice-1": 3,
@@ -564,7 +559,7 @@
   "/blog/math-practice-polynomials": 2,
   "/blog/math-practice-radicals": 1,
   "/blog/math-practice-real-numbers": 1,
-  "/blog/math-practice-similarity": 7,
+  "/blog/math-practice-similarity": 8,
   "/blog/math-practice-statistics": 3,
   "/blog/math-practice-transformations": 2,
   "/blog/math-practice-trigonometry": 2,
@@ -588,12 +583,12 @@
   "/blog/zhongkao-2026-chemistry-questions": 40,
   "/blog/zhongkao-2026-chinese-review": 4,
   "/blog/zhongkao-2026-crosssubject-questions": 53,
-  "/blog/zhongkao-2026-english-review": 5,
-  "/blog/zhongkao-2026-math-questions": 46,
+  "/blog/zhongkao-2026-english-review": 6,
+  "/blog/zhongkao-2026-math-questions": 47,
   "/blog/zhongkao-2026-math-review": 26,
-  "/blog/zhongkao-2026-physics-questions": 23,
+  "/blog/zhongkao-2026-physics-questions": 24,
   "/blog/zhongkao-2026-science-questions": 6,
-  "/blog/zhongkao-2026-science-review": 3,
+  "/blog/zhongkao-2026-science-review": 4,
   "/blog/zhongkao-chemistry-concepts": 1,
   "/blog/zhongkao-chinese-reading": 4,
   "/blog/zhongkao-chinese-wenyanwen": 2,
@@ -621,6 +616,7 @@
   "/daoyou/shanghai/": 1,
   "/daoyou/tongji/": 1,
   "/daoyou/zhengce/": 5,
+  "/kanban/": 1,
   "/lianxi/": 7,
   "/lianxi/chem-formula-calculation": 4,
   "/lianxi/chem-gas-preparation": 1,
@@ -628,9 +624,11 @@
   "/lianxi/chem-solution-concentration": 2,
   "/lianxi/en-ai-homework": 1,
   "/lianxi/en-brain-freeze": 2,
+  "/lianxi/en-cat-physics": 1,
   "/lianxi/en-color-blind": 1,
   "/lianxi/en-dream-forget": 1,
   "/lianxi/en-esports-captain": 14,
+  "/lianxi/en-gaming-brain": 1,
   "/lianxi/en-pizza-math": 7,
   "/lianxi/en-running-shoes": 2,
   "/lianxi/en-short-video": 2,
@@ -666,7 +664,7 @@
   "/thesis": 37,
   "/tutoring": 46,
   "/website": 30,
-  "/zhongkao": 12
+  "/zhongkao": 13
  },
  "referrers": {
   "bing.com": 5,
@@ -679,11 +677,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "ljehIsmDl5eD"
+  "aj5p3PCXuNkj"
  ],
  "sources": {
   "ai:ChatGPT": 11,
-  "direct": 842,
+  "direct": 854,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 97,
@@ -697,9 +695,9 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1194,
-  "scroll_50": 327,
-  "scroll_90": 229,
+  "pv": 1206,
+  "scroll_50": 329,
+  "scroll_90": 232,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -707,13 +705,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 200,
+  "wechat_view": 204,
   "word_tap": 3
  },
- "updatedAt": "2026-12-05 15:56",
+ "updatedAt": "2026-12-06 04:36",
  "visits": {
-  "new": 651,
+  "new": 663,
   "ret": 170,
-  "total": 821
+  "total": 833
  }
 }
