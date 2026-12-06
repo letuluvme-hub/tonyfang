@@ -1,6 +1,6 @@
 {
  "ai": {
-  "ChatGPT": 11
+  "ChatGPT": 12
  },
  "days": {
   "2026-09-02": {
@@ -528,20 +528,21 @@
    "wechat_view": 4
   },
   "2026-12-06": {
-   "article_read": 7,
-   "pv": 27,
-   "scroll_50": 16,
-   "scroll_90": 19,
-   "wechat_view": 7
+   "ai_pv": 1,
+   "article_read": 8,
+   "pv": 34,
+   "scroll_50": 17,
+   "scroll_90": 20,
+   "wechat_view": 8
   }
  },
  "devices": {
-  "d": 632,
-  "m": 220
+  "d": 638,
+  "m": 221
  },
- "lastPoll": 1796541669,
+ "lastPoll": 1796568128,
  "pages": {
-  "/": 443,
+  "/": 445,
   "/about": 7,
   "/app/": 5,
   "/blog/": 34,
@@ -587,7 +588,7 @@
   "/blog/zhongkao-2026-chinese-review": 4,
   "/blog/zhongkao-2026-crosssubject-questions": 54,
   "/blog/zhongkao-2026-english-review": 6,
-  "/blog/zhongkao-2026-math-questions": 47,
+  "/blog/zhongkao-2026-math-questions": 49,
   "/blog/zhongkao-2026-math-review": 26,
   "/blog/zhongkao-2026-physics-questions": 24,
   "/blog/zhongkao-2026-science-questions": 6,
@@ -631,7 +632,7 @@
   "/kanban/": 1,
   "/lianxi/": 7,
   "/lianxi/chem-formula-calculation": 4,
-  "/lianxi/chem-gas-preparation": 1,
+  "/lianxi/chem-gas-preparation": 2,
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 2,
   "/lianxi/en-ai-homework": 1,
@@ -653,7 +654,7 @@
   "/lianxi/math-similar-triangles": 10,
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 2,
-  "/lianxi/phy-dynamic-circuit": 2,
+  "/lianxi/phy-dynamic-circuit": 4,
   "/lianxi/phy-heat-capacity": 8,
   "/lianxi/phy-lens-imaging": 1,
   "/lianxi/phy-sound-mirror": 4,
@@ -690,11 +691,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "r39fFoYXgJoP"
+  "mstTiJaUBf4O"
  ],
  "sources": {
-  "ai:ChatGPT": 11,
-  "direct": 873,
+  "ai:ChatGPT": 12,
+  "direct": 879,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 97,
@@ -704,13 +705,13 @@
  },
  "totals": {
   "answer_reveal": 9,
-  "article_read": 110,
+  "article_read": 111,
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1225,
-  "scroll_50": 345,
-  "scroll_90": 251,
+  "pv": 1232,
+  "scroll_50": 346,
+  "scroll_90": 252,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -718,13 +719,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 210,
+  "wechat_view": 211,
   "word_tap": 3
  },
- "updatedAt": "2026-12-06 15:43",
+ "updatedAt": "2026-12-07 04:38",
  "visits": {
-  "new": 682,
+  "new": 689,
   "ret": 170,
-  "total": 852
+  "total": 859
  }
 }
