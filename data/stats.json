@@ -3,11 +3,6 @@
   "ChatGPT": 12
  },
  "days": {
-  "2026-09-02": {
-   "article_read": 1,
-   "pv": 11,
-   "scroll_50": 1
-  },
   "2026-09-03": {
    "pv": 4
   },
@@ -534,15 +529,18 @@
    "scroll_50": 17,
    "scroll_90": 20,
    "wechat_view": 8
+  },
+  "2026-12-08": {
+   "pv": 4
   }
  },
  "devices": {
-  "d": 638,
-  "m": 221
+  "d": 641,
+  "m": 222
  },
- "lastPoll": 1796568128,
+ "lastPoll": 1796685150,
  "pages": {
-  "/": 445,
+  "/": 447,
   "/about": 7,
   "/app/": 5,
   "/blog/": 34,
@@ -586,7 +584,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 40,
   "/blog/zhongkao-2026-chinese-review": 4,
-  "/blog/zhongkao-2026-crosssubject-questions": 54,
+  "/blog/zhongkao-2026-crosssubject-questions": 55,
   "/blog/zhongkao-2026-english-review": 6,
   "/blog/zhongkao-2026-math-questions": 49,
   "/blog/zhongkao-2026-math-review": 26,
@@ -655,7 +653,7 @@
   "/lianxi/math-statistics": 1,
   "/lianxi/math-trig-ratio": 2,
   "/lianxi/phy-dynamic-circuit": 4,
-  "/lianxi/phy-heat-capacity": 8,
+  "/lianxi/phy-heat-capacity": 9,
   "/lianxi/phy-lens-imaging": 1,
   "/lianxi/phy-sound-mirror": 4,
   "/lianxi/wenyan-yangzhen": 2,
@@ -691,16 +689,16 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "mstTiJaUBf4O"
+  "UmzgZNGv6QS5"
  ],
  "sources": {
   "ai:ChatGPT": 12,
-  "direct": 879,
+  "direct": 882,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 97,
   "search:Google": 1,
-  "social:微信": 30,
+  "social:微信": 31,
   "social:抖音": 12
  },
  "totals": {
@@ -709,7 +707,7 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1232,
+  "pv": 1236,
   "scroll_50": 346,
   "scroll_90": 252,
   "service_click": 15,
@@ -722,10 +720,10 @@
   "wechat_view": 211,
   "word_tap": 3
  },
- "updatedAt": "2026-12-07 16:25",
+ "updatedAt": "2026-12-08 10:11",
  "visits": {
-  "new": 689,
-  "ret": 170,
-  "total": 859
+  "new": 692,
+  "ret": 171,
+  "total": 863
  }
 }
