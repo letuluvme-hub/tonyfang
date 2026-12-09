@@ -3,9 +3,6 @@
   "ChatGPT": 12
  },
  "days": {
-  "2026-09-03": {
-   "pv": 4
-  },
   "2026-09-04": {
    "pv": 1
   },
@@ -532,13 +529,19 @@
   },
   "2026-12-08": {
    "pv": 4
+  },
+  "2026-12-09": {
+   "article_read": 1,
+   "pv": 14,
+   "scroll_50": 1,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 641,
-  "m": 222
+  "d": 653,
+  "m": 224
  },
- "lastPoll": 1796685150,
+ "lastPoll": 1796815421,
  "pages": {
   "/": 447,
   "/about": 7,
@@ -582,11 +585,11 @@
   "/blog/xiaohongshu-data-cleaning": 1,
   "/blog/xiaohongshu-data-collection": 3,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 40,
+  "/blog/zhongkao-2026-chemistry-questions": 41,
   "/blog/zhongkao-2026-chinese-review": 4,
-  "/blog/zhongkao-2026-crosssubject-questions": 55,
+  "/blog/zhongkao-2026-crosssubject-questions": 57,
   "/blog/zhongkao-2026-english-review": 6,
-  "/blog/zhongkao-2026-math-questions": 49,
+  "/blog/zhongkao-2026-math-questions": 59,
   "/blog/zhongkao-2026-math-review": 26,
   "/blog/zhongkao-2026-physics-questions": 24,
   "/blog/zhongkao-2026-science-questions": 6,
@@ -673,7 +676,7 @@
   "/math/statistics/": 1,
   "/math/trigonometry/": 1,
   "/research": 25,
-  "/thesis": 37,
+  "/thesis": 38,
   "/tutoring": 46,
   "/website": 30,
   "/zhongkao": 13
@@ -681,7 +684,7 @@
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 83,
+  "cn.bing.com": 85,
   "fangtuo.top": 188,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 8,
@@ -689,26 +692,26 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "UmzgZNGv6QS5"
+  "ysqunGI2mNTh"
  ],
  "sources": {
   "ai:ChatGPT": 12,
-  "direct": 882,
+  "direct": 892,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 97,
+  "search:Bing": 99,
   "search:Google": 1,
-  "social:微信": 31,
+  "social:微信": 33,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 9,
-  "article_read": 111,
+  "article_read": 112,
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1236,
-  "scroll_50": 346,
+  "pv": 1250,
+  "scroll_50": 347,
   "scroll_90": 252,
   "service_click": 15,
   "share_click": 1,
@@ -717,13 +720,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 211,
+  "wechat_view": 212,
   "word_tap": 3
  },
- "updatedAt": "2026-12-09 02:39",
+ "updatedAt": "2026-12-09 19:35",
  "visits": {
-  "new": 692,
-  "ret": 171,
-  "total": 863
+  "new": 705,
+  "ret": 172,
+  "total": 877
  }
 }
