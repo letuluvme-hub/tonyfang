@@ -531,19 +531,19 @@
    "scroll_50": 1
   },
   "2026-12-11": {
-   "pv": 2,
+   "pv": 7,
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
   }
  },
  "devices": {
-  "d": 662,
+  "d": 667,
   "m": 224
  },
- "lastPoll": 1796942487,
+ "lastPoll": 1797000928,
  "pages": {
-  "/": 447,
+  "/": 448,
   "/about": 7,
   "/app/": 5,
   "/blog/": 35,
@@ -574,7 +574,7 @@
   "/blog/shanghai-bada-jingang": 5,
   "/blog/shanghai-fenxiao-wuhu": 3,
   "/blog/shanghai-sixiao-overview": 26,
-  "/blog/shanghai-zhongkao-2026-zhenti": 24,
+  "/blog/shanghai-zhongkao-2026-zhenti": 26,
   "/blog/shanghai-zhongkao-fudan-fuzhong": 3,
   "/blog/shanghai-zhongkao-minge-fenpei": 3,
   "/blog/thesis-blind-review-checklist": 1,
@@ -589,7 +589,7 @@
   "/blog/zhongkao-2026-chinese-review": 4,
   "/blog/zhongkao-2026-crosssubject-questions": 58,
   "/blog/zhongkao-2026-english-review": 6,
-  "/blog/zhongkao-2026-math-questions": 63,
+  "/blog/zhongkao-2026-math-questions": 65,
   "/blog/zhongkao-2026-math-review": 26,
   "/blog/zhongkao-2026-physics-questions": 24,
   "/blog/zhongkao-2026-science-questions": 6,
@@ -692,13 +692,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "4NYoPuo96c1h",
-  "DvA3ndvXpbbY",
-  "bdsfsbiYlfp2"
+  "jOOxMTnNxBns"
  ],
  "sources": {
   "ai:ChatGPT": 12,
-  "direct": 900,
+  "direct": 905,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 100,
@@ -712,7 +710,7 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1259,
+  "pv": 1264,
   "scroll_50": 349,
   "scroll_90": 253,
   "service_click": 15,
@@ -725,10 +723,10 @@
   "wechat_view": 213,
   "word_tap": 3
  },
- "updatedAt": "2026-12-11 06:57",
+ "updatedAt": "2026-12-11 23:16",
  "visits": {
-  "new": 714,
+  "new": 719,
   "ret": 172,
-  "total": 886
+  "total": 891
  }
 }
