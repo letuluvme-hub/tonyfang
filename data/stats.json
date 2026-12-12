@@ -3,12 +3,6 @@
   "ChatGPT": 12
  },
  "days": {
-  "2026-09-06": {
-   "article_read": 1,
-   "pv": 29,
-   "scroll_50": 2,
-   "scroll_90": 1
-  },
   "2026-09-07": {
    "pv": 1
   },
@@ -535,18 +529,25 @@
    "scroll_50": 1,
    "scroll_90": 1,
    "wechat_view": 1
+  },
+  "2026-12-12": {
+   "article_read": 1,
+   "pv": 4,
+   "scroll_50": 2,
+   "scroll_90": 2,
+   "wechat_view": 1
   }
  },
  "devices": {
-  "d": 667,
+  "d": 671,
   "m": 224
  },
- "lastPoll": 1797000928,
+ "lastPoll": 1797065297,
  "pages": {
   "/": 448,
   "/about": 7,
   "/app/": 5,
-  "/blog/": 35,
+  "/blog/": 36,
   "/blog/chemistry-practice-basics": 1,
   "/blog/english-essay-practice-1": 3,
   "/blog/english-essay-practice-2": 4,
@@ -587,7 +588,7 @@
   "/blog/xiaohongshu-topic-data": 1,
   "/blog/zhongkao-2026-chemistry-questions": 42,
   "/blog/zhongkao-2026-chinese-review": 4,
-  "/blog/zhongkao-2026-crosssubject-questions": 58,
+  "/blog/zhongkao-2026-crosssubject-questions": 59,
   "/blog/zhongkao-2026-english-review": 6,
   "/blog/zhongkao-2026-math-questions": 65,
   "/blog/zhongkao-2026-math-review": 26,
@@ -600,13 +601,13 @@
   "/blog/zhongkao-chinese-zuowen": 1,
   "/blog/zhongkao-english-study-method": 1,
   "/blog/zhongkao-english-vocabulary": 3,
-  "/blog/zhongkao-english-writing": 1,
+  "/blog/zhongkao-english-writing": 2,
   "/blog/zhongkao-math-error-log": 1,
   "/blog/zhongkao-math-hard-problems": 1,
   "/blog/zhongkao-review-plan": 2,
   "/daoyou/": 16,
   "/daoyou/cuoti/": 1,
-  "/daoyou/english/": 1,
+  "/daoyou/english/": 2,
   "/daoyou/english/boc/": 1,
   "/daoyou/english/bund/": 3,
   "/daoyou/english/chenghuang/": 1,
@@ -692,11 +693,11 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "jOOxMTnNxBns"
+  "NqM28I8SsKMc"
  ],
  "sources": {
   "ai:ChatGPT": 12,
-  "direct": 905,
+  "direct": 909,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 100,
@@ -706,13 +707,13 @@
  },
  "totals": {
   "answer_reveal": 9,
-  "article_read": 112,
+  "article_read": 113,
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1264,
-  "scroll_50": 349,
-  "scroll_90": 253,
+  "pv": 1268,
+  "scroll_50": 351,
+  "scroll_90": 255,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -720,13 +721,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 213,
+  "wechat_view": 214,
   "word_tap": 3
  },
- "updatedAt": "2026-12-11 23:16",
+ "updatedAt": "2026-12-12 17:41",
  "visits": {
-  "new": 719,
+  "new": 723,
   "ret": 172,
-  "total": 891
+  "total": 895
  }
 }
