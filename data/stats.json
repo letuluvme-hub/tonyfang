@@ -3,12 +3,6 @@
   "ChatGPT": 12
  },
  "days": {
-  "2026-09-08": {
-   "pv": 7,
-   "scroll_50": 2,
-   "scroll_90": 1,
-   "wechat_view": 1
-  },
   "2026-09-10": {
    "pv": 3,
    "scroll_50": 1,
@@ -535,19 +529,28 @@
    "wechat_view": 1
   },
   "2026-12-13": {
-   "pv": 4
+   "article_read": 1,
+   "pv": 19,
+   "scroll_50": 4,
+   "scroll_90": 2,
+   "wechat_view": 2
+  },
+  "2026-12-14": {
+   "pv": 4,
+   "scroll_50": 1,
+   "scroll_90": 1
   }
  },
  "devices": {
-  "d": 675,
-  "m": 224
+  "d": 690,
+  "m": 228
  },
- "lastPoll": 1797120086,
+ "lastPoll": 1797184410,
  "pages": {
-  "/": 448,
+  "/": 452,
   "/about": 7,
   "/app/": 5,
-  "/blog/": 36,
+  "/blog/": 37,
   "/blog/chemistry-practice-basics": 1,
   "/blog/english-essay-practice-1": 3,
   "/blog/english-essay-practice-2": 4,
@@ -586,11 +589,11 @@
   "/blog/xiaohongshu-data-cleaning": 1,
   "/blog/xiaohongshu-data-collection": 3,
   "/blog/xiaohongshu-topic-data": 1,
-  "/blog/zhongkao-2026-chemistry-questions": 44,
+  "/blog/zhongkao-2026-chemistry-questions": 46,
   "/blog/zhongkao-2026-chinese-review": 4,
-  "/blog/zhongkao-2026-crosssubject-questions": 59,
+  "/blog/zhongkao-2026-crosssubject-questions": 60,
   "/blog/zhongkao-2026-english-review": 6,
-  "/blog/zhongkao-2026-math-questions": 67,
+  "/blog/zhongkao-2026-math-questions": 69,
   "/blog/zhongkao-2026-math-review": 26,
   "/blog/zhongkao-2026-physics-questions": 24,
   "/blog/zhongkao-2026-science-questions": 6,
@@ -603,7 +606,7 @@
   "/blog/zhongkao-english-vocabulary": 3,
   "/blog/zhongkao-english-writing": 2,
   "/blog/zhongkao-math-error-log": 1,
-  "/blog/zhongkao-math-hard-problems": 1,
+  "/blog/zhongkao-math-hard-problems": 3,
   "/blog/zhongkao-review-plan": 2,
   "/daoyou/": 16,
   "/daoyou/cuoti/": 1,
@@ -616,24 +619,26 @@
   "/daoyou/english/jade-temple/": 3,
   "/daoyou/english/jingan/": 3,
   "/daoyou/english/jinmao/": 1,
+  "/daoyou/english/kouyi/": 2,
   "/daoyou/english/park-hotel/": 1,
   "/daoyou/english/pearl/": 1,
-  "/daoyou/english/sassoon/": 1,
+  "/daoyou/english/sassoon/": 2,
   "/daoyou/english/sheshan/": 1,
   "/daoyou/english/tower/": 1,
   "/daoyou/english/zhujiajiao/": 2,
   "/daoyou/jichu/": 2,
+  "/daoyou/jichu/wenxue/": 1,
   "/daoyou/oral/": 6,
   "/daoyou/shanghai/": 1,
   "/daoyou/shanghai/huadong/": 1,
   "/daoyou/tongji/": 1,
-  "/daoyou/yewu/": 1,
+  "/daoyou/yewu/": 2,
   "/daoyou/zhengce/": 5,
   "/daoyou/zhengce/minfadian/": 1,
   "/daoyou/zhengce/shisu/": 1,
   "/kanban/": 1,
   "/lianxi/": 7,
-  "/lianxi/chem-formula-calculation": 4,
+  "/lianxi/chem-formula-calculation": 5,
   "/lianxi/chem-gas-preparation": 2,
   "/lianxi/chem-mass-conservation": 1,
   "/lianxi/chem-solution-concentration": 2,
@@ -678,14 +683,14 @@
   "/math/trigonometry/": 1,
   "/research": 25,
   "/thesis": 38,
-  "/tutoring": 46,
+  "/tutoring": 47,
   "/website": 30,
   "/zhongkao": 13
  },
  "referrers": {
   "bing.com": 5,
   "chatgpt.com": 3,
-  "cn.bing.com": 86,
+  "cn.bing.com": 87,
   "fangtuo.top": 188,
   "letuluvme-hub.github.io": 13,
   "weixin110.qq.com": 8,
@@ -693,27 +698,29 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "BtL2d3Rn1QzY"
+  "S2jV5XwEE2dY",
+  "o2dzMc0Vg9eP",
+  "v5k9RdQ1FSk0"
  ],
  "sources": {
   "ai:ChatGPT": 12,
-  "direct": 913,
+  "direct": 929,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
-  "search:Bing": 100,
+  "search:Bing": 101,
   "search:Google": 1,
-  "social:微信": 33,
+  "social:微信": 35,
   "social:抖音": 12
  },
  "totals": {
   "answer_reveal": 9,
-  "article_read": 113,
+  "article_read": 114,
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1272,
-  "scroll_50": 351,
-  "scroll_90": 255,
+  "pv": 1291,
+  "scroll_50": 356,
+  "scroll_90": 258,
   "service_click": 15,
   "share_click": 1,
   "tel_click": 3,
@@ -721,13 +728,13 @@
   "variant_open": 1,
   "wechat_copy": 1,
   "wechat_open": 2,
-  "wechat_view": 214,
+  "wechat_view": 216,
   "word_tap": 3
  },
- "updatedAt": "2026-12-13 12:34",
+ "updatedAt": "2026-12-14 05:49",
  "visits": {
-  "new": 727,
-  "ret": 172,
-  "total": 899
+  "new": 744,
+  "ret": 174,
+  "total": 918
  }
 }
