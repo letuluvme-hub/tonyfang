@@ -536,16 +536,16 @@
    "wechat_view": 2
   },
   "2026-12-14": {
-   "pv": 4,
+   "pv": 22,
    "scroll_50": 1,
    "scroll_90": 1
   }
  },
  "devices": {
-  "d": 690,
-  "m": 228
+  "d": 707,
+  "m": 229
  },
- "lastPoll": 1797184410,
+ "lastPoll": 1797251345,
  "pages": {
   "/": 452,
   "/about": 7,
@@ -592,9 +592,9 @@
   "/blog/zhongkao-2026-chemistry-questions": 46,
   "/blog/zhongkao-2026-chinese-review": 4,
   "/blog/zhongkao-2026-crosssubject-questions": 60,
-  "/blog/zhongkao-2026-english-review": 6,
-  "/blog/zhongkao-2026-math-questions": 69,
-  "/blog/zhongkao-2026-math-review": 26,
+  "/blog/zhongkao-2026-english-review": 7,
+  "/blog/zhongkao-2026-math-questions": 79,
+  "/blog/zhongkao-2026-math-review": 31,
   "/blog/zhongkao-2026-physics-questions": 24,
   "/blog/zhongkao-2026-science-questions": 6,
   "/blog/zhongkao-2026-science-review": 4,
@@ -624,7 +624,7 @@
   "/daoyou/english/pearl/": 1,
   "/daoyou/english/sassoon/": 2,
   "/daoyou/english/sheshan/": 1,
-  "/daoyou/english/tower/": 1,
+  "/daoyou/english/tower/": 2,
   "/daoyou/english/zhujiajiao/": 2,
   "/daoyou/jichu/": 2,
   "/daoyou/jichu/wenxue/": 1,
@@ -666,6 +666,7 @@
   "/lianxi/phy-lens-imaging": 1,
   "/lianxi/phy-sound-mirror": 4,
   "/lianxi/wenyan-yangzhen": 2,
+  "/lianxi/wenyan-zhengrenmaili": 1,
   "/lianxi/yuedu-tiepihe": 2,
   "/lianxi/zuowen-dierci": 3,
   "/math/": 7,
@@ -698,18 +699,16 @@
   "www.google.com": 1
  },
  "seenIds": [
-  "S2jV5XwEE2dY",
-  "o2dzMc0Vg9eP",
-  "v5k9RdQ1FSk0"
+  "B4afl0n2OdfV"
  ],
  "sources": {
   "ai:ChatGPT": 12,
-  "direct": 929,
+  "direct": 946,
   "internal": 188,
   "ref:letuluvme-hub.github.io": 13,
   "search:Bing": 101,
   "search:Google": 1,
-  "social:微信": 35,
+  "social:微信": 36,
   "social:抖音": 12
  },
  "totals": {
@@ -718,7 +717,7 @@
   "blog_click": 51,
   "cta_click": 43,
   "problem_check": 3,
-  "pv": 1291,
+  "pv": 1309,
   "scroll_50": 356,
   "scroll_90": 258,
   "service_click": 15,
@@ -731,10 +730,10 @@
   "wechat_view": 216,
   "word_tap": 3
  },
- "updatedAt": "2026-12-14 05:49",
+ "updatedAt": "2026-12-14 22:21",
  "visits": {
-  "new": 744,
-  "ret": 174,
-  "total": 918
+  "new": 760,
+  "ret": 176,
+  "total": 936
  }
 }
